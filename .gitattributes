@@ -1,0 +1,24 @@
+# Enforce cross-platform LF line endings (prevents Windows CRLF breaking Linux bash/Python/TeX)
+* text=auto
+
+*.sh   text eol=lf
+*.py   text eol=lf
+*.md   text eol=lf
+*.tex  text eol=lf
+*.bib  text eol=lf
+*.sty  text eol=lf
+*.bst  text eol=lf
+*.yaml text eol=lf
+*.yml  text eol=lf
+*.txt  text eol=lf
+*.json text eol=lf
+
+# Binary files
+*.pdf     binary
+*.png     binary
+*.jpg     binary
+*.zip     binary
+*.parquet binary
+*.pt      binary
+*.pth     binary
+*.ckpt    binary

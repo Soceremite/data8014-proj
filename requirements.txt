@@ -1,0 +1,33 @@
+# DATA 8014 — Diffusion Training Dynamics Python Dependencies
+#
+# Step 1 (Target 2x RTX 5090 sm_120 / CUDA 12.8 — STABLE wheels, do NOT use --pre):
+#   pip install "torch>=2.7.0,<2.10" "torchvision>=0.22.0,<0.25" --index-url https://download.pytorch.org/whl/cu128
+#
+# Step 2 (Install pinned scientific, plotting, testing, and evaluation dependencies):
+#   pip install -r requirements.txt
+#
+# Step 3 (Day 1 pre-cache CIFAR-10 & InceptionV3 weights on login/online node before offline jobs):
+#   python -c "import torchvision; torchvision.datasets.CIFAR10('data/cifar10', train=True, download=True); torchvision.datasets.CIFAR10('data/cifar10', train=False, download=True)"
+#   python -c "import torch_fidelity; print('torch-fidelity ready:', torch_fidelity.__version__)"
+
+# Core scientific & numerical stack
+numpy>=1.26.4,<2.3
+scipy>=1.13.0,<1.16
+pandas>=2.2.0,<2.4
+pyarrow>=16.0.0,<20.0
+
+# Configuration, logging & progress
+pyyaml>=6.0.1,<6.1
+tqdm>=4.66.4,<5.0
+
+# Plotting & publication-grade vector figures
+matplotlib>=3.9.0,<3.11
+seaborn>=0.13.2,<0.14
+
+# Architecture utilities & evaluation (KID / InceptionV3 / NN / PCA)
+einops>=0.8.0,<0.9
+scikit-learn>=1.5.0,<1.7
+torch-fidelity>=0.3.0,<0.4
+
+# Testing
+pytest>=8.2.0,<9.0

@@ -35,6 +35,7 @@ datasets/
 *.safetensors
 results/**/ckpts/
 results/**/samples/
+results/**/raw/
 wandb/
 mlruns/
 
@@ -60,6 +61,7 @@ Thumbs.db
 .vscode/
 .idea/
 
-# Local course PDF / original zip (uncomment if making repo Public to avoid exposing TA emails)
-# ProjectGuidelines.pdf
-# What_Governs_the_Training_Dynamics_of_Diffusion_Models_.zip
+# Local course PDF, original proposal zip & internal pre-execution audit notes
+ProjectGuidelines.pdf
+What_Governs_the_Training_Dynamics_of_Diffusion_Models_.zip
+docs/diffusion_project_review_*.md
