@@ -1,0 +1,272 @@
+\documentclass{article}
+\usepackage{iclr2027_conference,times}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{url}
+\usepackage{hyperref}
+\hypersetup{
+  colorlinks=true,
+  citecolor=blue,
+  linkcolor=blue,
+  urlcolor=blue,
+  pdftitle={What Governs the Training Dynamics of Diffusion Models?},
+  pdfauthor={Yadong Liu, Siyi Qian, Wenzhe Wang -- DATA 8014 Course Project Final Report}
+}
+
+% Keep \iclrfinalcopy enabled so all group members are clearly identified (Guidelines Sec. 2).
+\iclrfinalcopy
+
+\title{What Governs the Training Dynamics\newline of Diffusion Models?}
+
+\author{Yadong Liu \qquad Siyi Qian \qquad Wenzhe Wang\\
+DATA 8014 (Fall 2026) Course Project Final Report}
+
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\KL}{\operatorname{KL}}
+
+\begin{document}
+\maketitle
+% Override \lhead AFTER \maketitle so the header neither claims ICLR 2027 publication nor says "Research proposal".
+\fancyhead[L]{DATA 8014 Course Project Final Report}
+
+% ==============================================================================
+% PAGE BUDGET (Hard limit: <= 9.0 pages main text, excluding references; Appendix unlimited)
+%   Title + Authors + Abstract : ~0.45 p
+%   Sec. 1 Introduction        : ~0.70 p
+%   Sec. 2 Related Work        : ~0.80 p
+%   Sec. 3 Mechanism & ODE     : ~1.10 p
+%   Sec. 4 Setup & Splits      : ~0.80 p
+%   Sec. 5 Results (Exp 1-4)   : ~3.10 p  (max 4 compact multi-panel figures)
+%   Sec. 6 Prospective Eval    : ~1.15 p
+%   Sec. 7 Conclusion          : ~0.45 p
+%   Member Contributions       : ~0.20 p  (Guidelines Sec. 7 -- MUST fit inside <= 9 pages)
+%   Use of AI Tools            : ~0.15 p  (Guidelines Sec. 8 -- MUST fit inside <= 9 pages)
+%   Total Main Text            : ~8.90 p <= 9.00 p  (followed by \clearpage\bibliography)
+%   All A+/B+/C+ plug-ins, full per-seed tables, and derivations go strictly in \appendix.
+% ==============================================================================
+
+\begin{abstract}
+This report investigates what governs the training dynamics of continuous-time diffusion denoisers $D_{\theta(\tau)}(x_\sigma,\sigma)$ across optimization time $\tau$ and noise scale $\sigma$, focusing on statistical mode acquisition, cross-noise parameter sharing, training-design interventions, and the separation between generalization, overfitting, and memorization. We organize our study around a falsifiable mechanistic hypothesis: data statistics and noise allocation interact with the model's evolving parameter sensitivity and cross-noise coupling kernel $K_\theta(z,z') = J_\theta(z)J_\theta(z')^\top$ to govern both feature-learning rates and finite-sample risk turning points. Across four analytically tractable 64D synthetic distributions (with exact closed-form posterior means $m^*$) and benchmark-gated CIFAR-10 natural-image transfer, we evaluate linear, fixed-feature, shared neural, and noise-decoupled architectures under unified $F$-space-normalized loss weighting and a zero-leakage split protocol. Using inline FP32 frozen-preconditioner cross-noise probes, we test prospectively on independent confirmation seeds whether mode-resolved, held-out cross-noise influence forecasts within-run mode-error evolution (Task~1a), unseen forked intervention responses (Task~1b), and validation-risk deterioration (Task~2) more accurately than training-loss, scalar-gradient, and strong local validation-slope baselines. [TODO: insert headline quantitative outcomes and honest predictive-limit summary once Confirmation completes on Dec.~12--13.]
+\end{abstract}
+
+% ------------------------------------------------------------------------------
+\section{Introduction}
+\label{sec:intro}
+% Target: ~0.70 p
+Diffusion models generate high-dimensional data across image synthesis, restoration, and video generation \citep{rombach2022latent,ho2022video} by learning a noise-conditioned denoiser $D_{\theta(\tau)}(x_\sigma,\sigma)$ over a wide spectrum of corruption levels $\sigma \in [\sigma_{\min}, \sigma_{\max}]$ \citep{karras2022elucidating}. Despite rapid empirical progress, how this denoiser evolves across optimization steps $\tau$ remains only partially understood: which statistical structures are learned first, how updates at one noise scale help or hinder learning at another through shared weights, how noise sampling, loss weighting, and architecture reshape those interactions, and when decreasing empirical denoising loss stops translating into population generalization and begins driving memorization.
+
+We test a unified, conditional mechanistic account of these coupled phenomena. Rather than treating spectral bias, cross-noise interference, and delayed memorization as separate heuristics, we ask whether \emph{mode-resolved, held-out cross-noise influence} measured inline during training prospectively predicts (i) future within-run mode-acquisition rates, (ii) responses to unseen training-design interventions in noise sampling, loss weighting, and architecture, and (iii) population-risk deterioration onset $\tau_{\rm over}$, while separating denoiser overfitting from calibrated generated-sample copying $\tau_{\rm mem}$ and distributional quality.
+
+Our main contributions are:
+\begin{enumerate}
+  \item \textbf{Exact trajectory-matched baseline and clean synthetic controls.} On four 64D synthetic distributions with exact Tweedie-verified posterior means $m^*$---including a covariance-matched Gaussian vs.\ fourth-cumulant pair and low-rank/multimodal controls---we evaluate exact fixed-feature ODE/GD trajectories using the identical squared-risk functional as neural training (Exp~1).
+  \item \textbf{Inline FP32 cross-noise probing and unconfounded interventions.} We isolate pure marginal cross-noise influence under SGD and frozen-preconditioner Adam without momentum contamination or BF16 cancellation (Exp~2), and test noise sampling, $F$-space-normalized EDM vs.\ Min-SNR-5 weighting, $qw$-invariant variance controls, and shared vs.\ noise-decoupled architectures (\texttt{M3} vs.\ \texttt{M4}, plus CIFAR-10 transfer; Exp~3).
+  \item \textbf{Zero-leakage generalization, overfitting, and calibrated memorization.} Using strictly disjoint \texttt{train}/\texttt{val\_probe}/\texttt{val\_target}/\texttt{val\_cal}/\texttt{test} splits, we separately track $\tau_{\rm gen}$, $\tau_{\rm over}$, per-$(\text{dist},N,\text{seed})$ calibrated copy-rate onset $\tau_{\rm mem}$, and multi-scale distributional quality (Exp~4).
+  \item \textbf{Pre-registered prospective prediction and failure boundaries.} Freezing all predictor formulas, horizons, and primary metrics prior to multi-seed confirmation, we evaluate marginal predictive value over strong local validation-slope baselines and explicitly characterize where feature evolution, optimizer preconditioning, and reverse-sampling dynamics limit linear influence forecasts.
+\end{enumerate}
+
+% ------------------------------------------------------------------------------
+\section{Related Work}
+\label{sec:related}
+% Target: ~0.80 p
+
+\paragraph{Feature-acquisition dynamics and spectral bias.}
+\citet{wang2025spectral} derive analytical variance-dependent convergence rates of denoising eigenmodes in linear and convolutional models, showing that coarse high-variance directions are learned before fine details. \citet{bardone2026statistics} establish a distributional simplicity bias in which pairwise correlations require lower sample complexity than higher-order (fourth-cumulant) statistics unless coupled through shared latent structure, while \citet{wang2026lowdim} show that diffusion models overcome the curse of dimensionality by learning low-dimensional subspaces. In contrast, the outline-first behavior analyzed by \citet{wang2023painters} governs \emph{reverse sampling} of trained models rather than optimization across training steps $\tau$. In the lazy high-dimensional regime, \citet{latourelle2026lazy} characterize exact risk trajectories across generalization, interpolation, and memorization, providing a theoretical benchmark for separating fixed-feature dynamics from neural feature evolution.
+
+\paragraph{Cross-noise interference and training design.}
+Viewing denoising across noise scales as multi-task learning, \citet{go2023ant} document negative transfer between timesteps, \citet{hang2023minsnr} mitigate gradient conflicts via Min-SNR loss weighting, and \citet{karras2022elucidating,karras2024training} isolate preconditioning and architecture-dependent activation/update imbalances. More recently, \citet{ma2025deme} decouple noise intervals before merging to reduce multi-task interference, and \citet{kim2025adaptive} introduce adaptive non-uniform timestep sampling to accelerate training. While these methods improve optimization efficiency, they do not test whether mode-resolved cross-noise coupling prospectively forecasts which statistical modes gain or lose under unseen interventions.
+
+\paragraph{Training-time generalization, memorization, and reverse-sampling regimes.}
+On the training-time ($\tau$) axis, \citet{han2024score} derive early-stopped score-estimation generalization bounds for gradient-descent-trained networks, \citet{bonnaire2025regularization} and \citet{urfin2026spectral} identify distinct generalization ($\tau_{\rm gen}$) and memorization ($\tau_{\rm mem}$) timescales driven by implicit dynamical regularization and a two-bulk NTK spectrum, and \citet{buchanan2025edge} predict sharp capacity-dependent memorization transitions. Empirically, \citet{yoon2023diffusion} and \citet{gu2023memorization} formalize nearest-neighbor ratio ($d_1/d_2$) memorization diagnostics, \citet{kadkhodaie2024generalization} link dataset-size generalization transitions to geometry-adaptive harmonic bases in convolutional denoisers, and recent studies examine how local coverage \citep{merger2026local} and prototypical substructures \citep{aparicio2026prototypical} govern which training points are memorized first. Crucially, lower empirical score loss does not guarantee distributional fidelity \citep{song2021likelihood}, and the speciation/collapse phase regimes analyzed by \citet{biroli2024dynamical} occur along \emph{reverse-time sampling} ($t$) under an optimal/empirical score rather than along training time $\tau$---motivating our strict separation between denoiser overfitting and reverse-sampling copying.
+
+% ------------------------------------------------------------------------------
+\section{Mechanistic Framework and Exact Trajectory Baseline}
+\label{sec:mechanism}
+% Target: ~1.10 p
+
+\paragraph{Unified $x_0$-space objective and $F$-space normalization.}
+Consider forward corruption $x_\sigma = x_0 + \sigma\epsilon$ with $\epsilon \sim \mathcal{N}(0, I_d)$ and data scale $\sigma_{\rm data}^2 = \frac{1}{d}\operatorname{tr}(\Sigma)$. Following EDM preconditioning \citep{karras2022elucidating}, we parameterize $D_\theta(x_\sigma,\sigma) = c_{\rm skip}(\sigma)x_\sigma + c_{\rm out}(\sigma)F_\theta(c_{\rm in}(\sigma)x_\sigma, c_{\rm noise}(\sigma))$ with $c_{\rm in} = (\sigma^2+\sigma_{\rm data}^2)^{-1/2}$, $c_{\rm skip} = \sigma_{\rm data}^2/(\sigma^2+\sigma_{\rm data}^2)$, $c_{\rm out} = \sigma\sigma_{\rm data}/\sqrt{\sigma^2+\sigma_{\rm data}^2}$, and $c_{\rm noise} = \frac{1}{4}\ln\sigma$. All training objectives are defined semantically in $x_0$-space with a consistent $\frac{1}{2d}$ scaling and normalized in $F$-space so that $\E_{\sigma\sim q}[w_F(\sigma)] = 1$:
+\begin{equation}
+  \mathcal{L}(\theta)
+  = \frac{1}{2d}\,\E_{x_0,\sigma\sim q,\epsilon}\!\left[w_{x_0}(\sigma)\|D_\theta(x_\sigma,\sigma) - x_0\|_2^2\right]
+  = \frac{1}{2d}\,\E_{x_0,\sigma\sim q,\epsilon}\!\left[w_F(\sigma)\|F_\theta - F_{\rm target}\|_2^2\right],
+  \label{eq:loss}
+\end{equation}
+where $w_F(\sigma) = c_{\rm out}^2(\sigma)w_{x_0}(\sigma)$ and the cancellation-free target $F_{\rm target} = (\sigma x_0/\sigma_{\rm data} - \sigma_{\rm data}\epsilon)/\sqrt{\sigma^2+\sigma_{\rm data}^2}$ avoids low-$\sigma$ floating-point cancellation. Normalizing $\E_q[w_F] = 1$ recovers exact $w_F^{\rm EDM}(\sigma) \equiv 1$ for EDM canonical weighting while matching the mean parameter-space Hessian scale for prediction-consistent Min-SNR-5 ($w_{x_0}^{\rm MinSNR}(\sigma) \propto \min(\sigma_{\rm data}^2/\sigma^2, 5)$), eliminating effective learning-rate confounds across weightings.
+
+\paragraph{Shared-parameter kernel and exact fixed-feature trajectory.}
+Under continuous gradient flow $\dot\theta = -\nabla_\theta\mathcal{L}(\theta)$, function predictions evolve according to the shared-parameter tangent kernel $K_\theta(z,z') = J_\theta(z)J_\theta(z')^\top$ coupling training updates at noise level $\sigma'$ to predictions at $\sigma$. For an EDM-residual linear or fixed-feature model $F_\beta(z) = \beta^\top\phi(z) \in \R^d$ with feature map $\phi(z) \in \R^P$ and parameter matrix $\beta \in \R^{P\times d}$, gradient flow reduces exactly to the matrix linear ODE
+\begin{equation}
+  \dot\beta = -H_D\beta + b_D,
+  \qquad
+  H_D = \frac{1}{d}\,\E_{\hat p_D, q, \epsilon}\!\left[w_F(\sigma)\phi(z)\phi(z)^\top\right],
+  \qquad
+  b_D = \frac{1}{d}\,\E_{\hat p_D, q, \epsilon}\!\left[w_F(\sigma)\phi(z)F_{\rm target}^\top\right].
+  \label{eq:ode}
+\end{equation}
+Rather than comparing single-eigenmode amplitude times $\log(1/\rho)/\lambda_i$ against squared prediction errors, we solve Eq.~\eqref{eq:ode} (and its exact discrete-GD recursion) for $\beta(\tau)$ and evaluate the \emph{identical} mode-projected squared excess risk $E_v^{\rm theory}(\tau) = \E[(v^\top(D_{\beta(\tau)} - m^*))^2]$ and three-checkpoint threshold rule used in neural experiments. Similarly, comparing empirical $(H_D, b_D)$ against population moments $(H_*, b_*)$ yields the exact population-risk derivative $\frac{dR_*}{d\tau} = -\operatorname{tr}\!\big((H_*\beta_\tau - b_*)^\top(H_D\beta_\tau - b_D)\big)$, whose finite-step neural analogue for actual update $\Delta\theta = \theta_{k+1}-\theta_k$ is $\Delta L_{\rm val} \approx \langle \nabla L_{\rm val}, \Delta\theta\rangle > 0$ at overfitting onset.
+
+\paragraph{Frozen-preconditioner cross-noise influence.}
+To measure marginal cross-noise coupling from bin $a$ to bin $b$ without the $90\%$ past-momentum contamination of a raw 1-step Adam update ($\beta_1=0.9$), we freeze the live Adam preconditioner $P_\tau = (\sqrt{\hat v_{\tau-1}} + \epsilon_{\rm Adam})^{-1}$ inline at checkpoint $\tau$ and evaluate the pure bin-$a$ step $\Delta\theta_a^{\rm precond} = -\eta P_\tau g_a$ in FP32 (matching SGD with $P_\tau=I$ and steady-state Adam over horizons $H \gg (1-\beta_1)^{-1}$), while separately logging 1-step live Adam alignment. Mode-resolved cross-noise influence $I_{v,b\leftarrow a}^{\rm val}(\tau)$ is cross-checked against first-order directional derivatives $\langle \nabla E_{v,b}, \Delta\theta_a^{\rm precond}\rangle$ computed efficiently via 10 Jacobian--vector products (JVPs).
+
+% ------------------------------------------------------------------------------
+\section{Experimental Setup and Zero-Leakage Protocol}
+\label{sec:setup}
+% Target: ~0.80 p
+
+\paragraph{Distributions and noise range.}
+To avoid irreducible probability-flow ODE variance collapse at high-variance modes, we train and sample over $\sigma \in [10^{-2}, 80]$ on 64D synthetic data ($\sigma_{\rm data}=1$) and $\sigma \in [0.004, 160]$ on per-channel standardized CIFAR-10 (exact $2\times$ rescale of EDM's $\sigma_{\rm data}=0.5, \sigma \in [0.002, 80]$), partitioned into 10 equal-width bins in $\log_{10}\sigma$. Our four 64D synthetic distributions all admit exact closed-form posterior means $m^*(x_\sigma,\sigma) = \E[X_0 \mid X_\sigma = x_\sigma]$ verified in FP64 via Tweedie's identity: (1)~\texttt{Gauss-Spec} (power-law covariance $\lambda_k \propto k^{-\alpha}$, $\alpha \in \{0.5, 1.5\}$), (2)~\texttt{NonGauss-4thPair} (identical covariance to \texttt{Gauss-Spec} with symmetric bimodal eigen-coordinates giving $\kappa_4 \approx -1.31$), (3)~\texttt{Gauss-LowRank} (signal rank $r \in \{8, 16\}$), and (4)~\texttt{GMM-Cross} ($K=8$ nonlinear mixture).
+
+\paragraph{Models and training interventions.}
+We evaluate five synthetic architectures---\texttt{M1} EDM-residual Linear (10 $L^2(q)$-unit-norm log-RBF bases), \texttt{M2a} Fixed-Hermite (810 per-mode standardized features), \texttt{M2b} Frozen-MLP, \texttt{M3} Trainable 4-layer Residual EDM-MLP ($W \in \{64, 256, 512\}$), and \texttt{M4} Decoupled-MLP (3 full-width noise-interval towers)---plus benchmark-gated CIFAR-10 backbones \texttt{M5a} Compact UNet (FiLM + bottleneck attention) and \texttt{M5b} FLOPs-matched Patch-MLP/ViT-lite. Exp~3 tests one factor at a time under $\E_q[w_F]=1$: EDM canonical vs.\ $x_0$-Min-SNR-5, log-uniform $q_0$ vs.\ bounded-ratio low-noise-focused $q_{\rm low}$ ($q_0/q_{\rm low} \le 4$), $qw$-invariant variance control ($q_{\rm low}w'_F \equiv q_0 w_F$), and the $2\times 2$ architecture $\times$ weighting factorial (\texttt{M3} vs.\ \texttt{M4} in Tier~A; \texttt{M5a} vs.\ \texttt{M5b} when Tier~B2+ is enabled). All dynamics are evaluated on raw weights $\theta(\tau)$ (no EMA) with fixed deterministic 30--35 step Heun ODE generation run offline from saved checkpoints.
+
+\paragraph{Zero-leakage splits and confirmation freeze.}
+All experiments enforce strictly disjoint partitions: \texttt{train}, \texttt{val\_probe} (Exp~2 predictor inputs and local-trend baseline history), \texttt{val\_target} (Pilot targets), \texttt{val\_cal} ($\ge 20{,}000$ synthetic / $5{,}000$ CIFAR-10 samples dedicated solely to per-$(\text{dist},N,\text{seed})$ 1\% FPR copy-detector calibration with two-sample significance and planted-copy recall checks), and locked \texttt{test} (unlocked once on Day~7, Dec.~12, for final Confirmation metrics and realized FPR). Channel normalization on CIFAR-10 is fit strictly on \texttt{train}, and primary image modes use data-independent 2D radial Fourier/DCT rings. All predictor horizons, thresholds, and metrics are frozen in \texttt{DECISION\_LOG.md} before running 5 disjoint paired confirmation seeds on 64D synthetic (101--105) and 3 paired confirmation seeds on CIFAR-10 (101--103).
+
+% ------------------------------------------------------------------------------
+\section{Empirical Results: Experiments 1--4 and CIFAR-10 Transfer}
+\label{sec:results}
+% Target: ~3.10 p (max 4 compact multi-panel figures + concise tables)
+
+\subsection{Experiment 1: Statistical Mode Acquisition and Exact Trajectory Alignment}
+\label{sec:exp1}
+[TODO: Report \texttt{M1}/\texttt{M2a}/\texttt{M2b}/\texttt{M3} grouped-mode excess risk $E_v(\tau)$ on \texttt{Gauss-Spec} vs.\ \texttt{NonGauss-4thPair} (plus \texttt{Gauss-LowRank} and \texttt{GMM-Cross} summary; details in Appendix~\ref{app:perseed}), exact ODE/GD trajectory match, nonlinear residual at bin centers $\sigma_b$, and generated standardized excess kurtosis error.]
+
+% \begin{figure}[t]
+%   \centering
+%   \includegraphics[width=\linewidth]{figs/fig1_exp1_modes.pdf}
+%   \caption{Mode-resolved excess risk $E_v(\tau)$ and nonlinear fourth-cumulant recovery across linear (\texttt{M1}), fixed-feature (\texttt{M2}), and trainable neural (\texttt{M3}) denoisers compared against exact ODE/GD trajectories.}
+%   \label{fig:exp1}
+% \end{figure}
+
+\subsection{Experiment 2: Mode-Resolved Cross-Noise Influence and Sharing Geometry}
+\label{sec:exp2}
+[TODO: Present $10\times 10$ inline FP32 influence matrices $I_{v,b\leftarrow a}(\tau)$, agreement between empirical 1-step probes and 10-JVP first-order predictions $\langle\nabla E_{v,b},\Delta\theta_a^{\rm precond}\rangle$, train vs.\ \texttt{val\_probe} divergence over optimization time, and the $L^2(q)$-unit-norm fixed-span noise-embedding sharing control on \texttt{M1}.]
+
+% \begin{figure}[t]
+%   \centering
+%   \includegraphics[width=\linewidth]{figs/fig2_exp2_influence.pdf}
+%   \caption{Inline FP32 cross-noise influence matrices across training checkpoints: (a) train vs.\ held-out divergence, (b) first-order JVP alignment under SGD vs.\ frozen-preconditioner Adam, and (c) fixed-span $e(\sigma)$ sharing-geometry control.}
+%   \label{fig:exp2}
+% \end{figure}
+
+\subsection{Experiment 3: Noise Sampling, Loss Weighting, and Architecture Interventions}
+\label{sec:exp3}
+[TODO: Report joint shifts in mode acquisition, cross-noise influence, and transition times across (i) EDM canonical vs.\ $x_0$-Min-SNR-5 under matched $\E_q[w_F]=1$, (ii) $q_0$ vs.\ bounded $q_{\rm low}$, (iii) $qw$-invariant stochastic variance control, and (iv) \texttt{M3} vs.\ \texttt{M4} $2\times 2$ weighting $\times$ architecture interaction.]
+
+\subsection{Experiment 4: Generalization, Overfitting, Calibrated Memorization, and Sample Quality}
+\label{sec:exp4}
+[TODO: Report $\tau_{\rm gen}$, $\tau_{\rm over}$ (tracked on both $w_{\rm train}$-weighted $L_{\rm val}$ and $w_{\rm eval}$-weighted $R_*$, cross-checked with $\langle\nabla L_{\rm val}, \Delta\theta\rangle > 0$), per-$(\text{dist},N,\text{seed})$ \texttt{val\_cal}-calibrated copy onset $\tau_{\rm mem}$ (two-sample test + planted-copy recall + locked-\texttt{test} realized FPR), and multi-scale RBF-MMD / covariance / kurtosis errors across $N \in \{256, 1024, 5000, \infty\} \times W \in \{64, 256, 512\}$ in both updates $\tau$ and epochs $kB/N$.]
+
+% \begin{figure}[t]
+%   \centering
+%   \includegraphics[width=\linewidth]{figs/fig3_exp34_interventions_mem.pdf}
+%   \caption{Exp~3 interventions (\texttt{M3} vs.\ \texttt{M4} $\times$ $\{\text{EDM}, \text{Min-SNR-5}\}$ and $qw$-invariant control) and Exp~4 decoupling of $\tau_{\rm gen}$, $\tau_{\rm over}$, calibrated copying $\tau_{\rm mem}$, and multi-scale distributional quality.}
+%   \label{fig:exp34}
+% \end{figure}
+
+\subsection{Benchmark-Gated CIFAR-10 Natural-Image Transfer}
+\label{sec:cifar10}
+[TODO: Report results for the Day-1 benchmark-locked CIFAR-10 tier (Tier~B1: 6 runs Compact UNet $\times$ 2 weightings $\times$ 3 seeds at $N=5{,}000$; or Tier~B2/B3 if unlocked): 2D radial Fourier/DCT mode curves, inline FP32 cross-noise matrices, pixel-$L_2$ and Inception/SSCD calibrated near-copy rates, KID, Coverage, and equal-pool Train/Val Affinity on locked \texttt{test}.]
+
+% ------------------------------------------------------------------------------
+\section{Prospective Prediction Evaluation and Predictive Limits}
+\label{sec:prospective}
+% Target: ~1.15 p
+
+\paragraph{Pre-registered prospective tasks and baselines.}
+Using the frozen log-exponential predictor $\widehat{\log\frac{E_{v,b}(\tau+H)+\varepsilon}{E_{v,b}(\tau)+\varepsilon}} = H\,\hat v_{v,b}(\tau)/(E_{v,b}(\tau)+\varepsilon)$ (using observable $L_{v,b}$ on CIFAR-10), we evaluate three independent prospective tasks on untouched confirmation seeds:
+\begin{itemize}
+  \item \textbf{Task~1a (Within-run trajectory forecast):} Predict future mode-error log-ratios from baseline inline influence $\hat v_{v,b}(\tau) = \sum_a q_a I_{v,b\leftarrow a}^{\rm val}(\tau)$ (primary metric: RMSE; secondary: Spearman $\rho$, $R^2$).
+  \item \textbf{Task~1b (Unseen cross-intervention forecast):} Predict $H$-step mode-error log-ratios of \emph{forked} intervention runs $(q^{(1)}, w^{(1)})$ started from baseline checkpoints $\theta^{(0)}(\tau)$ using pre-registered inline reweighted influence; for architecture interventions (\texttt{M3} vs.\ \texttt{M4}, and \texttt{M5a} vs.\ \texttt{M5b}), test whether each architecture's own early $I^{\rm val,arch}(\tau)$ forecasts its own subsequent learning rates and explains the empirical inter-architecture gap.
+  \item \textbf{Task~2 (Overfitting risk-deterioration warning):} Predict $\mathbb{I}[\Delta R_*(\tau\to\tau+H) > 0]$ on finite-$N$ runs (primary metric: AUROC; secondary: lead-time error to $\tau_{\rm over}$).
+\end{itemize}
+Every task is benchmarked against pre-registered baselines using identical history up to $\tau$: \textbf{Baseline~1} (recent training-loss slope), \textbf{Baseline~2} (naive scalar training gradient similarity), \textbf{Baseline~3} (same validation-mode local slope over the last $m=3$ dense \texttt{val\_probe} logs), and \textbf{Baseline~3b} (diagonal $qw$-rescaled local slope on Task~1b to isolate off-diagonal cross-noise transfer).
+
+\begin{table}[t]
+  \centering
+  \caption{Prospective prediction summary across independent confirmation seeds (5 paired synthetic seeds 101--105; 3 paired CIFAR-10 seeds 101--103). Per-seed paired differences are reported in Appendix~\ref{app:perseed}.}
+  \label{tab:prospective}
+  \small
+  \begin{tabular}{lcccc}
+    \toprule
+    Method & Task 1a RMSE $\downarrow$ & Task 1b Fork RMSE $\downarrow$ & Task 2 AUROC $\uparrow$ & CIFAR-10 Task 1a RMSE $\downarrow$ \\
+    \midrule
+    Baseline 1 (Train-loss slope)          & TBD & TBD & TBD & TBD \\
+    Baseline 2 (Scalar train grad sim.)    & TBD & TBD & TBD & TBD \\
+    Baseline 3 (Same-mode val local slope) & TBD & N/A & TBD & TBD \\
+    Baseline 3b (Diag.\ $qw$-rescaled)     & N/A & TBD & N/A & N/A \\
+    \textbf{Ours (Mode-resolved $I^{\rm val}$)} & \textbf{TBD} & \textbf{TBD} & \textbf{TBD} & \textbf{TBD} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+% \begin{figure}[t]
+%   \centering
+%   \includegraphics[width=\linewidth]{figs/fig4_prospective_limits.pdf}
+%   \caption{Per-seed paired comparisons against Baselines~1--3b on Task~1a, Task~1b (forked interventions), and Task~2, alongside error-growth diagnostics showing where feature evolution and Adam preconditioning limit linear horizon forecasts.}
+%   \label{fig:prospective}
+% \end{figure}
+
+\paragraph{Explanatory scope and predictive limits.}
+[TODO: Honestly document both where mode-resolved held-out cross-noise influence adds verifiable predictive gain over Baselines~3/3b and where it degrades or fails---e.g., long horizons $H$, rapid rich-regime feature evolution, Adam second-moment adaptation, or sampler-induced copying decoupled from denoiser risk---reporting all confirmation seeds individually without pooled-checkpoint $p$-values.]
+
+% ------------------------------------------------------------------------------
+\section{Conclusion}
+\label{sec:conclusion}
+% Target: ~0.45 p
+[TODO: Summarize conditional findings across Exp~1--4 and CIFAR-10, directly answer the DATA 8014 research question, and state clearly what the mechanistic cross-noise kernel explains and where its predictive boundaries lie.]
+
+% ------------------------------------------------------------------------------
+% Mandatory Course Disclosures (ProjectGuidelines.pdf Sec. 7 & Sec. 8) -- kept concise inside <= 9 pages
+\section*{Member Contributions}
+% Target: ~0.20 p
+\textbf{Yadong Liu}: [TODO: specify exact shift ownership (A/B/C), code modules, experiments, analysis, and report/slide sections.]
+\textbf{Siyi Qian}: [TODO: specify exact shift ownership (A/B/C), code modules, experiments, analysis, and report/slide sections.]
+\textbf{Wenzhe Wang}: [TODO: specify exact shift ownership (A/B/C), code modules, experiments, analysis, and report/slide sections.]
+All three members cross-audited equations, metrics, and experimental conclusions and participated in full-team presentation rehearsal.
+
+\section*{Use of AI Tools}
+% Target: ~0.15 p
+[TODO: Briefly and transparently document all AI tools used during the project (e.g., pre-execution methodological/codebase review and audit, debugging/boilerplate assistance, LaTeX formatting checks), specifying human verification of all derivations, implementations, experiments, and written claims.]
+
+% ------------------------------------------------------------------------------
+% References start on a fresh page so <= 9-page main-text compliance is immediately verifiable.
+\clearpage
+\bibliography{references}
+\bibliographystyle{iclr2027_conference}
+
+% ==============================================================================
+% APPENDIX (Unlimited pages -- all proofs, full per-seed tables, and A+/B+/C+ plug-ins)
+% ==============================================================================
+\clearpage
+\appendix
+
+\section{Theoretical Derivations and Exact Posterior Formulas}
+\label{app:theory}
+[TODO: Closed-form $m^*(x_\sigma,\sigma)$ for \texttt{Gauss-Spec}, \texttt{NonGauss-4thPair}, \texttt{Gauss-LowRank}, and \texttt{GMM-Cross}; FP64 Tweedie's identity verification; exact EDM $x_0$-vs-$F$-space equivalence proof under $\E_q[w_F]=1$; and discrete-GD / continuous-ODE trajectory derivation.]
+
+\section{Full Experimental Details, Hyperparameters, and Unit-Test Verification}
+\label{app:details}
+[TODO: Complete \texttt{M1}--\texttt{M5b} parameter/FLOPs tables, Day-1 2$\times$RTX~5090 empirical benchmark log, Pilot-frozen \texttt{DECISION\_LOG.md} registry (step counts $T$, checkpoint grids, horizons $H$, thresholds), 7 unit-test specifications, and copy-detector calibration/recall curves.]
+
+\section{Complete Per-Seed Confirmation Tables and Secondary Distributions}
+\label{app:perseed}
+[TODO: Individual paired-seed metrics and paired differences $\Delta_s$ across all 5 synthetic seeds (101--105) and 3 CIFAR-10 seeds (101--103), plus full \texttt{Gauss-LowRank} and \texttt{GMM-Cross} learning curves and \texttt{val\_cal} vs.\ locked \texttt{test} realized FPR tables.]
+
+\section{Optional Deep-Dive Extensions (Plug-Ins A+, B+, C+)}
+\label{app:extensions}
+% Include only completed, core-gated extensions strictly here in the Appendix (never overflow main text).
+\begin{itemize}
+  \item \textbf{A+1 (Lazy-to-Rich \& Mode-Projected NTK Drift):} [TODO or remove if skipped.]
+  \item \textbf{A+2 (Optimizer Geometry Spectrum Reshaping):} [TODO or remove if skipped.]
+  \item \textbf{B+1 (CIFAR-10 Tier B2/B3 Scaling):} [TODO or remove if skipped.]
+  \item \textbf{B+2 (Causal Cross-Noise Decoupling \& Reverse-Sampling ODE vs.\ SDE Separation):} [TODO or remove if skipped; anchored to \citet{biroli2024dynamical} for sampling-time $t$ vs.\ training-time $\tau$.]
+  \item \textbf{C+1 (Mechanism-Guided Online Noise Scheduler, 64D Synthetic):} [TODO or remove if skipped.]
+  \item \textbf{C+2 (Principled Early-Stopping $\hat\tau_{\rm stop}$ \& 2D $(N\times W)$ Phase Diagram):} [TODO or remove if skipped.]
+\end{itemize}
+
+\end{document}

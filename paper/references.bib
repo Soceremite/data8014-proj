@@ -1,0 +1,212 @@
+% Merged & verified bibliography for DATA 8014 Final Course Project Report (paper/main.tex)
+% Combines:
+%   1) Original 17 entries from proposal/references.bib (with published venue/volume/URL fixes)
+%   2) 5 complementary entries from docs/additional_references.bib (gu2023memorization -> TMLR 2025)
+%   3) 2 optional Exp 4 memorization-context entries from ProjectGuidelines.pdf §4.1 (Refs [1]-[2])
+% Venue formatting standardized cleanly for iclr2027_conference.bst.
+
+% --- Original 17 Proposal References (metadata updated & venue names standardized) ---
+
+@inproceedings{wang2025spectral,
+  author    = {Binxu Wang and Cengiz Pehlevan},
+  title     = {An Analytical Theory of Spectral Bias in the Learning Dynamics of Diffusion Models},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year      = {2025},
+  url       = {https://arxiv.org/abs/2503.03206}
+}
+
+@inproceedings{bardone2026statistics,
+  author    = {Lorenzo Bardone and Claudia Merger and Sebastian Goldt},
+  title     = {A Theory of Learning Data Statistics in Diffusion Models, from Easy to Hard},
+  booktitle = {International Conference on Machine Learning (ICML)},
+  year      = {2026},
+  url       = {https://arxiv.org/abs/2603.12901}
+}
+
+@inproceedings{karras2024training,
+  author    = {Tero Karras and Miika Aittala and Jaakko Lehtinen and Janne Hellsten and Timo Aila and Samuli Laine},
+  title     = {Analyzing and Improving the Training Dynamics of Diffusion Models},
+  booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
+  year      = {2024},
+  url       = {https://arxiv.org/abs/2312.02696}
+}
+
+@inproceedings{hang2023minsnr,
+  author    = {Tiankai Hang and Shuyang Gu and Chen Li and Jianmin Bao and Dong Chen and Han Hu and Xin Geng and Baining Guo},
+  title     = {Efficient Diffusion Training via {Min-SNR} Weighting Strategy},
+  booktitle = {Proceedings of the IEEE/CVF International Conference on Computer Vision (ICCV)},
+  year      = {2023},
+  url       = {https://arxiv.org/abs/2303.09556}
+}
+
+@article{wang2026lowdim,
+  author    = {Peng Wang and Huijie Zhang and Zekai Zhang and Siyi Chen and Yi Ma and Qing Qu},
+  title     = {Breaking the Curse of Dimensionality: Diffusion Models Efficiently Learn Low-Dimensional Distributions},
+  journal   = {Journal of Machine Learning Research (JMLR)},
+  volume    = {27},
+  number    = {179},
+  pages     = {1--50},
+  year      = {2026},
+  url       = {https://arxiv.org/abs/2409.02426}
+}
+
+@inproceedings{buchanan2025edge,
+  author    = {Sam Buchanan and Druv Pai and Yi Ma and Valentin {De Bortoli}},
+  title     = {On the Edge of Memorization in Diffusion Models},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year      = {2025},
+  url       = {https://arxiv.org/abs/2508.17689}
+}
+
+@inproceedings{bonnaire2025regularization,
+  author    = {Tony Bonnaire and Rapha{\"e}l Urfin and Giulio Biroli and Marc M{\'e}zard},
+  title     = {Why Diffusion Models Don't Memorize: The Role of Implicit Dynamical Regularization in Training},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year      = {2025},
+  url       = {https://arxiv.org/abs/2505.17638}
+}
+
+@article{urfin2026spectral,
+  author    = {Rapha{\"e}l Urfin and Tony Bonnaire and Giulio Biroli and Marc M{\'e}zard},
+  title     = {First Learn, Then Memorize: The Spectral Bias of Diffusion Models},
+  journal   = {arXiv preprint arXiv:2609.35377},
+  year      = {2026},
+  url       = {https://arxiv.org/abs/2609.35377}
+}
+
+@article{latourelle2026lazy,
+  author    = {Hugo Latourelle-Vigeant and Sinho Chewi and Aram-Alexandre Pooladian and John Sous and Theodor Misiakiewicz},
+  title     = {Generalization, Memorization, and Overfitting for Diffusion Models Trained in the Lazy High-Dimensional Regime},
+  journal   = {arXiv preprint arXiv:2608.23938},
+  year      = {2026},
+  url       = {https://arxiv.org/abs/2608.23938}
+}
+
+@inproceedings{song2021likelihood,
+  author    = {Yang Song and Conor Durkan and Iain Murray and Stefano Ermon},
+  title     = {Maximum Likelihood Training of Score-Based Diffusion Models},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year      = {2021},
+  url       = {https://arxiv.org/abs/2101.09258}
+}
+
+@inproceedings{go2023ant,
+  author    = {Hyojun Go and JinYoung Kim and Yunsung Lee and Seunghyun Lee and Shinhyeok Oh and Hyeongdon Moon and Seungtaek Choi},
+  title     = {Addressing Negative Transfer in Diffusion Models},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year      = {2023},
+  url       = {https://arxiv.org/abs/2306.00354}
+}
+
+@inproceedings{kim2025adaptive,
+  author    = {Myunsoo Kim and Donghyeon Ki and Seong-Woong Shim and Byung-Jun Lee},
+  title     = {Adaptive Non-Uniform Timestep Sampling for Accelerating Diffusion Model Training},
+  booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
+  year      = {2025},
+  pages     = {2513--2522},
+  url       = {https://openaccess.thecvf.com/content/CVPR2025/html/Kim_Adaptive_Non-Uniform_Timestep_Sampling_for_Accelerating_Diffusion_Model_Training_CVPR_2025_paper.html}
+}
+
+@inproceedings{ma2025deme,
+  author    = {Qianli Ma and Xuefei Ning and Dongrui Liu and Li Niu and Linfeng Zhang},
+  title     = {Decouple-Then-Merge: Finetune Diffusion Models as Multi-Task Learning},
+  booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
+  year      = {2025},
+  pages     = {23281--23291},
+  url       = {https://openaccess.thecvf.com/content/CVPR2025/html/Ma_Decouple-Then-Merge_Finetune_Diffusion_Models_as_Multi-Task_Learning_CVPR_2025_paper.html}
+}
+
+@article{wang2023painters,
+  author    = {Binxu Wang and John J. Vastola},
+  title     = {Diffusion Models Generate Images Like Painters: An Analytical Theory of Outline First, Details Later},
+  journal   = {arXiv preprint arXiv:2303.02490},
+  year      = {2023},
+  url       = {https://arxiv.org/abs/2303.02490}
+}
+
+@inproceedings{han2024score,
+  author    = {Yinbin Han and Meisam Razaviyayn and Renyuan Xu},
+  title     = {Neural Network-Based Score Estimation in Diffusion Models: Optimization and Generalization},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2024},
+  url       = {https://openreview.net/forum?id=h8GeqOxtd4}
+}
+
+@inproceedings{rombach2022latent,
+  author    = {Robin Rombach and Andreas Blattmann and Dominik Lorenz and Patrick Esser and Bj{\"o}rn Ommer},
+  title     = {High-Resolution Image Synthesis with Latent Diffusion Models},
+  booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
+  year      = {2022},
+  url       = {https://arxiv.org/abs/2112.10752}
+}
+
+@inproceedings{ho2022video,
+  author    = {Jonathan Ho and Tim Salimans and Alexey Gritsenko and William Chan and Mohammad Norouzi and David J. Fleet},
+  title     = {Video Diffusion Models},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year      = {2022},
+  url       = {https://arxiv.org/abs/2204.03458}
+}
+
+% --- 5 Complementary References from docs/additional_references.bib ---
+
+@inproceedings{karras2022elucidating,
+  author    = {Tero Karras and Miika Aittala and Timo Aila and Samuli Laine},
+  title     = {Elucidating the Design Space of Diffusion-Based Generative Models},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year      = {2022},
+  url       = {https://arxiv.org/abs/2206.00364}
+}
+
+@inproceedings{yoon2023diffusion,
+  author    = {TaeHo Yoon and Joo Young Choi and Sehyun Kwon and Ernest K. Ryu},
+  title     = {Diffusion Probabilistic Models Generalize When They Fail to Memorize},
+  booktitle = {ICML Workshop on Structured Probabilistic Inference \& Generative Modeling},
+  year      = {2023},
+  url       = {https://openreview.net/forum?id=shciCbSk9h}
+}
+
+@article{gu2023memorization,
+  author    = {Xiangming Gu and Chao Du and Tianyu Pang and Chongxuan Li and Min Lin and Ye Wang},
+  title     = {On Memorization in Diffusion Models},
+  journal   = {Transactions on Machine Learning Research (TMLR)},
+  year      = {2025},
+  url       = {https://openreview.net/forum?id=D3DBqvSDbj}
+}
+
+@inproceedings{kadkhodaie2024generalization,
+  author    = {Zahra Kadkhodaie and Florentin Guth and Eero P. Simoncelli and St{\'e}phane Mallat},
+  title     = {Generalization in Diffusion Models Arises from Geometry-Adaptive Harmonic Representations},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2024},
+  note      = {Oral; Outstanding Paper Award},
+  url       = {https://arxiv.org/abs/2310.02557}
+}
+
+@article{biroli2024dynamical,
+  author    = {Giulio Biroli and Tony Bonnaire and Valentin {De Bortoli} and Marc M{\'e}zard},
+  title     = {Dynamical Regimes of Diffusion Models},
+  journal   = {Nature Communications},
+  volume    = {15},
+  pages     = {9957},
+  year      = {2024},
+  url       = {https://doi.org/10.1038/s41467-024-54281-3}
+}
+
+% --- Optional Exp 4 Memorization Context from ProjectGuidelines.pdf §4.1 ---
+
+@article{merger2026local,
+  author    = {Claudia Merger and Sebastian Goldt},
+  title     = {Local Coverage Governs Memorization in Diffusion Models},
+  journal   = {arXiv preprint arXiv:2606.14390},
+  year      = {2026},
+  url       = {https://arxiv.org/abs/2606.14390}
+}
+
+@article{aparicio2026prototypical,
+  author    = {Marta Aparicio Rodriguez and Anastasia Borovykh and Grigorios A. Pavliotis and Daniel James Korchinski},
+  title     = {Diffusion Models Preferentially Memorize Prototypical Examples or: Why Does My Diffusion Model Love Slop?},
+  journal   = {arXiv preprint arXiv:2605.30642},
+  year      = {2026},
+  url       = {https://arxiv.org/abs/2605.30642}
+}
