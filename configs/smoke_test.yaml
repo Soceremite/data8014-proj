@@ -1,0 +1,79 @@
+# Fast end-to-end smoke test configuration (< 30s on CPU, < 5s on GPU)
+# Exercises synthetic splits, M3 EDM-MLP, F-space normalized 1/(2d) loss,
+# inline FP32 Exp 2 probe (+ pre-registered interventions), Exp 1 metrics, and Heun ODE.
+
+experiment:
+  name: "smoke_test_m3"
+  seed: 0
+  results_dir: "results/smoke_test"
+
+data:
+  domain: "synthetic"
+  dist: "Gauss-Spec"
+  dim: 64
+  dist_seed: 0
+  alpha: 1.5
+  n_train: 128
+  n_val_probe: 64
+  n_val_target: 64
+  n_val_cal: 128
+  n_test: 64
+  max_train_pool: 128
+
+noise:
+  sigma_min: 0.01
+  sigma_max: 80.0
+  sigma_data: 1.0
+  num_bins: 10
+  q_type: "log_uniform"
+  w_type: "edm"
+  qw_target_q: null
+
+model:
+  id: "m3"
+  dim: 64
+  width: 64
+  depth: 2
+  time_dim: 32
+  sigma_data: 1.0
+
+optim:
+  type: "adam"
+  lr: 1.0e-3
+  betas: [0.9, 0.999]
+  eps: 1.0e-8
+  weight_decay: 0.0
+  batch_size: 32
+  total_steps: 20
+  mixed_precision: "none"
+
+logging:
+  log_every: 5
+  probe_steps: [0, 10, 20]
+  save_checkpoints: true
+  save_resume_state: true
+
+probe:
+  enabled: true
+  probe_batch_size: 32
+  probe_micro_bs: 32
+  eval_batch_size: 32
+  preregistered_interventions:
+    - name: "min_snr_5"
+      q_type: "log_uniform"
+      w_type: "min_snr_5"
+      qw_target_q: null
+    - name: "q_low_edm"
+      q_type: "q_low"
+      w_type: "edm"
+      qw_target_q: null
+
+eval:
+  eval_batch_size: 64
+  acquisition_thresholds: [0.5, 0.2]
+  acquisition_consecutive: 3
+  run_nonlinear_residual: true
+  sample_after_train: true
+  sample_n: 32
+  sample_steps: 5
+  sample_batch_size: 32
