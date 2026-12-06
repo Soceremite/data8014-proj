@@ -1,0 +1,153 @@
+\documentclass{article}
+\usepackage{iclr2027_conference,times}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,citecolor=blue,linkcolor=blue,urlcolor=blue,
+pdftitle={What Governs the Training Dynamics of Diffusion Models?},
+pdfauthor={DATA9014 Research Proposal}}
+\iclrfinalcopy
+\title{What Governs the Training Dynamics\newline of Diffusion Models?}
+\author{Research Proposal\\Yadong Liu \qquad Siyi Qian \qquad Wenzhe Wang}
+\newcommand{\E}{\mathbb E}
+\newcommand{\KL}{\operatorname{KL}}
+\begin{document}
+\maketitle
+\fancyhead[L]{Research proposal}
+\begin{abstract}
+This project investigates how diffusion denoisers evolve during training, focusing on statistical feature acquisition, cross-noise influence, and generalization versus memorization. We hypothesize that these dynamics arise from the interaction between noise-dependent data statistics and evolving model sensitivity under the chosen objective and optimizer. Using controlled synthetic distributions and linear, fixed-feature, and small neural denoisers, we combine a theoretical baseline with four experiments on mode acquisition, cross-noise influence, training-design interventions, and statistical outcomes. We will test whether mode-resolved, held-out cross-noise influence predicts subsequent feature-learning rates and their response to changes in noise sampling, loss weighting, and architecture. Population or held-out risk, training-specific fitting, generated-sample similarity, and distributional quality will be assessed separately. The aim is a conditional, experimentally testable account that identifies the explanatory scope and predictive limits of the proposed mechanism and may inform training allocation and stopping decisions.
+\end{abstract}
+
+\section{Research Question and Scope}
+Diffusion models learn to generate data by reversing a gradual noising process through denoising at different noise levels. Let \(D_{\theta(\tau)}(x_\sigma,\sigma)\) denote the denoising function at optimization time \(\tau\), where \(\theta(\tau)\) represents the model parameters and \(x_\sigma\) is an observation corrupted at noise level \(\sigma\). This project studies their \emph{training dynamics}: how this function and its denoising errors evolve with \(\tau\) across different noise levels. We focus on three interrelated aspects of these dynamics: the order and rates of statistical feature acquisition, learning interactions across noise levels, and the evolution of generalization and memorization.
+
+We hypothesize that the three aspects of training dynamics arise from a common interaction between noise-dependent data statistics and the model's evolving sensitivity along different denoising-function directions, under the chosen objective and optimizer. The explanatory and predictive power of this hypothesis will be assessed across variations in data properties, model architecture, and training design. The aim is to establish the explanatory scope and predictive limits of this account.
+
+\begin{samepage}
+\section{Scientific and Practical Significance}
+Diffusion models provide a versatile framework for visual content generation and restoration, with applications in text-to-image generation, image inpainting, super-resolution, and video synthesis \citep{rombach2022latent,ho2022video}. These capabilities support controllable content creation, editing of existing imagery, and reconstruction of missing or degraded visual information. Their utility across these tasks makes generation quality, computational efficiency, and generalization central considerations in model development.
+
+Understanding training dynamics can provide a principled basis for improving training strategies and, in turn, the performance of diffusion models. Specifically, characterizing feature acquisition rates can inform architecture selection and the allocation of training computation; understanding cross-noise influence can guide noise sampling and loss weighting; and tracking generalization and memorization can inform dataset size and stopping decisions. Together, these insights could support higher-quality generation, more efficient training, and better generalization beyond the training set.
+
+\end{samepage}
+
+\section{Relevant Prior Work and the Remaining Gap}
+
+\textbf{Feature-acquisition dynamics and distinct time scales.}
+\citet{wang2025spectral} derive variance-dependent convergence rates of denoising modes in analytically tractable linear and convolutional models. \citet{bardone2026statistics} show that pairwise statistics can be learned at lower sample complexity than fourth-order correlations, while correlated latent structure can narrow this gap. These results do not identify covariance modes with spatial frequency or semantic detail. The outline-first behavior of \citet{wang2023painters} concerns \emph{reverse sampling} by trained models, not learning across training steps.
+
+\textbf{Cross-noise interference and training design.}
+\citet{go2023ant} frame noise levels as related tasks and document negative transfer; \citet{hang2023minsnr} mitigate timestep gradient conflicts through weighting. \citet{karras2024training} identify architecture-dependent imbalances in activation and update magnitudes. These approaches improve optimization but do not directly resolve which \emph{data modes} benefit or suffer from cross-noise parameter sharing.
+
+\textbf{Generalization, memorization, and distributional quality.}
+\citet{han2024score} prove early-stopped score-estimation generalization bounds under a specialized network parameterization. \citet{bonnaire2025regularization} identify distinct generation and memorization timescales in the regimes they study. Lower empirical denoising loss does not by itself establish better population fit or absence of generated copies; linking score error to generated distributions requires additional conditions \citep{song2021likelihood}.
+
+\textbf{Our scope.}
+These works already establish spectral bias, timestep interference, and delayed memorization in particular regimes. We instead test whether \emph{mode-resolved, held-out cross-noise influence} prospectively predicts feature-learning rates and their response to noise-weighting interventions. Gradient identities organize this test but are not themselves new theory.
+
+% \section{Planned Approach}
+% \textbf{From mechanism to experiments.}
+% With training time \(\tau\), ordinary gradient flow \(\dot\theta=-\nabla L_D\) and the chain rule give
+% \begin{equation}
+% \partial_\tau D_\theta(z)=-\E_{z',x'_0}\!\left[w(\sigma')K_\theta(z,z')r_\theta(z',x'_0)\right],
+% \quad K_\theta(z,z')=J_\theta(z)J_\theta(z')^\top.
+% \label{eq:function}
+% \end{equation}
+% Here \(z\) is the input where prediction change is measured; \(z'\) is a sampled training input, possibly at another noise level. The kernel \(K_\theta\) describes how shared parameters transmit the error-driven update from \(z'\) to \(z\). To test these predicted effects, we will change data geometry/sample size (the training distribution), \(q,w\) (exposure and pressure), and architecture/capacity (Jacobian geometry), while tracking evolving residuals. Shared runs measure convergence rates (Experiment 1), cross-noise transfer (2), sensitivity to training design (3), and generalization/memorization (4). Optimizer effects enter through its update rule; SGD variability and Adam's actual steps are checked separately.
+
+% \textbf{Common experimental settings.}
+% Use 64-dimensional synthetic data with known posterior means and linear, fixed-feature, and MLP denoisers. Test image transfer on CIFAR-10 with compact convolutional and nonconvolutional networks. Normalize data scale; start with log-uniform \(\sigma\in[10^{-2},10]\), uniform weights, and fixed evaluation weights in ten noise bins. Use nested training sets of 1,000/5,000/40,000 images, a disjoint 10,000-image validation pool, and the official test set only for final assessment. Pilot at 5,000 samples and one width; confirm selected interventions across sizes and two widths with three paired seeds. Run 100,000 updates; check losses every 500 and generate 5,000 samples every 5,000 updates on confirmation runs. Match optimization settings within comparisons; report parameters and compute.
+
+% \textbf{Experiment 1: Convergence rates of different modes.}
+% At fixed sample count and total variance, vary covariance spectra, signal rank (8/16), and orientation in Gaussians and Gaussian mixtures. Covariance-matched pairs differing in fourth cumulants isolate higher-order information. Linear models provide negative controls; up to 256 projected Hermite/noise features and frozen/trainable MLP features test nonlinear recovery. For \(D_\beta(z)=\Phi(z)\beta\), Eq.~\eqref{eq:gradient} reduces to
+% \begin{equation}
+% \dot\beta=-H_D\beta+b_D,\quad H_D=\E[w\Phi^\top\Phi],\quad
+% H_Du_i=\lambda_i u_i,\quad \tau_i(\rho)=\frac{\log(1/\rho)}{\lambda_i}.
+% \label{eq:rates}
+% \end{equation}
+% Here \(b_D=\E[w\Phi^\top X_0]\); the rate assumes fixed features, an excited positive mode, and residual fraction \(\rho\in(0,1)\). GD gives \((1-\eta\lambda_i)^k\); forecasts retain mode projections and population/empirical offsets. Measure \(\E[(v^\top(D-m^*))^2]\), with \(m^*=\E[X_0\mid X_\sigma]\), nonlinear error after removing best linear components, and generated fourth cumulants. Use fixed PCA/Fourier image proxies. Test acquisition order and times using thresholds met for three checkpoints. These observables need not be kernel eigenmodes or semantic scales.
+
+% \textbf{Experiment 2: Influence between noise levels over training.}
+% At each saved checkpoint, clone the model, update using only noise bin \(a\), and measure loss changes in every bin \(b\) against a no-update clone. Use paired evaluation draws independent of the update batch, separately for training and validation. For small-step SGD, \(\Delta L_b\approx-\eta\langle\nabla L_b,\nabla L_a\rangle\); compare the measured influence matrix with this prediction throughout training. Vary unit-norm, full-rank noise embeddings at fixed function span in the controlled model to isolate sharing geometry. Test whether train/validation effects disagree and whether influence predicts acquisition times in Experiment 1. For Adam, evaluate the actual update direction.
+
+% \textbf{Experiment 3: Sensitivity to noise sampling, weighting, and architecture.}
+% Change one factor at a time: log-uniform versus low-noise-focused \(q\); uniform versus prediction-consistent Min-SNR \(w\); or convolutional versus nonconvolutional architecture. Normalize \(\E_qw=1\) and compare architectures at matched compute, reporting capacity differences. Selected weight-by-architecture comparisons test whether weighting effects depend on model bias. Compensate \(w\) when changing \(q\) to preserve \(qw\): this holds the expected objective fixed while changing gradient variance. Keep forward corruption and the inference sampler fixed. Re-measure Experiment 1's learning curves, Experiment 2's influence matrices, and Experiment 4's transition times. Test whether changes in learning geometry explain these joint shifts, using full-batch GD for exact baseline checks, SGD with variance estimates, and neural Jacobian measurements to diagnose feature evolution.
+
+% \textbf{Experiment 4: Generalization and memorization across training.}
+% Cross sample size with capacity in selected runs; compare finite-data reuse with fresh population samples on synthetic data. Track population estimation error, held-out loss, and generated copying separately. Define \(R_*=\frac12\E_{\rm eval}w_{\rm eval}\|D_\beta-m^*\|^2\), with fixed evaluation weights and population moments \(H_*,b_*\). The chain rule and Eq.~\eqref{eq:rates} give
+% \begin{equation}
+% \frac{dR_*}{d\tau}=-(H_*\beta_\tau-b_*)^\top(H_D\beta_\tau-b_D).
+% \label{eq:criterion}
+% \end{equation}
+% Use this to predict when training reduces population risk, and test held-out gradient compatibility in neural models. Define \(\tau_{\rm gen}\) by a preset population-error threshold (held-out improvement proxy on images), \(\tau_{\rm over}\) by three evaluations of deterioration while training loss falls, and \(\tau_{\rm mem}\) by calibrated generated-copy rates. Calibrate the detector with independent population draws and exact/perturbed training examples inserted into output sets. Search the full training set; label image detections as near-copy proxies. Report onset intervals and unreached thresholds without imposing a universal ordering.
+
+% \textbf{Joint evaluation and decision criteria.}
+% Fix sampler, step count, and generation budget; track KID, coverage, and train/validation affinity with equal reference-pool sizes. Pilots fix thresholds and a 5,000-update forecast horizon before confirmation. Compare predicted curves and onset times against training-loss and gradient-similarity baselines on independent runs; report paired-seed uncertainty. Support requires predicting future feature and population-risk changes across interventions, not merely fitting observed trajectories. Generated copying and sample quality require separate evidence: weighted population score error bounds reverse-SDE distributional error \citep{song2021likelihood}, but does not guarantee monotonic KID or absence of copying.
+
+% \section{Expected Findings and Contributions}
+% We expect data statistics and directional model sensitivity to jointly shape learning order and speed. An early generalization window should arise when population components are learned faster than sample-specific discrepancies, depending on sample size, capacity, and noise allocation. Cross-noise coupling should shift these trajectories, while the generation sampler may separate overfitting from copying. The contribution will be conditional learning-curve and transition-time predictions tested across four views; failures will guide feature-evolution or sampler ablations.
+
+\section{Planned Approach}
+
+We organize the study around a common mechanistic chain: data and noise statistics determine the information available to the model, the model Jacobian determines how prediction errors produce parameter updates, and parameter sharing induces interactions across noise levels. These factors jointly shape mode acquisition and may affect generalization, memorization, and sample quality. We investigate this chain through four connected experiments.
+
+\subsection{Mechanistic Analysis and Theoretical Baseline}
+
+We first study synthetic distributions with controlled covariance structure and selected higher-order statistics. For a fixed-feature denoiser $D_{\beta}(z)=\Phi(z)\beta$, gradient flow satisfies
+
+\[
+\dot{\beta}=-H_D\beta+b_D,
+\qquad
+H_D=
+\mathbb{E}_{\hat p_D,q,\epsilon}
+\left[
+w(\sigma)\Phi(z)^{\top}\Phi(z)
+\right],
+\]
+
+where $\Phi(z)$ denotes the fixed feature map. Under this model, the positive eigenvalues of $H_D$ determine the convergence rates of the corresponding modes. We compare population and empirical moments to distinguish population learning from sample-specific fitting.
+
+Linear models provide the theoretical baseline, while fixed-feature and small neural models test the effects of representation and feature evolution. The population posterior mean
+$m^\ast(x_\sigma,\sigma)=\mathbb{E}[x_0\mid x_\sigma]$
+provides a reference for evaluating denoising risk.
+
+\subsection{Experiment 1: Convergence Rates and Mode Acquisition}
+
+We examine whether data statistics and feature representations predict the order and speed of mode acquisition. By varying selected properties of the data distribution, we measure mode-wise errors and convergence rates across linear, fixed-feature, and neural models. This experiment provides the baseline for interpreting the later interventions.
+
+\subsection{Experiment 2: Cross-Noise Influence}
+
+We study how an update at one noise level affects predictions at other levels through shared parameters. At selected checkpoints, we apply a short update restricted to one noise range and measure the induced loss changes across the remaining ranges relative to an unchanged model copy.
+
+The observed influence is compared with the gradient-alignment prediction and evaluated on both training and held-out data. We will examine whether these interactions change as the model begins to fit sample-specific details.
+
+\subsection{Experiment 3: Training-Design Interventions}
+
+We vary the noise-sampling distribution, loss weighting, and model architecture to test whether they modify the learning geometry identified above. Mode-wise learning curves and cross-noise influence are compared under matched or carefully controlled conditions.
+
+These interventions allow us to examine whether changes in learning dynamics are caused by training allocation, model architecture, or their interaction.
+
+\subsection{Experiment 4: Generalization, Memorization, and Sample Quality}
+
+For selected settings, we track held-out denoising performance, training-specific fitting, similarity between generated samples and training data, and distributional sample quality. Generalization will be evaluated using held-out or population risk, while memorization will be assessed using empirical-versus-population discrepancies and generated-sample similarity.
+
+These quantities will be analyzed separately so that a lower training loss is not automatically interpreted as improved generalization or sample quality. Synthetic settings will provide controlled population references, while image-based metrics will be used only when the corresponding image experiment is included.
+
+\subsection{Joint Analysis}
+
+We compare theoretical predictions with the learning curves, cross-noise influence patterns, and statistical outcomes across the four experiments. The main criterion is whether the proposed mechanism predicts changes under independent interventions or later checkpoints, rather than merely describing observed trajectories.
+
+Conclusions will be stated with respect to the considered data distributions, model classes, and training procedures.
+
+\section{Expected Findings and Contributions}
+
+We expect the study to clarify how data statistics, model sensitivity, and parameter sharing across noise levels influence the acquisition of different modes during diffusion training. We will examine whether the effective design geometry predicts learning speeds and whether cross-noise interactions change during optimization.
+
+We will also test whether these dynamics are reflected consistently in generalization, memorization, and sample quality. These quantities may be related but need not evolve identically: training loss may continue to decrease after held-out performance saturates, while similarity to training examples or distributional quality changes differently.
+
+The main contribution will be a conditional and experimentally testable account of diffusion training dynamics. Rather than proposing a universal learning order or memorization transition, we aim to identify which relationships are supported under the considered data distributions, model classes, and training interventions, and to characterize the limitations of the proposed mechanism.
+
+\clearpage
+\bibliography{references}
+\bibliographystyle{iclr2027_conference}
+\end{document}
