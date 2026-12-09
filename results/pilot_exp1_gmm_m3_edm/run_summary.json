@@ -1,0 +1,175 @@
+{
+  "run_dir": "results/pilot_exp1_gmm_m3_edm",
+  "final_step": 30000,
+  "seed": 0,
+  "opt_type": "adam",
+  "early_log_phases": [
+    [
+      200,
+      10
+    ],
+    [
+      2000,
+      50
+    ]
+  ],
+  "metrics_paths": {
+    "csv": "results/pilot_exp1_gmm_m3_edm/metrics.csv",
+    "parquet": "results/pilot_exp1_gmm_m3_edm/metrics.parquet"
+  },
+  "probe_summary_paths": {
+    "csv": "results/pilot_exp1_gmm_m3_edm/probe_summary.csv",
+    "parquet": "results/pilot_exp1_gmm_m3_edm/probe_summary.parquet"
+  },
+  "ckpt_files": [
+    "results/pilot_exp1_gmm_m3_edm/ckpts/ckpt_step_0000000.pt",
+    "results/pilot_exp1_gmm_m3_edm/ckpts/ckpt_step_0000500.pt",
+    "results/pilot_exp1_gmm_m3_edm/ckpts/ckpt_step_0001000.pt",
+    "results/pilot_exp1_gmm_m3_edm/ckpts/ckpt_step_0001500.pt",
+    "results/pilot_exp1_gmm_m3_edm/ckpts/ckpt_step_0002000.pt",
+    "results/pilot_exp1_gmm_m3_edm/ckpts/ckpt_step_0003000.pt",
+    "results/pilot_exp1_gmm_m3_edm/ckpts/ckpt_step_0004000.pt",
+    "results/pilot_exp1_gmm_m3_edm/ckpts/ckpt_step_0006000.pt",
+    "results/pilot_exp1_gmm_m3_edm/ckpts/ckpt_step_0008000.pt",
+    "results/pilot_exp1_gmm_m3_edm/ckpts/ckpt_step_0010000.pt",
+    "results/pilot_exp1_gmm_m3_edm/ckpts/ckpt_step_0012000.pt",
+    "results/pilot_exp1_gmm_m3_edm/ckpts/ckpt_step_0015000.pt",
+    "results/pilot_exp1_gmm_m3_edm/ckpts/ckpt_step_0018000.pt",
+    "results/pilot_exp1_gmm_m3_edm/ckpts/ckpt_step_0021000.pt",
+    "results/pilot_exp1_gmm_m3_edm/ckpts/ckpt_step_0024000.pt",
+    "results/pilot_exp1_gmm_m3_edm/ckpts/ckpt_step_0027000.pt",
+    "results/pilot_exp1_gmm_m3_edm/ckpts/ckpt_step_0030000.pt"
+  ],
+  "probe_files": [
+    "results/pilot_exp1_gmm_m3_edm/probes/probe_step_0000000.npz",
+    "results/pilot_exp1_gmm_m3_edm/probes/probe_step_0000500.npz",
+    "results/pilot_exp1_gmm_m3_edm/probes/probe_step_0001000.npz",
+    "results/pilot_exp1_gmm_m3_edm/probes/probe_step_0001500.npz",
+    "results/pilot_exp1_gmm_m3_edm/probes/probe_step_0002000.npz",
+    "results/pilot_exp1_gmm_m3_edm/probes/probe_step_0003000.npz",
+    "results/pilot_exp1_gmm_m3_edm/probes/probe_step_0004000.npz",
+    "results/pilot_exp1_gmm_m3_edm/probes/probe_step_0006000.npz",
+    "results/pilot_exp1_gmm_m3_edm/probes/probe_step_0008000.npz",
+    "results/pilot_exp1_gmm_m3_edm/probes/probe_step_0010000.npz",
+    "results/pilot_exp1_gmm_m3_edm/probes/probe_step_0012000.npz",
+    "results/pilot_exp1_gmm_m3_edm/probes/probe_step_0015000.npz",
+    "results/pilot_exp1_gmm_m3_edm/probes/probe_step_0018000.npz",
+    "results/pilot_exp1_gmm_m3_edm/probes/probe_step_0021000.npz",
+    "results/pilot_exp1_gmm_m3_edm/probes/probe_step_0024000.npz",
+    "results/pilot_exp1_gmm_m3_edm/probes/probe_step_0027000.npz",
+    "results/pilot_exp1_gmm_m3_edm/probes/probe_step_0030000.npz"
+  ],
+  "final_metrics": {
+    "step": 30000,
+    "is_canonical_grid": 1,
+    "epoch": 384.0,
+    "train_loss": 0.44127604365348816,
+    "val_loss_wtrain": 0.43751075863838196,
+    "val_probe_loss_wtrain": 0.4362758994102478,
+    "R_star": 0.009470194578170776,
+    "R_star_low": 0.0031798440031707287,
+    "R_star_mid": 0.019979771226644516,
+    "R_star_high": 0.0017477788496762514,
+    "val_probe_R_star": 0.008838527835905552,
+    "E_v_between_cluster": 0.028191572055220604,
+    "E_v_within_pca_top": 0.007482548709958792,
+    "E_v_within_pca_tail": 0.004237431567162275,
+    "E_v_pca_top1": 0.036104243248701096,
+    "val_probe_E_v_between_cluster": 0.02007719874382019,
+    "val_probe_E_v_within_pca_top": 0.006717345677316189,
+    "val_probe_E_v_within_pca_tail": 0.004231512546539307,
+    "val_probe_E_v_pca_top1": 0.02266654372215271
+  },
+  "acquisition_times": {
+    "between_cluster": {
+      "0.5": 300,
+      "0.2": 950
+    },
+    "within_pca_top": {
+      "0.5": 40,
+      "0.2": 4000
+    },
+    "within_pca_tail": {
+      "0.5": 20,
+      "0.2": 450
+    },
+    "pca_top1": {
+      "0.5": 250,
+      "0.2": 800
+    }
+  },
+  "nonlinear_residual": {
+    "bin_centers": [
+      0.015673086047172546,
+      0.03850024566054344,
+      0.09457416087388992,
+      0.2323172688484192,
+      0.5706771612167358,
+      1.4018434286117554,
+      3.4435665607452393,
+      8.458970069885254,
+      20.779088973999023,
+      51.04291915893555
+    ],
+    "nl_component_energy": [
+      6.207698317745414e-08,
+      2.2218584397621556e-06,
+      0.00013178312145614368,
+      0.004408021620756413,
+      0.04323912235511544,
+      0.15873120457448722,
+      0.08237803976079269,
+      0.005589531671571212,
+      0.0002546932429727234,
+      2.387674602739111e-05
+    ],
+    "nl_component_energy_mean": 0.029475855702860217,
+    "dist_to_opt_linear": [
+      4.193522868272108e-07,
+      5.549759416531269e-06,
+      0.00019249114500025503,
+      0.005535315198493345,
+      0.05046641511231156,
+      0.17635017664206398,
+      0.0944006209750013,
+      0.00994073800149636,
+      0.00259749186081238,
+      0.0018936719712724873
+    ],
+    "dist_to_opt_linear_mean": 0.0341382890018155,
+    "linear_excess_risk": [
+      3.572753555649364e-07,
+      3.327901115322718e-06,
+      6.0708024177642156e-05,
+      0.001127293578888478,
+      0.007227292754328714,
+      0.017618972063349454,
+      0.012022581213389043,
+      0.004351206330164384,
+      0.002342798617851822,
+      0.0018697952251976754
+    ],
+    "linear_excess_risk_mean": 0.00466243329838181,
+    "nl_excess_risk": [
+      9.09871191836691e-08,
+      2.7006134395247748e-06,
+      7.014360914338623e-05,
+      0.0015708189795823405,
+      0.011426931011706686,
+      0.03136030580969489,
+      0.018712064454221106,
+      0.0015641561216795273,
+      0.00011301626424179701,
+      1.8084255077517646e-05
+    ],
+    "nl_excess_risk_mean": 0.006483831210590596
+  },
+  "kurtosis_rmse": null,
+  "split_checksums": {
+    "train": "e179196380fca430af08df5ad0cff33ee2a63c13d66c81ec6b9499014aeeb243",
+    "val_probe": "2d5254f6b7eab143ff356de0825a4cf5973a08f934408b473c4645304208baff",
+    "val_target": "e06e5e9bcda4d8d0e7881af3b21195e64ab2e9f2c8cafade082132a79b22686b",
+    "val_cal": "c17e84ca97696ec9f21bac2324368ad4acc3a21a925291bb171ab7c70fbd094e",
+    "test": "2a648750951976a1c5052604f9e311e0a5576b639b989f9da73ed41ee14b26f5"
+  }
+}

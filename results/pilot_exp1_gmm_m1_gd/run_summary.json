@@ -1,0 +1,175 @@
+{
+  "run_dir": "results/pilot_exp1_gmm_m1_gd",
+  "final_step": 30000,
+  "seed": 0,
+  "opt_type": "full_gd",
+  "early_log_phases": [
+    [
+      200,
+      10
+    ],
+    [
+      2000,
+      50
+    ]
+  ],
+  "metrics_paths": {
+    "csv": "results/pilot_exp1_gmm_m1_gd/metrics.csv",
+    "parquet": "results/pilot_exp1_gmm_m1_gd/metrics.parquet"
+  },
+  "probe_summary_paths": {
+    "csv": "results/pilot_exp1_gmm_m1_gd/probe_summary.csv",
+    "parquet": "results/pilot_exp1_gmm_m1_gd/probe_summary.parquet"
+  },
+  "ckpt_files": [
+    "results/pilot_exp1_gmm_m1_gd/ckpts/ckpt_step_0000000.pt",
+    "results/pilot_exp1_gmm_m1_gd/ckpts/ckpt_step_0000500.pt",
+    "results/pilot_exp1_gmm_m1_gd/ckpts/ckpt_step_0001000.pt",
+    "results/pilot_exp1_gmm_m1_gd/ckpts/ckpt_step_0001500.pt",
+    "results/pilot_exp1_gmm_m1_gd/ckpts/ckpt_step_0002000.pt",
+    "results/pilot_exp1_gmm_m1_gd/ckpts/ckpt_step_0003000.pt",
+    "results/pilot_exp1_gmm_m1_gd/ckpts/ckpt_step_0004000.pt",
+    "results/pilot_exp1_gmm_m1_gd/ckpts/ckpt_step_0006000.pt",
+    "results/pilot_exp1_gmm_m1_gd/ckpts/ckpt_step_0008000.pt",
+    "results/pilot_exp1_gmm_m1_gd/ckpts/ckpt_step_0010000.pt",
+    "results/pilot_exp1_gmm_m1_gd/ckpts/ckpt_step_0012000.pt",
+    "results/pilot_exp1_gmm_m1_gd/ckpts/ckpt_step_0015000.pt",
+    "results/pilot_exp1_gmm_m1_gd/ckpts/ckpt_step_0018000.pt",
+    "results/pilot_exp1_gmm_m1_gd/ckpts/ckpt_step_0021000.pt",
+    "results/pilot_exp1_gmm_m1_gd/ckpts/ckpt_step_0024000.pt",
+    "results/pilot_exp1_gmm_m1_gd/ckpts/ckpt_step_0027000.pt",
+    "results/pilot_exp1_gmm_m1_gd/ckpts/ckpt_step_0030000.pt"
+  ],
+  "probe_files": [
+    "results/pilot_exp1_gmm_m1_gd/probes/probe_step_0000000.npz",
+    "results/pilot_exp1_gmm_m1_gd/probes/probe_step_0000500.npz",
+    "results/pilot_exp1_gmm_m1_gd/probes/probe_step_0001000.npz",
+    "results/pilot_exp1_gmm_m1_gd/probes/probe_step_0001500.npz",
+    "results/pilot_exp1_gmm_m1_gd/probes/probe_step_0002000.npz",
+    "results/pilot_exp1_gmm_m1_gd/probes/probe_step_0003000.npz",
+    "results/pilot_exp1_gmm_m1_gd/probes/probe_step_0004000.npz",
+    "results/pilot_exp1_gmm_m1_gd/probes/probe_step_0006000.npz",
+    "results/pilot_exp1_gmm_m1_gd/probes/probe_step_0008000.npz",
+    "results/pilot_exp1_gmm_m1_gd/probes/probe_step_0010000.npz",
+    "results/pilot_exp1_gmm_m1_gd/probes/probe_step_0012000.npz",
+    "results/pilot_exp1_gmm_m1_gd/probes/probe_step_0015000.npz",
+    "results/pilot_exp1_gmm_m1_gd/probes/probe_step_0018000.npz",
+    "results/pilot_exp1_gmm_m1_gd/probes/probe_step_0021000.npz",
+    "results/pilot_exp1_gmm_m1_gd/probes/probe_step_0024000.npz",
+    "results/pilot_exp1_gmm_m1_gd/probes/probe_step_0027000.npz",
+    "results/pilot_exp1_gmm_m1_gd/probes/probe_step_0030000.npz"
+  ],
+  "final_metrics": {
+    "step": 30000,
+    "is_canonical_grid": 1,
+    "epoch": 384.0,
+    "train_loss": 0.46681928634643555,
+    "val_loss_wtrain": 0.4652535021305084,
+    "val_probe_loss_wtrain": 0.4619107246398926,
+    "R_star": 0.03588240593671799,
+    "R_star_low": 0.0044634523801505566,
+    "R_star_mid": 0.08485066145658493,
+    "R_star_high": 0.0020103505812585354,
+    "val_probe_R_star": 0.0346769317984581,
+    "E_v_between_cluster": 0.21347978711128235,
+    "E_v_within_pca_top": 0.03137030825018883,
+    "E_v_within_pca_tail": 0.006222330499440432,
+    "E_v_pca_top1": 0.21791136264801025,
+    "val_probe_E_v_between_cluster": 0.1949903964996338,
+    "val_probe_E_v_within_pca_top": 0.0322965532541275,
+    "val_probe_E_v_within_pca_tail": 0.006562870927155018,
+    "val_probe_E_v_pca_top1": 0.21536193788051605
+  },
+  "acquisition_times": {
+    "between_cluster": {
+      "0.5": 140,
+      "0.2": null
+    },
+    "within_pca_top": {
+      "0.5": null,
+      "0.2": null
+    },
+    "within_pca_tail": {
+      "0.5": 90,
+      "0.2": null
+    },
+    "pca_top1": {
+      "0.5": 50,
+      "0.2": null
+    }
+  },
+  "nonlinear_residual": {
+    "bin_centers": [
+      0.015673086047172546,
+      0.03850024566054344,
+      0.09457416087388992,
+      0.2323172688484192,
+      0.5706771612167358,
+      1.4018434286117554,
+      3.4435665607452393,
+      8.458970069885254,
+      20.779088973999023,
+      51.04291915893555
+    ],
+    "nl_component_energy": [
+      1.205719628590685e-15,
+      1.2098694880774637e-15,
+      1.1922044317429583e-15,
+      1.2516100906754892e-15,
+      1.9415095801987728e-15,
+      3.305102902698176e-15,
+      1.9162352966048896e-15,
+      6.576666181521982e-16,
+      1.4307724233965086e-16,
+      4.4746259259652594e-17
+    ],
+    "nl_component_energy_mean": 1.2867741538339934e-15,
+    "dist_to_opt_linear": [
+      8.265385340077225e-08,
+      4.6100088172778514e-07,
+      4.802930966479936e-06,
+      8.440250429335216e-05,
+      0.0006212569754309905,
+      0.001238381080226491,
+      0.0008343816279630938,
+      0.0004872291866571144,
+      0.00040781459975851493,
+      0.0004333066135597511
+    ],
+    "dist_to_opt_linear_mean": 0.0004112119173590916,
+    "linear_excess_risk": [
+      8.265386127114344e-08,
+      4.6100085324454395e-07,
+      4.802930993408109e-06,
+      8.440250487265408e-05,
+      0.0006212569747672698,
+      0.001238381080311145,
+      0.0008343816278111175,
+      0.00048722918643440583,
+      0.00040781459977329456,
+      0.000433306613486252
+    ],
+    "linear_excess_risk_mean": 0.0004112119173164063,
+    "nl_excess_risk": [
+      1.4617352415526957e-07,
+      5.2618092672614655e-06,
+      0.00017858838577401904,
+      0.0046075767833365444,
+      0.04954310206767084,
+      0.18175933849042353,
+      0.0957429586569425,
+      0.006418605339411208,
+      0.00020840997491412345,
+      5.560227614788639e-06
+    ],
+    "nl_excess_risk_mean": 0.033846954790887895
+  },
+  "kurtosis_rmse": null,
+  "split_checksums": {
+    "train": "e179196380fca430af08df5ad0cff33ee2a63c13d66c81ec6b9499014aeeb243",
+    "val_probe": "2d5254f6b7eab143ff356de0825a4cf5973a08f934408b473c4645304208baff",
+    "val_target": "e06e5e9bcda4d8d0e7881af3b21195e64ab2e9f2c8cafade082132a79b22686b",
+    "val_cal": "c17e84ca97696ec9f21bac2324368ad4acc3a21a925291bb171ab7c70fbd094e",
+    "test": "2a648750951976a1c5052604f9e311e0a5576b639b989f9da73ed41ee14b26f5"
+  }
+}

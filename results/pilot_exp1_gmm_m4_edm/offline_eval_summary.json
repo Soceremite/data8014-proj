@@ -1,0 +1,40 @@
+{
+  "run_dir": "/lyd/code/data8014/data8014-proj/results/pilot_exp1_gmm_m4_edm",
+  "dist": "GMM-Cross",
+  "model_id": "m4",
+  "seed": 0,
+  "ref_split": "val_cal",
+  "n_samples": 5000,
+  "num_steps": 30,
+  "n_ckpts": 17,
+  "saved_paths": {
+    "csv": "/lyd/code/data8014/data8014-proj/results/pilot_exp1_gmm_m4_edm/offline_eval.csv",
+    "parquet": "/lyd/code/data8014/data8014-proj/results/pilot_exp1_gmm_m4_edm/offline_eval.parquet"
+  },
+  "final_row": {
+    "step": 30000,
+    "epoch": 384.0,
+    "kurtosis_rmse": 0.158817709200301,
+    "kurtosis_rmse_band_1_4": 0.18550311409821907,
+    "kurtosis_rmse_band_5_16": 0.2408840662441823,
+    "kurtosis_rmse_band_17_32": 0.17190854767785932,
+    "kurtosis_rmse_band_33_64": 0.09802552957018842,
+    "kurtosis_mean": 0.04511257710140338,
+    "kurtosis_top4_mean": -0.5942631780867813,
+    "nl_component_energy_mean": 0.028373103450998673,
+    "dist_to_opt_linear_mean": 0.032909854207578026,
+    "linear_excess_risk_mean": 0.004536750755757217,
+    "nl_excess_risk_mean": 0.006411505640913605,
+    "cov_rel_frob_err": 0.20354074184043053,
+    "cov_frob_err": 2.951872516685979,
+    "cov_diag_rel_err": 0.05205246481775859,
+    "mean_l2_err": 0.4406866197578949,
+    "trace_ratio": 1.001809196248805,
+    "mmd2_bw4": 4.973072984015912e-05,
+    "mmd2_bw16": 0.0010098252847326877,
+    "mmd2_bw64": 0.0012986130217947922,
+    "mmd2_bw128": 0.0008897061555144248,
+    "mmd2_bw512": 0.0002839747735285947,
+    "mmd2_multiscale_mean": 0.0007063699930821317
+  }
+}

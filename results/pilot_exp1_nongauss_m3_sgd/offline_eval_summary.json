@@ -1,0 +1,40 @@
+{
+  "run_dir": "/lyd/code/data8014/data8014-proj/results/pilot_exp1_nongauss_m3_sgd",
+  "dist": "NonGauss-4thPair",
+  "model_id": "m3",
+  "seed": 0,
+  "ref_split": "val_cal",
+  "n_samples": 5000,
+  "num_steps": 30,
+  "n_ckpts": 17,
+  "saved_paths": {
+    "csv": "/lyd/code/data8014/data8014-proj/results/pilot_exp1_nongauss_m3_sgd/offline_eval.csv",
+    "parquet": "/lyd/code/data8014/data8014-proj/results/pilot_exp1_nongauss_m3_sgd/offline_eval.parquet"
+  },
+  "final_row": {
+    "step": 30000,
+    "epoch": 384.0,
+    "kurtosis_rmse": 1.466553094622647,
+    "kurtosis_rmse_band_1_4": 0.9155374897233488,
+    "kurtosis_rmse_band_5_16": 1.3199920190746341,
+    "kurtosis_rmse_band_17_32": 1.417546723377409,
+    "kurtosis_rmse_band_33_64": 1.5933199275166368,
+    "kurtosis_mean": 0.13310786704706745,
+    "kurtosis_top4_mean": -0.5126786338969591,
+    "nl_component_energy_mean": 0.0036650146753485317,
+    "dist_to_opt_linear_mean": 0.008745873070212098,
+    "linear_excess_risk_mean": 0.005080858392492194,
+    "nl_excess_risk_mean": 0.004719647701764121,
+    "cov_rel_frob_err": 0.08763796449192265,
+    "cov_frob_err": 2.601868631102174,
+    "cov_diag_rel_err": 0.07298839865382235,
+    "mean_l2_err": 0.4731090297073576,
+    "trace_ratio": 1.0660874870717907,
+    "mmd2_bw4": 0.00011748297721776626,
+    "mmd2_bw16": 0.0016401778814783968,
+    "mmd2_bw64": 0.0022349311976439523,
+    "mmd2_bw128": 0.0016901855948594502,
+    "mmd2_bw512": 0.0005875145612723731,
+    "mmd2_multiscale_mean": 0.0012540584424943877
+  }
+}

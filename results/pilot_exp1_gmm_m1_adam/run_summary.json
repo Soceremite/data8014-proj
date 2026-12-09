@@ -1,0 +1,175 @@
+{
+  "run_dir": "results/pilot_exp1_gmm_m1_adam",
+  "final_step": 30000,
+  "seed": 0,
+  "opt_type": "adam",
+  "early_log_phases": [
+    [
+      200,
+      10
+    ],
+    [
+      2000,
+      50
+    ]
+  ],
+  "metrics_paths": {
+    "csv": "results/pilot_exp1_gmm_m1_adam/metrics.csv",
+    "parquet": "results/pilot_exp1_gmm_m1_adam/metrics.parquet"
+  },
+  "probe_summary_paths": {
+    "csv": "results/pilot_exp1_gmm_m1_adam/probe_summary.csv",
+    "parquet": "results/pilot_exp1_gmm_m1_adam/probe_summary.parquet"
+  },
+  "ckpt_files": [
+    "results/pilot_exp1_gmm_m1_adam/ckpts/ckpt_step_0000000.pt",
+    "results/pilot_exp1_gmm_m1_adam/ckpts/ckpt_step_0000500.pt",
+    "results/pilot_exp1_gmm_m1_adam/ckpts/ckpt_step_0001000.pt",
+    "results/pilot_exp1_gmm_m1_adam/ckpts/ckpt_step_0001500.pt",
+    "results/pilot_exp1_gmm_m1_adam/ckpts/ckpt_step_0002000.pt",
+    "results/pilot_exp1_gmm_m1_adam/ckpts/ckpt_step_0003000.pt",
+    "results/pilot_exp1_gmm_m1_adam/ckpts/ckpt_step_0004000.pt",
+    "results/pilot_exp1_gmm_m1_adam/ckpts/ckpt_step_0006000.pt",
+    "results/pilot_exp1_gmm_m1_adam/ckpts/ckpt_step_0008000.pt",
+    "results/pilot_exp1_gmm_m1_adam/ckpts/ckpt_step_0010000.pt",
+    "results/pilot_exp1_gmm_m1_adam/ckpts/ckpt_step_0012000.pt",
+    "results/pilot_exp1_gmm_m1_adam/ckpts/ckpt_step_0015000.pt",
+    "results/pilot_exp1_gmm_m1_adam/ckpts/ckpt_step_0018000.pt",
+    "results/pilot_exp1_gmm_m1_adam/ckpts/ckpt_step_0021000.pt",
+    "results/pilot_exp1_gmm_m1_adam/ckpts/ckpt_step_0024000.pt",
+    "results/pilot_exp1_gmm_m1_adam/ckpts/ckpt_step_0027000.pt",
+    "results/pilot_exp1_gmm_m1_adam/ckpts/ckpt_step_0030000.pt"
+  ],
+  "probe_files": [
+    "results/pilot_exp1_gmm_m1_adam/probes/probe_step_0000000.npz",
+    "results/pilot_exp1_gmm_m1_adam/probes/probe_step_0000500.npz",
+    "results/pilot_exp1_gmm_m1_adam/probes/probe_step_0001000.npz",
+    "results/pilot_exp1_gmm_m1_adam/probes/probe_step_0001500.npz",
+    "results/pilot_exp1_gmm_m1_adam/probes/probe_step_0002000.npz",
+    "results/pilot_exp1_gmm_m1_adam/probes/probe_step_0003000.npz",
+    "results/pilot_exp1_gmm_m1_adam/probes/probe_step_0004000.npz",
+    "results/pilot_exp1_gmm_m1_adam/probes/probe_step_0006000.npz",
+    "results/pilot_exp1_gmm_m1_adam/probes/probe_step_0008000.npz",
+    "results/pilot_exp1_gmm_m1_adam/probes/probe_step_0010000.npz",
+    "results/pilot_exp1_gmm_m1_adam/probes/probe_step_0012000.npz",
+    "results/pilot_exp1_gmm_m1_adam/probes/probe_step_0015000.npz",
+    "results/pilot_exp1_gmm_m1_adam/probes/probe_step_0018000.npz",
+    "results/pilot_exp1_gmm_m1_adam/probes/probe_step_0021000.npz",
+    "results/pilot_exp1_gmm_m1_adam/probes/probe_step_0024000.npz",
+    "results/pilot_exp1_gmm_m1_adam/probes/probe_step_0027000.npz",
+    "results/pilot_exp1_gmm_m1_adam/probes/probe_step_0030000.npz"
+  ],
+  "final_metrics": {
+    "step": 30000,
+    "is_canonical_grid": 1,
+    "epoch": 384.0,
+    "train_loss": 0.4934613108634949,
+    "val_loss_wtrain": 0.48268747329711914,
+    "val_probe_loss_wtrain": 0.4797258973121643,
+    "R_star": 0.05476147681474686,
+    "R_star_low": 0.024409882724285126,
+    "R_star_mid": 0.1002228707075119,
+    "R_star_high": 0.02449788711965084,
+    "val_probe_R_star": 0.05417497828602791,
+    "E_v_between_cluster": 0.29367581009864807,
+    "E_v_within_pca_top": 0.05133179575204849,
+    "E_v_within_pca_tail": 0.014652974903583527,
+    "E_v_pca_top1": 0.2939552962779999,
+    "val_probe_E_v_between_cluster": 0.2794018089771271,
+    "val_probe_E_v_within_pca_top": 0.05223454162478447,
+    "val_probe_E_v_within_pca_tail": 0.014800195582211018,
+    "val_probe_E_v_pca_top1": 0.3084566295146942
+  },
+  "acquisition_times": {
+    "between_cluster": {
+      "0.5": null,
+      "0.2": null
+    },
+    "within_pca_top": {
+      "0.5": null,
+      "0.2": null
+    },
+    "within_pca_tail": {
+      "0.5": null,
+      "0.2": null
+    },
+    "pca_top1": {
+      "0.5": null,
+      "0.2": null
+    }
+  },
+  "nonlinear_residual": {
+    "bin_centers": [
+      0.015673086047172546,
+      0.03850024566054344,
+      0.09457416087388992,
+      0.2323172688484192,
+      0.5706771612167358,
+      1.4018434286117554,
+      3.4435665607452393,
+      8.458970069885254,
+      20.779088973999023,
+      51.04291915893555
+    ],
+    "nl_component_energy": [
+      1.1922561699582218e-15,
+      1.1914745683597292e-15,
+      1.2019651778917118e-15,
+      1.2846141602484541e-15,
+      2.2434008624215687e-15,
+      3.951616418308711e-15,
+      2.6920931160088274e-15,
+      1.5676224469451767e-15,
+      1.0888089807120344e-15,
+      9.467807604432706e-16
+    ],
+    "nl_component_energy_mean": 1.736063266129771e-15,
+    "dist_to_opt_linear": [
+      1.2342255958355332e-05,
+      5.836134364708627e-05,
+      0.0003152531871214177,
+      0.0017993701110288818,
+      0.008627914693742841,
+      0.022642297143646278,
+      0.0329925727866338,
+      0.03987215901144501,
+      0.04363647792429717,
+      0.05385891109492019
+    ],
+    "dist_to_opt_linear_mean": 0.020381565955244103,
+    "linear_excess_risk": [
+      1.2342255965173036e-05,
+      5.8361343628949574e-05,
+      0.0003152531870324502,
+      0.0017993701111961094,
+      0.008627914691655976,
+      0.02264229713928544,
+      0.03299257278032992,
+      0.03987215900407019,
+      0.043636477916034276,
+      0.05385891108452909
+    ],
+    "linear_excess_risk_mean": 0.020381565951372756,
+    "nl_excess_risk": [
+      1.4617342634468892e-07,
+      5.26180952840501e-06,
+      0.00017858838268580446,
+      0.004607576784506426,
+      0.04954310192570689,
+      0.18175933864891608,
+      0.09574295862627485,
+      0.006418605322255138,
+      0.00020840996947802537,
+      5.560227277224715e-06
+    ],
+    "nl_excess_risk_mean": 0.033846954787005515
+  },
+  "kurtosis_rmse": null,
+  "split_checksums": {
+    "train": "e179196380fca430af08df5ad0cff33ee2a63c13d66c81ec6b9499014aeeb243",
+    "val_probe": "2d5254f6b7eab143ff356de0825a4cf5973a08f934408b473c4645304208baff",
+    "val_target": "e06e5e9bcda4d8d0e7881af3b21195e64ab2e9f2c8cafade082132a79b22686b",
+    "val_cal": "c17e84ca97696ec9f21bac2324368ad4acc3a21a925291bb171ab7c70fbd094e",
+    "test": "2a648750951976a1c5052604f9e311e0a5576b639b989f9da73ed41ee14b26f5"
+  }
+}

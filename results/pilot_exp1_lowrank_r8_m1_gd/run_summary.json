@@ -1,0 +1,175 @@
+{
+  "run_dir": "results/pilot_exp1_lowrank_r8_m1_gd",
+  "final_step": 30000,
+  "seed": 0,
+  "opt_type": "full_gd",
+  "early_log_phases": [
+    [
+      200,
+      10
+    ],
+    [
+      2000,
+      50
+    ]
+  ],
+  "metrics_paths": {
+    "csv": "results/pilot_exp1_lowrank_r8_m1_gd/metrics.csv",
+    "parquet": "results/pilot_exp1_lowrank_r8_m1_gd/metrics.parquet"
+  },
+  "probe_summary_paths": {
+    "csv": "results/pilot_exp1_lowrank_r8_m1_gd/probe_summary.csv",
+    "parquet": "results/pilot_exp1_lowrank_r8_m1_gd/probe_summary.parquet"
+  },
+  "ckpt_files": [
+    "results/pilot_exp1_lowrank_r8_m1_gd/ckpts/ckpt_step_0000000.pt",
+    "results/pilot_exp1_lowrank_r8_m1_gd/ckpts/ckpt_step_0000500.pt",
+    "results/pilot_exp1_lowrank_r8_m1_gd/ckpts/ckpt_step_0001000.pt",
+    "results/pilot_exp1_lowrank_r8_m1_gd/ckpts/ckpt_step_0001500.pt",
+    "results/pilot_exp1_lowrank_r8_m1_gd/ckpts/ckpt_step_0002000.pt",
+    "results/pilot_exp1_lowrank_r8_m1_gd/ckpts/ckpt_step_0003000.pt",
+    "results/pilot_exp1_lowrank_r8_m1_gd/ckpts/ckpt_step_0004000.pt",
+    "results/pilot_exp1_lowrank_r8_m1_gd/ckpts/ckpt_step_0006000.pt",
+    "results/pilot_exp1_lowrank_r8_m1_gd/ckpts/ckpt_step_0008000.pt",
+    "results/pilot_exp1_lowrank_r8_m1_gd/ckpts/ckpt_step_0010000.pt",
+    "results/pilot_exp1_lowrank_r8_m1_gd/ckpts/ckpt_step_0012000.pt",
+    "results/pilot_exp1_lowrank_r8_m1_gd/ckpts/ckpt_step_0015000.pt",
+    "results/pilot_exp1_lowrank_r8_m1_gd/ckpts/ckpt_step_0018000.pt",
+    "results/pilot_exp1_lowrank_r8_m1_gd/ckpts/ckpt_step_0021000.pt",
+    "results/pilot_exp1_lowrank_r8_m1_gd/ckpts/ckpt_step_0024000.pt",
+    "results/pilot_exp1_lowrank_r8_m1_gd/ckpts/ckpt_step_0027000.pt",
+    "results/pilot_exp1_lowrank_r8_m1_gd/ckpts/ckpt_step_0030000.pt"
+  ],
+  "probe_files": [
+    "results/pilot_exp1_lowrank_r8_m1_gd/probes/probe_step_0000000.npz",
+    "results/pilot_exp1_lowrank_r8_m1_gd/probes/probe_step_0000500.npz",
+    "results/pilot_exp1_lowrank_r8_m1_gd/probes/probe_step_0001000.npz",
+    "results/pilot_exp1_lowrank_r8_m1_gd/probes/probe_step_0001500.npz",
+    "results/pilot_exp1_lowrank_r8_m1_gd/probes/probe_step_0002000.npz",
+    "results/pilot_exp1_lowrank_r8_m1_gd/probes/probe_step_0003000.npz",
+    "results/pilot_exp1_lowrank_r8_m1_gd/probes/probe_step_0004000.npz",
+    "results/pilot_exp1_lowrank_r8_m1_gd/probes/probe_step_0006000.npz",
+    "results/pilot_exp1_lowrank_r8_m1_gd/probes/probe_step_0008000.npz",
+    "results/pilot_exp1_lowrank_r8_m1_gd/probes/probe_step_0010000.npz",
+    "results/pilot_exp1_lowrank_r8_m1_gd/probes/probe_step_0012000.npz",
+    "results/pilot_exp1_lowrank_r8_m1_gd/probes/probe_step_0015000.npz",
+    "results/pilot_exp1_lowrank_r8_m1_gd/probes/probe_step_0018000.npz",
+    "results/pilot_exp1_lowrank_r8_m1_gd/probes/probe_step_0021000.npz",
+    "results/pilot_exp1_lowrank_r8_m1_gd/probes/probe_step_0024000.npz",
+    "results/pilot_exp1_lowrank_r8_m1_gd/probes/probe_step_0027000.npz",
+    "results/pilot_exp1_lowrank_r8_m1_gd/probes/probe_step_0030000.npz"
+  ],
+  "final_metrics": {
+    "step": 30000,
+    "is_canonical_grid": 1,
+    "epoch": 384.0,
+    "train_loss": 0.3896722197532654,
+    "val_loss_wtrain": 0.3899379074573517,
+    "val_probe_loss_wtrain": 0.38337668776512146,
+    "R_star": 0.0004907749244011939,
+    "R_star_low": 0.0005522221908904612,
+    "R_star_mid": 0.0006143259815871716,
+    "R_star_high": 0.00026459290529601276,
+    "val_probe_R_star": 0.00048458747914992273,
+    "E_v_signal": 0.0017151738284155726,
+    "E_v_orthogonal": 0.00012058555148541927,
+    "E_v_signal_mode_1": 0.001297753886319697,
+    "E_v_orth_mode_1": 0.00011736410669982433,
+    "val_probe_E_v_signal": 0.0016444593202322721,
+    "val_probe_E_v_orthogonal": 0.00011514662764966488,
+    "val_probe_E_v_signal_mode_1": 0.0016168990405276418,
+    "val_probe_E_v_orth_mode_1": 0.00011114725202787668
+  },
+  "acquisition_times": {
+    "signal": {
+      "0.5": 20,
+      "0.2": 50
+    },
+    "orthogonal": {
+      "0.5": 70,
+      "0.2": 250
+    },
+    "signal_mode_1": {
+      "0.5": 20,
+      "0.2": 50
+    },
+    "orth_mode_1": {
+      "0.5": 70,
+      "0.2": 200
+    }
+  },
+  "nonlinear_residual": {
+    "bin_centers": [
+      0.015673086047172546,
+      0.03850024566054344,
+      0.09457416087388992,
+      0.2323172688484192,
+      0.5706771612167358,
+      1.4018434286117554,
+      3.4435665607452393,
+      8.458970069885254,
+      20.779088973999023,
+      51.04291915893555
+    ],
+    "nl_component_energy": [
+      1.2009874745380307e-15,
+      1.188630886648042e-15,
+      1.2477690370554827e-15,
+      2.047145998406255e-15,
+      4.901638310478808e-15,
+      7.144151142653356e-15,
+      4.548434007106955e-15,
+      1.7398821320336347e-15,
+      2.8307753300634404e-16,
+      8.854468872773455e-17
+    ],
+    "nl_component_energy_mean": 2.4390261210654647e-15,
+    "dist_to_opt_linear": [
+      1.1835470617158908e-07,
+      1.1978243034508047e-06,
+      1.877771344085836e-05,
+      0.0001259751077972915,
+      0.00021287479620996585,
+      0.000244154288443356,
+      0.000685360024148478,
+      0.0006421645836318234,
+      0.0005028801551328339,
+      0.0004771552440621267
+    ],
+    "dist_to_opt_linear_mean": 0.00029106580918763565,
+    "linear_excess_risk": [
+      1.1835457299035411e-07,
+      1.1978246006765316e-06,
+      1.877771485628025e-05,
+      0.0001259751056601016,
+      0.00021287479644046772,
+      0.0002441542884577152,
+      0.000685360024757397,
+      0.0006421645831787511,
+      0.0005028801552431539,
+      0.0004771552439685895
+    ],
+    "linear_excess_risk_mean": 0.00029106580917361236,
+    "nl_excess_risk": [
+      6.329691412458634e-14,
+      6.278977164177831e-14,
+      6.247200890181934e-14,
+      5.798301368668821e-14,
+      5.5683462072229263e-14,
+      5.031995669380891e-14,
+      2.7014903608909683e-14,
+      7.557477086667006e-15,
+      1.2988424722152277e-15,
+      2.743630312006679e-16
+    ],
+    "nl_excess_risk_mean": 3.8869071331990294e-14
+  },
+  "kurtosis_rmse": null,
+  "split_checksums": {
+    "train": "5a1907867473e242d64ccbb814773cc6808dce06cbdba6b63c53785a5e29fd20",
+    "val_probe": "3bb9636e787ce6cbf732774e21b06d2537485043d647fb8c311b03b4ddea4bca",
+    "val_target": "f8e688261f8c1e91e485a22a5eeb968fcc9ef4089ff73d9589bcca1c0cb50496",
+    "val_cal": "c07a2c1d16add72b0e8335a49b4388144d91aa5a0696472dee91cd7d35a2367e",
+    "test": "74944f2c4084676b9b424ffb900922518dbe3df855e72711732e009c791d9800"
+  }
+}
