@@ -74,7 +74,9 @@ Pass `--cifar-root "$DATA" --inception-weights "$INCEPTION"` to the runner. The 
 
 ## Exp 2 seed-0 validation
 
-The Exp 2 trajectory audit reuses the A pilot probes and records train/validation influence cosine, empirical/JVP correlation, Adam frozen/live alignment, and overfit diagnostic sign agreement. The CSVs are stored in `artifacts/exp2/audit` on AFS. The read-only audit of the team archive ran under ACP job `pt-gz8frfuo`.
+The Exp 2 trajectory audit covers all 26 A pilot runs using the archived probe summaries in the repository. The per-run and per-checkpoint CSVs are in `data/shift-b/exp2/audit`. A separate read-only spot check of the team AFS archive completed under ACP job `pt-gz8frfuo`.
+
+The median of the per-run mean empirical/JVP influence correlation was 0.962 for SGD (2 runs), 0.768 for Adam (17 runs), and 0.473 for full GD (7 runs) at updates ≥ 1,000. For Adam, the median of the mean cosine between frozen-preconditioner and live Adam updates was 0.072. The median sign agreement of their training-weighted validation-loss diagnostics was 0.80.
 
 In both distributions, the fixed-span shear changed the tail band's 50% acquisition time from 70 to 60 updates. The results are paired seed-0 measurements at 30,000 updates.
 
