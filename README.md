@@ -1,9 +1,35 @@
 # What Governs the Training Dynamics of Diffusion Models?
 
-> **DATA 8014 (Fall 2026, SLAI) — Course Research Project (Rev. 4 — Unified Framing, Conditions & Master Settings)**  
+> **DATA 8014 (Fall 2026, SLAI) — Course Research Project (Rev. 4+ — Unified Framing, Conditions & Master Settings)**  
 > **Team**: Yadong Liu · Siyi Qian · Wenzhe Wang  
 > **Confirmed Schedule**: **10-Day Relay (`Dec. 6 – Dec. 15`, `Dec. 16 = Final Report & Presentation`)** (`3 + 3 + 3 + 1` structure; handoffs merged into shift evenings)  
 > **Hardware Requirement**: **Single CUDA GPU (≥ 6 GB VRAM) fully sufficient** (verified peak VRAM `0.03 GB` 64D / `2.28 GB` `M5a` UNet / `3.69 GB` `M5b` `DiT-S/4`; zero DDP; optional `--gpus` job-level scaling across any number of GPUs)
+
+---
+
+## 0. Current Relay Status & Shift A → Shift B Handoff (当前接力状态与交接入口)
+
+> **Shift A (`Member A`: Yadong Liu) — COMPLETED & VERIFIED (`master`)** → **Ready for Shift B (`Member B`: confirm Siyi Qian / Wenzhe Wang in [`docs/PROJECT_PLAN.md`](docs/PROJECT_PLAN.md) §1.2)**
+
+- **Full Handoff Document**: Read [`docs/HANDOFF_1.md`](docs/HANDOFF_1.md) first, together with the Single-Source-of-Truth Rev. 4+ specification in [`docs/EXPERIMENTAL_SPEC.md`](docs/EXPERIMENTAL_SPEC.md) (§0 Problem Definition, §1 Explicit Conditions **C1–C5**, §6 Zero-TBD Master Settings Matrix) and [`docs/DECISION_LOG.md`](docs/DECISION_LOG.md).
+- **What Shift A Completed & Verified**:
+  - **Rev. 4+ Specification & Paper Scaffold**: Tightened problem around 1 falsifiable central question (RQ1–RQ3), explicit validity conditions **C1–C5**, single-GPU-first hardware policy, and synced `paper/main.tex` (§1, §3, §4 Table 1, §6).
+  - **Paper-Grade CIFAR-10 GPU Benchmark (`Tier B3+` Locked)**: Verified `M5a` UNet (`base_ch=96`, **11.61M**, `1,510M MACs/img`, `59.0 steps/s`, peak `2.28 GB`) vs. canonical `M5b` `DiT-S/4` (`dim=384, d=12, h=6`, **25.04M**, `1,403M MACs/img`, **`-7.1% ≤ ±15%` FLOPs match**, `47.6 steps/s`, peak `3.69 GB`).
+  - **Core Fixes & 26-Run Exp 1 Pilot + 60-Run Exp 1 Confirmation (`12 conds × 5 seeds 101–105`, `test` 100% LOCKED)**: Dual-resolution early logging (`0..200@10`, `250..2000@50`, `2500..30000@500` + `is_canonical_grid=1`), step-0 Adam probe scaling fix, exact 400k dual-res ODE baselines (`<4e-4`), unconfounded Axis 1A/1B/1C results (`M1-GD` 7.0× spectral bias; `M4` exact `0.0` cross-tower leakage across 10/10 Confirmation runs and **2.50–2.87×** `band_1_4` speedup vs. `M3`).
+  - **Four 3-Seed Appendix Stress Tests (`A+1..4`) & Vector Figures**: `A+1` NTK drift (33 runs, **7.7×** 4th-cumulant risk shift), `A+2` optimizer reshaping (30 runs), `A+3` cross-dimension `d∈{32,64,128}` (36 runs, **4.15×** `top-4` kurtosis recovery gain), and `A+4` **C1** curvature-SNR phase transition (360 probes: `corr +0.996` for $\kappa<0.3$ → `-0.579` for $\kappa\ge 1$), archived in `results/ext_A/` and `results/figs_shift_a/`.
+- **2-Minute Verification for Incoming Member B (Single GPU `cuda:0`)**:
+  ```bash
+  export DIFF_SHARED_DIR=/path/to/shared_diffdyn   # exact lab path in docs/HANDOFF_1.md
+  export OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 MKL_THREADING_LAYER=GNU
+  conda activate diffdyn
+  python scripts/smoke_test.py --device cuda:0     # 7/7 pytest + full GPU E2E (~2 min)
+  ```
+- **Shift B Priority Tasks (Details in [`docs/HANDOFF_1.md`](docs/HANDOFF_1.md) §4 & [`docs/EXPERIMENTAL_SPEC.md`](docs/EXPERIMENTAL_SPEC.md) §6.3)**:
+  1. **Exp 2**: Run $L^2(q)$ unit-norm fixed-span noise-embedding control on `M1`.
+  2. **Exp 3 Tier A + Multi-$H$ Task 1b Forks**: Run 3-dist (`Gauss-Spec`, `NonGauss-4thPair`, `GMM-Cross`) interventions (`12` Pilot / `60` Confirm) + 4k-step multi-horizon forks ($H\in\{1\text{k},2\text{k},4\text{k}\}$, `36` Pilot / `180` Confirm).
+  3. **Exp 4 Dense `6×4` 2D Phase Diagram**: Offline per-`(dist, N, seed)` `val_cal` copy detector + two-sample test + underfitting gate across $N\in\{128..\infty\}\times W\in\{64..512\}$ (`60` Confirm runs).
+  4. **CIFAR-10 `Tier B3+` Paper-Grade Pipeline** (`36 full runs + 18 forks` + offline NFE-matched Heun-35 ODE vs. EDM SDE decoupling; fits any single `≥ 6 GB` GPU) & minimal `src/analysis/prospective_eval.py` (filtering Baselines 1/3/3b to `is_canonical_grid == 1`, $\tau \ge 1{,}000$; auditing `v_hat_val_jvp` vs. `v_hat_val_emp` on Pilot `seed 0`).
+  5. **Hard Rule**: Keep `test` split **100% locked** until Day 7 (`Dec. 12`) one-time unlock (`results/split_manifest.json` SHA-256 `70c126ae...`).
 
 ---
 
@@ -32,9 +58,9 @@ We break this into **three operational sub-questions** under **five explicit val
 Our team executes this project as a **10-day 3-person SLAI relay (`Dec. 6 – Dec. 15`, `Dec. 16 = Submission & Presentation`)** using a **`3 + 3 + 3 + 1`** structure (handoffs merged into the final evening of Shifts A and B — see [`docs/PROJECT_PLAN.md`](docs/PROJECT_PLAN.md)).
 
 ### Before Writing Any Code
-1. Read [`docs/PROJECT_PLAN.md`](docs/PROJECT_PLAN.md) (Rev. 3) for your date-anchored shift tasks, Tier A (incl. `M4`) vs. benchmark-gated Tier B1/B2/B3 CIFAR-10, and Appendix-only plug-ins (`A+ / B+ / C+`).
-2. Read [`docs/EXPERIMENTAL_SPEC.md`](docs/EXPERIMENTAL_SPEC.md) (Rev. 3) for exact mathematical specs ($\sigma_{\max}\ge 80/160$, $\mathbb{E}_q[w_F]=1$, FP32 frozen-preconditioner Exp 2 probe, disjoint `train / val_probe / val_target / val_cal / test` splits, Task 1a/1b + Baselines 1/2/3/3b, and 7 staged unit tests).
-3. Check [`docs/DECISION_LOG.md`](docs/DECISION_LOG.md) and the previous shift's `docs/HANDOFF_{1,2}.md`, then run `pytest tests/test_core.py` and `python scripts/smoke_test.py`.
+1. Read [`docs/HANDOFF_1.md`](docs/HANDOFF_1.md) (Shift A deliverables, shared artifact paths, verified findings & Shift B checklist).
+2. Read [`docs/EXPERIMENTAL_SPEC.md`](docs/EXPERIMENTAL_SPEC.md) (Rev. 4+ Single Source of Truth: RQ1–RQ3, explicit Conditions **C1–C5**, and zero-TBD Master Settings Matrix §6).
+3. Read [`docs/PROJECT_PLAN.md`](docs/PROJECT_PLAN.md) (Rev. 4+ date-anchored relay plan) and [`docs/DECISION_LOG.md`](docs/DECISION_LOG.md), then run `python scripts/smoke_test.py --device cuda:0`.
 
 ### Day 1 Environment & Empirical Throughput Benchmark (`RTX 5090 sm_120` / Any CUDA GPU)
 > **Important**: RTX 5090 (Blackwell `sm_120`) requires **stable PyTorch ≥ 2.7 / 2.8 built with CUDA 12.8 (`cu128`)** (no `--pre` flag!). Always run `--benchmark` on the actual target GPUs on Day 1 (`Dec. 6`) to measure real `M3`/`M5a`/`M5b` step, FP32 inline-probe + 10-JVP, Heun-ODE, InceptionV3 KID, and NN-search speeds + peak VRAM before locking CIFAR-10 scope.
@@ -70,7 +96,7 @@ python scripts/check_env_5090.py --benchmark
 
 | Days & Dates | Lead | Core Track (Tier A Full Proposal Fidelity + Benchmark-Gated Clean CIFAR-10) | Optional Plug-In (Appendix-Only, After Core DoD) | Gate / Handoff |
 | :--- | :---: | :--- | :--- | :--- |
-| **Days 1–3** (`Dec. 6–8`) | **Member A** | `git init -b main` + `$DIFF_SHARED_DIR`, Day 1 GPU `--benchmark`, 4 synthetic $m^*$ ($\sigma_{\max}\ge 80$) + disjoint `val_probe/val_target/val_cal/test`, exact $\beta(\tau)$ ODE ($\frac{1}{2d}$), **`M1–M4`** (`M4` 3-tower decoupled), $F$-normalized trainer ($\mathbb{E}_q[w_F]=1$), Day 2 Heun ODE sampler, **Exp 1**, **inline FP32 Exp 2 probe** (frozen Adam preconditioner + 10 JVPs) | **A+1**: Lazy-to-Rich & mode-projected NTK drift<br>**A+2**: GD/SGD/Adam + EDM2 relative spectral spread | Staged 7/7 tests + `smoke_test.py` + `HANDOFF_1.md` (**Dec. 8 eve**) |
+| **Days 1–3** (`Dec. 6–8`) | **Member A**<br>*(Yadong Liu — **Done**)* | Rev. 4+ framing/C1–C5/Master Settings, paper-grade `M5a`/`M5b` GPU benchmark, 4 synthetic $m^*$ + disjoint splits, exact 400k dual-res ODE, **`M1–M4`**, dual-res trainer, Heun ODE/SDE, **26 Pilot + 60 Confirm Exp 1 runs**, inline FP32 Exp 2 probe | **A+1..4** (3-seed): NTK drift (**C2**), optimizer reshaping (**C3**), cross-dim `d∈{32,64,128}`, **C1** curvature-SNR phase transition | **[x] 7/7 tests + `smoke_test.py` + `HANDOFF_1.md` Done** |
 | **Days 4–6** (`Dec. 9–11`) | **Member B** | **Exp 2** (`train` vs. `val_probe`, $L^2(q)$ fixed-span `M1`), **Exp 3 Tier A** (EDM vs. Min-SNR-5, bounded $q_{\rm low}$, $qw$-control, **`M3 vs. M4 × {EDM, Min-SNR-5}`** + 3–5 forked Task 1b runs), **Exp 4 Pilot** (seed `0`, per-$N$ `val_cal`, two-sample test, multi-scale MMD), clean CIFAR-10 pipeline (offline Heun/KID/$d_1/d_2$), minimal `prospective_eval.py` (Dec. 11 afternoon) → Pilot Freeze & launch 5-seed synthetic + 6/12-run CIFAR-10 in `tmux` | **B+1**: Scale CIFAR-10 Tier B1 → B2 / B3 (Day 1 gated)<br>**B+2**: Causal decoupling (matched FLOPs) + NFE-matched ODE vs. SDE | Pilot freeze in `DECISION_LOG.md` + `HANDOFF_2.md` (**Dec. 11 eve**) |
 | **Days 7–9** (`Dec. 12–14`) | **Member C** | Aggregate 5-seed synthetic (`101–105`) + 3-seed CIFAR-10 (`101–103`), **unlock `test` once (Dec. 12)**, **Joint Prospective Eval** (Task 1a/1b & Task 2 vs. Baselines 1/2/3/3b; all seeds individually), 4 compact main-text PDFs + Appendix figs, **ICLR 2027 `paper/main.tex` (strict ≤ 9.0p + Appendix)** compiled on Day 8–9, repo cleanup & Slides | **C+1**: Online adaptive scheduler ($\mathbb{E}_q[w_F]=1$, `test` eval, matched FLOPs)<br>**C+2**: Offline $\hat\tau_{\rm stop}$ on `test` + `(N × W)` 2D phase diagram | Clean `paper/main.pdf` (≤ 9p) + reproducible `main` |
 | **Day 10** (`Dec. 15`) → **Dec. 16** | **A + B + C** | **Full-Team Finalization**: cross-audit equations/signs/tables, compile **Member Contributions (§7)** & **Use of AI Tools (§8)** from shift logs, **45–60 min Q&A rehearsal** (Dec. 15) → **Submit & Present on Dec. 16** | Plug completed `ext_*.tex` strictly into **Appendix** | **SLAI Dec. 16 Submission & Presentation** |
@@ -89,8 +115,9 @@ python scripts/check_env_5090.py --benchmark
 ├── .gitattributes                   # Enforces LF line endings across *.sh, *.py, *.md, *.tex, *.bib, *.yaml
 ├── docs/
 │   ├── README.md                    # Documentation index
-│   ├── PROJECT_PLAN.md              # Rev. 3 date-anchored 10-day SLAI plan, Tier A/B & Appendix plug-ins
-│   ├── EXPERIMENTAL_SPEC.md         # Rev. 3 pre-execution-audited math, splits, probes, baselines & 7 tests
+│   ├── PROJECT_PLAN.md              # Rev. 4+ date-anchored 10-day SLAI plan, Tier A/B3+ & Appendix plug-ins
+│   ├── EXPERIMENTAL_SPEC.md         # Rev. 4+ Single Source of Truth: RQ1-RQ3, C1-C5 & Master Settings Matrix
+│   ├── HANDOFF_1.md                 # Completed Shift A -> Shift B handoff (all paths, findings & checklist)
 │   ├── LITERATURE_MAP.md            # 2021–2026 literature alignment & Related Work differentiation
 │   ├── additional_references.bib    # 5 verified complementary BibTeX entries (merged into paper/)
 │   ├── HANDOFF_TEMPLATE.md          # Standardized Dec. 8 / Dec. 11 handoff template (incl. AI Tools log)
