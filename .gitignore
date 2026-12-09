@@ -20,6 +20,7 @@ wheels/
 .mypy_cache/
 .ruff_cache/
 .venv/
+.venv-fast/
 venv/
 env/
 
@@ -27,8 +28,7 @@ env/
 .ipynb_checkpoints/
 
 # Experiment checkpoints, large datasets, raw caches
-data
-data/
+/data/
 datasets/
 *.pt
 *.pth

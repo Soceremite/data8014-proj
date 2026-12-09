@@ -37,9 +37,10 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
-from scripts.run_exp import _instantiate_model_from_cfg
-from src.data.synthetic import build_synthetic_splits, make_synthetic_distribution
+from scripts.run_exp import _instantiate_model_from_cfg, load_data
+from src.analysis.image_eval import evaluate_checkpoints
 from src.engine.sampler import heun_ode_sample
+from src.probes.exp4_memorization import calibrate_copy_detector, evaluate_copy_detector, nearest_two, ratios, sustained_onset
 from src.probes.exp1_modes import evaluate_kurtosis_rmse, evaluate_nonlinear_residual
 from src.utils.noise import NUM_NOISE_BINS, SYNTHETIC_SIGMA_MAX, SYNTHETIC_SIGMA_MIN, get_noise_bins
 from src.utils.seed import derive_seed, make_torch_generator
@@ -158,16 +159,28 @@ def _save_rows(rows: list[dict[str, Any]], base_path: Path) -> dict[str, str]:
     return out
 
 
+def _save_summary(run_path: Path, summary: dict[str, Any]) -> None:
+    path = run_path / "offline_eval_summary.json"
+    temporary = path.with_suffix(".tmp")
+    with temporary.open("w", encoding="utf-8") as fh:
+        json.dump(summary, fh, indent=2)
+    temporary.replace(path)
+
+
 def evaluate_run_offline(
     run_dir: str | Path,
     device: str = "auto",
     n_samples: int = 5000,
-    num_steps: int = 30,
-    gen_batch_size: int = 2048,
+    num_steps: int | None = None,
+    gen_batch_size: int | None = None,
     ref_split: str = "val_cal",
     allow_test_unlock: bool = False,
     save_samples: bool = False,
     nl_eval_n: int = 1024,
+    compare_sde: bool = False,
+    inception_weights: str | None = None,
+    cifar_root: str | None = None,
+    checkpoints: Sequence[int] | None = None,
 ) -> dict[str, Any]:
     """Evaluate all saved raw checkpoints in `run_dir` completely offline."""
     if ref_split == "test" and not allow_test_unlock:
@@ -184,7 +197,12 @@ def evaluate_run_offline(
 
     dev = torch.device("cuda:0" if (device == "auto" and torch.cuda.is_available()) else ("cpu" if device == "auto" else device))
 
-    first_payload = torch.load(ckpt_paths[0], map_location="cpu", weights_only=False)
+    if checkpoints is not None:
+        requested = set(checkpoints)
+        ckpt_paths = [p for p in ckpt_paths if int(p.stem.rsplit("_", 1)[1]) in requested]
+        if len(ckpt_paths) != len(requested):
+            raise FileNotFoundError(f"One or more requested checkpoints are absent in {run_path}.")
+    first_payload = torch.load(ckpt_paths[0], map_location="cpu", weights_only=True)
     cfg = first_payload["cfg"]
     seed = int(first_payload.get("seed", cfg.get("experiment", {}).get("seed", 0)))
     data_cfg = cfg.get("data", {})
@@ -192,43 +210,36 @@ def evaluate_run_offline(
     optim_cfg = cfg.get("optim", {})
 
     domain = str(data_cfg.get("domain", "synthetic")).strip().lower()
-    if domain != "synthetic":
-        raise NotImplementedError(f"Offline evaluator currently supports synthetic domain; got {domain!r}.")
-
-    dist_name = str(data_cfg.get("dist", "Gauss-Spec"))
-    dist_kwargs: dict[str, Any] = {
-        "dim": int(data_cfg.get("dim", 64)),
-        "dist_seed": int(data_cfg.get("dist_seed", 0)),
-    }
-    for opt_key in ("alpha", "rank", "signal_frac", "mu0", "num_components", "between_frac"):
-        if opt_key in data_cfg and data_cfg[opt_key] is not None:
-            dist_kwargs[opt_key] = data_cfg[opt_key]
-    dist = make_synthetic_distribution(dist_name, **dist_kwargs)
-
-    n_train_raw = data_cfg.get("n_train", 5000)
-    if isinstance(n_train_raw, str) and n_train_raw.strip().lower() in ("inf", "infinity", "none"):
-        n_train: int | float | None = None
-    else:
-        n_train = n_train_raw
-
-    splits = build_synthetic_splits(
-        dist=dist,
-        n_train=n_train,
-        seed=seed,
-        n_val_probe=int(data_cfg.get("n_val_probe", 2000)),
-        n_val_target=int(data_cfg.get("n_val_target", 2000)),
-        n_val_cal=int(data_cfg.get("n_val_cal", 20000)),
-        n_test=int(data_cfg.get("n_test", 10000)),
-        max_train_pool=int(data_cfg.get("max_train_pool", 5000)),
-        device="cpu",
-        dtype=torch.float32,
-    )
-
+    is_image = domain == "cifar10"
+    num_steps = num_steps if num_steps is not None else (35 if is_image else 30)
+    gen_batch_size = gen_batch_size if gen_batch_size is not None else (256 if is_image else 2048)
+    if cifar_root is not None:
+        data_cfg = dict(data_cfg, root=cifar_root)
+    splits, dist = load_data(data_cfg, seed, include_test=ref_split == "test")
     # Verify split checksums match checkpoint metadata
     saved_cksums = first_payload.get("split_checksums", {})
     for sk in ("train", "val_probe", "val_target", "val_cal", "test"):
         if sk in saved_cksums and splits["checksums"].get(sk) != saved_cksums[sk]:
             raise RuntimeError(f"Split checksum mismatch on '{sk}' during offline eval of {run_path}!")
+
+    if is_image:
+        model = _instantiate_model_from_cfg(cfg, splits, dist).to(dev)
+        rows = evaluate_checkpoints(
+            model, ckpt_paths, cfg, splits, dev, n_samples, num_steps, gen_batch_size,
+            ref_split, inception_weights, (run_path / "samples") if save_samples else None, compare_sde,
+        )
+        heun = [r for r in rows if r["sampler"] == "heun"]
+        summary = {
+            "run_dir": str(run_path), "seed": seed, "ref_split": ref_split,
+            "n_samples": n_samples, "num_steps": num_steps, "n_ckpts": len(ckpt_paths),
+            "saved_paths": _save_rows(rows, run_path / "offline_eval"),
+            "final_row": heun[-1],
+            "tau_mem": {space: sustained_onset(
+                [r["step"] for r in heun], [r[f"{space}_copy_positive"] for r in heun]
+            ) for space in ("pixel", "inception")},
+        }
+        _save_summary(run_path, summary)
+        return summary
 
     sigma_min = float(noise_cfg.get("sigma_min", SYNTHETIC_SIGMA_MIN))
     sigma_max = float(noise_cfg.get("sigma_max", SYNTHETIC_SIGMA_MAX))
@@ -245,6 +256,16 @@ def evaluate_run_offline(
 
     model = _instantiate_model_from_cfg(cfg, splits=splits, dist=dist).to(dev)
     batch_size_tr = int(optim_cfg.get("batch_size", 64))
+    train_pool = splits["train"]
+    calibration = None
+    if train_pool is not None and cfg.get("eval", {}).get("copy_detection", False):
+        calibration = calibrate_copy_detector(
+            train_pool, splits["val_cal"], dev, make_torch_generator(derive_seed(seed, "planted_copies"), "cpu")
+        )
+    realized_test_fpr = None
+    if calibration is not None and ref_split == "test":
+        test_d, _ = nearest_two(splits["test"], train_pool, dev)
+        realized_test_fpr = float((ratios(test_d) <= calibration.threshold).float().mean())
     n_train_eff = float(splits["train"].shape[0]) if splits["train"] is not None else float("inf")
     target_k4 = dist.target_kurtosis(dtype=torch.float64).numpy()
     u_basis = dist.U
@@ -315,6 +336,10 @@ def evaluate_run_offline(
             **cov_stats,
             **mmd_stats,
         }
+        if calibration is not None:
+            row.update(evaluate_copy_detector(samples, train_pool, calibration, dev))
+            if realized_test_fpr is not None:
+                row["copy_realized_test_fpr"] = realized_test_fpr
         rows.append(row)
 
     saved_paths = _save_rows(rows, run_path / "offline_eval")
@@ -329,9 +354,11 @@ def evaluate_run_offline(
         "n_ckpts": len(rows),
         "saved_paths": saved_paths,
         "final_row": rows[-1] if rows else {},
+        "tau_mem": sustained_onset(
+            [r["step"] for r in rows], [r["copy_positive"] for r in rows]
+        ) if calibration and calibration.passed else None,
     }
-    with (run_path / "offline_eval_summary.json").open("w", encoding="utf-8") as fh:
-        json.dump(summary, fh, indent=2)
+    _save_summary(run_path, summary)
     return summary
 
 
@@ -340,11 +367,15 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     p.add_argument("--run-dir", type=str, required=True, help="Experiment output directory containing ckpts/.")
     p.add_argument("--device", type=str, default="auto", help="Target device ('auto', 'cuda:0', 'cpu').")
     p.add_argument("--n-samples", type=int, default=5000, help="Generated Heun ODE sample budget M (default 5000).")
-    p.add_argument("--num-steps", type=int, default=30, help="Heun ODE step count (default 30 => 59 NFEs).")
-    p.add_argument("--gen-bs", type=int, default=2048, help="Heun ODE batch size.")
+    p.add_argument("--num-steps", type=int, help="Heun steps (default 30 synthetic / 35 CIFAR-10).")
+    p.add_argument("--gen-bs", type=int, help="Heun ODE batch size.")
     p.add_argument("--ref-split", type=str, default="val_cal", choices=["val_cal", "val_target", "test"], help="Reference pool for MMD.")
     p.add_argument("--allow-test-unlock", action="store_true", help="Explicit guard required to access locked test split (Day 7+).")
     p.add_argument("--save-samples", action="store_true", help="Optionally save generated samples under git-ignored samples/.")
+    p.add_argument("--steps", type=int, nargs="+", help="Evaluate selected saved update counts.")
+    p.add_argument("--compare-sde", action="store_true", help="Pair CIFAR Heun with NFE-matched EDM SDE.")
+    p.add_argument("--inception-weights", help="Optional local torch-fidelity Inception weights.")
+    p.add_argument("--cifar-root", help="Override the CIFAR-10 root recorded by training.")
     return p.parse_args(argv)
 
 
@@ -359,6 +390,8 @@ def main(argv: list[str] | None = None) -> int:
         ref_split=args.ref_split,
         allow_test_unlock=args.allow_test_unlock,
         save_samples=args.save_samples,
+        compare_sde=args.compare_sde, inception_weights=args.inception_weights,
+        cifar_root=args.cifar_root, checkpoints=args.steps,
     )
     print(json.dumps(summary, indent=2))
     return 0

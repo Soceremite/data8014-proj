@@ -62,6 +62,7 @@ def edm_sde_sample(
     device: Union[str, torch.device] = "cpu",
     generator: Optional[torch.Generator] = None,
     batch_size: int = 2048,
+    initial_noise: torch.Tensor | None = None,
 ) -> torch.Tensor:
     """EDM stochastic sampler (Karras et al. 2022 Algorithm 2). Reduces identically to Heun ODE when S_churn=0."""
     if n_samples <= 0:
@@ -71,6 +72,8 @@ def edm_sde_sample(
 
     dev = torch.device(device)
     sample_shape = (int(dim),) if isinstance(dim, int) else tuple(int(v) for v in dim)
+    if initial_noise is not None and initial_noise.shape != (n_samples,) + sample_shape:
+        raise ValueError("Initial noise shape does not match the requested samples.")
     t_steps = _karras_sigmas(sigma_min, sigma_max, num_steps, rho, dev)
 
     was_training = getattr(model, "training", None)
@@ -81,7 +84,11 @@ def edm_sde_sample(
     try:
         for start in range(0, n_samples, batch_size):
             bs = min(batch_size, n_samples - start)
-            x_next = _sample_randn((bs,) + sample_shape, dev, torch.float32, generator) * float(t_steps[0].item())
+            if initial_noise is None:
+                noise = _sample_randn((bs,) + sample_shape, dev, torch.float32, generator)
+            else:
+                noise = initial_noise[start:start + bs].to(dev, dtype=torch.float32)
+            x_next = noise * float(t_steps[0].item())
 
             for i in range(num_steps):
                 t_cur = float(t_steps[i].item())

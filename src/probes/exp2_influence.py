@@ -15,6 +15,8 @@ Conforms to Rev. 3 docs/EXPERIMENTAL_SPEC.md (§1 Pitfall 3, §5.1 Test 7, §5.2
 
 from __future__ import annotations
 
+from functools import partial
+
 import copy
 import inspect
 from contextlib import nullcontext
@@ -394,6 +396,7 @@ def _evaluate_batches_vector(
     mode_mats: Sequence[torch.Tensor],
     sigma_data: float,
     params_and_buffers: dict[str, torch.Tensor] | None = None,
+    micro_batch_size: int | None = None,
 ) -> torch.Tensor:
     """Pure functional evaluator returning concatenated metrics for all bins/modes/splits.
 
@@ -416,13 +419,12 @@ def _evaluate_batches_vector(
         q_modes: list[list[torch.Tensor]] = [[] for _ in range(num_modes)]
         for b in range(num_bins):
             bat = batches[b]
-            d_pred, f_pred = _forward_d_and_f(
-                model,
-                bat["x_sigma"],
-                bat["sigma"],
-                sigma_data=sigma_data,
-                params_and_buffers=params_and_buffers,
-            )
+            micro_bs = micro_batch_size or len(bat["x_sigma"])
+            outputs = [
+                _forward_d_and_f(model, x, s, sigma_data, params_and_buffers)
+                for x, s in zip(bat["x_sigma"].split(micro_bs), bat["sigma"].split(micro_bs), strict=True)
+            ]
+            d_pred, f_pred = (torch.cat(parts) for parts in zip(*outputs, strict=True))
             # Exact 1/(2d) F-space evaluation loss (w_eval = 1/c_out^2 => w_F_eval == 1)
             sq_eval = (f_pred - bat["f_star"]).square().flatten(1).mean(dim=1)
             l_eval = (0.5 * sq_eval).mean()
@@ -574,6 +576,7 @@ def run_inline_exp2_probe(
     probe_micro_bs: int | None = None,
     eval_batch_size: int | None = None,
     seed: int = 0,
+    eval_micro_bs: int | None = None,
 ) -> dict[str, Any]:
     """Run inline FP32 Exp 2 cross-noise influence probe with RAM snapshot/restore.
 
@@ -602,6 +605,7 @@ def run_inline_exp2_probe(
         Baseline 2 scalar training gradient similarity, live Adam diagnostic alignment,
         and inline pre-registered intervention forecasts.
     """
+    evaluate_batches = partial(_evaluate_batches_vector, micro_batch_size=eval_micro_bs)
     raw_model = _unwrap_model(model)
     snapshot = snapshot_training_state(raw_model, optimizer)
 
@@ -677,7 +681,7 @@ def run_inline_exp2_probe(
 
             # Baseline unchanged-parameter evaluation
             with torch.no_grad():
-                base_vec = _evaluate_batches_vector(
+                base_vec = evaluate_batches(
                     raw_model,
                     val_batches,
                     train_batches,
@@ -725,7 +729,7 @@ def run_inline_exp2_probe(
             I_train_jvp = np.zeros((num_modes, num_bins, num_bins), dtype=np.float64)
 
             def _eval_fn_for_jvp(p_dict: dict[str, torch.Tensor]) -> torch.Tensor:
-                return _evaluate_batches_vector(
+                return evaluate_batches(
                     raw_model,
                     val_batches,
                     train_batches,
@@ -786,7 +790,7 @@ def run_inline_exp2_probe(
                     for name in orig_params_work
                 }
                 with torch.no_grad():
-                    after_vec = _evaluate_batches_vector(
+                    after_vec = evaluate_batches(
                         raw_model,
                         val_batches,
                         train_batches,
@@ -976,7 +980,7 @@ def run_inline_exp2_probe(
                         for name in orig_params_work
                     }
                     with torch.no_grad():
-                        after1_vec = _evaluate_batches_vector(
+                        after1_vec = evaluate_batches(
                             raw_model,
                             val_batches,
                             train_batches,

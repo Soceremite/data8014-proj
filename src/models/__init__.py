@@ -1,5 +1,6 @@
 """Model definitions for DATA 8014 diffusion training-dynamics experiments."""
 
+from .image_edm import build_dit, build_unet
 from .linear_fixed import (
     M1LinearDenoiser,
     M2aFixedHermiteDenoiser,
@@ -13,6 +14,8 @@ def build_model(model_id: str, **kwargs):
     """Instantiate a synthetic-domain denoiser by canonical ID (M1, M2a, M2b, M3, M4)."""
     key = model_id.strip().lower()
     registry = {
+        "m5a": build_unet,
+        "m5b": build_dit,
         "m1": M1LinearDenoiser,
         "m1_linear": M1LinearDenoiser,
         "m2a": M2aFixedHermiteDenoiser,

@@ -80,6 +80,7 @@ def evaluate_mode_risks(
     w_eval_fn: Callable[[torch.Tensor], torch.Tensor] | None = None,
     sigma_edges: Sequence[float] | torch.Tensor | None = None,
     sigma_data: float = 1.0,
+    micro_batch_size: int | None = None,
 ) -> dict[str, object]:
     """Compute per-mode squared excess risk E_v, per-bin E_vb, and F-weighted R_*.
 
@@ -118,10 +119,12 @@ def evaluate_mode_risks(
             sigma_view = sigma_1d.view(-1, *([1] * (x0_f.ndim - 1)))
             x_sigma = x0_f + sigma_view * eps_f
 
-            pred = raw_model(x_sigma, sigma_1d)
-            if isinstance(pred, tuple):
-                pred = pred[0]
-            pred_f = pred.to(dtype=torch.float32)
+            micro_bs = micro_batch_size or len(x_sigma)
+            predictions = []
+            for x_part, sigma_part in zip(x_sigma.split(micro_bs), sigma_1d.split(micro_bs), strict=True):
+                pred = raw_model(x_part, sigma_part)
+                predictions.append(pred[0] if isinstance(pred, tuple) else pred)
+            pred_f = torch.cat(predictions).float()
 
             if m_star is None:
                 target_f = x0_f

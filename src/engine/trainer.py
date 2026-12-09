@@ -23,6 +23,7 @@ from typing import Any, Mapping, Sequence
 import numpy as np
 import torch
 
+from src.data.cifar10 import radial_dct_modes
 from src.engine.sampler import heun_ode_sample
 from src.probes.exp1_modes import (
     evaluate_kurtosis_rmse,
@@ -43,6 +44,12 @@ from src.utils.noise import (
     weighted_loss,
 )
 from src.utils.seed import derive_seed, make_torch_generator, set_seed
+
+
+def _atomic_torch_save(payload: Mapping[str, Any], path: Path) -> None:
+    temporary = path.with_suffix(".tmp")
+    torch.save(payload, temporary)
+    temporary.replace(path)
 
 
 def _should_log_step(
@@ -228,6 +235,7 @@ def _eval_wtrain_loss_fp32(
     sigma_data: float,
     num_bins: int,
     q_probs: Sequence[float] | None = None,
+    micro_batch_size: int | None = None,
 ) -> float:
     """Evaluate exact w_train-weighted denoising loss on a q_0-stratified batch via importance weight."""
     raw_model = getattr(model, "_orig_mod", model)
@@ -241,7 +249,11 @@ def _eval_wtrain_loss_fp32(
             sigma = batch["sigma"]
             eps = batch["eps"]
             x_sigma = batch["x_sigma"]
-            _, pred_f = _forward_d_and_f(raw_model, x_sigma, sigma, sigma_data=sigma_data)
+            micro_bs = micro_batch_size or len(x_sigma)
+            pred_f = torch.cat([
+                _forward_d_and_f(raw_model, x, s, sigma_data=sigma_data)[1]
+                for x, s in zip(x_sigma.split(micro_bs), sigma.split(micro_bs), strict=True)
+            ])
             wf = w_f_fn(sigma).to(device=device, dtype=torch.float32).reshape(-1)
             q_ratio = q_density_ratio(
                 q_num=q_type,
@@ -438,11 +450,27 @@ def train_denoiser(
 
     if dist is not None and hasattr(dist, "grouped_modes"):
         modes_V = dist.grouped_modes(device=dev, dtype=torch.float32)
+    elif val_target_pool.ndim == 4 and val_target_pool.shape[1:] == (3, 32, 32):
+        modes_V = radial_dct_modes(dev)
     else:
         dim_fallback = int(val_target_pool.reshape(val_target_pool.shape[0], -1).shape[1])
         modes_V = {"all": torch.eye(dim_fallback, device=dev, dtype=torch.float32)}
 
     eval_bs = int(eval_cfg.get("eval_batch_size", 1024))
+    eval_micro_bs = eval_cfg.get("micro_batch_size")
+    fixed_train_batch = None
+    if eval_cfg.get("track_train_loss", False) and train_pool is not None:
+        fixed_train_batch = _build_fixed_stratified_eval_batch(
+            train_pool, eval_bs, num_bins, sigma_min, sigma_max, sigma_data,
+            None, derive_seed(seed, "trainer_train_eval"), dev,
+        )
+
+    def _matched_loss(batch):
+        return _eval_wtrain_loss_fp32(
+            model, batch, w_f_fn, q_type, sigma_min, sigma_max, sigma_data, num_bins,
+            q_probs=q_probs_cfg, micro_batch_size=eval_micro_bs,
+        )
+
     vt_eval_batch = _build_fixed_stratified_eval_batch(
         val_target_pool,
         n_eval=eval_bs,
@@ -474,6 +502,7 @@ def train_denoiser(
     probe_files: list[str] = []
 
     start_step = 0
+    fork_source = exp_cfg.get("fork_from")
     step_gen = make_torch_generator(derive_seed(seed, "train_loop"), "cpu")
 
     # Optional resume from latest checkpoint
@@ -487,6 +516,10 @@ def train_denoiser(
             if "optimizer_state_dict" in state and state["optimizer_state_dict"] is not None:
                 optimizer.load_state_dict(state["optimizer_state_dict"])
             start_step = int(state["step"])
+            if start_step > total_steps:
+                raise ValueError(f"Checkpoint step {start_step} exceeds requested step {total_steps}.")
+            if use_scaler and state.get("scaler_state"):
+                scaler.load_state_dict(state["scaler_state"])
             if "gen_state" in state and state["gen_state"] is not None:
                 step_gen.set_state(state["gen_state"].cpu())
             metrics_rows = _load_existing_csv(run_dir / "metrics.csv")
@@ -510,7 +543,10 @@ def train_denoiser(
             ckpt_files = sorted(str(p) for p in ckpt_dir.glob("ckpt_step_*.pt"))
             probe_files = sorted(str(p) for p in probe_dir.glob("probe_step_*.npz"))
             mc_path = run_dir / "mode_curves.npz"
-            if mc_path.exists():
+            if resume_file.exists() and "val_target_history" in state:
+                val_target_evb_history = state["val_target_history"]
+                val_probe_evb_history = state["val_probe_history"]
+            elif mc_path.exists():
                 mc_data = np.load(mc_path, allow_pickle=False)
                 prev_steps = mc_data["steps"]
                 prev_modes = [str(m) for m in mc_data["mode_names"].tolist()]
@@ -537,6 +573,19 @@ def train_denoiser(
                             }
                         )
 
+    if fork_source and not (do_resume and (ckpt_dir / "resume_latest.pt").exists()):
+        state = torch.load(fork_source, map_location=dev, weights_only=True)
+        if state["seed"] != seed or state["split_checksums"] != splits.get("checksums", {}):
+            raise ValueError("Fork seed or splits differ from the parent.")
+        start_step = int(state["step"])
+        if not 0 < start_step < total_steps:
+            raise ValueError("Fork step must precede the end step.")
+        getattr(model, "_orig_mod", model).load_state_dict(state["model_state_dict"])
+        optimizer.load_state_dict(state["optimizer_state_dict"])
+        step_gen.set_state(state["gen_state"].cpu())
+        if use_scaler and state.get("scaler_state"):
+            scaler.load_state_dict(state["scaler_state"])
+
     def _log_step(step: int, last_train_loss: float) -> dict[str, Any]:
         epoch_val = (
             (float(step) * float(batch_size) / n_train_effective)
@@ -553,6 +602,7 @@ def train_denoiser(
             w_eval_fn=None,
             sigma_edges=sigma_edges,
             sigma_data=sigma_data,
+            micro_batch_size=eval_micro_bs,
         )
         vp_res = evaluate_mode_risks(
             model=model,
@@ -564,29 +614,10 @@ def train_denoiser(
             w_eval_fn=None,
             sigma_edges=sigma_edges,
             sigma_data=sigma_data,
+            micro_batch_size=eval_micro_bs,
         )
-        vt_loss_wtr = _eval_wtrain_loss_fp32(
-            model,
-            vt_eval_batch,
-            w_f_fn=w_f_fn,
-            q_type=q_type,
-            sigma_min=sigma_min,
-            sigma_max=sigma_max,
-            sigma_data=sigma_data,
-            num_bins=num_bins,
-            q_probs=q_probs_cfg,
-        )
-        vp_loss_wtr = _eval_wtrain_loss_fp32(
-            model,
-            vp_eval_batch,
-            w_f_fn=w_f_fn,
-            q_type=q_type,
-            sigma_min=sigma_min,
-            sigma_max=sigma_max,
-            sigma_data=sigma_data,
-            num_bins=num_bins,
-            q_probs=q_probs_cfg,
-        )
+        vt_loss_wtr = _matched_loss(vt_eval_batch)
+        vp_loss_wtr = _matched_loss(vp_eval_batch)
 
         row: dict[str, Any] = {
             "step": int(step),
@@ -601,6 +632,8 @@ def train_denoiser(
             "R_star_high": float(vt_res["R_star_high"]),
             "val_probe_R_star": float(vp_res["R_star"]),
         }
+        if fixed_train_batch is not None:
+            row["train_loss_wtrain_fixed"] = _matched_loss(fixed_train_batch)
         for m_name, val in vt_res["E_v"].items():
             row[f"E_v_{m_name}"] = float(val)
         for m_name, val in vp_res["E_v"].items():
@@ -610,6 +643,20 @@ def train_denoiser(
         val_target_evb_history.append({"step": int(step), "E_vb": vt_res["E_vb"], "R_star_per_bin": vt_res["R_star_per_bin"]})
         val_probe_evb_history.append({"step": int(step), "E_vb": vp_res["E_vb"], "R_star_per_bin": vp_res["R_star_per_bin"]})
         return row
+
+    fork_steps = set(log_cfg.get("fork_steps", ()))
+
+    def _training_state(step: int) -> dict[str, Any]:
+        raw_m = getattr(model, "_orig_mod", model)
+        return {
+            "step": step,
+            "seed": seed,
+            "split_checksums": splits.get("checksums", {}),
+            "model_state_dict": raw_m.state_dict(),
+            "optimizer_state_dict": optimizer.state_dict(),
+            "gen_state": step_gen.get_state(),
+            "scaler_state": scaler.state_dict() if use_scaler else None,
+        }
 
     def _handle_checkpoint_and_probe(step: int) -> None:
         raw_m = getattr(model, "_orig_mod", model)
@@ -627,19 +674,6 @@ def train_denoiser(
                 ckpt_path,
             )
             ckpt_files.append(str(ckpt_path))
-
-            if bool(log_cfg.get("save_resume_state", True)):
-                resume_path = ckpt_dir / "resume_latest.pt"
-                torch.save(
-                    {
-                        "step": int(step),
-                        "seed": int(seed),
-                        "model_state_dict": {k: v.detach().cpu() for k, v in raw_m.state_dict().items()},
-                        "optimizer_state_dict": optimizer.state_dict(),
-                        "gen_state": step_gen.get_state(),
-                    },
-                    resume_path,
-                )
 
         if bool(probe_cfg.get("enabled", True)):
             probe_bs = int(probe_cfg.get("probe_batch_size", 512))
@@ -662,6 +696,7 @@ def train_denoiser(
                 probe_batch_size=probe_bs,
                 probe_micro_bs=int(probe_mbs) if probe_mbs is not None else None,
                 eval_batch_size=int(probe_eval_bs) if probe_eval_bs is not None else None,
+                eval_micro_bs=probe_cfg.get("eval_micro_bs"),
                 seed=derive_seed(seed, "inline_probe", step),
             )
             npz_path = probe_dir / f"probe_step_{step:07d}.npz"
@@ -687,10 +722,21 @@ def train_denoiser(
                 p_row[f"iv_{safe}_r_star_vel_jvp"] = float(iv_data["r_star_vel_jvp"])
             probe_summary_rows.append(p_row)
 
+        _save_records_csv_and_parquet(probe_summary_rows, run_dir / "probe_summary")
+        if step in fork_steps:
+            _atomic_torch_save(_training_state(step), ckpt_dir / f"fork_step_{step:07d}.pt")
+        if bool(log_cfg.get("save_checkpoints", True)) and bool(log_cfg.get("save_resume_state", True)):
+            _atomic_torch_save(
+                dict(_training_state(step), val_target_history=val_target_evb_history,
+                     val_probe_history=val_probe_evb_history),
+                ckpt_dir / "resume_latest.pt",
+            )
+
     # Step 0 evaluation & probe (unless resuming past step 0)
     last_train_loss = float("nan")
+    if not metrics_rows:
+        _log_step(start_step, last_train_loss=last_train_loss)
     if start_step == 0:
-        _log_step(0, last_train_loss=last_train_loss)
         if 0 in probe_step_set:
             _handle_checkpoint_and_probe(0)
 
@@ -773,7 +819,7 @@ def train_denoiser(
             optimizer.step()
 
         should_log = _should_log_step(step, total_steps, log_every, early_log_phases)
-        should_probe = step in probe_step_set
+        should_probe = step in probe_step_set or step in fork_steps
         is_canonical = (step % log_every == 0) or (step == total_steps)
         if should_log:
             last_train_loss = float(loss.detach().item())
@@ -782,7 +828,6 @@ def train_denoiser(
                 _save_records_csv_and_parquet(metrics_rows, run_dir / "metrics")
         if should_probe:
             _handle_checkpoint_and_probe(step)
-            _save_records_csv_and_parquet(probe_summary_rows, run_dir / "probe_summary")
 
     metrics_paths = _save_records_csv_and_parquet(metrics_rows, run_dir / "metrics")
     probe_summary_paths = _save_records_csv_and_parquet(probe_summary_rows, run_dir / "probe_summary")
@@ -883,6 +928,9 @@ def train_denoiser(
         "kurtosis_rmse": kurtosis_rmse,
         "split_checksums": splits.get("checksums", {}),
     }
-    with (run_dir / "run_summary.json").open("w", encoding="utf-8") as fh:
+    summary_path = run_dir / "run_summary.json"
+    temporary = summary_path.with_suffix(".tmp")
+    with temporary.open("w", encoding="utf-8") as fh:
         json.dump(summary, fh, indent=2)
+    temporary.replace(summary_path)
     return summary

@@ -20,6 +20,16 @@ This document records all **locked methodological decisions**, **Day 1 empirical
 
 ---
 
+### Shift B execution decisions
+
+| Item | Choice |
+| --- | --- |
+| M1 fixed-span control | Apply a 0.5 adjacent-basis shear and normalize each basis function in the same $L^2(q)$ space. Use the same data, optimizer and update budget as the identity-basis control. |
+| Forks | Persist the parent Adam moments and data/noise RNG at each fork point. Resume in an independent output directory with the intervention applied after the branch point. |
+| Exp 4 calibration | Fit the 1% copy threshold on one half of `val_cal` and use the second half for the one-sided Fisher exact test. Require planted-copy recall and coverage of at least half the possible NN identities among flags. |
+| Pilot Freeze | Choose the primary velocity on seed 0 by the mean of the Task 1a and Task 1b RMSEs at $H=2{,}000$ after all paired Exp 3 runs. Record the observed scores and 12 phase cells in `pilot_freeze.json`. |
+| CIFAR-10 scale-up | Preserve the three named additional sample sizes for each backbone in Block 2. This yields 42 full runs and 18 forks across seeds 101–103. |
+
 ## 2. Day 1 Target-GPU Empirical Benchmark Record (Fill on Dec. 6 / Day 1)
 
 Run `python scripts/check_env_5090.py --benchmark` on the actual `2 × RTX 5090` server and record measured numbers before locking CIFAR-10 scope, step counts $T$, and checkpoint grids:

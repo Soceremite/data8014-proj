@@ -26,6 +26,7 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
+from src.data.cifar10 import build_cifar10_splits
 from src.data.synthetic import build_synthetic_splits, make_synthetic_distribution
 from src.engine.trainer import train_denoiser
 from src.models import M2aFixedHermiteDenoiser, build_model
@@ -47,6 +48,10 @@ def _instantiate_model_from_cfg(
     model_cfg = dict(cfg.get("model", {}))
     noise_cfg = cfg.get("noise", {})
     model_id = str(model_cfg.pop("id", "m3")).strip().lower()
+
+    if model_id in ("m5a", "m5b"):
+        model_cfg.setdefault("sigma_data", float(noise_cfg.get("sigma_data", 1.0)))
+        return build_model(model_id, **model_cfg)
 
     dim = int(model_cfg.pop("dim", getattr(dist, "dim", 64)))
     sigma_data = float(model_cfg.pop("sigma_data", noise_cfg.get("sigma_data", 1.0)))
@@ -123,7 +128,13 @@ def _instantiate_model_from_cfg(
     else:
         kwargs.update(model_cfg)
 
-    return build_model(model_id, **kwargs)
+    model = build_model(model_id, **kwargs)
+    if model_id in ("m1", "m1_linear") and "basis_adjacent_mix" in model_cfg:
+        size = model.basis.n_basis
+        mixing = torch.eye(size, dtype=torch.float64)
+        mixing += float(model_cfg["basis_adjacent_mix"]) * torch.eye(size, dtype=torch.float64).roll(1, dims=0).tril(-1)
+        model = model.with_basis(model.basis.transform_basis(mixing))
+    return model
 
 
 def run_experiment_from_config(
@@ -163,10 +174,20 @@ def run_experiment_from_config(
     noise_cfg.setdefault("sigma_data", 1.0)
     noise_cfg.setdefault("num_bins", 10)
 
+    splits, dist = load_data(data_cfg, seed)
+    model = _instantiate_model_from_cfg(cfg, splits=splits, dist=dist)
+    return train_denoiser(cfg, model, splits, dist, _resolve_device(device), resume=resume)
+
+
+def load_data(data_cfg: Mapping[str, Any], seed: int, *, include_test: bool = False):
+    domain = str(data_cfg.get("domain", "synthetic")).strip().lower()
+    if domain == "cifar10":
+        return build_cifar10_splits(
+            data_cfg.get("root", "data/cifar10"), int(data_cfg.get("n_train", 5000)),
+            seed, include_test=include_test,
+        ), None
     if domain != "synthetic":
-        raise NotImplementedError(
-            f"Domain {domain!r} pipeline is scheduled for Day 5 (CIFAR-10); only 'synthetic' is enabled in Day 1-2 Core."
-        )
+        raise ValueError(f"Unknown data domain {domain!r}.")
 
     dist_name = str(data_cfg.get("dist", "Gauss-Spec"))
     dist_kwargs: dict[str, Any] = {
@@ -198,17 +219,7 @@ def run_experiment_from_config(
         dtype=torch.float32,
     )
 
-    model = _instantiate_model_from_cfg(cfg, splits=splits, dist=dist)
-    dev = _resolve_device(device)
-
-    return train_denoiser(
-        cfg=cfg,
-        model=model,
-        splits=splits,
-        dist=dist,
-        device=dev,
-        resume=resume,
-    )
+    return splits, dist
 
 
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
