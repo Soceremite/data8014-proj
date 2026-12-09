@@ -1,5 +1,6 @@
 # What Governs the Training Dynamics of Diffusion Models?
 
+> 🌐 **Language / 语言切换**: **English** | [简体中文 (README.zh-CN.md)](README.zh-CN.md)  
 > **DATA 8014 (Fall 2026, SLAI) — Course Research Project (Rev. 4+ — Unified Framing, Conditions & Master Settings)**  
 > **Team**: Yadong Liu · Siyi Qian · Wenzhe Wang  
 > **Confirmed Schedule**: **10-Day Relay (`Dec. 6 – Dec. 15`, `Dec. 16 = Final Report & Presentation`)** (`3 + 3 + 3 + 1` structure; handoffs merged into shift evenings)  

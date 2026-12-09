@@ -1,5 +1,6 @@
 # Experimental & Engineering Specification (`DATA 8014`, Rev. 4 — Unified Framing, Conditions & Master Settings)
 
+> 🌐 **Language / 语言切换**: **English** | [简体中文 (`EXPERIMENTAL_SPEC.zh-CN.md`)](EXPERIMENTAL_SPEC.zh-CN.md)  
 > **Revision 4 (Problem-Formalized, Condition-Explicit & Master-Settings Locked; 10-Day SLAI Schedule: Dec. 6–15, Submission & Presentation Dec. 16)**: Builds directly on Rev. 3's audited numerical/statistical fixes by tightening the entire project around **(a) one sharp, falsifiable central research question** with 3 operational sub-questions (RQ1–RQ3) and a Primary/Secondary distribution hierarchy, **(b) five explicit mathematical validity conditions (`C1–C5`)** that specify exactly when linear cross-noise dynamics hold and where they break down, and **(c) one Single-Source-of-Truth Master Experimental Settings Matrix** (§6) with exact code-verified parameter counts, matched-optimizer axes (`1A` Exact ODE Theory vs. `1B` Matched-Adam Representation vs. `1C` Optimizer Bridge), dual-resolution early logging (`0..200 @ 10`, `250..2000 @ 50`, `2500..30000 @ 500`), consistent step-0 Adam probe scaling, and zero unresolved `TBD`s or cross-doc conflicts.
 
 ---

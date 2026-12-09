@@ -1,5 +1,6 @@
 # Shift Handoff #1 (`HANDOFF_1.md`: Member A → Member B — Rev. 4+ Scale-Up Complete)
 
+> 🌐 **Language / 语言切换**: **English** | [简体中文 (`HANDOFF_1.zh-CN.md`)](HANDOFF_1.zh-CN.md)  
 > **Shift A Completed (`Days 1–3`, Dec. 6–8, 2026)** — Full Rev. 4+ project optimization and scale-up verified: unified falsifiable problem definition (RQ1–RQ3), explicit validity conditions (**C1–C5**), zero-TBD Master Experimental Settings Matrix, single-GPU-first hardware policy (`≥ 6 GB` VRAM sufficient), empirical benchmark of **standard paper-grade CIFAR-10 backbones** (`M5a` 11.61M UNet vs. `M5b` 25.04M `DiT-S/4`, `-7.1% ≤ ±15%` FLOPs match, `Tier B3+` 36 runs locked), **26-run Rev. 4 Exp 1 Pilot** (dual-resolution early logging + unconfounded Axes 1A/1B/1C + exact 400k dual-res ODE), **60-run Exp 1 Multi-Seed Confirmation (`12 conds × 5 seeds 101–105`, `test` strictly LOCKED)**, **four 3-seed Appendix stress tests (`A+1`, `A+2`, `A+3`, `A+4`)**, 3 updated vector PDFs, 7/7 unit tests, and full GPU E2E smoke test.
 
 ---
