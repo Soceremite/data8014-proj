@@ -29,6 +29,10 @@ import time
 from pathlib import Path
 from typing import Dict, Tuple
 
+os.environ.setdefault("OMP_NUM_THREADS", "4")
+os.environ.setdefault("MKL_NUM_THREADS", "4")
+os.environ.setdefault("MKL_THREADING_LAYER", "GNU")
+
 
 # ---------------------------------------------------------------------------
 # EDM Preconditioning & Cancellation-Free FP32 Target / Loss Helpers (Rev. 3)
@@ -985,7 +989,7 @@ def run_benchmark(args: argparse.Namespace) -> None:
         )
 
     # -----------------------------------------------------------------------
-    # 3. CIFAR-10 M5a Compact UNet (~2.91M) & FLOPs-Matched M5b ViT-lite (~6.75M)
+    # 3. CIFAR-10 M5a Standard UNet (base_ch=96, 11.61M) & FLOPs-Matched M5b DiT-S/4 (dim=384, d=12, 25.04M)
     # -----------------------------------------------------------------------
     m5a_stats = _benchmark_cifar_backbone(
         label=f"CIFAR-10 M5a UNet (ch={args.base_ch}, FiLM+Attn+EDM)",
@@ -1000,8 +1004,8 @@ def run_benchmark(args: argparse.Namespace) -> None:
     )
     print()
     m5b_stats = _benchmark_cifar_backbone(
-        label=f"CIFAR-10 M5b ViT-lite (dim={args.m5b_dim}, d=6, heads=6, AdaLN+EDM)",
-        model=_build_m5b_vit_lite_32(dim=args.m5b_dim, depth=6, num_heads=6, time_dim=64, sigma_data=1.0),
+        label=f"CIFAR-10 M5b DiT-S/4 (dim={args.m5b_dim}, d={args.m5b_depth}, heads=6, AdaLN+EDM)",
+        model=_build_m5b_vit_lite_32(dim=args.m5b_dim, depth=args.m5b_depth, num_heads=6, time_dim=args.m5b_time_dim, sigma_data=1.0),
         device=device,
         amp_dtype=amp_dtype,
         gen_bs=args.gen_bs,
@@ -1028,12 +1032,14 @@ def run_benchmark(args: argparse.Namespace) -> None:
     tier_b2_h = (6.0 * m5a_stats["total_min"] + 6.0 * m5b_stats["total_min"]) / g / 60.0
     tier_b3_extra_nn_min = args.n_ckpts * max(nn_40k_s - nn_5k_s, 0.0) / 60.0
     tier_b3_h = tier_b2_h + (6.0 * (m5a_stats["total_min"] + tier_b3_extra_nn_min)) / g / 60.0
+    tier_b3_plus_h = (21.0 * m5a_stats["total_min"] + 15.0 * m5b_stats["total_min"] + 6.0 * tier_b3_extra_nn_min) / g / 60.0
 
     print(
         f"\n=== Projected Clean Factorial CIFAR-10 Wall-Clock ({g} GPU(s), {args.train_steps // 1000}k steps, {args.n_ckpts} ckpts) ===\n"
         f"  Tier B1 (6 runs: M5a x 2 weights x 3 seeds):                   {tier_b1_h:.2f} h\n"
         f"  Tier B2 (12 runs: M5a + M5b x 2 weights x 3 seeds):            {tier_b2_h:.2f} h\n"
         f"  Tier B3 (18 runs: Tier B2 + 6 M5a N-scaling runs):             {tier_b3_h:.2f} h\n"
+        f"  Tier B3+ (36 runs: M5a/M5b x 3iv + dual N-scale + qw/cap):     {tier_b3_plus_h:.2f} h\n"
         f"  Note: Keep online training+probe decoupled from offline Heun/KID/NN evals.\n"
         f"  Record measured rows into docs/DECISION_LOG.md §2 before launching CIFAR-10!"
     )
@@ -1062,8 +1068,10 @@ def main() -> int:
     parser.add_argument("--gen-bs", type=int, default=128, help="Heun ODE batch size (128 safe for 8GB; 256 on 5090).")
     parser.add_argument("--train-steps", type=int, default=50000, help="Projected CIFAR-10 training steps per run.")
     parser.add_argument("--n-ckpts", type=int, default=15, help="Projected number of probe/eval checkpoints per run.")
-    parser.add_argument("--base-ch", type=int, default=48, help="M5a UNet base channels (48 -> ~2.91M params, ~380M MACs).")
-    parser.add_argument("--m5b-dim", type=int, default=288, help="M5b ViT-lite dim (288 -> ~6.75M params, ~399M MACs, +5% vs M5a).")
+    parser.add_argument("--base-ch", type=int, default=96, help="M5a UNet base channels (96 -> 11.61M params, 1510M MACs).")
+    parser.add_argument("--m5b-dim", type=int, default=384, help="M5b DiT-S/4 dim (384, d=12 -> 25.04M params, 1403M MACs, -7.1% vs M5a).")
+    parser.add_argument("--m5b-depth", type=int, default=12, help="M5b DiT-S/4 transformer depth.")
+    parser.add_argument("--m5b-time-dim", type=int, default=128, help="M5b DiT-S/4 timestep embedding dim.")
     parser.add_argument("--device", type=int, default=0, help="Primary CUDA device index.")
     parser.add_argument("--dual-gpu", action="store_true", help="Run 2-GPU concurrent training contention check.")
     parser.add_argument("--results-dir", type=str, default=None, help="Optional results dir for disk quota check.")

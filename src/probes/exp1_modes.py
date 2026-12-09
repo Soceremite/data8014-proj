@@ -248,8 +248,12 @@ def evaluate_nonlinear_residual(
                 x_c = x_s64 - x_s64.mean(dim=0, keepdim=True)
                 d_mean = d_pred.mean(dim=0, keepdim=True)
                 d_c = d_pred - d_mean
-                cross_cov = (x_c.t() @ d_c) / float(n_samples)  # Cov(x_s, D_theta)
-                a_theta_t = torch.linalg.solve(cov_x, cross_cov)  # cov_x^{-1} Cov(x_s, D_theta) = A_theta^T
+                # Sample OLS affine projection onto x_s so purely linear models (e.g. M1) yield
+                # exact D_nl == 0 and Pythagorean decomposition ||D_theta - m*_lin||^2 == ||D_lin - m*_lin||^2 + ||D_nl||^2.
+                sample_cov_x = (x_c.t() @ x_c) / float(n_samples)
+                cross_cov = (x_c.t() @ d_c) / float(n_samples)  # Cov_emp(x_s, D_theta)
+                reg = 1e-10 * (torch.trace(sample_cov_x) / float(dim)).clamp_min(1e-12) * eye_d
+                a_theta_t = torch.linalg.solve(sample_cov_x + reg, cross_cov)
                 d_lin = d_mean + x_c @ a_theta_t
                 d_nl = d_pred - d_lin
 

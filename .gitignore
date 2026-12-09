@@ -27,6 +27,7 @@ env/
 .ipynb_checkpoints/
 
 # Experiment checkpoints, large datasets, raw caches
+data
 data/
 datasets/
 *.pt
@@ -36,6 +37,8 @@ datasets/
 results/**/ckpts/
 results/**/samples/
 results/**/raw/
+results/**/probes/
+results/**/mode_curves.npz
 wandb/
 mlruns/
 

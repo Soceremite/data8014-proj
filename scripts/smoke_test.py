@@ -21,12 +21,17 @@ import argparse
 import copy
 import csv
 import json
+import os
 import subprocess
 import sys
 import tempfile
 import time
 from pathlib import Path
 from typing import Any
+
+os.environ.setdefault("OMP_NUM_THREADS", "4")
+os.environ.setdefault("MKL_NUM_THREADS", "4")
+os.environ.setdefault("MKL_THREADING_LAYER", "GNU")
 
 import numpy as np
 import torch

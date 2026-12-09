@@ -513,11 +513,11 @@ def test_weight_normalization_and_qw() -> None:
             quad_mean = float(np.dot(probs.numpy(), np.asarray(bin_means)))
             assert abs(quad_mean - 1.0) < 1e-3, f"Midpoint quad failed: {quad_mean}"
 
-            # 3. Stratified Monte Carlo verification with sample_sigma_in_bin
+            # 3. Stratified Monte Carlo verification with sample_sigma_in_bin (400k/bin => SE < 2.7e-4)
             gen_mc = make_torch_generator(5000 + len(dom_name), "cpu")
             mc_bin_means = []
             for b in range(NUM_NOISE_BINS):
-                s_mc = sample_sigma_in_bin(b, 50_000, sigma_min=s_min, sigma_max=s_max, generator=gen_mc, dtype=torch.float64)
+                s_mc = sample_sigma_in_bin(b, 400_000, sigma_min=s_min, sigma_max=s_max, generator=gen_mc, dtype=torch.float64)
                 wf_mc = weight_f(
                     w_type=w_type, q_type=q_type, sigma=s_mc, sigma_min=s_min, sigma_max=s_max, qw_target_q=qw_target
                 )
@@ -746,15 +746,18 @@ def test_overfitting_sign_and_adam_probe() -> None:
     adam_info = extract_adam_preconditioner(mlp, opt)
     assert all(info["step_prev"] == 5 for info in adam_info.values())
 
-    # Generate 10 synthetic bin gradients g_a and verify exact linearity of delta_precond
+    # Generate 10 synthetic bin gradients g_a (scaled to live Adam RMS gradient scale so |delta| ~ O(lr))
+    # and verify exact linearity of delta_precond in both absolute (< 1e-6) and relative (< 1e-6) terms.
     q_weights = q_bin_probs("q_low").numpy()
     bin_grads = []
     for a in range(NUM_NOISE_BINS):
-        g_a = {
-            name: torch.randn(p.shape, generator=gen, dtype=p.dtype) * 0.1
-            for name, p in mlp.named_parameters()
-            if p.requires_grad
-        }
+        g_a = {}
+        for name, p in mlp.named_parameters():
+            if not p.requires_grad:
+                continue
+            vh = adam_info[name]["v_hat_prev"]
+            scale = (torch.sqrt(vh) + adam_info[name]["eps"]).to(dtype=p.dtype) if vh is not None else 0.1
+            g_a[name] = torch.randn(p.shape, generator=gen, dtype=p.dtype) * scale
         bin_grads.append(g_a)
 
     g_mix = {
@@ -766,8 +769,11 @@ def test_overfitting_sign_and_adam_probe() -> None:
 
     for name in g_mix:
         weighted_sum = sum(float(q_weights[a]) * decomps[a]["delta_precond"][name] for a in range(NUM_NOISE_BINS))
-        lin_err = float((weighted_sum - decomp_mix["delta_precond"][name]).abs().max().item())
-        assert lin_err < 1e-6, f"delta_precond linearity violated on {name}: {lin_err}"
+        ref_t = decomp_mix["delta_precond"][name]
+        lin_err = float((weighted_sum - ref_t).abs().max().item())
+        rel_err = lin_err / max(float(ref_t.abs().max().item()), 1e-12)
+        assert lin_err < 1e-6, f"delta_precond linearity violated on {name}: abs={lin_err}, rel={rel_err}"
+        assert rel_err < 1e-6, f"delta_precond relative linearity violated on {name}: abs={lin_err}, rel={rel_err}"
 
     # Verify zero gradient yields delta_precond == 0 while delta_live carries stale momentum
     g_zero = {name: torch.zeros_like(t) for name, t in g_mix.items()}
@@ -863,5 +869,32 @@ def test_overfitting_sign_and_adam_probe() -> None:
     assert np.isfinite(probe_res["I_val_emp"]).all()
     assert np.isfinite(probe_res["I_val_jvp"]).all()
     assert np.max(np.abs(probe_res["I_val_emp"] - probe_res["I_val_jvp"])) < 1e-4
+    assert probe_res["adam_precond_initialized"] is True
     assert "min_snr" in probe_res["intervention_forecasts"]
     assert np.isfinite(probe_res["intervention_forecasts"]["min_snr"]["v_hat_val_jvp"]).all()
+
+    # 4. Rev. 4: Verify step-0 uninitialized Adam probe uses consistent steady-state Adam scaling
+    # so an identity intervention (q0, w0) matches baseline v_hat_val_jvp within < 1e-6.
+    fresh_opt = torch.optim.Adam(mlp.parameters(), lr=1e-4, betas=(0.9, 0.999), eps=1e-8)
+    step0_res = run_inline_exp2_probe(
+        model=mlp,
+        optimizer=fresh_opt,
+        opt_type="adam",
+        lr=1e-4,
+        train_pool=train_pool,
+        val_probe_pool=val_pool,
+        dist_or_mstar=None,
+        modes_V=modes_v,
+        noise_cfg=noise_cfg,
+        w_f_fn=wf_fn,
+        preregistered_interventions=[{"name": "identity_baseline", "q_type": "log_uniform", "w_type": "edm"}],
+        probe_batch_size=16,
+        eval_batch_size=16,
+        seed=101,
+    )
+    assert step0_res["adam_precond_initialized"] is False
+    id_jvp = step0_res["intervention_forecasts"]["identity_baseline"]["v_hat_val_jvp"]
+    base_jvp = step0_res["v_hat_val_jvp"]
+    assert float(np.max(np.abs(id_jvp - base_jvp))) < 1e-6, (
+        f"Step-0 Adam scale mismatch: max_diff={float(np.max(np.abs(id_jvp - base_jvp)))}"
+    )

@@ -48,6 +48,7 @@ optim:
 
 logging:
   log_every: 500
+  early_log_phases: [[200, 10], [2000, 50]]
   probe_steps: [0, 500, 1000, 1500, 2000, 3000, 4000, 6000, 8000, 10000, 12000, 15000, 18000, 21000, 24000, 27000, 30000]
   save_checkpoints: true
   save_resume_state: true

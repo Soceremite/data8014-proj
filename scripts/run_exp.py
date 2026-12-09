@@ -15,6 +15,10 @@ import sys
 from pathlib import Path
 from typing import Any, Mapping
 
+os.environ.setdefault("MKL_THREADING_LAYER", "GNU")
+os.environ.setdefault("OMP_NUM_THREADS", "4")
+os.environ.setdefault("MKL_NUM_THREADS", "4")
+
 import torch
 import yaml
 

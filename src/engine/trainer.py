@@ -45,6 +45,21 @@ from src.utils.noise import (
 from src.utils.seed import derive_seed, make_torch_generator, set_seed
 
 
+def _should_log_step(
+    step: int,
+    total_steps: int,
+    log_every: int,
+    early_log_phases: Sequence[tuple[int, int]] = (),
+) -> bool:
+    """Return True if `step` is on the canonical `log_every` grid or an early fine-logging phase."""
+    if step == 0 or step == total_steps or (step % log_every == 0):
+        return True
+    for until_s, stride_s in early_log_phases:
+        if step <= until_s:
+            return (step % stride_s) == 0
+    return False
+
+
 def build_default_probe_steps(total_steps: int, log_every: int = 500, n_ckpts: int = 16) -> list[int]:
     """Build log-early + linear-late probe checkpoints aligned to multiples of `log_every`."""
     total = int(total_steps)
@@ -395,6 +410,14 @@ def train_denoiser(
     total_steps = int(optim_cfg.get("total_steps", 1000))
     batch_size = int(optim_cfg.get("batch_size", 64))
     log_every = max(1, int(log_cfg.get("log_every", 500)))
+    raw_early_phases = log_cfg.get("early_log_phases", None)
+    early_log_phases: list[tuple[int, int]] = []
+    if raw_early_phases:
+        for pair in raw_early_phases:
+            until_s, stride_s = int(pair[0]), max(1, int(pair[1]))
+            if until_s > 0:
+                early_log_phases.append((until_s, stride_s))
+        early_log_phases.sort(key=lambda x: x[0])
     raw_probe_steps = log_cfg.get("probe_steps", None)
     if raw_probe_steps is None:
         probe_steps = build_default_probe_steps(total_steps=total_steps, log_every=log_every)
@@ -567,6 +590,7 @@ def train_denoiser(
 
         row: dict[str, Any] = {
             "step": int(step),
+            "is_canonical_grid": int((step % log_every == 0) or (step == total_steps)),
             "epoch": float(epoch_val),
             "train_loss": float(last_train_loss),
             "val_loss_wtrain": float(vt_loss_wtr),
@@ -646,6 +670,7 @@ def train_denoiser(
 
             p_row: dict[str, Any] = {
                 "step": int(step),
+                "adam_precond_initialized": int(bool(probe_res.get("adam_precond_initialized", False))),
                 "r_star_vel_emp": float(probe_res["r_star_vel_emp"]),
                 "r_star_vel_jvp": float(probe_res["r_star_vel_jvp"]),
                 "overfit_inner_wtrain": float(probe_res["overfit_inner_wtrain"]),
@@ -669,7 +694,11 @@ def train_denoiser(
         if 0 in probe_step_set:
             _handle_checkpoint_and_probe(0)
 
-    # Main training loop
+    # Main training loop (cache small train_pool on target device to avoid per-step host->device copies)
+    train_pool_dev: torch.Tensor | None = None
+    if train_pool is not None and (train_pool.numel() * 4 <= 256 * 1024 * 1024):
+        train_pool_dev = train_pool.to(device=dev, dtype=torch.float32)
+
     amp_ctx = torch.amp.autocast(device_type="cuda", dtype=amp_dtype, enabled=use_amp) if dev.type == "cuda" else nullcontext()
     supports_return_f = _model_supports_return_f(getattr(model, "_orig_mod", model))
     model.train()
@@ -680,10 +709,13 @@ def train_denoiser(
                 raise ValueError("Both splits['train'] and dist are None.")
             x0_batch = dist.sample(batch_size, generator=step_gen, device=dev, dtype=torch.float32)
         elif opt_type in ("full_gd", "gd"):
-            x0_batch = train_pool.to(device=dev, dtype=torch.float32)
+            x0_batch = train_pool_dev if train_pool_dev is not None else train_pool.to(device=dev, dtype=torch.float32)
         else:
             idx = torch.randint(0, train_pool.shape[0], (batch_size,), generator=step_gen, device="cpu")
-            x0_batch = train_pool[idx.to(train_pool.device)].to(device=dev, dtype=torch.float32)
+            if train_pool_dev is not None:
+                x0_batch = train_pool_dev[idx.to(device=dev)]
+            else:
+                x0_batch = train_pool[idx.to(train_pool.device)].to(device=dev, dtype=torch.float32)
 
         cur_bs = int(x0_batch.shape[0])
         sigma_b = sample_sigma(
@@ -740,13 +772,14 @@ def train_denoiser(
             loss.backward()
             optimizer.step()
 
-        last_train_loss = float(loss.detach().item())
-
-        should_log = (step % log_every == 0) or (step == total_steps)
+        should_log = _should_log_step(step, total_steps, log_every, early_log_phases)
         should_probe = step in probe_step_set
+        is_canonical = (step % log_every == 0) or (step == total_steps)
         if should_log:
+            last_train_loss = float(loss.detach().item())
             _log_step(step, last_train_loss=last_train_loss)
-            _save_records_csv_and_parquet(metrics_rows, run_dir / "metrics")
+            if is_canonical or should_probe:
+                _save_records_csv_and_parquet(metrics_rows, run_dir / "metrics")
         if should_probe:
             _handle_checkpoint_and_probe(step)
             _save_records_csv_and_parquet(probe_summary_rows, run_dir / "probe_summary")
@@ -839,6 +872,7 @@ def train_denoiser(
         "final_step": int(total_steps),
         "seed": int(seed),
         "opt_type": opt_type,
+        "early_log_phases": [list(p) for p in early_log_phases],
         "metrics_paths": metrics_paths,
         "probe_summary_paths": probe_summary_paths,
         "ckpt_files": ckpt_files,

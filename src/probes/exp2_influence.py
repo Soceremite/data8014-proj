@@ -736,8 +736,6 @@ def run_inline_exp2_probe(
                 )
 
             bin_grads: list[dict[str, torch.Tensor]] = []
-            bin_deltas: list[dict[str, torch.Tensor]] = []
-
             for a in range(num_bins):
                 ub = upd_batches[a]
                 g_a = _compute_loss_grad_dict(
@@ -751,11 +749,33 @@ def run_inline_exp2_probe(
                 )
                 bin_grads.append(g_a)
 
+            trainable_names = list(bin_grads[0].keys())
+            adam_precond_initialized = bool(
+                is_adam and all(adam_info[name]["v_hat_prev"] is not None for name in trainable_names)
+            )
+
+            # Resolve effective preconditioner P_tau:
+            # - For Adam step >= 1: use live frozen P_tau = (sqrt(v_hat_{t-1}) + eps)^-1.
+            # - For Adam step == 0 (uninitialized v_hat_prev): use steady-state bin-averaged
+            #   v0_est = sum_a q_a g_a^2 so baseline and intervention probes share identical Adam scale.
+            eff_p_tau: dict[str, torch.Tensor] = {}
+            if is_adam:
+                for name in trainable_names:
+                    if adam_info[name]["v_hat_prev"] is not None:
+                        eff_p_tau[name] = adam_info[name]["P_tau"]
+                    else:
+                        v0_est = sum(float(q0_probs[a]) * bin_grads[a][name].square() for a in range(num_bins))
+                        eff_p_tau[name] = 1.0 / (torch.sqrt(v0_est.clamp_min(0.0)) + adam_info[name]["eps"])
+
+            bin_deltas: list[dict[str, torch.Tensor]] = []
+            for a in range(num_bins):
+                g_a = bin_grads[a]
+
                 # Pure marginal update step delta_theta_a
                 delta_a: dict[str, torch.Tensor] = {}
                 for name, g_tensor in g_a.items():
                     if is_adam:
-                        delta_a[name] = -float(lr) * adam_info[name]["P_tau"] * g_tensor
+                        delta_a[name] = -float(lr) * eff_p_tau[name] * g_tensor
                     else:
                         delta_a[name] = -float(lr) * g_tensor
                 bin_deltas.append(delta_a)
@@ -800,7 +820,6 @@ def run_inline_exp2_probe(
                     I_train_jvp[:, :, a] = jvp_diff["train_Q_arr"]
 
             # Mixed-bin gradient g_bar = sum_a q_a g_a and marginal step delta_mixed = sum_a q_a delta_a
-            trainable_names = list(bin_grads[0].keys())
             g_mixed = {
                 name: sum(float(q0_probs[a]) * bin_grads[a][name] for a in range(num_bins))
                 for name in trainable_names
@@ -990,6 +1009,7 @@ def run_inline_exp2_probe(
     edges_t, centers_t = get_noise_bins(sigma_min=sigma_min, sigma_max=sigma_max, num_bins=num_bins)
     return {
         "mode_names": mode_names,
+        "adam_precond_initialized": adam_precond_initialized,
         "sigma_edges": edges_t.cpu().numpy(),
         "sigma_centers": centers_t.cpu().numpy(),
         "q_probs": q0_probs,

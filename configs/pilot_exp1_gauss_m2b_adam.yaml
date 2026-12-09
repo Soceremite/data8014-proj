@@ -1,0 +1,100 @@
+experiment:
+  name: pilot_exp1_gauss_m2b_adam
+  seed: 0
+  results_dir: results/pilot_exp1_gauss_m2b_adam
+data:
+  domain: synthetic
+  dist: Gauss-Spec
+  dim: 64
+  dist_seed: 0
+  n_train: 5000
+  n_val_probe: 2000
+  n_val_target: 2000
+  n_val_cal: 20000
+  n_test: 10000
+  max_train_pool: 5000
+  alpha: 1.5
+noise:
+  sigma_min: 0.01
+  sigma_max: 80.0
+  sigma_data: 1.0
+  num_bins: 10
+  q_type: log_uniform
+  w_type: edm
+  qw_target_q: null
+model:
+  id: m2b
+  dim: 64
+  width: 256
+  n_hidden_layers: 3
+  time_dim: 64
+  trunk_seed: 42
+  init_std: 0.0
+  sigma_data: 1.0
+optim:
+  type: adam
+  lr: 0.001
+  betas:
+  - 0.9
+  - 0.999
+  eps: 1.0e-08
+  weight_decay: 0.0
+  batch_size: 64
+  total_steps: 30000
+  mixed_precision: none
+logging:
+  log_every: 500
+  early_log_phases:
+  - - 200
+    - 10
+  - - 2000
+    - 50
+  probe_steps:
+  - 0
+  - 500
+  - 1000
+  - 1500
+  - 2000
+  - 3000
+  - 4000
+  - 6000
+  - 8000
+  - 10000
+  - 12000
+  - 15000
+  - 18000
+  - 21000
+  - 24000
+  - 27000
+  - 30000
+  save_checkpoints: true
+  save_resume_state: true
+probe:
+  enabled: true
+  probe_batch_size: 512
+  probe_micro_bs: null
+  eval_batch_size: 256
+  preregistered_interventions:
+  - name: min_snr_5
+    q_type: log_uniform
+    w_type: min_snr_5
+    qw_target_q: null
+  - name: q_low_edm
+    q_type: q_low
+    w_type: edm
+    qw_target_q: null
+  - name: qw_control_edm
+    q_type: q_low
+    w_type: edm
+    qw_target_q: log_uniform
+eval:
+  eval_batch_size: 1024
+  acquisition_thresholds:
+  - 0.5
+  - 0.2
+  acquisition_consecutive: 3
+  run_nonlinear_residual: true
+  sample_after_train: false
+  sample_n: 5000
+  sample_steps: 30
+  sample_batch_size: 2048
