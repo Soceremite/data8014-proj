@@ -73,6 +73,17 @@ Run `python scripts/check_env_5090.py --benchmark` on the actual `2 × RTX 5090`
 
 ---
 
+### Shift B Pilot Freeze on Dec. 9
+
+The completed seed-0 audit covered all 54 Exp 3 runs and all 30 Exp 4 phase cells. Confirmation uses **JVP** as the primary velocity. The $H=2{,}000$ pilot errors were computed per run and averaged within each task.
+
+| Velocity | Task 1a mean RMSE | Task 1b mean RMSE | Equal-weight mean |
+| --- | ---: | ---: | ---: |
+| JVP | 360.85 | 347.23 | 354.04 |
+| Empirical single step | 507.28 | 273.91 | 390.60 |
+
+The authoritative record with the 12 selected phase cells is `/data/260010097/data8014-shift-b/artifacts/pilot_freeze.json`, SHA-256 `371026d4421c8acf849ac63319b93d87e8e24c8b7b407aea5cbf8c103eb32a20`. The local copy is byte-identical. The selections were made with seed 0 and the test set remains sealed for Shift C.
+
 ## 4. Shift-Level AI Tools Disclosure Log (`ProjectGuidelines.pdf` §8)
 
 > **Rule**: Each shift lead appends a concise, factual row during their shift so the mandatory **Use of AI Tools** disclosure in `paper/main.tex` is accurate and verified on Day 10 (Dec. 15).
