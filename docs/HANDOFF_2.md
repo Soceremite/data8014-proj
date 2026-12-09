@@ -55,7 +55,7 @@ The predictor uses the canonical 500-update history at `τ ≥ 1,000`. The Exp 4
 | --- | --- |
 | Synthetic Exp 2 and Exp 3 | Windows pilot jobs under `data/shift-b` |
 | Synthetic Exp 4 | SenseCore ACP `pt-hfj1gbm9` on one RTX 5090. The resumed job reused the first completed training checkpoint and produced validation summaries. |
-| Image assets | SenseCore ACP CPU staging `pt-mru5mep0`. A's server path `/lyd/code/data8014/shared_diffdyn` is unavailable in the current ACP mount. The staging job verifies the archive against the official CIFAR-10 content before extraction. |
+| Image assets | SenseCore ACP CPU staging `pt-mru5mep0`. A's server path `/lyd/code/data8014/shared_diffdyn` is unavailable in the current ACP mount. A CPU validation job `pt-ktan3qgl` successfully mounted `afs-share-01g-02` at `/mnt/team-cache` alongside the experiment volume at `/data`. Reuse the teammate cache by pointing the run at the transferred directory after checking its training-batch hashes. The staging job verifies the archive against the official CIFAR-10 content before extraction. |
 | CIFAR-10 full-length Pilot | The local GPU smoke passed for both architectures. Start the cloud runs after the training batches are verified on AFS. |
 
 ## AI tool disclosure
