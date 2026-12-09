@@ -57,20 +57,20 @@ The predictor uses the canonical 500-update history at `τ ≥ 1,000`. The Exp 4
 | Synthetic Exp 2 and Exp 3 | All 4 Exp 2 and 54 Exp 3 pilot runs completed. Matched intervention contrasts and forecast scores are in `data/shift-b/exp3_interventions.csv` and `data/shift-b/pilot_forecasts.csv`. |
 | Synthetic Exp 4 | All 30 phase-grid cells and three pilot interventions completed validation. ACP jobs `pt-hfj1gbm9` and `pt-afus8f33` completed the main grid. The local outputs are `pilot_phase_remote.csv`, `pilot_phase.png`, and `exp4_intervention_slice.csv` under `data/shift-b`. |
 | Image assets | Team handoff mounted from `afs-share-01g-02` at `/mnt/team-cache/202612/260010204/data8014-proj`. CPU validation `pt-zgu3kduh` verified the archive and torch-fidelity weight SHA-256 values and byte-matched all five training batches against the initial staging copy. |
-| CIFAR-10 full-length Pilot | Both M5a and M5b completed 50,000 updates. M5a offline evaluation completed under `pt-1mcyf9ln`. M5b offline evaluation continues under `pt-rwf18tm1`. The three M5a and three M5b pilot forks completed under `pt-qsmqomwa` and `pt-85evoq3m` using the team cache. |
+| CIFAR-10 full-length Pilot | Both M5a and M5b completed 50,000 updates. M5a and M5b offline evaluation completed under `pt-1mcyf9ln` and `pt-rwf18tm1`. The three M5a and three M5b pilot forks completed under `pt-qsmqomwa` and `pt-85evoq3m` using the team cache. |
 
 ## Frozen confirmation
 
-ACP job `pt-18ws0sqd` generated the freeze record. Both hosts selected the same JVP velocity and phase cells. See [the freeze decision](DECISION_LOG.md#shift-b-pilot-freeze-on-dec-9) for the four paired mean errors and the lock digest.
+ACP job `pt-18ws0sqd` generated the freeze record. Both hosts selected the same JVP velocity and phase cells. [PILOT_FREEZE.json](PILOT_FREEZE.json) See [the freeze decision](DECISION_LOG.md#shift-b-pilot-freeze-on-dec-9) for the four paired mean errors and the lock digest.
 
 | Confirmation cohort | ACP job | Planned runs |
 | --- | --- | --- |
 | Synthetic Exp 3 | `pt-1kgumjaq` | 90 full runs and 180 forks |
 | Synthetic Exp 4 | `pt-ggxp86y7` | 60 phase cells and offline validation |
 | CIFAR-10 M5a | `pt-a4sbqnf6` | 24 full runs and 9 forks |
-| CIFAR-10 M5b | Waiting for a reserved GPU slot | 18 full runs and 9 forks |
+| CIFAR-10 M5b | `pt-igo07lle` | 18 full runs and 9 forks |
 
-The first three cohorts were verified at positive updates on seed 101. All confirmation runs use the authoritative lock in the ACP artifact root. The CIFAR-10 workers read the verified team cache.
+All four cohorts were verified at positive updates on seed 101. All confirmation runs use the authoritative lock in the ACP artifact root. The CIFAR-10 workers read the verified team cache.
 
 ## Team cache in an ACP worker
 

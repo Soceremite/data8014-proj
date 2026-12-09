@@ -1,0 +1,73 @@
+{
+  "pilot_seed": 0,
+  "velocity": "jvp",
+  "primary_horizon": 2000,
+  "mean_rmse_by_task": {
+    "1a:emp": 507.28288236000003,
+    "1a:jvp": 360.851246325362,
+    "1b:emp": 273.91176132332043,
+    "1b:jvp": 347.22901316436963
+  },
+  "phase_cells": [
+    [
+      "nongauss",
+      512,
+      128
+    ],
+    [
+      "nongauss",
+      1000,
+      256
+    ],
+    [
+      "nongauss",
+      1000,
+      512
+    ],
+    [
+      "nongauss",
+      512,
+      256
+    ],
+    [
+      "nongauss",
+      256,
+      64
+    ],
+    [
+      "nongauss",
+      256,
+      128
+    ],
+    [
+      "nongauss",
+      256,
+      512
+    ],
+    [
+      "nongauss",
+      512,
+      64
+    ],
+    [
+      "nongauss",
+      5000,
+      512
+    ],
+    [
+      "gauss",
+      256,
+      256
+    ],
+    [
+      "gauss",
+      512,
+      256
+    ],
+    [
+      "nongauss",
+      128,
+      64
+    ]
+  ]
+}

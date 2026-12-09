@@ -82,7 +82,7 @@ The completed seed-0 audit covered all 54 Exp 3 runs and all 30 Exp 4 phase cell
 | JVP | 360.85 | 347.23 | 354.04 |
 | Empirical single step | 507.28 | 273.91 | 390.60 |
 
-The authoritative record with the 12 selected phase cells is `/data/260010097/data8014-shift-b/artifacts/pilot_freeze.json`, SHA-256 `371026d4421c8acf849ac63319b93d87e8e24c8b7b407aea5cbf8c103eb32a20`. The local copy is byte-identical. The selections were made with seed 0 and the test set remains sealed for Shift C.
+The authoritative record with the 12 selected phase cells is `/data/260010097/data8014-shift-b/artifacts/pilot_freeze.json`, SHA-256 `371026d4421c8acf849ac63319b93d87e8e24c8b7b407aea5cbf8c103eb32a20`. The repository copy is byte-identical. The selections were made with seed 0 and the test set remains sealed for Shift C. [PILOT_FREEZE.json](PILOT_FREEZE.json)
 
 ## 4. Shift-Level AI Tools Disclosure Log (`ProjectGuidelines.pdf` §8)
 
