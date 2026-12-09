@@ -53,10 +53,34 @@ The predictor uses the canonical 500-update history at `τ ≥ 1,000`. The Exp 4
 
 | Work | Location and status |
 | --- | --- |
-| Synthetic Exp 2 and Exp 3 | Windows pilot jobs under `data/shift-b` |
+| Synthetic Exp 2 and Exp 3 | Exp 2 completed all four seed-0 runs. Exp 3 has 35 complete runs out of 54 in the same Windows pilot root `data/shift-b`. |
 | Synthetic Exp 4 | SenseCore ACP `pt-hfj1gbm9` on one RTX 5090. The resumed job reused the first completed training checkpoint and produced validation summaries. |
-| Image assets | SenseCore ACP CPU staging `pt-mru5mep0`. A's server path `/lyd/code/data8014/shared_diffdyn` is unavailable in the current ACP mount. A CPU validation job `pt-ktan3qgl` successfully mounted `afs-share-01g-02` at `/mnt/team-cache` alongside the experiment volume at `/data`. Reuse the teammate cache by pointing the run at the transferred directory after checking its training-batch hashes. The staging job verifies the archive against the official CIFAR-10 content before extraction. |
-| CIFAR-10 full-length Pilot | The local GPU smoke passed for both architectures. Start the cloud runs after the training batches are verified on AFS. |
+| Image assets | Team handoff mounted from `afs-share-01g-02` at `/mnt/team-cache/202612/260010204/data8014-proj`. CPU validation `pt-zgu3kduh` verified the archive and torch-fidelity weight SHA-256 values and byte-matched all five training batches against the initial staging copy. |
+| CIFAR-10 full-length Pilot | M5a `pt-1mcyf9ln` and M5b `pt-rwf18tm1` are training on the byte-matched staging copy. M5a seed-0 forks `pt-qsmqomwa` use the team's mounted training directory. |
+
+## Team cache in an ACP worker
+
+Mount `afs-share-01g-02` at `/mnt/team-cache` alongside the artifact volume at `/data`. Use the transferred data in subsequent CIFAR-10 jobs.
+
+```bash
+TEAM=/mnt/team-cache/202612/260010204/data8014-proj
+DATA="$TEAM/data/cifar10"
+export TORCH_HOME="$TEAM/torch_cache"
+INCEPTION="$TORCH_HOME/hub/checkpoints/weights-inception-2015-12-05-6726825d.pth"
+```
+
+Pass `--cifar-root "$DATA" --inception-weights "$INCEPTION"` to the runner. The team handoff also contains A's `results/pilot_exp1` and `results/confirm_exp1` archives. Exact intervention forks use the B checkpoints with saved optimizer moments and RNG state.
+
+## Exp 2 seed-0 validation
+
+In both distributions, the fixed-span shear changed the tail band's 50% acquisition time from 70 to 60 updates. The results are paired seed-0 measurements at 30,000 updates.
+
+| Distribution | Basis | Val. excess risk | Band 33–64 τ₅₀ |
+| --- | --- | --- | --- |
+| Gauss-Spec | Identity | 0.000451 | 70 |
+| Gauss-Spec | Shear | 0.000517 | 60 |
+| NonGauss-4thPair | Identity | 0.012808 | 70 |
+| NonGauss-4thPair | Shear | 0.012883 | 60 |
 
 ## AI tool disclosure
 
