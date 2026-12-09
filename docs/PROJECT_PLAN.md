@@ -1,10 +1,10 @@
-# DATA 8014 — 10-Day Three-Person Relay Execution Plan (Rev. 3 — SLAI Dec. 16)
+# DATA 8014 — 10-Day Three-Person Relay Execution Plan (Rev. 4 — SLAI Dec. 16)
 
 > **Project**: *What Governs the Training Dynamics of Diffusion Models?*  
 > **Team**: Yadong Liu · Siyi Qian · Wenzhe Wang  
 > **Confirmed Institute & Deadline**: **SLAI** — Proposal submitted Nov. 8, 2026 (`proposal/README.txt`); **Final Report & Presentation = Dec. 16, 2026** (`Dec. 6 – Dec. 15` execution window, `3 + 3 + 3 + 1` relay with handoffs merged into shift evenings).  
-> **Target Compute**: 2 × NVIDIA RTX 5090 (benchmark-verified on Day 1 via upgraded `scripts/check_env_5090.py --benchmark`; graceful fallback to Minimum Conclusive Synthetic Core on any 8 GB GPU).  
-> **Scope Architecture**: **Tier A Minimum Conclusive Synthetic Core (100% Guaranteed, Full Proposal Fidelity incl. `M4`)** + **Tier B Benchmark-Gated Clean Factorial CIFAR-10 (6 / 12 / 18 runs)** + **Optional Plug-In Deep-Dives (`A+ / B+ / C+`, strictly Appendix)**.
+> **Hardware Requirement**: **Single CUDA GPU (≥ 6 GB VRAM) fully sufficient** (verified peak VRAM `0.03 GB` 64D / `2.28 GB` `M5a` 11.61M UNet / `3.69 GB` `M5b` 25.04M `DiT-S/4`; zero DDP). Optional multi-GPU job-level parallelism (`--gpus`) accelerates multi-seed batches linearly when available.  
+> **Single Source of Truth**: Formal central question (RQ1–RQ3), explicit validity conditions (`C1–C5`), and all exact models/hyperparameters/grids/run counts are locked in [`docs/EXPERIMENTAL_SPEC.md`](EXPERIMENTAL_SPEC.md) §0, §1, and §6 (Rev. 4).
 
 ---
 
@@ -26,9 +26,9 @@ Record the confirmed mapping below and mirror it in `docs/DECISION_LOG.md` befor
 
 | Shift | Dates | Assigned Author (`Confirm on Dec. 6`) | Primary Ownership |
 | :--- | :--- | :--- | :--- |
-| **Member A** | Dec. 6–8 | `TBD — Yadong Liu / Siyi Qian / Wenzhe Wang` | Infra/benchmark, synthetic $m^*$, exact ODE, `M1–M4`, Heun sampler, Exp 1, inline FP32 Exp 2 probe |
-| **Member B** | Dec. 9–11 | `TBD — Yadong Liu / Siyi Qian / Wenzhe Wang` | Exp 2 full runs, Exp 3 interventions + forked Task 1b runs, Exp 4 Pilot, CIFAR-10 pipeline, minimal `prospective_eval.py`, Confirmation launch |
-| **Member C** | Dec. 12–14 | `TBD — Yadong Liu / Siyi Qian / Wenzhe Wang` | Confirmation aggregation, one-time `test` unlock, full Task 1a/1b & Task 2 eval, figures, `paper/main.tex` (≤ 9p), repo cleanup & Slides |
+| **Member A** | Dec. 6–8 | **Yadong Liu** (Confirmed) | Infra/benchmark, synthetic $m^*$, exact ODE, `M1–M4`, Heun sampler, Exp 1, inline FP32 Exp 2 probe |
+| **Member B** | Dec. 9–11 | `TBD — Siyi Qian / Wenzhe Wang` | Exp 2 full runs, Exp 3 interventions + forked Task 1b runs, Exp 4 Pilot, CIFAR-10 pipeline, minimal `prospective_eval.py`, Confirmation launch |
+| **Member C** | Dec. 12–14 | `TBD — Siyi Qian / Wenzhe Wang` | Confirmation aggregation, one-time `test` unlock, full Task 1a/1b & Task 2 eval, figures, `paper/main.tex` (≤ 9p), repo cleanup & Slides |
 
 ### 1.3 Hard Deliverables, Page Budget & Repo Governance (`ProjectGuidelines.pdf` §2, §6, §7, §8)
 - **Final Report (`paper/main.tex`)**: Official **ICLR 2027 LaTeX template** (`paper/iclr2027_conference.sty`, pre-scaffolded in `paper/`; leave `proposal/` untouched as historical archive).
@@ -49,19 +49,19 @@ Record the confirmed mapping below and mirror it in `docs/DECISION_LOG.md` befor
 
 1. **Tier A — Minimum Conclusive Synthetic Core (100% Guaranteed, Full Proposal Fidelity)**:
    - **Data & Noise Range**: 4 exact 64D synthetic distributions (`Gauss-Spec`, `NonGauss-4thPair`, `Gauss-LowRank`, `GMM-Cross`) with $\sigma_{\rm data}=1$, $\sigma \in [10^{-2}, 80]$ ($\sigma_{\max} \ge 80$ prevents PF-ODE variance collapse), 10 equal-width log-bins, and strictly disjoint zero-leakage splits: `train`, `val_probe`, `val_target`, `val_cal` ($\ge 20{,}000$), and locked `test` ($10{,}000$).
-   - **Complete Model Family (including `M4`)**: EDM-residual `M1` Linear (with $L^2(q)$ unit-norm fixed-span control), `M2a` Standardized Fixed-Hermite (810 features), `M2b` Frozen-MLP, `M3` Trainable EDM-MLP, AND **`M4` Decoupled-MLP (3 full-width disjoint towers, ~690K total params, matched per-sample FLOPs & per-bin capacity)** — fulfilling the submitted proposal's architecture and architecture × weighting interaction commitment inside Tier A.
+   - **Complete Model Family (Exact Code-Verified Params & Matched-Optimizer Axes)**: EDM-residual `M1` Linear (`41,600`), `M2a` Standardized Fixed-Hermite (`51,840`, 810 features), `M2b` Frozen-MLP (`16,384` trainable / `314,880` total), `M3` Trainable EDM-MLP (`33,920 / 381,248 / 1,417,792` for $W\in\{64,256,512\}$), AND **`M4` Decoupled-MLP (`1,143,744` total / `381,248` active/sample, 3 bin-aligned towers at $\sigma\in\{0.1482, 5.3971\}$)**. Exp 1 separates **Axis 1A (Full-GD `lr=0.25` exact ODE)**, **Axis 1B (Matched `Adam lr=1e-3, B=64` across `M1–M4`)**, and **Axis 1C (`SGD lr=0.05` vs. `Adam` bridge)** with dual-resolution early logging (`0..200 @ 10`, `250..2000 @ 50`, `2500..30000 @ 500`).
    - **Complete Mechanistic Chain**:
      - Exact $\beta(\tau)$ ODE/GD trajectory scoring ($\frac{1}{2d}$ loss convention);
      - Inline **FP32** mode-resolved Exp 2 probe using frozen live Adam preconditioner $\Delta\theta_a^{\rm precond} = -\eta P_\tau g_a$ + 10-JVP directional derivatives + inline logging of pre-registered $(q^{(1)}, w^{(1)})$ reweighted forecasts;
      - Unified $x_0$-space weighting definitions normalized in **$F$-space** ($\mathbb{E}_q[w_F] = \mathbb{E}_q[c_{\rm out}^2 w_{x_0}] = 1$, cancellation-free FP32 $F_{\rm target}$) across EDM canonical ($w_F \equiv 1$) vs. Min-SNR-5, bounded $q_{\rm low}$ ($q_0/q_{\rm low} \le 4$), $qw$-invariant control, and **`M3 vs. M4 × {EDM, Min-SNR-5}` 2×2**;
      - Zero-leakage per-$(dist, N, seed)$ `val_cal`-calibrated Exp 4 $(\tau_{\rm gen}, \tau_{\rm over}, \tau_{\rm mem})$ with one-sided two-sample proportion/Fisher test, absolute $d_1$/unique-NN underfitting guard, multi-scale RBF-MMD, both $w_{\rm train}$-weighted $L_{\rm val}$ and $w_{\rm eval}=1/c_{\rm out}^2$-weighted $R_*$, synthetic $B=64$, constant LR, reported in both updates $\tau$ and epochs $kB/N$;
      - **5 independent paired Confirmation seeds (`101–105`, fresh synthetic splits per seed, disjoint from Pilot seed `0`)** evaluated individually on **Task 1a (Within-Run)**, **Task 1b (3–5 forked $H$-step Unseen Cross-Intervention runs + architecture gap)**, and **Task 2 (Overfitting AUROC)** using the a priori **log-exp** predictor against explicit **Baselines 1, 2, 3, and 3b (diagonal $qw$-rescaled slope)**.
-2. **Tier B — Benchmark-Gated Clean Factorial CIFAR-10 Transfer (Zero Confounding)**:
-   - Locked *only after* running upgraded `python scripts/check_env_5090.py --benchmark` on Day 1 (`Dec. 6`) on the target 2× RTX 5090 server.
-   - Uses $\sigma \in [0.004, 160]$ at $\sigma_{\rm data}=1$ (exact $2\times$ EDM $\sigma_{\rm data}=0.5, \sigma \in [0.002, 80]$, per `DECISION_LOG.md` `D-001` & `EXPERIMENTAL_SPEC.md` §3.2), data-independent **2D radial Fourier/DCT frequency bands** as primary zero-leakage modes (optional secondary PCA strictly fit on a disjoint 5k subset of the 40k pool), observable $L_{v,b}$ for Task 1a/1b & Exp 1, augmentation disabled, offline Heun/KID/$d_1/d_2$ from saved checkpoints, a priori scale-invariant Confirmation rules (eliminating CIFAR-10 Pilot leakage), and **3 paired Confirmation seeds (`101–103`)**:
-     - **Tier B1 (6 runs)**: `1 arch (M5a Compact UNet, ~2.5M+ with FiLM & bottleneck attn) × 2 weightings (EDM canonical vs. Min-SNR-5) × 3 paired seeds` at $N = 5{,}000$.
-     - **Tier B2 (12 runs)**: `2 FLOPs-matched archs (M5a Compact UNet vs. M5b Patch-MLP/ViT-lite, ±15% fwd+bwd FLOPs/step) × 2 weightings × 3 paired seeds` at $N = 5{,}000$.
-     - **Tier B3 (18+ runs)**: Add $N \in \{1{,}000, 35{,}000\text{ or }40{,}000\}$ scaling on fixed `(M5a, EDM canonical)` (`+6` runs for 3 paired seeds; max $N=35{,}000$ if 5k `val_proxy` is carved for PCA).
+2. **Tier B — Clean Factorial CIFAR-10 Transfer (`Tier B3+` Paper-Grade Locked: 36 Full Runs + 18 Short Forks + Offline ODE vs. SDE; `~14.6 h` on 1× RTX 5090 / `~7.3 h` on 2× RTX 5090; peak `3.69 GB` VRAM)**:
+   - Uses $\sigma \in [0.004, 160]$ at $\sigma_{\rm data}=1$, **strictly data-independent 2D radial Fourier/DCT rings** (zero PCA fitting in Core so $N_{\max}=40{,}000$ unambiguously across all docs), observable $L_{v,b}$ for Task 1a/1b & Exp 1, augmentation OFF, `Adam lr=2e-4, B=128, T=50,000`, dual-res logging (`0..2000 @ 100`, `2500..50000 @ 500`), offline Heun-35 ($M=5{,}000$) / InceptionV3 KID / Coverage / Affinity / $d_1/d_2$ + **NFE-matched offline Heun PF-ODE vs. EDM Stochastic SDE decoupling (`C5`)**, across **3 paired Confirmation seeds (`101–103`)**:
+     - **Block 1 (18 runs)**: `{M5a Standard UNet (base_ch=96, 11.61M, 1,510M MACs), M5b Canonical DiT-S/4 (dim=384, d=12, 25.04M, 1,403M MACs, -7.1% FLOPs match)} × {EDM, Min-SNR-5, bounded q_low} × 3 seeds` at $N = 5{,}000$.
+     - **Block 2 (+12 runs)**: **Both `M5a` & `M5b`** × `EDM × N ∈ {1,000, 10,000, 40,000} × 3 seeds` (full 4-point ConvNet vs. DiT-S scaling curve across `1k / 5k / 10k / 40k`).
+     - **Block 3 (+6 runs)**: `M5a qw`-invariant variance control (`3` seeds) + `M5a` capacity scaling (`base_ch=128`, `3` seeds) at $N=5{,}000$.
+     - **Block 4 (+18 short 5k-step forks)**: Both `M5a` and `M5b` (`N=5k`) forked from $\tau_{\rm fork}\in\{2\text{k}, 10\text{k}, 20\text{k}\}$ for $H=5{,}000$ steps under `Min-SNR-5`.
 3. **Optional Deep-Dive Plug-Ins (`A+ / B+ / C+` — Strictly Appendix)**:
    - **Unlock Rule**: Strictly unlocked *only after* the member's Core DoD passes `smoke_test.py`.
    - **Zero-Breakage & Page-Budget Rule**: Isolated in `src/extensions/ext_{a,b,c}.py` and `results/ext_{A,B,C}/`; reported **strictly in the Appendix** under the §4 evaluation-fairness rules.
@@ -104,27 +104,27 @@ Record the confirmed mapping below and mirror it in `docs/DECISION_LOG.md` befor
     - Measure `train` vs. `val_probe` divergence of $I_{v, b\leftarrow a}(\tau)$ over training;
     - Run the **$L^2(q)$ unit-norm fixed-span noise-embedding control** on `M1` and verify direct shift in Exp 1 rates;
     - Verify SGD vs. frozen-preconditioner & live-Adam probe alignment.
-  - Run **Exp 3 Tier A Training-Design Interventions** under $\mathbb{E}_q[w_F]=1$, synthetic $B=64$, constant LR, matched compute:
+  - Run **Exp 3 Tier A Training-Design Interventions** across **3 distributions (`Gauss-Spec`, `NonGauss-4thPair`, `GMM-Cross`)** under $\mathbb{E}_q[w_F]=1$, synthetic $B=64$, constant LR, matched compute (`12` Pilot / `60` Confirm runs):
     1. Noise sampling $q_0$ vs. bounded $q_{\rm low}$ ($q_0/q_{\rm low} \le 4$);
     2. Unified weighting: **EDM canonical ($w_F \equiv 1$)** vs. **Min-SNR-5**;
     3. **$qw$-invariant variance control** ($q_{\rm low} w'_F \equiv q_0 w_F$);
-    4. **Architecture & 2×2 interaction (in Tier A!)**: `M3` (shared MLP) vs. `M4` (3-tower decoupled MLP) × `{EDM, Min-SNR-5}` (note: mode-projected Jacobian drift stays in optional `A+1`, not a Day 4 Core blocker).
-  - Run cheap $H$-step **forked intervention runs** branching from 3–5 baseline checkpoints $\theta^{(0)}(\tau)$ (plus $\tau=0$) to generate exact ground truth for **Task 1b** unseen cross-intervention forecasting.
+    4. **Architecture & 2×2 interaction**: `M3` (shared MLP) vs. `M4` (3-tower decoupled MLP) × `{EDM, Min-SNR-5}`.
+  - Run cheap **4,000-step multi-horizon forked intervention runs** (scoring **$H\in\{1\text{k}, 2\text{k}, 4\text{k}\}$** simultaneously!) branching from $\tau_{\rm fork}\in\{1{,}000, 2{,}000, 4{,}000, 8{,}000\}$ across all 3 distributions under `{Min-SNR-5, q_low+EDM, qw-control}` (`36` Pilot / `180` Confirm forks; see `EXPERIMENTAL_SPEC.md` §6.3 Table 3).
 
 - **Day 5 (`Dec. 10`) — Exp 4 Pilot (Per-$N$ Calibration) & Benchmark-Gated CIFAR-10 Pipeline**
   - Implement **offline** Exp 4 evaluation scripts (strictly decoupled from training loops so eval crashes never kill runs):
     - Per-$(dist, N, seed)$ `val_cal` ($\ge 20\text{k}$ synthetic) 1% FPR calibration $\tau_{\rm copy}(D_N)$ + planted-copy recall verification ($\delta \in \{0, 0.1\tilde d_1, 0.25\tilde d_1\}$, pass gate $\ge 95\%$ at $\delta=0$, $\ge 80\%$ at $0.25\tilde d_1$);
     - One-sided **two-sample proportion / Fisher's exact test** (generated vs. `val_cal`) + absolute $d_1$/unique-NN underfitting guard + **multi-scale RBF-MMD**;
     - Track both $w_{\rm train}$-weighted $L_{\rm val}$ (defines finite-sample $\tau_{\rm over}$, cross-checked against $\langle\nabla L_{\rm val}, \Delta\theta\rangle > 0$) and $w_{\rm eval}=1/c_{\rm out}^2$-weighted $R_*$ (plus low/mid/high-$\sigma$ splits), reporting $(\tau_{\rm gen}, \tau_{\rm over}, \tau_{\rm mem})$ in **both updates $\tau$ and epochs $kB/N$**.
-  - Run synthetic **Exp 4 Pilot** (Pilot seed `0`, strictly disjoint from Confirmation seeds `101–105`) across $N \in \{256, 1024, 5000, \infty\}$ × $W \in \{64, 256, 512\}$.
-  - Implement and smoke-test the benchmark-locked **CIFAR-10 pipeline** (`M5a` Compact UNet + FLOPs-matched `M5b` Patch-MLP/ViT-lite if Tier B2/B3, $\sigma \in [0.004, 160]$ at $\sigma_{\rm data}=1$, data-independent 2D radial Fourier/DCT modes, augmentation OFF, offline Heun ODE + InceptionV3 KID + equal-pool-size Affinity/Coverage + pixel-$L_2$ & feature-cosine $d_1/d_2$ copy detection, saving generated samples as `uint8` or streaming metrics).
+  - Run synthetic **Exp 4 Pilot** (Pilot seed `0`, strictly disjoint from Confirmation seeds `101–105`) across the dense **`6 × 4` 2D phase diagram** $N \in \{128, 256, 512, 1{,}024, 5{,}000, \infty\} \times W \in \{64, 128, 256, 512\}$ on `NonGauss-4thPair` + 6-point $N$ slice on `Gauss-Spec` (`W=256`), followed by `12` core phase-boundary cells × 5 Confirmation seeds (`60` runs).
+  - Implement and smoke-test the locked **`Tier B3+` CIFAR-10 pipeline** (`36 full runs + 18 forks + offline ODE vs. SDE` across `M5a` UNet & `M5b` ViT-lite, $\sigma \in [0.004, 160]$, data-independent 2D radial Fourier rings, hflip OFF, offline Heun-35 + InceptionV3 KID + equal-pool Affinity/Coverage + pixel-$L_2$/feature $d_1/d_2$).
 
 - **Day 6 (`Dec. 11`) — Minimal `prospective_eval.py`, Pilot Freeze, Overnight Confirmation Launch & Handoff #2 (`B → C`, Evening)**
-  - **Morning / Afternoon**: Implement minimal `src/analysis/prospective_eval.py` covering **Task 1a (Within-Run)**, **Task 1b (Forked Unseen Cross-Intervention + Architecture)**, and **Task 2 (Overfitting AUROC)** with explicit **Baselines 1, 2, 3, and 3b (diagonal $qw$-rescaled slope)**; run on Pilot seed `0` **before** freezing Confirmation parameters (eliminates circular gate #4!).
+  - **Morning / Afternoon**: Implement minimal `src/analysis/prospective_eval.py` covering **Task 1a (Within-Run)**, **Task 1b (Forked Unseen Cross-Intervention + Architecture)**, and **Task 2 (Overfitting AUROC)** evaluated strictly for **$\tau \ge \tau_{\rm start} = 1{,}000$** with explicit **Baselines 1, 2, 3, and 3b** fitted strictly on the **canonical 500-step subgrid (`is_canonical_grid == 1`)**; audit both `v_hat_val_jvp` (curvature-free 10-JVP) and `v_hat_val_emp` (finite 1-step) on Pilot `seed 0` per Condition `C1` before locking the primary variant for Confirmation.
   - *If Core finishes early*: unlock **B+2** (causal cross-noise decoupling + NFE-matched ODE vs. SDE separation, archived into `results/ext_B/`).
   - **Late Afternoon (15-min Full-Team Freeze Alignment)**:
-    1. Lock all remaining Pilot rows in `docs/DECISION_LOG.md` §3: synthetic $H$, a priori log-exp predictor with floor $\varepsilon$, explicit Baselines 1/2/3/3b equations & Task 2 AUROC sign conventions, Exp 1 $\rho$, $\tau_{\rm gen}$, $\delta_{\rm mem}$, per-$N$ $\tau_{\rm copy}$, scale-invariant a priori CIFAR-10 rules (using observable $L_{v,b}$), and disjoint Confirmation seed IDs.
-    2. Launch independent **5-seed Synthetic Confirmation (`seeds 101–105`, fresh datasets per seed)** + benchmark-locked **Clean Factorial CIFAR-10 (`Tier B1: 6 runs` or `Tier B2: 12 runs`, `seeds 101–103`)** inside persistent **`tmux`** sessions on both GPUs (`CUDA_VISIBLE_DEVICES=0/1`, checkpoint-resume enabled).
+    1. Lock the single primary Task 1a/1b velocity variant (`jvp` vs. `emp`) from Pilot `seed 0` in `docs/DECISION_LOG.md` §3 (all horizons $H=2{,}000/5{,}000$, fork grids, thresholds $\rho\in\{0.50,0.20\}$, $\tau_{\rm gen}$ relative `0.15/0.25`, and Master Settings Matrix are already locked in Rev. 4).
+    2. Launch independent **5-seed Synthetic Confirmation (`seeds 101–105`, Exp 3/4 + Task 1b forks per `EXPERIMENTAL_SPEC.md` §6.3 Table 3)** + locked **Tier B3 CIFAR-10 (`18 full runs + 9 forks`, `seeds 101–103`)** on both GPUs (`CUDA_VISIBLE_DEVICES=0/1`, checkpoint-resume enabled).
   - **Dec. 11 Evening — Handoff #2 (`B → C`)**: Push code, configs, and `< 5 MB` Pilot summaries to `main`; verify `$DIFF_SHARED_DIR` paths and active `tmux` sessions; complete `docs/HANDOFF_2.md` (including `AI Tools Used This Shift`); hold 20-min walkthrough sync with Member C.
 
 ---

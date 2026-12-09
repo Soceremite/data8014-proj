@@ -1,6 +1,6 @@
-# Project Decision Log (Rev. 3 — 10-Day SLAI Locked)
+# Project Decision Log (Rev. 4 — Unified Framing, Conditions & Master Settings Locked)
 
-This document records all **locked methodological decisions**, **Day 1 empirical GPU benchmarks**, **Pilot-frozen / a-priori Confirmation parameters**, and **shift-level AI tool usage** (`ProjectGuidelines.pdf` §8) for the confirmed **10-day SLAI schedule (`Dec. 6 – Dec. 15`; `Dec. 16` = Final Report Submission & Presentation)**.
+This document records all **locked methodological decisions**, **Day 1 empirical GPU benchmarks**, **frozen Confirmation parameters**, and **shift-level AI tool usage** (`ProjectGuidelines.pdf` §8) for the confirmed **10-day SLAI schedule (`Dec. 6 – Dec. 15`; `Dec. 16` = Final Report Submission & Presentation)**. All specifications mirror the Single-Source-of-Truth Master Settings Matrix in [`docs/EXPERIMENTAL_SPEC.md`](EXPERIMENTAL_SPEC.md) §6.
 
 ---
 
@@ -15,7 +15,8 @@ This document records all **locked methodological decisions**, **Day 1 empirical
 | `D-005` | Raw Weights, Optimizer Locks & Offline Eval | Evaluate dynamics strictly on **raw $\theta(\tau)$** (no EMA); constant LR, zero WD/clipping in Core; fixed synthetic **$B=64$** across all $N$; disable CIFAR-10 hflip; run Heun ODE + KID/Coverage/Affinity/$d_1/d_2$ **offline** from saved `.pt` ckpts | Matches gradient flow, preserves minibatch $x_0$-variance at $N=256$, keeps pixel-$L_2$ copying unconfounded, and decouples multi-hour training from eval crashes. |
 | `D-006` | Zero-Leakage Splits, Per-$N$ Copy Calibration & Multi-Scale MMD | Strictly disjoint `train / val_probe / val_target / val_cal / test` (`val_cal` $\ge 20\text{k}$ synthetic / $5\text{k}$ CIFAR-10; `test` locked until **Day 7 / Dec. 12**); calibrate $\tau_{\rm copy}$ **per `(dist, N, seed)`**; require excess $\ge\delta_{\rm mem}$ + **one-sided two-sample test** ($p<10^{-3}$) + underfitting gate for 3 ckpts; multi-scale RBF-MMD ($\text{bw}^2\in\{4,16,64,128,512\}$); equal reference pool $M_{\rm ref}=\min(N,|\text{val\_cal}|,|\text{test}|)$ | Eliminates split overlap, probe-to-target leakage, $N$-shift FPR jump ($1\%\to 3.4\%$), $3.5\times$ calibration variance inflation, underfitting false positives, and median-MMD blindness. |
 | `D-007` | 10-Day SLAI Schedule, Benchmark-Gated Tiers & Disjoint Seeds | **10-day schedule (`Dec. 6–15`; `Dec. 16` = submission & presentation)** with handoffs merged into 3-day shifts (`A: Dec 6–8`, `B: Dec 9–11`, `C: Dec 12–14`, `Finale: Dec 15`). Day 1 `--benchmark` gates Tier `B1` (6 runs), `B2` (12 runs), `B3` (18+ runs scaling `M5a × EDM` across $N\in\{1\text{k},40\text{k}\}$). Disjoint seeds: Pilot=`0`, **Synthetic Confirmation=`101–105` (5 paired seeds, fresh splits)**, CIFAR-10 Confirmation=`101–103` (3 paired seeds). Dual-GPU jobs inside `tmux` | Meets SLAI Dec. 16 hard deadline, prevents Pilot-into-Confirmation leakage, improves synthetic statistical power, and prevents SSH-drop losses. |
-| `D-008` | Task 1a/1b Split, A-Priori Log-Exp Predictor & Baselines 1/2/3/3b | Lock **log-exp predictor a priori** with floor $\varepsilon=10^{-4}Q_{v,b}(0)$ ($E_{v,b}$ synthetic, observable $L_{v,b}$ CIFAR-10); split Task 1 into **Task 1a (within-run)** and **Task 1b (3–5 forked $H$-step runs)**; lock exact formulas & signs for **Baselines 1, 2, 3, and 3b (diagonal $qw$-rescaled)**; restrict Task 2 AUROC to finite-$N$ overfitting regimes | Eliminates linear-to-log `NaN`s, CIFAR-10 unknown-$m^*$ mismatch, unseen-intervention target ambiguity, and post-hoc sign flipping. |
+| `D-008` | Task 1a/1b Split, A-Priori Log-Exp Predictor & Baselines 1/2/3/3b | Lock **log-exp predictor a priori** with floor $\varepsilon=10^{-4}Q_{v,b}(0)$ ($E_{v,b}$ synthetic, observable $L_{v,b}$ CIFAR-10); split Task 1 into **Task 1a (within-run)** and **Task 1b (4 synthetic / 3 CIFAR-10 forked $H$-step runs)**; lock exact formulas & signs for **Baselines 1, 2, 3, and 3b (diagonal $qw$-rescaled)** strictly on the canonical 500-step subgrid (`is_canonical_grid=1`); restrict Task 2 AUROC to finite-$N$ overfitting regimes | Eliminates linear-to-log `NaN`s, CIFAR-10 unknown-$m^*$ mismatch, unseen-intervention target ambiguity, early-grid baseline drift, and post-hoc sign flipping. |
+| `D-009` | Rev. 4 Framing, Conditions `C1–C5`, Dual-Res Logging, Matched-Opt Exp 1 & Step-0 Adam Fix | Focus problem on 1 falsifiable central question (RQ1–RQ3) + 5 explicit conditions (`C1` curvature SNR, `C2` kernel drift, `C3` optimizer/EDM scale, `C4` $F$-norm & weight separation, `C5` $\tau$-vs-$t$ sampler boundary). Separate Exp 1 into **1A (Full-GD exact ODE)**, **1B (Matched-Adam `lr=1e-3, B=64` across `M1–M4`)**, and **1C (SGD vs. Adam bridge)**. Add dual-res early logging (`0..200 @ 10`, `250..2000 @ 50`, `2500..30000 @ 500`), step-0 steady-state Adam `v0_est` consistency, exact code-verified params (`M3 W=256: 381,248`; `M4: 1,143,744`), and unambiguous CIFAR-10 `N_max = 40,000` (2D Fourier rings only in Core). | Eliminates Exp 1 optimizer-vs-representation confounding, fixes step-500 $\tau_{0.5}$ saturation, fixes step-0 Adam baseline/intervention scale mismatch, removes all doc conflicts (`35k` vs `40k`, hand-estimated param counts), and makes predictive limits mathematically explicit. |
 
 ---
 
@@ -23,39 +24,42 @@ This document records all **locked methodological decisions**, **Day 1 empirical
 
 Run `python scripts/check_env_5090.py --benchmark` on the actual `2 × RTX 5090` server and record measured numbers before locking CIFAR-10 scope, step counts $T$, and checkpoint grids:
 
-| Measured Item | Target GPU (`e.g., RTX 5090`) | Measured Throughput / Wall-Clock | Peak VRAM | Implied Budget Decision |
+| Measured Item | Target GPU (`2 × RTX 5090 sm_120`) | Measured Throughput / Wall-Clock | Peak VRAM | Implied Budget Decision |
 | :--- | :---: | :---: | :---: | :--- |
-| 64D **`M3`** (`W=256`, $B=64$, EDM + LayerNorm) | `TBD` | `TBD steps/s` | `TBD GB` | |
-| 64D 10-bin inline **FP32** Exp 2 probe (+ 10 JVPs) | `TBD` | `TBD s / ckpt` | `TBD GB` | |
-| 64D 5,000-sample 30-step Heun ODE ($\sigma_{\max}=80$) | `TBD` | `TBD s / ckpt` | `TBD GB` | |
-| CIFAR-10 **`M5a`** UNet (~2.5M+, FiLM+Attn, BF16, $B=128$) | `TBD` | `TBD steps/s` | `TBD GB` | |
-| CIFAR-10 **`M5b`** Patch-MLP/ViT-lite (~2.5M+, ±15% FLOPs) | `TBD` | `TBD steps/s` | `TBD GB` | Verify FLOPs match |
-| CIFAR-10 10-bin inline **FP32** Exp 2 probe (+ 10 JVPs) | `TBD` | `TBD s / ckpt` | `TBD GB` | |
-| CIFAR-10 Heun-35 ODE (`--gen-bs`) + InceptionV3 KID + $d_1/d_2$ | `TBD` | `TBD s / ckpt` | `TBD GB` | Lock `M` & offline eval |
-| **Locked Step Count $T$** (64D Synthetic / CIFAR-10) | — | **`TBD` (e.g., 30k / 50k)** | — | Aligned to 500-step logs |
-| **Locked Probe Checkpoint Grid** (`#ckpts`, log-early + linear-late) | — | **`TBD` (15–20 ckpts, mult. of 500)** | — | Shared across Exp 1–4 |
-| **Selected CIFAR-10 Tier** | — | **`Tier B1 (6) / B2 (12) / B3 (18+)`** | — | Confirmed by measured wall-clock |
+| 64D **`M3`** (`W=256`, $B=64$, EDM + LayerNorm, FP32) | `RTX 5090` | **`471.0 steps/s`** (30k ≈ `63.7 s`) | `0.02 GB` | 30k steps trivial (~1.3 min/run) |
+| 64D 10-bin inline **FP32** Exp 2 probe (+ 10 JVPs, $B_{\rm probe}=512$) | `RTX 5090` | **`0.834 s / ckpt`** (native 10-JVP) | `0.03 GB` | 17 ckpts ≈ `14.2 s` overhead |
+| 64D 5,000-sample 30-step Heun ODE ($\sigma_{\max}=80$) + 5k NN | `RTX 5090` | **`0.023 s`** Heun + **`0.001 s`** NN / ckpt | `0.04 GB` | Full $M=5{,}000$ offline eval |
+| CIFAR-10 **`M5a`** Standard UNet (`ch=96`, **11.61M**, **1,510.2M MACs/img**, BF16, $B=128$) | `RTX 5090` | **`59.0 steps/s`** (`20.8 min`/run total) | `1.76 GB` | Dual-GPU: `91.8 steps/s` (`77.8%` eff.; compact `ch=48` prev. `109.8 steps/s`) |
+| CIFAR-10 **`M5b`** Canonical `DiT-S/4` (`dim=384, d=12, h=6`, **25.04M**, **1,402.7M MACs/img**, BF16, $B=128$) | `RTX 5090` | **`47.6 steps/s`** (`29.1 min`/run total) | `2.37 GB` | **PASS FLOPs match (`-7.1% ≤ ±15%`)** |
+| CIFAR-10 10-bin inline **FP32** Exp 2 probe (+ 10 JVPs, $B_{\rm probe}=256$) | `RTX 5090` | **`9.81 s` (`M5a`) / `19.75 s` (`M5b`) / ckpt** | `2.28 / 3.69 GB` | Native 10-JVP verified on both paper-grade backbones |
+| CIFAR-10 Heun-35 ODE (`gen_bs=256`, 5k) + InceptionV3 KID + $d_1/d_2$ NN | `RTX 5090` | **`15.7s`/`25.8s` Heun + `1.0s` KID + `0.01–0.04s` NN** | `0.90 / 1.27 / 1.22 GB` | Lock **`M = 5,000`** offline eval |
+| **Locked Step Count $T$** (64D Synthetic / CIFAR-10) | — | **`30,000` (64D) / `50,000` (CIFAR-10)** | — | Aligned to 500-step canonical subgrid |
+| **Locked Probe Checkpoint Grid** (`#ckpts`, log-early + linear-late) | — | **17 ckpts (64D)** `[0,500,1k,1.5k,2k,3k,4k,6k,8k,10k,12k,15k,18k,21k,24k,27k,30k]`<br>**15 ckpts (CIFAR-10)** `[0,500,1k,2k,4k,6k,10k,15k,20k,25k,30k,35k,40k,45k,50k]` | — | Shared across Exp 1–4; mult. of 500 |
+| **Selected CIFAR-10 Tier** | — | **`Tier B3+ Paper-Grade (36 full runs + 18 forks)`** — Single-GPU sufficient (`peak 3.69 GB` VRAM): **`14.56 h` on 1× RTX 5090** (`7.28 h` with optional 2-GPU scaling; `B1=2.08h/1.04h`, `B2=4.98h/2.49h`, `B3=7.06h/3.53h`) | — | Hardware-flexible (`≥ 6 GB` single GPU works); optional multi-GPU speedup |
+
+*(Measured on `Dec. 7, 2026` in conda env `diffdyn`, Python 3.11.18, PyTorch `2.8.0+cu128`, CUDA `12.8`, 2× RTX 5090 31.4 GB VRAM, 57,515.5 GB free disk across workspace / `$DIFF_SHARED_DIR=/lyd/code/data8014/shared_diffdyn` / cache; `OMP_NUM_THREADS=4` locked in all scripts to prevent 128-core OpenMP CPU contention.)*
 
 ---
 
-## 3. Pilot-Frozen & A-Priori Confirmation Parameters (Lock by Day 6 / Dec. 11 Evening)
+## 3. Locked Confirmation Parameters (Rev. 4 Master Settings — Zero TBDs)
 
-> **Rule**: Parameters marked **`[A Priori Locked]`** are fixed on Day 0 (especially CIFAR-10 rules, since Shift B only smoke-tests CIFAR-10 without a full CIFAR-10 Pilot). Member B fills the remaining **`TBD (Pilot)`** cells on **Day 6 (Dec. 11) evening** *before* launching overnight Confirmation (`101–105` synthetic; `101–103` CIFAR-10). Member C evaluates every Confirmation seed individually against these frozen choices, unlocking `test` once on **Day 7 (Dec. 12)**.
+> **Rule**: All hyperparameters, horizons, forked checkpoints, grids, and thresholds below are **locked prior to Confirmation** (synthetic values verified on Pilot `seed 0`; CIFAR-10 values locked a priori). Member B only verifies `v_hat_val_jvp` vs. `v_hat_val_emp` on Pilot `seed 0` (`prospective_eval.py`, Dec. 11 afternoon) to lock the single primary Task 1a/1b velocity variant before launching remaining Confirmation runs. Locked `test` remains 100% untouched until **Day 7 (Dec. 12)**.
 
 | Frozen Parameter | Synthetic (64D) Value | CIFAR-10 Value | Lock Status / Justification |
 | :--- | :---: | :---: | :--- |
-| **Disjoint Seed Registry** | Pilot: `0` · Confirm: **`101–105`** (5 seeds, fresh splits) | Confirm: **`101–103`** (3 paired seeds) | `[A Priori Locked]` Zero Pilot reuse |
-| **Batch Size $B$ & Optimizer** | **$B = 64$**, constant LR, WD=`0`, clip=`none` | **$B = 128$**, constant LR, WD=`0`, clip=`none` | `[A Priori Locked]` Preserves $N=256$ variance |
-| **Prospective Predictor Form** | **Log-Exp** with $\varepsilon = 10^{-4} E_{v,b}(0)$ | **Log-Exp** with $\varepsilon = 10^{-4} L_{v,b}(0)$ | `[A Priori Locked]` Avoids linear-to-log `NaN`s |
+| **Disjoint Seed Registry** | Pilot: `0` · Confirm: **`101–105`** (5 seeds, fresh splits) | Confirm: **`101–103`** (3 paired seeds, `N_max = 40,000`) | `[A Priori Locked]` Zero Pilot reuse |
+| **Batch Size $B$ & Optimizer** | **$B = 64$**; Axis 1A `Full-GD lr=0.25`, Axis 1B `Adam lr=1e-3` (`M1–M4`), Axis 1C `SGD lr=0.05`; WD=`0`, clip=`none`, const LR | **$B = 128$**; **`Adam lr=2e-4`** (`M5a` & `M5b`), WD=`0`, clip=`none`, const LR, BF16 train / FP32 probe | `[Rev. 4 Locked]` Unconfounded matched-optimizer axes (`C3`) |
+| **Dual-Res Logging Grid** | `0..200 @ 10`, `250..2000 @ 50`, `2500..30000 @ 500` (`113` pts; `is_canonical_grid=1` on mult. of 500) | `0..2000 @ 100`, `2500..50000 @ 500` (`117` pts; `is_canonical_grid=1` on mult. of 500) | `[Rev. 4 Locked]` Resolves early $\tau_i(\rho)$ + preserves 500-step subgrid |
+| **Prospective Predictor Form** | **Log-Exp** with $\varepsilon = 10^{-4} E_{v,b}(0)$ (JVP vs. 1-step audited on Pilot `s0` per `C1`) | **Log-Exp** with $\varepsilon = 10^{-4} L_{v,b}(0)$ | `[A Priori Locked]` Avoids linear-to-log `NaN`s |
 | **Primary Metric (Task 1a & 1b)** | `RMSE of log((E(t+H)+eps)/(E(t)+eps))` | `RMSE of log((L(t+H)+eps)/(L(t)+eps))` | `[A Priori Locked]` Observable $L_{v,b}$ on CIFAR-10 |
-| **Primary Metric (Task 2)** | `AUROC of I[Delta R* > 0]` (finite-$N$ only) | `AUROC of I[Delta L_val > 0]` (finite-$N$ only) | `[A Priori Locked]` Fixed sign; avoids single-class |
-| **Forecast Horizon $H = \Delta\tau$** | `TBD (Pilot, mult. of 500; e.g., 2,000)` | **`0.1 * T`** (rounded to mult. of 500) | Pilot (64D) / `[A Priori Locked]` (CIFAR-10) |
-| **Task 1b Forked Checkpoints** | `TBD (3–5 baseline ckpts)` | `TBD (3 baseline ckpts)` | Frozen on Dec. 11 before Confirmation |
-| **Local Trend Window $m$ (B1/B3/B3b)** | **3 consecutive dense 500-step `val_probe` logs** | **3 consecutive dense 500-step `val_probe` logs** | `[A Priori Locked]` Unambiguous window |
-| **Exp 1 Acquisition Thresholds $\rho$** | `TBD (Pilot; e.g., 0.50, 0.20)` | **Relative drop `0.50, 0.20`** on 2D radial Fourier rings | 3 consecutive checkpoints |
-| **Exp 4 $\tau_{\rm gen}$ Threshold** | `TBD (Pilot F-weighted R*)` | **Relative held-out $L_{\rm val}$ drop** (frozen from Day 6 smoke) | 3 consecutive checkpoints |
+| **Primary Metric (Task 2)** | `AUROC of I[Delta R* > 0]` (finite-$N$ only; plus $w_{\rm train}$-matched check) | `AUROC of I[Delta L_val > 0]` (finite-$N$ only) | `[A Priori Locked]` Fixed sign; avoids single-class |
+| **Eval Start $\tau_{\rm start}$ & Horizon $H$** | **$\tau \ge 1{,}000$**, **$H = 2{,}000$** (sensitivity: $H\in\{1\text{k},4\text{k}\}$) | **$\tau \ge 1{,}000$**, **$H = 5{,}000$** (`0.1 * T`) | `[Rev. 4 Locked]` Satisfies `C3` Adam warm-up + $m=3$ history |
+| **Task 1b Forked Checkpoints** | **4 forks**: `tau_fork in {1000, 2000, 4000, 8000}` (4k-step forks scoring **$H\in\{1\text{k},2\text{k},4\text{k}\}$** across 3 dists) | **3 forks**: `tau_fork in {2000, 10000, 20000}` (`H=5,000` steps on both `M5a` & `M5b` `EDM->MinSNR`) | `[Rev. 4+ Locked]` Maps Condition `C2` horizon decay |
+| **Local Trend Window $m$ (B1/B3/B3b)** | **3 consecutive canonical 500-step `val_probe` logs** (`is_canonical_grid=1`: `tau-1000, tau-500, tau`) | **3 consecutive canonical 500-step `val_probe` logs** (`is_canonical_grid=1`: `tau-1000, tau-500, tau`) | `[Rev. 4 Locked]` Unambiguous spacing on dual-res logs |
+| **Exp 1 Acquisition Thresholds $\rho$** | **Relative drop `0.50, 0.20`** sustained for **3 consecutive logged steps** (dual-res grid; identical rule on ODE) | **Relative drop `0.50, 0.20`** on 4 2D radial Fourier rings (3 consecutive logged steps) | `[Rev. 4 Locked]` Verified on fine-early grid |
+| **Exp 4 $\tau_{\rm gen}$ Threshold** | **Relative $R_*(\tau)/R_*(0) \le 0.15$** (`85%` excess-risk drop; 3 consecutive canonical ckpts) | **Relative $L_{\rm val}^{(w_{\rm eval})}(\tau)/L_{\rm val}^{(w_{\rm eval})}(0) \le 0.25$** (3 consecutive canonical ckpts) | `[Rev. 4 Locked]` Pilot-verified reachable across all 4 dists (`ratio_end <= 0.093`) |
 | **Exp 4 $\tau_{\rm mem}$ Criterion** | **$\delta_{\rm mem}=+0.02$ ($\ge 3\%$)** + two-sample $p<10^{-3}$ + underfit gate | **$\delta_{\rm mem}=+0.02$ ($\ge 3\%$)** + two-sample $p<10^{-3}$ + underfit gate | `[A Priori Locked]` Per-`(dist, N, seed)` `val_cal` |
-| **Generation Budget $M$ & $M_{\rm ref}$** | $M = 5{,}000$; $M_{\rm ref} = \min(N, 10{,}000)$ | `TBD (2,048 or 5,000)`; $M_{\rm ref} = \min(N, 5{,}000)$ | Equal reference pool sizes |
+| **Generation Budget $M$ & $M_{\rm ref}$** | $M = 5{,}000$; $M_{\rm ref} = \min(N, 10{,}000)$ | **`M = 5,000`** (`gen_bs=256`, Day 1 locked); $M_{\rm ref} = \min(N, 5{,}000)$ | Equal reference pool sizes |
 
 ---
 
@@ -66,7 +70,7 @@ Run `python scripts/check_env_5090.py --benchmark` on the actual `2 × RTX 5090`
 | Shift / Dates | Lead | AI Tools & Models Used | Scope of Assistance (Code / Math / Writing / Debugging) | Human Verification Performed |
 | :--- | :---: | :--- | :--- | :--- |
 | **Day 0 Audit (Dec. 6)** | Team | `TBD (record exact tools/models)` | Pre-execution spec/code/plan audit & documentation hardening | Team reviewed and approved all Rev. 3 fixes |
-| **Shift A (Dec. 6–8)** | `TBD (A)` | `TBD` | `TBD` | `pytest tests/test_core.py` (7 tests) + `smoke_test.py` |
+| **Shift A (Dec. 6–8)** | **Yadong Liu (A)** | Antigravity AI Assistant (Gemini) | Env setup (`diffdyn` cu128), Rev. 4+ framing/C1–C5/zero-TBD Master Settings & paper scaffold, paper-grade `M5a` (11.61M UNet) / `M5b` (25.04M `DiT-S/4`, `-7.1%` FLOPs) GPU benchmark & `Tier B3+` lock, dual-res early logging (`trainer.py`, `exp1_analysis.py`), step-0 Adam probe consistency (`exp2_influence.py`), Test 4/7 & OLS residual fixes, 26-run Rev. 4 Pilot + 60-run 5-seed Confirmation (`test` locked), 3-seed Appendix stress tests `A+1`–`A+4` (`ext_a.py`), diagnostic PDFs, and `HANDOFF_1.md` | Verified 7/7 `pytest tests/test_core.py`, GPU `smoke_test.py --device cuda:0`, `M5a/M5b` `-7.1%` FLOPs & `3.69 GB` single-GPU peak VRAM, exact 400k dual-res ODE match (`<4e-4`), `M4` `0.0` cross-tower leakage (10/10 Confirm runs), `A+4` C1 phase transition (`+0.996 → -0.579`), `< 5 MB` (`4.79 MB`) tracked footprint, and `split_manifest.json` SHA-256 integrity |
 | **Shift B (Dec. 9–11)** | `TBD (B)` | `TBD` | `TBD` | Pilot freeze check + Confirmation launch audit |
 | **Shift C (Dec. 12–14)** | `TBD (C)` | `TBD` | `TBD` | Independent metric/figure & LaTeX verification |
 | **Finale (Dec. 15)** | A + B + C | `TBD` | `TBD` | Full-team cross-audit & Q&A rehearsal |

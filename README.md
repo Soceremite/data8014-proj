@@ -1,27 +1,29 @@
 # What Governs the Training Dynamics of Diffusion Models?
 
-> **DATA 8014 (Fall 2026, SLAI) — Course Research Project (Rev. 3 — Pre-Execution Audited)**  
+> **DATA 8014 (Fall 2026, SLAI) — Course Research Project (Rev. 4 — Unified Framing, Conditions & Master Settings)**  
 > **Team**: Yadong Liu · Siyi Qian · Wenzhe Wang  
 > **Confirmed Schedule**: **10-Day Relay (`Dec. 6 – Dec. 15`, `Dec. 16 = Final Report & Presentation`)** (`3 + 3 + 3 + 1` structure; handoffs merged into shift evenings)  
-> **Target Compute**: 2 × NVIDIA RTX 5090 (64 GB total VRAM, job-level parallelism in `tmux`; empirically benchmark-verified on Day 1)
+> **Hardware Requirement**: **Single CUDA GPU (≥ 6 GB VRAM) fully sufficient** (verified peak VRAM `0.03 GB` 64D / `2.28 GB` `M5a` UNet / `3.69 GB` `M5b` `DiT-S/4`; zero DDP; optional `--gpus` job-level scaling across any number of GPUs)
 
 ---
 
-## 1. Overall Project Goal
+## 1. Formal Problem Definition, Explicit Conditions & Scope Hierarchy
 
-This project investigates **what governs the training dynamics of diffusion denoisers** $D_{\theta(\tau)}(x_\sigma, \sigma)$ across optimization time $\tau$ and continuous noise levels ($\sigma \in [10^{-2}, 80]$ on 64D synthetic; $\sigma \in [0.004, 160]$ at $\sigma_{\rm data}=1$, exact $2\times$ rescale of EDM $[0.002, 80]$ at $\sigma_{\rm data}=0.5$, on CIFAR-10), using **from-scratch continuous-time / EDM-style score-based diffusion models** on **64D analytically tractable synthetic distributions** and **benchmark-gated clean-factorial CIFAR-10 natural image experiments**.
+### Central Falsifiable Question
+> *Along the optimization-time axis $\tau$ of a shared-parameter continuous-time EDM denoiser $D_{\theta(\tau)}(x_\sigma,\sigma)$ ($\sigma\in[10^{-2}, 80]$ on 64D synthetic; $\sigma\in[0.004, 160]$ at $\sigma_{\rm data}=1$ on CIFAR-10), to what extent does the **mode-resolved, held-out cross-noise coupling operator** $I^{\rm val}_{v,b\leftarrow a}(\tau)$ explain and prospectively predict (i) statistical mode acquisition order, (ii) mode-wise responses to training-design interventions $(q, w, \text{architecture})$, and (iii) finite-sample population-risk deterioration $\tau_{\rm over}$—and what exact dynamical conditions define its validity regime versus its failure boundaries?*
 
-We organize our study around **three coupled phenomena** and **one falsifiable core criterion**:
+We break this into **three operational sub-questions** under **five explicit validity conditions (`C1–C5`)** (formalized in [`docs/EXPERIMENTAL_SPEC.md`](docs/EXPERIMENTAL_SPEC.md) §0–§1):
 
-1. **Statistical Feature / Mode Acquisition (Exp 1)**: Which statistical modes (high-variance covariance bands vs. low-variance or covariance-matched fourth-cumulant non-Gaussian structures) are learned first, compared against **exact ODE/GD trajectory-matched risk curves** $E_v^{\rm theory}(\tau)$ ($\frac{1}{2d}$ convention, EDM-residual `M1`).
-2. **Inline FP32 Mode-Resolved Cross-Noise Influence & Training Design (Exp 2 & Exp 3)**: How parameter sharing transmits updates from noise bin $a$ to bin $b$ via the shared-parameter kernel $K_\theta(z, z') = J_\theta(z)J_\theta(z')^\top$ — probed **inline in FP32 during training** with a **frozen live Adam preconditioner** ($\Delta\theta_a^{\rm precond} = -\eta P_\tau g_a$) and **10-JVP** directional derivatives — and how noise sampling ($q_0$ vs. bounded $q_{\rm low}$, $q_0/q_{\rm low}\le 4$), unified $x_0$-space weighting normalized in **$F$-space** ($\mathbb{E}_q[w_F] = \mathbb{E}_q[c_{\rm out}^2 w_{x_0}] = 1$ across EDM canonical $w_F\equiv 1$, Min-SNR-5, and $qw$-invariant control), and architecture (**`M3` shared MLP vs. `M4` 3-tower decoupled MLP × `{EDM, Min-SNR-5}` inside Tier A**, plus FLOPs-matched `M5a` UNet vs. `M5b` Patch-MLP/ViT-lite in Tier B2) modulate this geometry.
-3. **Generalization, Overfitting, Zero-Leakage Calibrated Memorization & Sample Quality (Exp 4)**: Separately tracking population/held-out risk ($\tau_{\rm gen}$, with $w_{\rm eval}=1/c_{\rm out}^2$), finite-sample overfitting ($\tau_{\rm over}$ on $w_{\rm train}$-weighted $L_{\rm val}$, cross-checked with $\Delta L_{\rm val} \approx \langle\nabla L_{\rm val}, \Delta\theta\rangle > 0$), **zero-leakage per-$(dist, N, seed)$ `val_cal`-calibrated generated-sample copying** ($\tau_{\rm mem}$ via excess-over-background + one-sided two-sample proportion/Fisher test + underfitting guard), and offline Heun-ODE distributional quality (multi-scale RBF-MMD on synthetic; InceptionV3 KID, Coverage, and equal-pool-size Affinity on CIFAR-10).
+1. **RQ1 — Acquisition & Intervention Mechanism (Exp 1–3)**: Under matched optimizer geometry (**Axis 1A** `Full-GD` exact ODE theory vs. **Axis 1B** matched `Adam lr=1e-3, B=64` across `M1–M4` vs. **Axis 1C** `SGD vs. Adam` bridge) and matched $F$-space effective step scale ($\mathbb{E}_q[w_F]=1$), how do data covariance spectra, covariance-matched fourth-order cumulants, and cross-noise parameter sharing ($I_{v,b\leftarrow a}$, probed inline in FP32 eager mode with 10 JVPs) govern mode acquisition $\tau_i(\rho)$ (resolved on a dual-resolution early logging grid) and intervention shifts across `EDM` vs. `Min-SNR-5`, bounded `q_low`, `qw`-invariant control, and shared `M3` vs. 3-tower decoupled `M4` (plus FLOPs-matched `M5a` UNet vs. `M5b` ViT-lite)?
+2. **RQ2 — Prospective Prediction & Failure Boundaries (Task 1a / 1b / 2)**: Starting at $\tau \ge \tau_{\rm start}=1{,}000$ with locked log-exp predictor ($H=2{,}000$ synthetic / $H=5{,}000$ CIFAR-10; `val_probe` input → locked `test`/population target across 5 paired synthetic seeds `101–105` and 3 paired CIFAR-10 seeds `101–103`), when does $I^{\rm val}_{v,b\leftarrow a}$ outperform **Baselines 1, 2, 3, and 3b (diagonal $qw$-rescaled)** (evaluated strictly on the canonical 500-step subgrid), and where do curvature noise floors (`C1`), rich-regime NTK drift (`C2`), and optimizer preconditioning (`C3`) bound its accuracy?
+3. **RQ3 — Denoiser Overfitting vs. Reverse-Sampling Memorization (Exp 4 & CIFAR-10)**: Across nested $(N, W)$, does training-time denoiser overfitting ($\tau_{\rm over}$ on $w_{\rm train}$-matched $L_{\rm val}$, cross-checked with $\langle\nabla L_{\rm val}^{(w_{\rm train})}, \overline{\Delta\theta}\rangle > 0$) coincide with per-`(dist, N, seed)` `val_cal`-calibrated generated-sample copying ($\tau_{\rm mem}$ via two-sample test + underfitting gate) and offline Heun-ODE sample quality (multi-scale RBF-MMD / KID / Coverage / equal-pool Affinity), or does reverse-sampling geometry decouple them (`C5`)?
 
-**Core Falsifiable Criterion (Joint Prospective Evaluation)**:  
-Using an a priori **log-exp** forecast formula (evaluated on exact excess risk $E_{v,b}$ on synthetic and observable held-out mode MSE $L_{v,b}$ on CIFAR-10) and **one primary metric per task**, we test on **5 independent paired synthetic Confirmation seeds (`101–105`, fresh splits per seed)** and **3 paired CIFAR-10 seeds (`101–103`)** (strictly disjoint from Pilot seed `0`) whether **mode-resolved, held-out cross-noise influence** (`val_probe` input → independent `test`/population target) prospectively predicts:
-- **Task 1a (Within-Run Mode-Error Drops)** and **Task 1b (Forked Unseen Cross-Intervention Responses + Architecture Gaps)**, and
-- **Task 2 (Overfitting Risk Deterioration AUROC)**  
-— outperforming explicit **(1) training-loss slope**, **(2) training-only scalar influence**, **(3) same validation-mode log-space local slope**, and **(3b) diagonal $qw$-rescaled local slope** — while honestly reporting all individual seeds and documenting **explanatory scope and predictive limits**.
+**Primary vs. Secondary Hierarchy (9-Page Main-Text Focus)**:
+- **Primary Synthetic Core**: Covariance-matched `Gauss-Spec` ($\alpha=1.5$) vs. `NonGauss-4thPair` ($\kappa_4=-1.3122$).
+- **Secondary Synthetic Controls**: `Gauss-Spec` ($\alpha=0.5$), `Gauss-LowRank` ($r\in\{8,16\}$), and `GMM-Cross` ($K=8$).
+- **Natural-Image Transfer Core (Locked `Tier B3+`, Standard Paper-Grade Scale)**: **36 full CIFAR-10 runs + 18 short Task 1b forks** (`~14.6 h` on 1× RTX 5090, or `~7.3 h` with optional 2-GPU job parallelism; peak VRAM `3.69 GB` fits any ≥ 6 GB GPU) — full `{M5a UNet (base_ch=96, 11.61M, 1.51G MACs), M5b DiT-S/4 (dim=384, d=12, 25.04M, 1.40G MACs, -7.1% FLOPs match)} × {EDM, Min-SNR-5, q_low}` at $N=5\text{k}$, dual-architecture 4-point scaling $N\in\{1\text{k}, 5\text{k}, 10\text{k}, 40\text{k}\}$, `qw`/capacity (`base_ch=128`) controls, hflip OFF, 2D radial Fourier rings, and offline NFE-matched Heun PF-ODE vs. EDM SDE decoupling.
+- **Scale-Up Synthetic & Appendix Depth**: 60-run Exp 1 Confirmation (`12 conds × 5 seeds`), 3-dist Exp 3 (`60` Confirm runs) + 180 multi-$H$ (`1k/2k/4k`) Task 1b forks, dense `6×4` Exp 4 $(N\times W)$ phase diagram (`60` Confirm runs), plus multi-seed Appendix stress tests (`A+1` 3-seed NTK drift, `A+2` 3-seed optimizer reshaping, `A+3` $d\in\{32,64,128\}$ scaling, `A+4` `C1` curvature-SNR phase transition).
+- **Single Source of Truth for All Settings**: See the zero-TBD Master Experimental Settings Matrix in [`docs/EXPERIMENTAL_SPEC.md`](docs/EXPERIMENTAL_SPEC.md) §6 and [`docs/DECISION_LOG.md`](docs/DECISION_LOG.md) §3.
 
 ---
 
@@ -50,8 +52,8 @@ python scripts/check_env_5090.py
 python scripts/check_env_5090.py --benchmark
 ```
 
-### Dual-5090 Execution & Shared Server Storage Protocol (No DDP Needed!)
-1. **Persistent `tmux` Job-Level Parallelism**: Always launch multi-hour/overnight runs inside **`tmux`** (never bare `& ... wait` over SSH, which dies on `SIGHUP`!) with checkpoint-resume enabled via standardized `scripts/run_exp.py`:
+### Single-GPU-First Execution & Optional Multi-GPU Job Scaling (No DDP Needed!)
+1. **Flexible Hardware Policy**: Every model and probe in this repository fits cleanly on **a single CUDA GPU (`≥ 6 GB` VRAM; peak `3.69 GB` for `M5b` FP32 10-JVP)**. Run sequentially on `cuda:0` by default, or optionally fan out independent seeds/conditions across extra GPUs (`CUDA_VISIBLE_DEVICES=0, 1, ...`) with `--resume` enabled:
    ```bash
    tmux new -s diffdyn_run
    CUDA_VISIBLE_DEVICES=0 python scripts/run_exp.py --config configs/exp1_seed101.yaml --resume &
