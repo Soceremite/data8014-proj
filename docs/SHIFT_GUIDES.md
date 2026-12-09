@@ -24,11 +24,13 @@ git pull origin master
 ```
 Update `Member B` / `Member C` names in [`docs/PROJECT_PLAN.md`](PROJECT_PLAN.md) §1.2 and [`docs/DECISION_LOG.md`](DECISION_LOG.md) §4.
 
-### Step 2 — Activate Environment & Shared Storage (2 min)
-Exact server path for `$DIFF_SHARED_DIR` (containing cached CIFAR-10, 26 Pilot ckpts/probes `600 MB`, and 60 Exp 1 Confirm runs `1.7 GB`) is recorded in [`docs/HANDOFF_1.md`](HANDOFF_1.md) §Metadata:
+### Step 2 — Activate Environment, Shared Weights & Data (2 min)
+The team-accessible shared root `$DIFF_SHARED_DIR` (holding cached CIFAR-10 `341 MB`, both torchvision & `torch-fidelity` InceptionV3 weights `196 MB`, 26 Pilot ckpts/probes `600 MB`, and 60 Exp 1 Confirm runs `1.7 GB`) is mirrored at `/afs2/202612/260010204/data8014-proj` (see [`docs/HANDOFF_1.md`](HANDOFF_1.md) §Metadata):
 ```bash
-export DIFF_SHARED_DIR=/lyd/code/data8014/shared_diffdyn
+export DIFF_SHARED_DIR=/afs2/202612/260010204/data8014-proj
+export TORCH_HOME=$DIFF_SHARED_DIR/torch_cache
 export OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 MKL_THREADING_LAYER=GNU
+ln -sfn "$DIFF_SHARED_DIR/data" data
 conda activate diffdyn
 ```
 
