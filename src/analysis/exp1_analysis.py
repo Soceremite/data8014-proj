@@ -237,7 +237,9 @@ def compute_exact_ode_baseline(
     }
 
 
-def audit_exp2_probes(run_dir: str | Path, m4_mode: bool = False) -> dict[str, Any]:
+def audit_exp2_probes(
+    run_dir: str | Path, m4_mode: bool = False, *, write_summary: bool = True,
+) -> dict[str, Any]:
     """Audit all saved inline FP32 Exp 2 probe .npz files in `run_dir/probes/`."""
     run_path = Path(run_dir)
     probe_dir = run_path / "probes"
@@ -324,6 +326,7 @@ def audit_exp2_probes(run_dir: str | Path, m4_mode: bool = False) -> dict[str, A
     }
     if m4_mode:
         summary["m4_zero_cross_tower_pass"] = summary["max_cross_tower_I"] < 1e-10 and summary["max_cross_tower_dL"] < 1e-10
-    with (run_path / "exp2_probe_audit.json").open("w", encoding="utf-8") as fh:
-        json.dump(summary, fh, indent=2)
+    if write_summary:
+        with (run_path / "exp2_probe_audit.json").open("w", encoding="utf-8") as fh:
+            json.dump(summary, fh, indent=2)
     return summary

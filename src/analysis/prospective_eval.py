@@ -243,16 +243,52 @@ def summarize(rows):
     return pd.DataFrame(out)
 
 
+def primary_scores(scores):
+    return scores[(scores.seed == 0) & (scores.module == "exp3") &
+                  scores.task.isin(["1a", "1b"]) & (scores.horizon == 2000) &
+                  scores.predictor.isin(["emp", "jvp"])]
+
+
+def freeze_pilot(primary, phase, root):
+    from scripts.run_shift_b import synthetic_jobs
+
+    expected_runs = {
+        ("1b" if "fork_from" in cfg.get("experiment", {}) else "1a", name, method)
+        for name, cfg in synthetic_jobs("exp3", root, 0, None)
+        for method in ("emp", "jvp")
+    }
+    observed_runs = set(map(tuple, primary[["task", "run", "predictor"]].to_numpy()))
+    if observed_runs != expected_runs or len(primary) != len(expected_runs) or not np.isfinite(primary.rmse).all():
+        raise SystemExit("Freeze requires finite paired H=2000 scores for all 54 Exp 3 pilot runs.")
+
+    synthetic_phase = [cell for cell in phase if cell["dist"] != "cifar10"]
+    expected_cells = {name for name, _ in synthetic_jobs("exp4", root, 0, None)}
+    if (len(synthetic_phase) != len(expected_cells)
+            or {cell["run"] for cell in synthetic_phase} != expected_cells
+            or not all(cell["seed"] == 0 and cell["offline_complete"] for cell in synthetic_phase)):
+        raise SystemExit("Freeze requires completed offline results for all 30 Exp 4 pilot cells.")
+
+    averages = primary.groupby(["task", "predictor"]).rmse.mean()
+    velocity = str(averages.groupby("predictor").mean().sort_index().idxmin())
+    payload = {"pilot_seed": 0, "velocity": velocity, "primary_horizon": 2000,
+               "mean_rmse_by_task": {f"{t}:{v}": float(r) for (t, v), r in averages.items()},
+               "phase_cells": pick_phase_cells(synthetic_phase)}
+    with (root / "pilot_freeze.json").open("x", encoding="utf-8") as fh:
+        json.dump(payload, fh, indent=2)
+    print(f"Pilot frozen with {velocity} velocity.")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, required=True)
     parser.add_argument("--seed", type=int, choices=[0], default=0)
     parser.add_argument("--phase-file", type=Path, help="Import the seed-0 phase summary from a separate GPU host.")
+    parser.add_argument("--forecast-file", type=Path, help="Import paired Exp 3 pilot scores from a separate GPU host.")
     parser.add_argument("--freeze", action="store_true", help="Lock the pilot-selected velocity and 12 phase cells.")
     args = parser.parse_args()
     root = args.root.resolve()
     seed_dir = f"seed{args.seed}"
-    rows, phase, complete_exp3 = [], [], []
+    rows, phase = [], []
     for module in ("exp3", "exp4", "cifar"):
         folder = root / module / seed_dir
         for status in sorted(folder.glob("*/run_summary.json")):
@@ -260,13 +296,10 @@ def main():
             cfg = yaml.safe_load((run / "config.yaml").read_text(encoding="utf-8"))
             parent = cfg["experiment"].get("parent_run")
             parent_run = run.parent / Path(parent.replace("\\", "/")).name if parent else None
-            rows.extend(_forecast_rows(module, run, parent_run))
-            if module == "exp3":
-                complete_exp3.append(run.name)
+            if not (module == "exp3" and args.forecast_file):
+                rows.extend(_forecast_rows(module, run, parent_run))
             if module == "exp4" or (module == "cifar" and not parent):
                 phase.append(phase_summary(run))
-    if phase:
-        pd.DataFrame(phase).to_csv(root / "pilot_phase.csv", index=False)
     if args.phase_file:
         imported = pd.read_csv(args.phase_file)
         imported = imported.astype(object).where(pd.notna(imported), None)
@@ -274,34 +307,26 @@ def main():
         if any(cell["seed"] != 0 for cell in phase):
             raise ValueError("The imported phase summary must contain only seed 0.")
     if phase:
+        pd.DataFrame(phase).to_csv(root / "pilot_phase.csv", index=False)
         save_phase_plot(phase, root / "pilot_phase.png")
-    if not rows:
+    if not rows and not args.forecast_file:
         if phase and not args.freeze:
             print(f"Saved {len(phase)} phase rows.")
             return
         raise SystemExit("Waiting for completed pilot runs with prospective targets.")
-    scores = summarize(pd.DataFrame(rows))
+
+    tables = [summarize(pd.DataFrame(rows))] if rows else []
+    if args.forecast_file:
+        imported = pd.read_csv(args.forecast_file)
+        if not (imported.module.eq("exp3") & imported.seed.eq(0)).all():
+            raise ValueError("Imported forecasts must be from Exp 3 seed 0.")
+        tables.append(imported)
+    scores = pd.concat(tables, ignore_index=True)
     scores.to_csv(root / "pilot_forecasts.csv", index=False)
-    primary = scores[(scores.module == "exp3") & scores.task.isin(["1a", "1b"]) & (scores.horizon == 2000) &
-                     scores.predictor.isin(["emp", "jvp"])]
-    averages = primary.groupby(["task", "predictor"]).rmse.mean()
-    print(averages.to_string())
+    primary = primary_scores(scores)
+    print(primary.groupby(["task", "predictor"]).rmse.mean().to_string())
     if args.freeze:
-        phase_synthetic = [cell for cell in phase if cell["dist"] != "cifar10"]
-        if len(complete_exp3) != 54 or len(phase_synthetic) != 30 or not all(c["offline_complete"] for c in phase_synthetic):
-            raise SystemExit("Freeze requires all 54 Exp 3 baseline/intervention/fork runs and all 30 Exp 4 offline rows.")
-        counts = primary.groupby(["task", "predictor"]).rmse.count().to_dict()
-        expected = {(task, method): n for task, n in (("1a", 18), ("1b", 36)) for method in ("emp", "jvp")}
-        if counts != expected or not np.isfinite(primary.rmse).all():
-            raise SystemExit("Freeze requires finite paired H=2000 pilot scores for both velocity variants.")
-        velocity = str(averages.groupby("predictor").mean().sort_index().idxmin())
-        cells = pick_phase_cells(phase_synthetic)
-        payload = {"pilot_seed": 0, "velocity": velocity, "primary_horizon": 2000,
-                   "mean_rmse_by_task": {f"{t}:{v}": float(r) for (t, v), r in averages.items()},
-                   "phase_cells": cells}
-        with (root / "pilot_freeze.json").open("x", encoding="utf-8") as fh:
-            json.dump(payload, fh, indent=2)
-        print(f"Pilot frozen with {velocity} velocity.")
+        freeze_pilot(primary, phase, root)
 
 
 def pick_phase_cells(rows):

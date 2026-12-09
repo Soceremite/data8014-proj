@@ -126,6 +126,14 @@ def synthetic_jobs(module, root, seed, args):
                             cfg = fork(parent, root / name, step, 4000, intervention)
                             yield f"{dist}_fork_{step}_{intervention}", cfg
         return
+    if module == "exp4-slice":
+        for intervention in INTERVENTIONS:
+            cfg = synthetic("nongauss")
+            cfg["data"]["n_train"] = 1000
+            cfg["eval"].update(copy_detection=True, track_train_loss=True)
+            intervene(cfg, intervention)
+            yield f"nongauss_n1000_w256_{intervention}", cfg
+        return
     pilot = [(dist, n, width) for dist in DISTS[:2] for n in NS
              for width in (WIDTHS if dist == "nongauss" else (256,))]
     if seed != 0:
@@ -166,7 +174,7 @@ def cifar_jobs(root, seed, args):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("module", choices=("exp2", "exp3", "exp4", "cifar"))
+    p.add_argument("module", choices=("exp2", "exp3", "exp4", "exp4-slice", "cifar"))
     p.add_argument("--root", type=Path, required=True)
     p.add_argument("--device", default="cuda:0")
     p.add_argument("--seeds", type=int, nargs="+", default=[0])
@@ -178,6 +186,8 @@ def main():
     p.add_argument("--cifar-root", type=Path, default=Path("data/cifar10"))
     args = p.parse_args()
     allowed_seeds = {0, 101, 102, 103} if args.module == "cifar" else {0, 101, 102, 103, 104, 105}
+    if args.module == "exp4-slice":
+        allowed_seeds = {0}
     if not set(args.seeds) <= allowed_seeds:
         p.error(f"Seeds for {args.module} must be in {sorted(allowed_seeds)}.")
     if any(seed != 0 for seed in args.seeds) and (not args.list or args.module == "exp4"):

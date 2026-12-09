@@ -3,12 +3,15 @@ import copy
 import json
 
 import numpy as np
+import pandas as pd
+import pytest
 import torch
 import yaml
 
 from scripts.run_exp import run_experiment_from_config
+from scripts.run_shift_b import synthetic_jobs
 from src.probes.exp4_memorization import calibrate_copy_detector, evaluate_copy_detector, sustained_onset
-from src.analysis.prospective_eval import three_point_log_slope
+from src.analysis.prospective_eval import freeze_pilot, three_point_log_slope
 
 
 def test_identity_fork_replays_parent(tmp_path):
@@ -46,3 +49,29 @@ def test_copy_gate_and_canonical_history():
     assert sustained_onset([0, 500, 1500, 2000, 2500], [1, 1, 1, 1, 1], cadence=500) == 1500
     assert three_point_log_slope({0: 4., 100: 1., 500: 2., 1000: 1.}, 1000, 0) == -np.log(4) / 1000
     assert three_point_log_slope({0: 4., 100: 1., 1000: 1.}, 1000, 0) is None
+
+
+def test_cross_host_freeze_requires_complete_matching_pilots(tmp_path):
+    primary = pd.DataFrame([
+        {"task": "1b" if "fork_from" in cfg["experiment"] else "1a",
+         "run": name, "predictor": method, "rmse": 2.0 if method == "emp" else 1.0}
+        for name, cfg in synthetic_jobs("exp3", tmp_path, 0, None)
+        for method in ("jvp", "emp")
+    ])
+    phase = [
+        {"run": name, "seed": 0, "dist": cfg["data"]["dist"], "n": cfg["data"]["n_train"],
+         "width": cfg["model"]["width"], "offline_complete": True,
+         "tau_gen": 500, "tau_over": None, "tau_mem": None}
+        for name, cfg in synthetic_jobs("exp4", tmp_path, 0, None)
+    ]
+
+    with pytest.raises(SystemExit, match="all 54"):
+        freeze_pilot(primary.iloc[:-1], phase, tmp_path)
+    with pytest.raises(SystemExit, match="all 30"):
+        freeze_pilot(primary, phase[:-1], tmp_path)
+    assert not (tmp_path / "pilot_freeze.json").exists()
+
+    freeze_pilot(primary, phase, tmp_path)
+    lock = json.loads((tmp_path / "pilot_freeze.json").read_text(encoding="utf-8"))
+    assert lock["velocity"] == "jvp"
+    assert len(lock["phase_cells"]) == 12

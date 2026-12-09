@@ -22,6 +22,7 @@ python scripts/smoke_test.py --device cuda:0
 python scripts/run_shift_b.py exp2 --root "$ROOT"
 python scripts/run_shift_b.py exp3 --root "$ROOT"
 python scripts/run_shift_b.py exp4 --root "$ROOT" --offline
+python scripts/run_shift_b.py exp4-slice --root "$ROOT" --offline
 python scripts/run_shift_b.py cifar --root "$ROOT" --cifar-root "$DATA" --match m5a_n5000_edm --offline --compare-sde
 python scripts/run_shift_b.py cifar --root "$ROOT" --cifar-root "$DATA" --match m5b_n5000_edm --offline --compare-sde
 ```
@@ -38,7 +39,7 @@ python scripts/run_shift_b.py exp4 --root "$ROOT" --seeds 101 102 103 104 105 --
 python scripts/run_shift_b.py cifar --root "$ROOT" --cifar-root "$DATA" --seeds 101 102 103 --offline
 ```
 
-The audit writes `pilot_forecasts.csv` and `pilot_phase.csv`. When all 24 primary phase cells are evaluated, it also writes `pilot_phase.png`. Use `--phase-file` to combine a phase summary from a separate host with the Exp 3 seed-0 audit. The freeze record contains the mean seed-0 RMSE by task and velocity variant, the chosen velocity, and the 12 phase cells. At the primary 2,000-update horizon, the rule gives equal weight to the mean RMSE of Tasks 1a and 1b across complete matching runs. The phase-cell rule prioritizes neighboring cells whose observed onset status changes between sample sizes or widths.
+The audit writes `pilot_forecasts.csv` and `pilot_phase.csv`. When all 24 primary phase cells are evaluated, it also writes `pilot_phase.png`. Use `--phase-file` to import the phase grid or `--forecast-file` to import paired Exp 3 seed-0 scores from a separate GPU host. Freeze validates the identities of all 54 source runs and all 30 phase cells before selecting a predictor. The freeze record contains the mean seed-0 RMSE by task and velocity variant, the chosen velocity, and the 12 phase cells. At the primary 2,000-update horizon, the rule gives equal weight to the mean RMSE of Tasks 1a and 1b across complete matching runs. The phase-cell rule prioritizes neighboring cells whose observed onset status changes between sample sizes or widths.
 
 The predictor uses the canonical 500-update history at `τ ≥ 1,000`. The Exp 4 copy threshold uses half of `val_cal` and the one-sided Fisher exact test uses its independent second half. The pilot reports planted-copy recall and requires at least half of the possible nearest-neighbor identities among flagged samples to pass the collapse check. Exp 4 logs the onset of training-objective deterioration separately from the positive-inner-product cross-check.
 
@@ -72,6 +73,8 @@ INCEPTION="$TORCH_HOME/hub/checkpoints/weights-inception-2015-12-05-6726825d.pth
 Pass `--cifar-root "$DATA" --inception-weights "$INCEPTION"` to the runner. The team handoff also contains A's `results/pilot_exp1` and `results/confirm_exp1` archives. Exact intervention forks use the B checkpoints with saved optimizer moments and RNG state.
 
 ## Exp 2 seed-0 validation
+
+The Exp 2 trajectory audit reuses the A pilot probes and records train/validation influence cosine, empirical/JVP correlation, Adam frozen/live alignment, and overfit diagnostic sign agreement. The CSVs are stored in `artifacts/exp2/audit` on AFS. The read-only audit of the team archive ran under ACP job `pt-gz8frfuo`.
 
 In both distributions, the fixed-span shear changed the tail band's 50% acquisition time from 70 to 60 updates. The results are paired seed-0 measurements at 30,000 updates.
 
