@@ -24,11 +24,13 @@ git pull origin master
 ```
 在 [`docs/PROJECT_PLAN.md`](PROJECT_PLAN.md) §1.2 与 [`docs/DECISION_LOG.md`](DECISION_LOG.md) §4 中填好 `Member B` / `Member C` 姓名。
 
-### 第 2 步 — 激活环境与共享大文件目录（2 分钟）
-共享目录 `$DIFF_SHARED_DIR`（已含离线缓存的 CIFAR-10、26 Pilot 权重/探针 `600 MB` 与 60 Exp 1 Confirm `1.7 GB`）的精确路径见 [`docs/HANDOFF_1.zh-CN.md`](HANDOFF_1.zh-CN.md)：
+### 第 2 步 — 激活环境与共享权重/数据目录（2 分钟）
+团队共享目录 `$DIFF_SHARED_DIR`（已完整镜像离线 CIFAR-10 `341 MB`、torchvision & `torch-fidelity` 双份 InceptionV3 权重 `196 MB`、26 Pilot 权重/探针 `600 MB` 与 60 Exp 1 Confirm `1.7 GB`）位于 `/afs2/202612/260010204/data8014-proj`（详见 [`docs/HANDOFF_1.zh-CN.md`](HANDOFF_1.zh-CN.md)）：
 ```bash
-export DIFF_SHARED_DIR=/lyd/code/data8014/shared_diffdyn
+export DIFF_SHARED_DIR=/afs2/202612/260010204/data8014-proj
+export TORCH_HOME=$DIFF_SHARED_DIR/torch_cache
 export OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 MKL_THREADING_LAYER=GNU
+ln -sfn "$DIFF_SHARED_DIR/data" data
 conda activate diffdyn
 ```
 

@@ -12,7 +12,8 @@
 - **Git 分支与代码状态**：`master`（已推送至 `git@github.com:Soceremite/data8014-proj.git`，工作区 `clean`）
 - **Conda 环境**：`diffdyn`（`/lyd/miniconda/envs/diffdyn`，Python `3.11.18`，PyTorch `2.8.0+cu128`，torchvision `0.23.0+cu128`，`torch-fidelity 0.3.0`）
 - **硬件要求**：**单张 `≥ 6 GB` 显存 CUDA GPU 即可完整运行**（实测峰值显存：64D `0.03 GB`、`M5a` UNet `2.28 GB`、`M5b` `DiT-S/4` `3.69 GB`；默认 `--gpus 0`，多卡仅作可选加速）
-- **服务器共享大文件目录（`$DIFF_SHARED_DIR`）**：`/lyd/code/data8014/shared_diffdyn`（`umask 002`，`chmod 2775` 同组可写已验证）
+- **团队共享大文件目录（`$DIFF_SHARED_DIR`）**：`/afs2/202612/260010204/data8014-proj`（全员可访问的 AFS2 共享目录；已完整镜像 `data/cifar10`、`torch_cache/hub/checkpoints` InceptionV3 权重与 Shift A `results/{pilot_exp1,confirm_exp1}`，全部赋予 `a+rX` 可读权限且 `results/` 与 `ckpts/` 可写）
+- **离线 Inception 权重缓存（`$TORCH_HOME`）**：`/afs2/202612/260010204/data8014-proj/torch_cache`（含 `inception_v3_google-0cc3c7bd.pth` 与 `weights-inception-2015-12-05-6726825d.pth`，已验证 100% 离线加载）
 - **锁定 `test` 集完整性**：`[x] 已核验` — 全部 26 Pilot、60 Confirmation 与 100+ 扩展实验**零次触碰 `test` 集**（保留至 Day 7 / 12 月 12 日一次性解锁）。
 
 ---
@@ -22,7 +23,7 @@
 | 模块 | 状态 | Seed | 配置 / 脚本路径 | Git 跟踪摘要路径（`results/` 共 `4.79 MB < 5 MB`） | 共享目录大文件路径（`$DIFF_SHARED_DIR/...`，git-ignore） |
 | :--- | :---: | :---: | :--- | :--- | :--- |
 | Rev. 4+ 问题、条件（**C1–C5**）与总设置矩阵 | `[x] 完成` | — | `docs/EXPERIMENTAL_SPEC{.md,.zh-CN.md}`、`docs/DECISION_LOG.md`、`paper/main.tex` | 零 `TBD`、代码实测参数量与受控变量总表 | — |
-| Conda `diffdyn` 与离线缓存 | `[x] 完成` | — | `requirements.txt` | — | `$DIFF_SHARED_DIR/data/cifar10`（软链接 `data/cifar10`）+ `~/.cache/torch`（InceptionV3 权重） |
+| Conda `diffdyn` 与离线缓存 | `[x] 完成` | — | `requirements.txt` | — | `$DIFF_SHARED_DIR/data/cifar10`（软链接 `data/cifar10`）+ `TORCH_HOME=$DIFF_SHARED_DIR/torch_cache`（torchvision 与 `torch-fidelity` InceptionV3 权重） |
 | 论文版 CIFAR-10 实机测速与 `Tier B3+` 锁定 | `[x] 完成` | — | `scripts/check_env_5090.py --benchmark --gen-bs 256 --dual-gpu` | `docs/DECISION_LOG.md` §2（`M5a` 11.61M `59.0 steps/s` vs `M5b` 25.04M `47.6 steps/s`，**`-7.1%` FLOPs**，峰值 `3.69 GB`） | — |
 | 单元测试（`tests/test_core.py`） | `[x] 7/7 通过` | — | `tests/test_core.py`、`pytest.ini` | 含 Rev. 4 `step=0` Adam 尺度一致性校验（`< 1e-6`，`19.7s`，0 警告） | — |
 | GPU 端到端冒烟测试 | `[x] 通过` | `0` | `scripts/smoke_test.py`、`configs/smoke_test.yaml` | `M3` CLI + `--resume` + `M1` GD + `M4` + Heun ODE/SDE（单卡 `cuda:0`） | — |
@@ -41,8 +42,10 @@
 ## 2. 第二棒接手 2 分钟单卡自检命令
 
 ```bash
-export DIFF_SHARED_DIR=/lyd/code/data8014/shared_diffdyn
+export DIFF_SHARED_DIR=/afs2/202612/260010204/data8014-proj
+export TORCH_HOME=$DIFF_SHARED_DIR/torch_cache
 export OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 MKL_THREADING_LAYER=GNU
+ln -sfn "$DIFF_SHARED_DIR/data" data
 conda activate diffdyn
 python scripts/smoke_test.py --device cuda:0
 ```

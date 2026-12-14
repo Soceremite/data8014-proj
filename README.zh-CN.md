@@ -97,10 +97,12 @@ flowchart TD
    git pull origin master
    ```
    在 [`docs/PROJECT_PLAN.md`](docs/PROJECT_PLAN.md) §1.2 与 [`docs/DECISION_LOG.md`](docs/DECISION_LOG.md) §4 中填好 `Member B` / `Member C` 姓名。
-2. **激活环境并指向共享目录**（已存好 CIFAR-10 缓存、26 Pilot `600 MB` 与 60 Confirm `1.7 GB` 的实验室服务器精确路径见 [`docs/HANDOFF_1.zh-CN.md`](docs/HANDOFF_1.zh-CN.md) 元数据节）：
+2. **激活环境并指向团队共享权重/数据目录**（已镜像至全员可访问的 `/afs2/202612/260010204/data8014-proj`，内含 CIFAR-10 `341 MB`、双份 InceptionV3 权重 `196 MB`、26 Pilot `600 MB` 与 60 Confirm `1.7 GB`）：
    ```bash
-   export DIFF_SHARED_DIR=/path/to/shared_diffdyn   # 实验室服务器精确路径见 docs/HANDOFF_1.zh-CN.md
+   export DIFF_SHARED_DIR=/afs2/202612/260010204/data8014-proj
+   export TORCH_HOME=$DIFF_SHARED_DIR/torch_cache
    export OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 MKL_THREADING_LAYER=GNU
+   ln -sfn "$DIFF_SHARED_DIR/data" data
    conda activate diffdyn
    ```
 3. **跑一遍 2 分钟单卡自检（`cuda:0` 单卡足够）**：

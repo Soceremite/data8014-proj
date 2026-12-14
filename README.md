@@ -97,10 +97,12 @@ Detailed instructions and exact file/function pointers live in **[`docs/SHIFT_GU
    git pull origin master
    ```
    Fill in `Member B` / `Member C` names in [`docs/PROJECT_PLAN.md`](docs/PROJECT_PLAN.md) §1.2 and [`docs/DECISION_LOG.md`](docs/DECISION_LOG.md) §4.
-2. **Activate Environment & Shared Storage** (exact `$DIFF_SHARED_DIR` path holding cached CIFAR-10, 26 Pilot runs `600 MB`, and 60 Confirm runs `1.7 GB` is in [`docs/HANDOFF_1.md`](docs/HANDOFF_1.md) §Metadata):
+2. **Activate Environment, Shared Weights & Data** (mirrored in team-accessible `/afs2/202612/260010204/data8014-proj`, holding cached CIFAR-10 `341 MB`, both InceptionV3 weights `196 MB`, 26 Pilot runs `600 MB`, and 60 Confirm runs `1.7 GB`):
    ```bash
-   export DIFF_SHARED_DIR=/path/to/shared_diffdyn   # exact lab server path in docs/HANDOFF_1.md
+   export DIFF_SHARED_DIR=/afs2/202612/260010204/data8014-proj
+   export TORCH_HOME=$DIFF_SHARED_DIR/torch_cache
    export OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 MKL_THREADING_LAYER=GNU
+   ln -sfn "$DIFF_SHARED_DIR/data" data
    conda activate diffdyn
    ```
 3. **Run the 2-Minute Single-GPU Self-Check (`cuda:0` Sufficient)**:

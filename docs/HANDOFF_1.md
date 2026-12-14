@@ -12,7 +12,8 @@
 - **Git Branch & Code Commit**: `master` (docs `32c281d` · code/configs `fc75de1` · Shift A summaries & handoff committed on top; remote `origin = https://github.com/Soceremite/data8014-proj.git`)
 - **Conda Environment**: `diffdyn` (`/lyd/miniconda/envs/diffdyn`, Python `3.11.18`, PyTorch `2.8.0+cu128`, torchvision `0.23.0+cu128`, `torch-fidelity 0.3.0`, all `requirements.txt` pinned)
 - **Hardware Requirement**: **Single CUDA GPU (≥ 6 GB VRAM) fully sufficient** (verified peak VRAM `0.03 GB` 64D / `2.28 GB` `M5a` UNet / `3.69 GB` `M5b` `DiT-S/4`; `--gpus 0` default, optional multi-GPU job scaling)
-- **Shared Server Artifact Root (`$DIFF_SHARED_DIR`)**: `/lyd/code/data8014/shared_diffdyn` (`umask 002`, `chmod 2775` verified: `[x] Yes`)
+- **Shared Server Artifact Root (`$DIFF_SHARED_DIR`)**: `/afs2/202612/260010204/data8014-proj` (team-accessible AFS2 shared root; mirrors `data/cifar10`, `torch_cache/hub/checkpoints` InceptionV3 weights, and Shift A `results/{pilot_exp1,confirm_exp1}` with `a+rX` read access + writable `results/` & `ckpts/`)
+- **Offline Torch / Inception Cache (`$TORCH_HOME`)**: `/afs2/202612/260010204/data8014-proj/torch_cache` (contains `inception_v3_google-0cc3c7bd.pth` & `weights-inception-2015-12-05-6726825d.pth`; verified 100% offline load)
 - **Locked Test Set Integrity**: `[x] Verified` — **Zero evaluation on locked `test` split** across all 26 Pilot, 60 Confirmation, and 100+ extension runs (`test` remains 100% untouched for Day 7 / Dec. 12 one-time unlock).
 - **Sync Meeting Held?**: `[ ] Pending (ready for 20-min A → B walkthrough sync)`
 
@@ -23,7 +24,7 @@
 | Item | Status | Seed IDs | Config / Script Path | Summary Path (`results/...`, Git-tracked `4.79 MB < 5 MB`) | Shared Artifact Path (`$DIFF_SHARED_DIR/...`, git-ignored) |
 | :--- | :---: | :---: | :--- | :--- | :--- |
 | Rev. 4+ Framing, Conditions (`C1–C5`) & Master Settings | `[x] Done` | — | `docs/EXPERIMENTAL_SPEC.md`, `docs/DECISION_LOG.md`, `paper/main.tex` | Zero TBDs; exact code-verified params & controlled-variable matrices | — |
-| Conda `diffdyn` (`cu128`) & Offline Caches | `[x] Done` | — | `requirements.txt` | — | `$DIFF_SHARED_DIR/data/cifar10` (symlinked at `data/cifar10`) + `~/.cache/torch` (InceptionV3 & `torch-fidelity`) |
+| Conda `diffdyn` (`cu128`) & Offline Caches | `[x] Done` | — | `requirements.txt` | — | `$DIFF_SHARED_DIR/data/cifar10` (symlink at `data/cifar10`) + `TORCH_HOME=$DIFF_SHARED_DIR/torch_cache` (torchvision & `torch-fidelity` InceptionV3 weights) |
 | Paper-Grade CIFAR-10 GPU Benchmark & `Tier B3+` Lock | `[x] Done` | — | `scripts/check_env_5090.py --benchmark --gen-bs 256 --dual-gpu` | `docs/DECISION_LOG.md` §2 (`M5a` 11.61M UNet `59.0 steps/s` vs `M5b` 25.04M `DiT-S/4` `47.6 steps/s`, **`-7.1%` FLOPs**, `peak 3.69 GB`) | — |
 | Unit Tests (`tests/test_core.py`) | `[x] 7/7 Pass` | — | `tests/test_core.py`, `pytest.ini` | Incl. Rev. 4 step-0 Adam identity-intervention check (`<1e-6`, `19.7s`, 0 warnings) | — |
 | End-to-End GPU Smoke Test | `[x] Pass` | `0` | `scripts/smoke_test.py`, `configs/smoke_test.yaml` | `M3` CLI + `--resume` + `M1` GD + `M4` + Heun ODE/SDE on `cuda:0` | — |
@@ -42,8 +43,10 @@
 ## 2. One-Command Verification for Member B (Single GPU `cuda:0`)
 
 ```bash
-export DIFF_SHARED_DIR=/lyd/code/data8014/shared_diffdyn
+export DIFF_SHARED_DIR=/afs2/202612/260010204/data8014-proj
+export TORCH_HOME=$DIFF_SHARED_DIR/torch_cache
 export OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 MKL_THREADING_LAYER=GNU
+ln -sfn "$DIFF_SHARED_DIR/data" data
 conda activate diffdyn
 python scripts/smoke_test.py --device cuda:0
 ```
@@ -94,7 +97,7 @@ Follow [`docs/EXPERIMENTAL_SPEC.md`](EXPERIMENTAL_SPEC.md) §6 (Zero-TBD Single 
 
 - **GPUs**: Both GPUs idle (`0%` util; single-GPU `cuda:0` sufficient for all downstream jobs).
 - **Git-Tracked Summary Footprint (`results/`)**: **`4.79 MB < 5.0 MB`** (raw `ckpts/`, `probes/`, and binary `mode_curves.npz` git-ignored and mirrored cleanly in `$DIFF_SHARED_DIR`).
-- **Disk Usage (`$DIFF_SHARED_DIR = /lyd/code/data8014/shared_diffdyn`)**: `2.6 GB` used (`data/cifar10` `341 MB`, `results/pilot_exp1` `600 MB`, `results/confirm_exp1` `1.7 GB`) / `57 TB` free.
+- **Disk Usage (`$DIFF_SHARED_DIR = /afs2/202612/260010204/data8014-proj`)**: `2.8 GB` used (`data/cifar10` `341 MB`, `torch_cache` `196 MB`, `results/pilot_exp1` `600 MB`, `results/confirm_exp1` `1.7 GB`) / `1.7 TB` free on `/afs2`.
 
 ---
 
