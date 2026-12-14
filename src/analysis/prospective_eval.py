@@ -67,7 +67,7 @@ def load_run(run):
     return cfg, metrics, vt, vp, modes
 
 
-def _forecast_rows(module, run, parent=None):
+def _forecast_rows(module, run, parent=None, *, heldout=None):
     cfg, metrics, vt, vp, modes = load_run(run)
     image = cfg["data"]["domain"] == "cifar10" if "domain" in cfg["data"] else False
     common = {"seed": cfg["experiment"]["seed"], "module": module, "run": run.name}
@@ -91,6 +91,12 @@ def _forecast_rows(module, run, parent=None):
         # Use the canonical bounds populated by the launcher for CIFAR-10.
         scale = qw_scale(cfg["noise"], adam) / qw_scale(source_cfg["noise"], adam)
 
+    # Override scoring targets only. Probe history, floors, and all predictions
+    # still come exclusively from the original validation/training records.
+    risk = metrics.R_star.to_dict()
+    if heldout is not None:
+        vt, risk = heldout(run, modes)
+        source_vt = vt if parent is None else heldout(parent, modes)[0]
     vp_history = {step: source_vp[step] for step in source_metrics.index if step in source_vp}
     floor = np.maximum(1e-4 * source_vp[0], 1e-15)
     train = source_metrics["train_loss"].to_dict()
@@ -133,7 +139,7 @@ def _forecast_rows(module, run, parent=None):
                         source_metrics.val_probe_R_star.to_dict(), step,
                         1e-4 * source_metrics.val_probe_R_star.loc[0],
                     )
-                    risk_delta = metrics.R_star.loc[future] - metrics.R_star.loc[step]
+                    risk_delta = risk[future] - risk[step]
                     scores = {
                         key: horizon * float((probe[f"delta_L_val_eval_{key}"] @ q).mean())
                         for key in ("jvp", "emp")
