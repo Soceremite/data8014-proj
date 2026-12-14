@@ -1,0 +1,7283 @@
+{
+  "freeze": "371026d4421c8acf849ac63319b93d87e8e24c8b7b407aea5cbf8c103eb32a20",
+  "rows": [
+    {
+      "config": "627928e087ecf0fb742a0e549291ca07fbd64b6943aef7c2d908a9c8267c341e",
+      "fork": false,
+      "key": "exp3/seed101/gauss_m3_edm",
+      "module": "exp3",
+      "seed": 101,
+      "steps": [
+        0,
+        500,
+        1000,
+        1500,
+        2000,
+        3000,
+        4000,
+        6000,
+        8000,
+        10000,
+        12000,
+        15000,
+        18000,
+        21000,
+        24000,
+        27000,
+        30000
+      ],
+      "summary": "36c5588dfd12573a1a5aa5e3112b5d1dd980eded2e471f6b11bf0eddd02919f2"
+    },
+    {
+      "config": "5e38d4f9787e58f5f1d2effa14c6fe5cc7a136c4e6b79a513c9a5e841dc13cea",
+      "fork": false,
+      "key": "exp3/seed101/gauss_m3_min_snr_5",
+      "module": "exp3",
+      "seed": 101,
+      "steps": [
+        0,
+        500,
+        1000,
+        1500,
+        2000,
+        3000,
+        4000,
+        6000,
+        8000,
+        10000,
+        12000,
+        15000,
+        18000,
+        21000,
+        24000,
+        27000,
+        30000
+      ],
+      "summary": "60b4c94952c2e1f048376f829050c97ce1542499040f4f37597261e642c265eb"
+    },
+    {
+      "config": "e0617de4817c32e22eaf6e070aaeb49dfad465d8a651759ab471525c3ab2aac4",
+      "fork": false,
+      "key": "exp3/seed101/gauss_m3_q_low_edm",
+      "module": "exp3",
+      "seed": 101,
+      "steps": [
+        0,
+        500,
+        1000,
+        1500,
+        2000,
+        3000,
+        4000,
+        6000,
+        8000,
+        10000,
+        12000,
+        15000,
+        18000,
+        21000,
+        24000,
+        27000,
+        30000
+      ],
+      "summary": "6db8912bc8385c921798057292eb85ea02bac4bfb3b98cd5eeb8d76d344fe632"
+    },
+    {
+      "config": "940dc230721f2dc5ae7a89ff6a8c2f4d9e5d7002fd199b81eec235c11c016252",
+      "fork": false,
+      "key": "exp3/seed101/gauss_m3_qw_control_edm",
+      "module": "exp3",
+      "seed": 101,
+      "steps": [
+        0,
+        500,
+        1000,
+        1500,
+        2000,
+        3000,
+        4000,
+        6000,
+        8000,
+        10000,
+        12000,
+        15000,
+        18000,
+        21000,
+        24000,
+        27000,
+        30000
+      ],
+      "summary": "ea36fbe00229758ad5a0e48901852816ab576e7f28ca017476aff6048b6993ec"
+    },
+    {
+      "config": "fd46dd9cc5229fa0925cae5a8914509a09bf7ffef257ff5599a2f84d7c214772",
+      "fork": true,
+      "key": "exp3/seed101/gauss_fork_1000_min_snr_5",
+      "module": "exp3",
+      "seed": 101,
+      "steps": [
+        5000
+      ],
+      "summary": "3eecd3efb1c4898be27f655c50a8ad8a469f1cf80c7ca7c255c86f2f9d14737b"
+    },
+    {
+      "config": "3b0080f59ebb3186e8d3f73db69bf4683bb12a4a1d399859cfb978815a1dcaf1",
+      "fork": true,
+      "key": "exp3/seed101/gauss_fork_1000_q_low_edm",
+      "module": "exp3",
+      "seed": 101,
+      "steps": [
+        5000
+      ],
+      "summary": "6e2454a309fa6139bbfded6d2efd25125391de140cf45dbb681a8c69effe7114"
+    },
+    {
+      "config": "710d72e3a79eecdd27d7a846a3ca9888623b47bc6ee41ac4b007b8040f716b73",
+      "fork": true,
+      "key": "exp3/seed101/gauss_fork_1000_qw_control_edm",
+      "module": "exp3",
+      "seed": 101,
+      "steps": [
+        5000
+      ],
+      "summary": "a407ff796a937c40ef4e95e7a454a75698c42dc2314759beb32aab1d2df35b52"
+    },
+    {
+      "config": "72fa96a90e76ca1e58d30bb4b98a5e4dd1d7764c53934a17c9c25a5493a4f48a",
+      "fork": true,
+      "key": "exp3/seed101/gauss_fork_2000_min_snr_5",
+      "module": "exp3",
+      "seed": 101,
+      "steps": [
+        6000
+      ],
+      "summary": "dc340d5308d2ea3663481c8562b81992dfd8038c60e7410154e9d9a581caea7c"
+    },
+    {
+      "config": "df50859e0a5435686f8a37bdddc94ce33a2c0986ee10d605c3d2e61d709526f0",
+      "fork": true,
+      "key": "exp3/seed101/gauss_fork_2000_q_low_edm",
+      "module": "exp3",
+      "seed": 101,
+      "steps": [
+        6000
+      ],
+      "summary": "818a39b774511a83bf427482da1561f18a69c28eceaca611c52d6256f878d0e3"
+    },
+    {
+      "config": "394c5f0584ec103aa57534fdb2beeb3a50658caf3678c12f516c6442d406140d",
+      "fork": true,
+      "key": "exp3/seed101/gauss_fork_2000_qw_control_edm",
+      "module": "exp3",
+      "seed": 101,
+      "steps": [
+        6000
+      ],
+      "summary": "4b44c6eb11c9180daaee84dc9a7271a1c8b08e1ad8fe2dd5ac10a2d3cc29666b"
+    },
+    {
+      "config": "d27251daa98ff279436897b790f7d59ad2ab6b0e2eb1899eeb85f1981d7fe763",
+      "fork": true,
+      "key": "exp3/seed101/gauss_fork_4000_min_snr_5",
+      "module": "exp3",
+      "seed": 101,
+      "steps": [
+        8000
+      ],
+      "summary": "f6a537b11d4ee1c60dc68775a8a31f3b8b75e3d18d9beaf900a57574f5b4d47a"
+    },
+    {
+      "config": "a784e8b6b0e92a222d98f811e1ae98490d56fb8b50cef662f50281ec43a98b62",
+      "fork": true,
+      "key": "exp3/seed101/gauss_fork_4000_q_low_edm",
+      "module": "exp3",
+      "seed": 101,
+      "steps": [
+        8000
+      ],
+      "summary": "a67afbae2f9581446d3ee82cc86e4231fe99184c16d387719514a8706a7f0c53"
+    },
+    {
+      "config": "19edffc86836540f813a696e6e9a4655794ae1f92bb946bad47388206cc99d38",
+      "fork": true,
+      "key": "exp3/seed101/gauss_fork_4000_qw_control_edm",
+      "module": "exp3",
+      "seed": 101,
+      "steps": [
+        8000
+      ],
+      "summary": "a314271a9520a3806cb6901b1ddace200127e7bd1f2564d35eee267f1dc3bda3"
+    },
+    {
+      "config": "8198e25c360710dbb85dd8d3e3fbde3237c9cb7e453235e7c5b6f38e626d22e7",
+      "fork": true,
+      "key": "exp3/seed101/gauss_fork_8000_min_snr_5",
+      "module": "exp3",
+      "seed": 101,
+      "steps": [
+        12000
+      ],
+      "summary": "afeec8915ced832b744c5d2746694cbda4b03c40356e0fb2bd48b2dee4911961"
+    },
+    {
+      "config": "765214bcf1ac3d63b563c216f809fc6d675b932f4f3cd74c70e8328b1512c7b5",
+      "fork": true,
+      "key": "exp3/seed101/gauss_fork_8000_q_low_edm",
+      "module": "exp3",
+      "seed": 101,
+      "steps": [
+        12000
+      ],
+      "summary": "87494b34e80f30dcc196217902df4ce6e7b17a707d77ba1485f86f9f13869b57"
+    },
+    {
+      "config": "5c288d221bd177dd73d4266e48ccae3f8e8b0b5fa6d1f7f3ddf858ed5d3aff34",
+      "fork": true,
+      "key": "exp3/seed101/gauss_fork_8000_qw_control_edm",
+      "module": "exp3",
+      "seed": 101,
+      "steps": [
+        12000
+      ],
+      "summary": "152cf178c6983356d3e4ddce8834f910f67c6c7b4bad3c94e37d0ace595254c7"
+    },
+    {
+      "config": "ed6bbed30809bd0ac74ed21199782274000aabe95f9365b2963d2b64fadf0561",
+      "fork": false,
+      "key": "exp3/seed101/gauss_m4_edm",
+      "module": "exp3",
+      "seed": 101,
+      "steps": [
+        0,
+        500,
+        1000,
+        1500,
+        2000,
+        3000,
+        4000,
+        6000,
+        8000,
+        10000,
+        12000,
+        15000,
+        18000,
+        21000,
+        24000,
+        27000,
+        30000
+      ],
+      "summary": "44e9c7668e1c8c2384972289b49b4f9ab8384e1a0e401bee1b9179522f007d9c"
+    },
+    {
+      "config": "a86e8f0c6479f28b833d49bca5c9635d82406a73e04d9de04a23d94218083041",
+      "fork": false,
+      "key": "exp3/seed101/gauss_m4_min_snr_5",
+      "module": "exp3",
+      "seed": 101,
+      "steps": [
+        0,
+        500,
+        1000,
+        1500,
+        2000,
+        3000,
+        4000,
+        6000,
+        8000,
+        10000,
+        12000,
+        15000,
+        18000,
+        21000,
+        24000,
+        27000,
+        30000
+      ],
+      "summary": "f5436c93b138a67c181d65f8ced4fde549aa8ef62233f97aea5b01c30e8f103d"
+    },
+    {
+      "config": "aa78cb0b042b77c89ec557c717076511683b529cf79b1129b84e9fdc25626875",
+      "fork": false,
+      "key": "exp3/seed101/nongauss_m3_edm",
+      "module": "exp3",
+      "seed": 101,
+      "steps": [
+        0,
+        500,
+        1000,
+        1500,
+        2000,
+        3000,
+        4000,
+        6000,
+        8000,
+        10000,
+        12000,
+        15000,
+        18000,
+        21000,
+        24000,
+        27000,
+        30000
+      ],
+      "summary": "16189973f220a634e3e50cf2640f545faa35ae817b5bb4f0b81bc1592828ff21"
+    },
+    {
+      "config": "d23692ff6dfb201b7c008bcfea73f0fcfe05296b30305fa3eacb5d5e6c4eb12c",
+      "fork": false,
+      "key": "exp3/seed101/nongauss_m3_min_snr_5",
+      "module": "exp3",
+      "seed": 101,
+      "steps": [
+        0,
+        500,
+        1000,
+        1500,
+        2000,
+        3000,
+        4000,
+        6000,
+        8000,
+        10000,
+        12000,
+        15000,
+        18000,
+        21000,
+        24000,
+        27000,
+        30000
+      ],
+      "summary": "c95afd90748c6051571c8ef1a706e61731694ec5cad73aa9aeeb25b9e4e88513"
+    },
+    {
+      "config": "94212fba0f4c545c9024bb2cb03cdc1098e8d58c33be83879ace2546f78cb685",
+      "fork": false,
+      "key": "exp3/seed101/nongauss_m3_q_low_edm",
+      "module": "exp3",
+      "seed": 101,
+      "steps": [
+        0,
+        500,
+        1000,
+        1500,
+        2000,
+        3000,
+        4000,
+        6000,
+        8000,
+        10000,
+        12000,
+        15000,
+        18000,
+        21000,
+        24000,
+        27000,
+        30000
+      ],
+      "summary": "436368e0e9dc16295456e7acaecf70c1a29a18d22301ebae159818fe9e224fca"
+    },
+    {
+      "config": "2960d8b4b92f25217defe457f1b1c0d3a886114852b4af85f26e5de437674d5c",
+      "fork": false,
+      "key": "exp3/seed101/nongauss_m3_qw_control_edm",
+      "module": "exp3",
+      "seed": 101,
+      "steps": [
+        0,
+        500,
+        1000,
+        1500,
+        2000,
+        3000,
+        4000,
+        6000,
+        8000,
+        10000,
+        12000,
+        15000,
+        18000,
+        21000,
+        24000,
+        27000,
+        30000
+      ],
+      "summary": "753dcb556ad3cf31c58184cee945b82d80c18993d054a50ee609dc3644c06e85"
+    },
+    {
+      "config": "222302c1d876a39d6cf49a77ca0bb5dbab456e2e4468f9155331917be727e551",
+      "fork": true,
+      "key": "exp3/seed101/nongauss_fork_1000_min_snr_5",
+      "module": "exp3",
+      "seed": 101,
+      "steps": [
+        5000
+      ],
+      "summary": "0e5427b161f352f44dbbdd53c4199189d055be3cc86c21bb816fd73189a6cfc4"
+    },
+    {
+      "config": "3dc158d3864ce135fdccbedfe044f817bb466e919a0fa9f9218b254c0c068933",
+      "fork": true,
+      "key": "exp3/seed101/nongauss_fork_1000_q_low_edm",
+      "module": "exp3",
+      "seed": 101,
+      "steps": [
+        5000
+      ],
+      "summary": "b281b39e70a642932f41d1c445c877e2d80b65e2756c9f8a387ec38ae4d7bea3"
+    },
+    {
+      "config": "509b51deacd8115796874911ca8547e4c35db7a6d450c697a789d3be07d629b3",
+      "fork": true,
+      "key": "exp3/seed101/nongauss_fork_1000_qw_control_edm",
+      "module": "exp3",
+      "seed": 101,
+      "steps": [
+        5000
+      ],
+      "summary": "771da3c48b2439caf9f1bad07fbfdfaa4bfb046d938587e1800e83edd4455069"
+    },
+    {
+      "config": "e874623ab360fef798eee8ced5486dca079cec446a696fe615508d57e6e6025b",
+      "fork": true,
+      "key": "exp3/seed101/nongauss_fork_2000_min_snr_5",
+      "module": "exp3",
+      "seed": 101,
+      "steps": [
+        6000
+      ],
+      "summary": "380b66198f82c5205ffb6175d5b3eb101464ad4ead762f62c47edaa05dbb5539"
+    },
+    {
+      "config": "944479538d84f993d0574dcb505a495bbe15912a2abdf8a5ad18ef94d02e9010",
+      "fork": true,
+      "key": "exp3/seed101/nongauss_fork_2000_q_low_edm",
+      "module": "exp3",
+      "seed": 101,
+      "steps": [
+        6000
+      ],
+      "summary": "bf7eea770b2df0172d609c111603a3aafdcb49be55701732463bc201937fb91d"
+    },
+    {
+      "config": "b3613e744ab837c70ced01ff3000106f34f8189b8095f0b43e3b540aa834516d",
+      "fork": true,
+      "key": "exp3/seed101/nongauss_fork_2000_qw_control_edm",
+      "module": "exp3",
+      "seed": 101,
+      "steps": [
+        6000
+      ],
+      "summary": "311f6dd7e368cc2811f4c2482cba31ec007ba0765e38812ac78898159eda237b"
+    },
+    {
+      "config": "d692b9346efed5b29104ce016bb5e2bb4e92fd5f86c0f9f9b1eb75010374b110",
+      "fork": true,
+      "key": "exp3/seed101/nongauss_fork_4000_min_snr_5",
+      "module": "exp3",
+      "seed": 101,
+      "steps": [
+        8000
+      ],
+      "summary": "1cab546e4bc446b7b4f0ccdf3a8bf3008627762b7371affa4f5acb53662b66f3"
+    },
+    {
+      "config": "c5c885147815487efa6bc0082a855d01d4ac5af6dbd8de87b0f4a171fe57daa8",
+      "fork": true,
+      "key": "exp3/seed101/nongauss_fork_4000_q_low_edm",
+      "module": "exp3",
+      "seed": 101,
+      "steps": [
+        8000
+      ],
+      "summary": "64301988b42fee6f9bbfbfeb43aea2df0880f6807fe191854857eaeeb988d2c2"
+    },
+    {
+      "config": "40a3fbb08930907fde70be89b33b65035a2664e2ad5881fc8e1ea9ec6213a33d",
+      "fork": true,
+      "key": "exp3/seed101/nongauss_fork_4000_qw_control_edm",
+      "module": "exp3",
+      "seed": 101,
+      "steps": [
+        8000
+      ],
+      "summary": "d440f9a6f7a39d7bd2a2379918211c5c932ef945f10cb3097581c1f4915bb0e6"
+    },
+    {
+      "config": "1866ca9dd1587e7a1a062b13e134620d86a1049030f7b9f343cd91d2cc555eb6",
+      "fork": true,
+      "key": "exp3/seed101/nongauss_fork_8000_min_snr_5",
+      "module": "exp3",
+      "seed": 101,
+      "steps": [
+        12000
+      ],
+      "summary": "99e45108bcf55b7a567557417a34c294be2f2fe34d460276997a88450a7890cc"
+    },
+    {
+      "config": "67f1756db11fb6f6196c8e3ad4492ae5fa3151f73535153ea3eb98d66a57cef1",
+      "fork": true,
+      "key": "exp3/seed101/nongauss_fork_8000_q_low_edm",
+      "module": "exp3",
+      "seed": 101,
+      "steps": [
+        12000
+      ],
+      "summary": "fb38c4959857d6ec6a8035b5f50fafcf49652b5b80940b63fcd28c750650fe9f"
+    },
+    {
+      "config": "c7f93db129636c69c2da8c36e83fcd1e647bd93828fa199ef9ce3165df45f6ec",
+      "fork": true,
+      "key": "exp3/seed101/nongauss_fork_8000_qw_control_edm",
+      "module": "exp3",
+      "seed": 101,
+      "steps": [
+        12000
+      ],
+      "summary": "2ab0846bd3924b473b7ab624cb3898b7a26433f655e94dddb54a62d728b87053"
+    },
+    {
+      "config": "d57803e64b159ca6c5dd9cc93470e37d494e90f53af827cee258cda012effdbe",
+      "fork": false,
+      "key": "exp3/seed101/nongauss_m4_edm",
+      "module": "exp3",
+      "seed": 101,
+      "steps": [
+        0,
+        500,
+        1000,
+        1500,
+        2000,
+        3000,
+        4000,
+        6000,
+        8000,
+        10000,
+        12000,
+        15000,
+        18000,
+        21000,
+        24000,
+        27000,
+        30000
+      ],
+      "summary": "5c4faa1ecdfd45bb19649cf1d86e11cd71b29a661b9e255cf22cd58df6d3ce2e"
+    },
+    {
+      "config": "3ae920781d7bf03bb96644bdb0737d5486d76ae65080a9ecae07fa5f3838659e",
+      "fork": false,
+      "key": "exp3/seed101/nongauss_m4_min_snr_5",
+      "module": "exp3",
+      "seed": 101,
+      "steps": [
+        0,
+        500,
+        1000,
+        1500,
+        2000,
+        3000,
+        4000,
+        6000,
+        8000,
+        10000,
+        12000,
+        15000,
+        18000,
+        21000,
+        24000,
+        27000,
+        30000
+      ],
+      "summary": "f1f94e3e4e9dea351b481f8eab869b2cbbe15029b8b4f9ab72d9c713a56fb036"
+    },
+    {
+      "config": "4957fa185116d1adecc1216ab6f32eb30d46de01f94e6a803daec108f1e5a775",
+      "fork": false,
+      "key": "exp3/seed101/gmm_m3_edm",
+      "module": "exp3",
+      "seed": 101,
+      "steps": [
+        0,
+        500,
+        1000,
+        1500,
+        2000,
+        3000,
+        4000,
+        6000,
+        8000,
+        10000,
+        12000,
+        15000,
+        18000,
+        21000,
+        24000,
+        27000,
+        30000
+      ],
+      "summary": "bff6766e49efe9cbae31b5ac3530f6780ae0ffb5039d6ba30583b2045b2863b5"
+    },
+    {
+      "config": "d49d7a3b03ef3707334831afcfcee028203d3d075d236bea0debcbe040afca75",
+      "fork": false,
+      "key": "exp3/seed101/gmm_m3_min_snr_5",
+      "module": "exp3",
+      "seed": 101,
+      "steps": [
+        0,
+        500,
+        1000,
+        1500,
+        2000,
+        3000,
+        4000,
+        6000,
+        8000,
+        10000,
+        12000,
+        15000,
+        18000,
+        21000,
+        24000,
+        27000,
+        30000
+      ],
+      "summary": "7fe7bab1f2988addf07487178c8aa405632aced2292065a1f8549478d8b78737"
+    },
+    {
+      "config": "067d058c6f0ba4e5d2b02beed8008710f965fff8034b78c4bb8219b79795e2e8",
+      "fork": false,
+      "key": "exp3/seed101/gmm_m3_q_low_edm",
+      "module": "exp3",
+      "seed": 101,
+      "steps": [
+        0,
+        500,
+        1000,
+        1500,
+        2000,
+        3000,
+        4000,
+        6000,
+        8000,
+        10000,
+        12000,
+        15000,
+        18000,
+        21000,
+        24000,
+        27000,
+        30000
+      ],
+      "summary": "9cfc3fa637d523fe6577234386ad18bd5a1f47084539228822fd0fa378842bbd"
+    },
+    {
+      "config": "036ed4c55d1ae754942670487e0ef6cf22d6097fb296305420a53e6fd46a11e3",
+      "fork": false,
+      "key": "exp3/seed101/gmm_m3_qw_control_edm",
+      "module": "exp3",
+      "seed": 101,
+      "steps": [
+        0,
+        500,
+        1000,
+        1500,
+        2000,
+        3000,
+        4000,
+        6000,
+        8000,
+        10000,
+        12000,
+        15000,
+        18000,
+        21000,
+        24000,
+        27000,
+        30000
+      ],
+      "summary": "ea3226b6a881e68fb89fc98050380866bc44d79d4e11fff7115497e1365a82e6"
+    },
+    {
+      "config": "f68736f3848dbabbed7d50ca351615c0a0aba7ba585b8c04fb7abd4b67adf001",
+      "fork": true,
+      "key": "exp3/seed101/gmm_fork_1000_min_snr_5",
+      "module": "exp3",
+      "seed": 101,
+      "steps": [
+        5000
+      ],
+      "summary": "106092f0d6a96c377b13111d0136789897ffa6828dea7ef3a08a72159fad9068"
+    },
+    {
+      "config": "b7543efe001bae1a870bfa74e237f86b9b964d748b2b213464afe5550f3f1844",
+      "fork": true,
+      "key": "exp3/seed101/gmm_fork_1000_q_low_edm",
+      "module": "exp3",
+      "seed": 101,
+      "steps": [
+        5000
+      ],
+      "summary": "5419b6ca6c260ea16c7950a39fc731e987b0120b9da668fe447d3aad58914f92"
+    },
+    {
+      "config": "bbc400b58d2d256f4caf86015bf1b3f9f164ef2dc4dfabb9d34f0d87a4ac3d6b",
+      "fork": true,
+      "key": "exp3/seed101/gmm_fork_1000_qw_control_edm",
+      "module": "exp3",
+      "seed": 101,
+      "steps": [
+        5000
+      ],
+      "summary": "6611a38620199640403cf8a1bd5e5112f80562fe070df7c7a61459d89b640bc5"
+    },
+    {
+      "config": "bd919678eb812d83660fb14b32964ba1efe98779e57f0faecbc8e1b2ae2aa798",
+      "fork": true,
+      "key": "exp3/seed101/gmm_fork_2000_min_snr_5",
+      "module": "exp3",
+      "seed": 101,
+      "steps": [
+        6000
+      ],
+      "summary": "7e1c52926a626d33979f9e30882b90056cd08ba0b38359f95db1448d6e6bc54f"
+    },
+    {
+      "config": "c9bcae6941098cf6ad209d9685618c5592ae1dba1ac36d06794ba0935be39487",
+      "fork": true,
+      "key": "exp3/seed101/gmm_fork_2000_q_low_edm",
+      "module": "exp3",
+      "seed": 101,
+      "steps": [
+        6000
+      ],
+      "summary": "b92879ae6e1f025eb15e1150984969f76e4705c9517f7b12fc6ccd1345cc7ba2"
+    },
+    {
+      "config": "b4fd659da836026c5a7b27fb21a1bd11949a28bd85bb6ae13ab292edcfdeb0cd",
+      "fork": true,
+      "key": "exp3/seed101/gmm_fork_2000_qw_control_edm",
+      "module": "exp3",
+      "seed": 101,
+      "steps": [
+        6000
+      ],
+      "summary": "a25864328751c2650feb6c86fe46bc9e59d889a28cfc7dfb2d4fa10eeb9c73dd"
+    },
+    {
+      "config": "e40aee15355bdecaba2942d3a98539bcd11270e351a94c64f3ad0a0aa846f098",
+      "fork": true,
+      "key": "exp3/seed101/gmm_fork_4000_min_snr_5",
+      "module": "exp3",
+      "seed": 101,
+      "steps": [
+        8000
+      ],
+      "summary": "5926c8212a80053e3975a1def2b189fe33ca7644de795a11e17f4caa55ca8ee7"
+    },
+    {
+      "config": "62c75a443ce48b6c1eec1357b979c8a5a05b6727ce900dcf93e535a0bdd4dd08",
+      "fork": true,
+      "key": "exp3/seed101/gmm_fork_4000_q_low_edm",
+      "module": "exp3",
+      "seed": 101,
+      "steps": [
+        8000
+      ],
+      "summary": "6ae4f294a6ab33029afddd2203c7f3039582ff46056fdfdefafad5da7d2fee59"
+    },
+    {
+      "config": "bf73f9162e48075a4e8459fe55094fb324ee27f4a6cf34088904c092f02e6ece",
+      "fork": true,
+      "key": "exp3/seed101/gmm_fork_4000_qw_control_edm",
+      "module": "exp3",
+      "seed": 101,
+      "steps": [
+        8000
+      ],
+      "summary": "f5efaa056e81a5985696694aea74458c87ea10e81f1b46e58642e4ad1a9affff"
+    },
+    {
+      "config": "964f499c391c17854fe44f8bcb55097c5afd172f5b7eae2953f498cb446f95de",
+      "fork": true,
+      "key": "exp3/seed101/gmm_fork_8000_min_snr_5",
+      "module": "exp3",
+      "seed": 101,
+      "steps": [
+        12000
+      ],
+      "summary": "f79dd49b0d30d0696e5e4d4c0e9e6a76b1a37dbe5476dfbb8d3892ec6c449fc9"
+    },
+    {
+      "config": "50d0390bcac7667939fa039b65554ed66662229ef9341e07b71b65a4da674aeb",
+      "fork": true,
+      "key": "exp3/seed101/gmm_fork_8000_q_low_edm",
+      "module": "exp3",
+      "seed": 101,
+      "steps": [
+        12000
+      ],
+      "summary": "7c72fbeba3d39aafb8bcb21efe56d05c010b9925af44a6ba50585e7f8da42411"
+    },
+    {
+      "config": "c40f86219ea5b3634424bdb83da341252a1c771a5e598beb982901d7a5532c49",
+      "fork": true,
+      "key": "exp3/seed101/gmm_fork_8000_qw_control_edm",
+      "module": "exp3",
+      "seed": 101,
+      "steps": [
+        12000
+      ],
+      "summary": "befe25c0a34ae3298857fb65a0bdb77aedaa41591a4d185cdbc0d53c863dc8c4"
+    },
+    {
+      "config": "79c5846364210c4fbab49a4402f0a12437bf38f5738c0d484653b953cdfbe829",
+      "fork": false,
+      "key": "exp3/seed101/gmm_m4_edm",
+      "module": "exp3",
+      "seed": 101,
+      "steps": [
+        0,
+        500,
+        1000,
+        1500,
+        2000,
+        3000,
+        4000,
+        6000,
+        8000,
+        10000,
+        12000,
+        15000,
+        18000,
+        21000,
+        24000,
+        27000,
+        30000
+      ],
+      "summary": "8d9c3f6f5b4fd78b0270bc00cd6489b50432a56f8bf157dd52923b9dc315ece4"
+    },
+    {
+      "config": "42c6ded0287694cdb1cac57b9cbc41315dd13763cb04408e85d8ce772145e8c4",
+      "fork": false,
+      "key": "exp3/seed101/gmm_m4_min_snr_5",
+      "module": "exp3",
+      "seed": 101,
+      "steps": [
+        0,
+        500,
+        1000,
+        1500,
+        2000,
+        3000,
+        4000,
+        6000,
+        8000,
+        10000,
+        12000,
+        15000,
+        18000,
+        21000,
+        24000,
+        27000,
+        30000
+      ],
+      "summary": "7ae68861d32720bc4391fe2ae5265b925c1365e3fb2ee370b5fbb95dc4511a1a"
+    },
+    {
+      "config": "4ee5355dcdecf03db76893f1c9b7718bcd8461a025d7bd827916390acf1abf1d",
+      "fork": false,
+      "key": "exp3/seed102/gauss_m3_edm",
+      "module": "exp3",
+      "seed": 102,
+      "steps": [
+        0,
+        500,
+        1000,
+        1500,
+        2000,
+        3000,
+        4000,
+        6000,
+        8000,
+        10000,
+        12000,
+        15000,
+        18000,
+        21000,
+        24000,
+        27000,
+        30000
+      ],
+      "summary": "bb2ad49509abd73ed4c7af4c995c7b4fbda4de2591e700ac5c01250721eae659"
+    },
+    {
+      "config": "f09bbf5d5e75a8b33b9fba017c43a8f2ab1625e7bc2e82a73c51b65f949c56db",
+      "fork": false,
+      "key": "exp3/seed102/gauss_m3_min_snr_5",
+      "module": "exp3",
+      "seed": 102,
+      "steps": [
+        0,
+        500,
+        1000,
+        1500,
+        2000,
+        3000,
+        4000,
+        6000,
+        8000,
+        10000,
+        12000,
+        15000,
+        18000,
+        21000,
+        24000,
+        27000,
+        30000
+      ],
+      "summary": "bcf433d1454f2a211c911c5d4478db2e1f5087dad8f0ce877091ed72dcaf0cc2"
+    },
+    {
+      "config": "0c0361a84f75f78318bf1ebf955e9de5119a6fcbcf32acebdf8a32a42797ddff",
+      "fork": false,
+      "key": "exp3/seed102/gauss_m3_q_low_edm",
+      "module": "exp3",
+      "seed": 102,
+      "steps": [
+        0,
+        500,
+        1000,
+        1500,
+        2000,
+        3000,
+        4000,
+        6000,
+        8000,
+        10000,
+        12000,
+        15000,
+        18000,
+        21000,
+        24000,
+        27000,
+        30000
+      ],
+      "summary": "d87dc0d91a7b4bbc1bb183f4db17188023ad156d57f8c9ab072306bec58ead8c"
+    },
+    {
+      "config": "94a9010fa92887196f1ef8bc93da47dadb92d35dd38df85542a18d6f8347f4d8",
+      "fork": false,
+      "key": "exp3/seed102/gauss_m3_qw_control_edm",
+      "module": "exp3",
+      "seed": 102,
+      "steps": [
+        0,
+        500,
+        1000,
+        1500,
+        2000,
+        3000,
+        4000,
+        6000,
+        8000,
+        10000,
+        12000,
+        15000,
+        18000,
+        21000,
+        24000,
+        27000,
+        30000
+      ],
+      "summary": "ea62c2a8f3cf2a44a9333cad0797102ff88d4be24e50b299263d658c4e3446e4"
+    },
+    {
+      "config": "177de4d667eb841ae044485ee9651fc33999cf355c0badec56fa48003a5aba7b",
+      "fork": true,
+      "key": "exp3/seed102/gauss_fork_1000_min_snr_5",
+      "module": "exp3",
+      "seed": 102,
+      "steps": [
+        5000
+      ],
+      "summary": "a198a53431c8d73c655424100ab7d51b5ae65a9ebfb41a30e7faa410ab92a263"
+    },
+    {
+      "config": "acd25e8dd5dc7fadf61ce15e668164ef9b376284c16ec1afd23b29c652133692",
+      "fork": true,
+      "key": "exp3/seed102/gauss_fork_1000_q_low_edm",
+      "module": "exp3",
+      "seed": 102,
+      "steps": [
+        5000
+      ],
+      "summary": "6b2270cf71d4db1968478c96ae040274e2c9f2fc3cef67ee4f26e6269b1606ae"
+    },
+    {
+      "config": "4d2066e974bb83df8e51a927262faa0a703204acea87388f56d2b5801087c1bd",
+      "fork": true,
+      "key": "exp3/seed102/gauss_fork_1000_qw_control_edm",
+      "module": "exp3",
+      "seed": 102,
+      "steps": [
+        5000
+      ],
+      "summary": "f9ff512a213cd431e3f261493e821e92c72687437d72761a4dd1462045efb961"
+    },
+    {
+      "config": "62e7ffe4b099b047a09a24399aea8a81c9601d225281789c9ac186996843815b",
+      "fork": true,
+      "key": "exp3/seed102/gauss_fork_2000_min_snr_5",
+      "module": "exp3",
+      "seed": 102,
+      "steps": [
+        6000
+      ],
+      "summary": "657be710f6c043cf93282f9f38228e7fe643376572c4fc8ffec6512cd68b5328"
+    },
+    {
+      "config": "f6989dca28fcfb24d100c132288802c90021e053d624c53da148d1f081d64cbf",
+      "fork": true,
+      "key": "exp3/seed102/gauss_fork_2000_q_low_edm",
+      "module": "exp3",
+      "seed": 102,
+      "steps": [
+        6000
+      ],
+      "summary": "0f5644ad52e71470d3103eb12de78d387b7340e9ad78c521be3da45572b39528"
+    },
+    {
+      "config": "080d8390b4781df5a85ee33c68dec2ee161a57097aeab7ffbd102159838e6ec9",
+      "fork": true,
+      "key": "exp3/seed102/gauss_fork_2000_qw_control_edm",
+      "module": "exp3",
+      "seed": 102,
+      "steps": [
+        6000
+      ],
+      "summary": "6c8ac41dfb312a230a804301f8ce58e5a2421680ee11a3557f81d84977181830"
+    },
+    {
+      "config": "fdc82d863252aa1ea5457d322e5a2bde0147a786d8ff2e0a37931e93e9335018",
+      "fork": true,
+      "key": "exp3/seed102/gauss_fork_4000_min_snr_5",
+      "module": "exp3",
+      "seed": 102,
+      "steps": [
+        8000
+      ],
+      "summary": "4be69e12b1bfe9df113bb6e41e4043ab1810aa4b9636ee444a3701b7a09ae3e9"
+    },
+    {
+      "config": "1c6d1062b3b62d747f66ff832f1f6d7e67ed81a78da15c628f12b4e77e417193",
+      "fork": true,
+      "key": "exp3/seed102/gauss_fork_4000_q_low_edm",
+      "module": "exp3",
+      "seed": 102,
+      "steps": [
+        8000
+      ],
+      "summary": "541191d178ab6a57e00e91743db87ea8f697ec2d54c202c4914ba2578b622cca"
+    },
+    {
+      "config": "5406431a75b5885f47334b53d776ce2e7fdc28f2445e0150234359502cd5c2b4",
+      "fork": true,
+      "key": "exp3/seed102/gauss_fork_4000_qw_control_edm",
+      "module": "exp3",
+      "seed": 102,
+      "steps": [
+        8000
+      ],
+      "summary": "a6387b8ab5f42b4271b5f61c729c9426c00cff9f9dc7f89d7d189009a8e766c8"
+    },
+    {
+      "config": "f07f14dcb28c9ecb8d48cc8ab1c1212fa74ea2684c21706a277b01d63a71633f",
+      "fork": true,
+      "key": "exp3/seed102/gauss_fork_8000_min_snr_5",
+      "module": "exp3",
+      "seed": 102,
+      "steps": [
+        12000
+      ],
+      "summary": "0740005ee88d2fdfaba90dad05067b18cf5bbd2c7fc8ec4b2a738e0a16ae9b5a"
+    },
+    {
+      "config": "4d2acf18688d8a2e84ecb204e1b9d1cd3580de2e1f43827bb3dcf705c971229c",
+      "fork": true,
+      "key": "exp3/seed102/gauss_fork_8000_q_low_edm",
+      "module": "exp3",
+      "seed": 102,
+      "steps": [
+        12000
+      ],
+      "summary": "0154426aa3eaec62dd20073bf2f5e1ac06cf19591e34727660aa03905acee9c1"
+    },
+    {
+      "config": "c5a046ac63b5272f76a2a011d78631a4528004c95604b5875e453e53f5152fc0",
+      "fork": true,
+      "key": "exp3/seed102/gauss_fork_8000_qw_control_edm",
+      "module": "exp3",
+      "seed": 102,
+      "steps": [
+        12000
+      ],
+      "summary": "c3978c3f501853f4f831eb789479a644306a9262e90077c00dedec83587b6926"
+    },
+    {
+      "config": "1e70334017d361a320d1bc5af8ad59c86685f28dcc81f5acf7669f66dcbbd000",
+      "fork": false,
+      "key": "exp3/seed102/gauss_m4_edm",
+      "module": "exp3",
+      "seed": 102,
+      "steps": [
+        0,
+        500,
+        1000,
+        1500,
+        2000,
+        3000,
+        4000,
+        6000,
+        8000,
+        10000,
+        12000,
+        15000,
+        18000,
+        21000,
+        24000,
+        27000,
+        30000
+      ],
+      "summary": "2950015ddb2fd19b5a01522debaa7bdfaa18cef5b69c9061cbdb84409d601614"
+    },
+    {
+      "config": "53ba20afa25ee4ad2587089eed127ccde01666f6909d323b770e867e39d09983",
+      "fork": false,
+      "key": "exp3/seed102/gauss_m4_min_snr_5",
+      "module": "exp3",
+      "seed": 102,
+      "steps": [
+        0,
+        500,
+        1000,
+        1500,
+        2000,
+        3000,
+        4000,
+        6000,
+        8000,
+        10000,
+        12000,
+        15000,
+        18000,
+        21000,
+        24000,
+        27000,
+        30000
+      ],
+      "summary": "3382f0556cd34a43fa1a7748aa7feaf689e298baee6943167cc4499f88996467"
+    },
+    {
+      "config": "335cd23c9f49344782ac9c71cd53a289e20f649dad7ef0fddc3742b4f7601fef",
+      "fork": false,
+      "key": "exp3/seed102/nongauss_m3_edm",
+      "module": "exp3",
+      "seed": 102,
+      "steps": [
+        0,
+        500,
+        1000,
+        1500,
+        2000,
+        3000,
+        4000,
+        6000,
+        8000,
+        10000,
+        12000,
+        15000,
+        18000,
+        21000,
+        24000,
+        27000,
+        30000
+      ],
+      "summary": "d29b0df337139f3c85286e38329d336731a5d05255482cbf93703a97d7a52340"
+    },
+    {
+      "config": "07ccbad8d6fdb77b0b64d300589629175a8993730714586e5d6741b4bedfe9b8",
+      "fork": false,
+      "key": "exp3/seed102/nongauss_m3_min_snr_5",
+      "module": "exp3",
+      "seed": 102,
+      "steps": [
+        0,
+        500,
+        1000,
+        1500,
+        2000,
+        3000,
+        4000,
+        6000,
+        8000,
+        10000,
+        12000,
+        15000,
+        18000,
+        21000,
+        24000,
+        27000,
+        30000
+      ],
+      "summary": "25ace5176a53a7114e8802d619f99f6c4aee078f1f38c6bfe70e9824b2f32c65"
+    },
+    {
+      "config": "c55c832577186f4d382471d17450cb1a034372190e2c8ebbc5d319d0e89bd8b9",
+      "fork": false,
+      "key": "exp3/seed102/nongauss_m3_q_low_edm",
+      "module": "exp3",
+      "seed": 102,
+      "steps": [
+        0,
+        500,
+        1000,
+        1500,
+        2000,
+        3000,
+        4000,
+        6000,
+        8000,
+        10000,
+        12000,
+        15000,
+        18000,
+        21000,
+        24000,
+        27000,
+        30000
+      ],
+      "summary": "2fac626daf22f83682c2cead183af144495fc6ece43202bb64f4c10ec3e42265"
+    },
+    {
+      "config": "e502fea3dd6a349d137b17688362198dbe980f7ee41390842efe55cb44f8895f",
+      "fork": false,
+      "key": "exp3/seed102/nongauss_m3_qw_control_edm",
+      "module": "exp3",
+      "seed": 102,
+      "steps": [
+        0,
+        500,
+        1000,
+        1500,
+        2000,
+        3000,
+        4000,
+        6000,
+        8000,
+        10000,
+        12000,
+        15000,
+        18000,
+        21000,
+        24000,
+        27000,
+        30000
+      ],
+      "summary": "064013f0b8af26a203370caa6882f29b0a5e3534652befaaae93f493824f6369"
+    },
+    {
+      "config": "d2c4928a196296a35400768c3cade8b73aa57ff3cf35f06a3ed4ebcb02108150",
+      "fork": true,
+      "key": "exp3/seed102/nongauss_fork_1000_min_snr_5",
+      "module": "exp3",
+      "seed": 102,
+      "steps": [
+        5000
+      ],
+      "summary": "ba3d3a2282820521827cab17a5b771f7d6a11d10304ce9f9fdef8051c7ea8de5"
+    },
+    {
+      "config": "47f293baab12123f2de41d70a41492b3ad51d87703119e0e1c747a682dc07acb",
+      "fork": true,
+      "key": "exp3/seed102/nongauss_fork_1000_q_low_edm",
+      "module": "exp3",
+      "seed": 102,
+      "steps": [
+        5000
+      ],
+      "summary": "200111b0cbfba3909634915a46309df814436f4c3204d33a910a9263962adf5c"
+    },
+    {
+      "config": "dd822523d4a5e9ed4fbcceda0ee34fc5a7701e72051692ce3c16ce5a5bc7410e",
+      "fork": true,
+      "key": "exp3/seed102/nongauss_fork_1000_qw_control_edm",
+      "module": "exp3",
+      "seed": 102,
+      "steps": [
+        5000
+      ],
+      "summary": "ccd1887bf35b44bc74dc614b1af23b875f9f6dc693f9a055caa53e7d79cbea4e"
+    },
+    {
+      "config": "fce5309b9adf94e9b195192d4e87369df4a0a1e652d952f972271fd29e225d1f",
+      "fork": true,
+      "key": "exp3/seed102/nongauss_fork_2000_min_snr_5",
+      "module": "exp3",
+      "seed": 102,
+      "steps": [
+        6000
+      ],
+      "summary": "65de97520e606cb4eb451dfaed6b1b561d140b12c53315c1c01a14ff7b205e8f"
+    },
+    {
+      "config": "63460a1f7a59038c78eb408bee4f3ac4edbf33a44c5addd319eddb357b89d445",
+      "fork": true,
+      "key": "exp3/seed102/nongauss_fork_2000_q_low_edm",
+      "module": "exp3",
+      "seed": 102,
+      "steps": [
+        6000
+      ],
+      "summary": "eb20ba71b6b633c6210eb11b1d1342cb8c65420b734d41c424b26a2dda755ac8"
+    },
+    {
+      "config": "5762f7a3139d56a48db84dbc4d4cd688ed7e2e165ec861ed8f7157e7c3389a05",
+      "fork": true,
+      "key": "exp3/seed102/nongauss_fork_2000_qw_control_edm",
+      "module": "exp3",
+      "seed": 102,
+      "steps": [
+        6000
+      ],
+      "summary": "5cde9d4071631acfd5ed9b2303731969a8034141214c39490a7c1855a6345ba9"
+    },
+    {
+      "config": "6a61bb9ed8e2f7833b1efb14e26a496cd1815790cd63d3d4e53f14730c1122a3",
+      "fork": true,
+      "key": "exp3/seed102/nongauss_fork_4000_min_snr_5",
+      "module": "exp3",
+      "seed": 102,
+      "steps": [
+        8000
+      ],
+      "summary": "f172535f0e9bff9e08748994f552ded22e5127405eb67aab4d5d77af80fcc886"
+    },
+    {
+      "config": "eb64ed3dc7387f9c716b89bda70fe0ed35a743665b135de308fc8c8207acfdf2",
+      "fork": true,
+      "key": "exp3/seed102/nongauss_fork_4000_q_low_edm",
+      "module": "exp3",
+      "seed": 102,
+      "steps": [
+        8000
+      ],
+      "summary": "94a2462fba2fb980d73e49f51ce2437c71183eaa5f3eab4f2e8f0bfaf665fa4d"
+    },
+    {
+      "config": "4da1b2da83f90b45fa39962d27e76f4ca68d65d6793e863a1d63cc5070177720",
+      "fork": true,
+      "key": "exp3/seed102/nongauss_fork_4000_qw_control_edm",
+      "module": "exp3",
+      "seed": 102,
+      "steps": [
+        8000
+      ],
+      "summary": "b0da5c83c48eff68ee5430dc1524ec83f031de3366ec038b84f83bce0228a5b7"
+    },
+    {
+      "config": "7aa93bc0efe6446d5913de2c6320e9534e1b48098309ee1812dd94433bbe90fc",
+      "fork": true,
+      "key": "exp3/seed102/nongauss_fork_8000_min_snr_5",
+      "module": "exp3",
+      "seed": 102,
+      "steps": [
+        12000
+      ],
+      "summary": "9a3475506ce959f67743c6e4bb725a414b4c30d2057767e93be8c565497a2e44"
+    },
+    {
+      "config": "91cca564d85c96e25b627a6fbfd84a409a821921f50be1a76716a96e93db1da9",
+      "fork": true,
+      "key": "exp3/seed102/nongauss_fork_8000_q_low_edm",
+      "module": "exp3",
+      "seed": 102,
+      "steps": [
+        12000
+      ],
+      "summary": "4b9b78a3ff04f835a5a04b18ba6a5ec4a1c12408bffa26b85968eb09d4c43254"
+    },
+    {
+      "config": "da8beeaabbd61265fed4b0ab859bbc1a2505333a3c41f9dc7c3d210e9d98540e",
+      "fork": true,
+      "key": "exp3/seed102/nongauss_fork_8000_qw_control_edm",
+      "module": "exp3",
+      "seed": 102,
+      "steps": [
+        12000
+      ],
+      "summary": "2b8ec83a659716bc6f54394be4d8c8b71b75de52af1138f8f2ecedd77307bb1c"
+    },
+    {
+      "config": "faef7d87012ead60226b6166eb39c767719dd60c8ed070b1ecdb96d360f966a9",
+      "fork": false,
+      "key": "exp3/seed102/nongauss_m4_edm",
+      "module": "exp3",
+      "seed": 102,
+      "steps": [
+        0,
+        500,
+        1000,
+        1500,
+        2000,
+        3000,
+        4000,
+        6000,
+        8000,
+        10000,
+        12000,
+        15000,
+        18000,
+        21000,
+        24000,
+        27000,
+        30000
+      ],
+      "summary": "02cba174d4190ceb26f950c692f67eca533139dbfe0874e22d9ba96b6db3e88b"
+    },
+    {
+      "config": "8f9f7247c13da3fb18cfeaad1ad189b0e611f7a29b762dfbb4cc6963b7a559fe",
+      "fork": false,
+      "key": "exp3/seed102/nongauss_m4_min_snr_5",
+      "module": "exp3",
+      "seed": 102,
+      "steps": [
+        0,
+        500,
+        1000,
+        1500,
+        2000,
+        3000,
+        4000,
+        6000,
+        8000,
+        10000,
+        12000,
+        15000,
+        18000,
+        21000,
+        24000,
+        27000,
+        30000
+      ],
+      "summary": "c5f7c185aaebfeb2361ef7a85ec3a1bddfabd2b35e1e21c06e7d40129467a77a"
+    },
+    {
+      "config": "f429b1b105e6c3355f1fd42005bc13a32189bb449d6154c366b0aa7c075d4db0",
+      "fork": false,
+      "key": "exp3/seed102/gmm_m3_edm",
+      "module": "exp3",
+      "seed": 102,
+      "steps": [
+        0,
+        500,
+        1000,
+        1500,
+        2000,
+        3000,
+        4000,
+        6000,
+        8000,
+        10000,
+        12000,
+        15000,
+        18000,
+        21000,
+        24000,
+        27000,
+        30000
+      ],
+      "summary": "085ff24abf102bd251e71a3096ba5e32eb42ecc4ca6f7d2bb9797b8a23879c94"
+    },
+    {
+      "config": "2e6f62679c7773a22b5df218d730f8e434a4dee420132acf49f337440ce1ba19",
+      "fork": false,
+      "key": "exp3/seed102/gmm_m3_min_snr_5",
+      "module": "exp3",
+      "seed": 102,
+      "steps": [
+        0,
+        500,
+        1000,
+        1500,
+        2000,
+        3000,
+        4000,
+        6000,
+        8000,
+        10000,
+        12000,
+        15000,
+        18000,
+        21000,
+        24000,
+        27000,
+        30000
+      ],
+      "summary": "aee9f5cda3eb30dd3b1032263a0a15930cdf4916a1619c18095ddd4ad900759e"
+    },
+    {
+      "config": "30e365da9ec28a2d625cfe4a476299d95525516ccdbf73cb25e998d17adc2226",
+      "fork": false,
+      "key": "exp3/seed102/gmm_m3_q_low_edm",
+      "module": "exp3",
+      "seed": 102,
+      "steps": [
+        0,
+        500,
+        1000,
+        1500,
+        2000,
+        3000,
+        4000,
+        6000,
+        8000,
+        10000,
+        12000,
+        15000,
+        18000,
+        21000,
+        24000,
+        27000,
+        30000
+      ],
+      "summary": "fa0b4494776257ede5998ae31e2326cea176d1099932615bb87d83d4b8ead176"
+    },
+    {
+      "config": "f37e9a249143d47ddc5b3b7c5706c2def8904d0035d93f4c282648e60cf57efc",
+      "fork": false,
+      "key": "exp3/seed102/gmm_m3_qw_control_edm",
+      "module": "exp3",
+      "seed": 102,
+      "steps": [
+        0,
+        500,
+        1000,
+        1500,
+        2000,
+        3000,
+        4000,
+        6000,
+        8000,
+        10000,
+        12000,
+        15000,
+        18000,
+        21000,
+        24000,
+        27000,
+        30000
+      ],
+      "summary": "9a4f2869cc9a4dc0e47ab1c73b59cc641eab1eb83cdb370dcbdb9032eea4944b"
+    },
+    {
+      "config": "0f01a47a709eb321e798b96ca6ee4e912f4eba537e0fbcc84755b8f30f26dec9",
+      "fork": true,
+      "key": "exp3/seed102/gmm_fork_1000_min_snr_5",
+      "module": "exp3",
+      "seed": 102,
+      "steps": [
+        5000
+      ],
+      "summary": "822e55e2f284b55b17a73b0fd57159c982d9d5d924e0a400eb0aedf725367423"
+    },
+    {
+      "config": "c89e70050aedd267e209147e2529b1c0d551e6eddbe6ae63575ebad8a29ae0c7",
+      "fork": true,
+      "key": "exp3/seed102/gmm_fork_1000_q_low_edm",
+      "module": "exp3",
+      "seed": 102,
+      "steps": [
+        5000
+      ],
+      "summary": "fb8b3e2bf8db627314230b4777f461516d50b2c450f7ba341c577e68d4c9bcef"
+    },
+    {
+      "config": "8b7b59b3c0a49fd695400c815eca938916e45d3bacb13ee3edb8c82d88172c9f",
+      "fork": true,
+      "key": "exp3/seed102/gmm_fork_1000_qw_control_edm",
+      "module": "exp3",
+      "seed": 102,
+      "steps": [
+        5000
+      ],
+      "summary": "9afa58d3b39a1a09d26d599d49b9be49ec357d13d172a30b7822cda9cefa0940"
+    },
+    {
+      "config": "b65bbe9a086f503cabd760b722ac2b3d145b78c3484946c923ea5e2f38318970",
+      "fork": true,
+      "key": "exp3/seed102/gmm_fork_2000_min_snr_5",
+      "module": "exp3",
+      "seed": 102,
+      "steps": [
+        6000
+      ],
+      "summary": "32f5949e84dc9a44ac1bf067aaca53b3cfdf57131073855c2477b099b0158981"
+    },
+    {
+      "config": "135dcab8816477964b6f99359afdb53706a7062dd3a43f2a9fc925ccf40548c0",
+      "fork": true,
+      "key": "exp3/seed102/gmm_fork_2000_q_low_edm",
+      "module": "exp3",
+      "seed": 102,
+      "steps": [
+        6000
+      ],
+      "summary": "1327e646dd5461b936e699aa26fb5d4b4e4b22721248f55d649463d8fe11e63e"
+    },
+    {
+      "config": "e0a2cd351b710ba21836a30f83a2d41f95d7b207916baddfb669d21f52c9a847",
+      "fork": true,
+      "key": "exp3/seed102/gmm_fork_2000_qw_control_edm",
+      "module": "exp3",
+      "seed": 102,
+      "steps": [
+        6000
+      ],
+      "summary": "8976497d9445dbd30ec694e805793f5cdaaac60b2704f0d35cc3a78ef6411789"
+    },
+    {
+      "config": "98dd92f6b97c522bfa36fe02c103a9d9df908bc8f0d7d6c3de35f7edbc4ddadc",
+      "fork": true,
+      "key": "exp3/seed102/gmm_fork_4000_min_snr_5",
+      "module": "exp3",
+      "seed": 102,
+      "steps": [
+        8000
+      ],
+      "summary": "e674b099f2fcc84fdcccfda5a7d46f74b73cb4e1fbbc87254647cd940b59fadb"
+    },
+    {
+      "config": "d51fc7dab8127c354a97262ec3a5d34fd7aaf3a43b4e1782584d804b2bfb8696",
+      "fork": true,
+      "key": "exp3/seed102/gmm_fork_4000_q_low_edm",
+      "module": "exp3",
+      "seed": 102,
+      "steps": [
+        8000
+      ],
+      "summary": "08b2186bce82dc5df32be341aa6487276a99e6698d8879e081b23c0a0b29f9d2"
+    },
+    {
+      "config": "c57379630684224d9f6f7f073ee8b0f306a6b05a8af0a20ffe59336db83138b1",
+      "fork": true,
+      "key": "exp3/seed102/gmm_fork_4000_qw_control_edm",
+      "module": "exp3",
+      "seed": 102,
+      "steps": [
+        8000
+      ],
+      "summary": "1e9b03d5886d460f24f067bf69ac282990b68a7141a9326ea1f2da247e35a294"
+    },
+    {
+      "config": "5a6f141b6ae1c8316959729d8b03a5ea87b31f9eca3e0918b69d42570cf0ea13",
+      "fork": true,
+      "key": "exp3/seed102/gmm_fork_8000_min_snr_5",
+      "module": "exp3",
+      "seed": 102,
+      "steps": [
+        12000
+      ],
+      "summary": "581b65e80a368c7ec13c84b560435841ba1e405856242ae156cf577cd71ad628"
+    },
+    {
+      "config": "8f46f1ce7e40ffc5811d3a3511a49a02bca036d670cb2433347fb534eda6f1c6",
+      "fork": true,
+      "key": "exp3/seed102/gmm_fork_8000_q_low_edm",
+      "module": "exp3",
+      "seed": 102,
+      "steps": [
+        12000
+      ],
+      "summary": "92cb688a014d4231abb3a6f30ff0f19babe7e511815466dd1b57a358a297fe20"
+    },
+    {
+      "config": "adae0efb279a59fac9fa5a7386296a8118bb266a55e7ad2809e89ad3a34a5b21",
+      "fork": true,
+      "key": "exp3/seed102/gmm_fork_8000_qw_control_edm",
+      "module": "exp3",
+      "seed": 102,
+      "steps": [
+        12000
+      ],
+      "summary": "08deedf63ff76d0afd5954c082be6b385378b0f69faee887ec3da527fec89e70"
+    },
+    {
+      "config": "9a9ff68d9e96412117e45decf43084df7700ac7ae6919eb869aa2b4cb6d7b7b8",
+      "fork": false,
+      "key": "exp3/seed102/gmm_m4_edm",
+      "module": "exp3",
+      "seed": 102,
+      "steps": [
+        0,
+        500,
+        1000,
+        1500,
+        2000,
+        3000,
+        4000,
+        6000,
+        8000,
+        10000,
+        12000,
+        15000,
+        18000,
+        21000,
+        24000,
+        27000,
+        30000
+      ],
+      "summary": "3482704a390b750efdde3da5fe5c4621b30da12882d1dc0c5ae9da1837543c75"
+    },
+    {
+      "config": "e4ba73adf57f43a5d330720999b6df3492787d0f0c50bbbab9975ff2edbe10c8",
+      "fork": false,
+      "key": "exp3/seed102/gmm_m4_min_snr_5",
+      "module": "exp3",
+      "seed": 102,
+      "steps": [
+        0,
+        500,
+        1000,
+        1500,
+        2000,
+        3000,
+        4000,
+        6000,
+        8000,
+        10000,
+        12000,
+        15000,
+        18000,
+        21000,
+        24000,
+        27000,
+        30000
+      ],
+      "summary": "69ef33ac8c8dee4c0e97cabc34139d8eb3278fe4f4a553ba71e2dac161dd01bc"
+    },
+    {
+      "config": "a2649bfa567995adeebe3807cadd980e683569057fe6114823186fca48ebfa61",
+      "fork": false,
+      "key": "exp3/seed103/gauss_m3_edm",
+      "module": "exp3",
+      "seed": 103,
+      "steps": [
+        0,
+        500,
+        1000,
+        1500,
+        2000,
+        3000,
+        4000,
+        6000,
+        8000,
+        10000,
+        12000,
+        15000,
+        18000,
+        21000,
+        24000,
+        27000,
+        30000
+      ],
+      "summary": "b821414e56429601d81f3752b504f8fb68f03c21cd0159d455b813fccd715068"
+    },
+    {
+      "config": "f893b2f1537452050be2744741f651bf36ed97f82687195fc849c4e8de923404",
+      "fork": false,
+      "key": "exp3/seed103/gauss_m3_min_snr_5",
+      "module": "exp3",
+      "seed": 103,
+      "steps": [
+        0,
+        500,
+        1000,
+        1500,
+        2000,
+        3000,
+        4000,
+        6000,
+        8000,
+        10000,
+        12000,
+        15000,
+        18000,
+        21000,
+        24000,
+        27000,
+        30000
+      ],
+      "summary": "99d7f9757458f7df2f47dcacb424532e253f91c942c7776c52e8e61d86dfbb33"
+    },
+    {
+      "config": "25c51d1b6ccbb86b3c50226e611ae32c5a1cd2ddee837c71cc7c2d8bac7fdfae",
+      "fork": false,
+      "key": "exp3/seed103/gauss_m3_q_low_edm",
+      "module": "exp3",
+      "seed": 103,
+      "steps": [
+        0,
+        500,
+        1000,
+        1500,
+        2000,
+        3000,
+        4000,
+        6000,
+        8000,
+        10000,
+        12000,
+        15000,
+        18000,
+        21000,
+        24000,
+        27000,
+        30000
+      ],
+      "summary": "9a0a0e1a51a8a382a1d600f8090d7acf4b55f02527f9a76e59dbd46c8715375a"
+    },
+    {
+      "config": "fbca40971e9b9ffc05636e898f1c62e67ac2e6060b3df036ef8533efa1d5951e",
+      "fork": false,
+      "key": "exp3/seed103/gauss_m3_qw_control_edm",
+      "module": "exp3",
+      "seed": 103,
+      "steps": [
+        0,
+        500,
+        1000,
+        1500,
+        2000,
+        3000,
+        4000,
+        6000,
+        8000,
+        10000,
+        12000,
+        15000,
+        18000,
+        21000,
+        24000,
+        27000,
+        30000
+      ],
+      "summary": "b6bac4310c73cd3884631a6c0e0f5d73807cb32f5c7c85d0744212f8112e5622"
+    },
+    {
+      "config": "447822fdd9ec629c5c08302e2818b7b930f20135faf7c26f67efa77e417fa69c",
+      "fork": true,
+      "key": "exp3/seed103/gauss_fork_1000_min_snr_5",
+      "module": "exp3",
+      "seed": 103,
+      "steps": [
+        5000
+      ],
+      "summary": "7c063ca0ab97f17177022c763fab88d26ce960d520b0faa1ec8d5949efbb7cc1"
+    },
+    {
+      "config": "b5820159ee7e437d210adee67ad667f2508d368c9eb5c3bc6b8a8821c863c62b",
+      "fork": true,
+      "key": "exp3/seed103/gauss_fork_1000_q_low_edm",
+      "module": "exp3",
+      "seed": 103,
+      "steps": [
+        5000
+      ],
+      "summary": "3c060b39efb4b501ea5cd665e91a36fa674e7ed3247c3d9de684389944e06fef"
+    },
+    {
+      "config": "8c5549aa2a45cb33872b251fab6985d178a76e10b41bd9b869361b1811df4713",
+      "fork": true,
+      "key": "exp3/seed103/gauss_fork_1000_qw_control_edm",
+      "module": "exp3",
+      "seed": 103,
+      "steps": [
+        5000
+      ],
+      "summary": "fab2d081b92cc7f8a5ee725e38d86f88a6fb19c013ef4d0a782ab9fefd5a3b5b"
+    },
+    {
+      "config": "146c6eabc7da9062453754775f7ea9cec98cfcec345a15effc8876942c557962",
+      "fork": true,
+      "key": "exp3/seed103/gauss_fork_2000_min_snr_5",
+      "module": "exp3",
+      "seed": 103,
+      "steps": [
+        6000
+      ],
+      "summary": "7da46008a8e62ac69023ecb32206bc77fd3464ba37f0a0cd9ed5a386c3278c92"
+    },
+    {
+      "config": "ce42f61bea6e23d280d4f046854dee126f399479ffe84c65fc3aeafdc68ec073",
+      "fork": true,
+      "key": "exp3/seed103/gauss_fork_2000_q_low_edm",
+      "module": "exp3",
+      "seed": 103,
+      "steps": [
+        6000
+      ],
+      "summary": "0b3d0e03de256ba5a494009dc9660904571670a5f48d4b540d78efcc72180f30"
+    },
+    {
+      "config": "91d66c315d76210758e928f98d9f3a35e4ec490dfc4f918006ae0c5a5015cf77",
+      "fork": true,
+      "key": "exp3/seed103/gauss_fork_2000_qw_control_edm",
+      "module": "exp3",
+      "seed": 103,
+      "steps": [
+        6000
+      ],
+      "summary": "f7c816e86001e62b2e3bd3ca6a5d08ef60aa7d67684eb592a5375f79f31db8b9"
+    },
+    {
+      "config": "33fd91dbf6acf795c97282f738b7980fa64f1bd7cd36cf8e8809aebbedb5ba53",
+      "fork": true,
+      "key": "exp3/seed103/gauss_fork_4000_min_snr_5",
+      "module": "exp3",
+      "seed": 103,
+      "steps": [
+        8000
+      ],
+      "summary": "bde1fac5ca077805ec3f79274edfc8755779d78142afad6e125bbe67d111e034"
+    },
+    {
+      "config": "6f4f09b1b84300bffabd40295a2191623efb5ced8a3cb2c8cbb825147c9896ba",
+      "fork": true,
+      "key": "exp3/seed103/gauss_fork_4000_q_low_edm",
+      "module": "exp3",
+      "seed": 103,
+      "steps": [
+        8000
+      ],
+      "summary": "cf9926e63403708d00f26ba8cec7bdce419e88fe498e5dbb6b81f722420e1544"
+    },
+    {
+      "config": "5a68bc49cd911d28be85c4968a7740abcfb7c4d333d2e823ea9a62bd261dc293",
+      "fork": true,
+      "key": "exp3/seed103/gauss_fork_4000_qw_control_edm",
+      "module": "exp3",
+      "seed": 103,
+      "steps": [
+        8000
+      ],
+      "summary": "f053863744ab4e445bc4ee7103be62bc3078447e76c28addca38c5fc77d7de67"
+    },
+    {
+      "config": "cd014818e3316b4d64e5f9ebb7904471dc3d3a873deefc339cd0df980622e601",
+      "fork": true,
+      "key": "exp3/seed103/gauss_fork_8000_min_snr_5",
+      "module": "exp3",
+      "seed": 103,
+      "steps": [
+        12000
+      ],
+      "summary": "b5d6bb991c59f883cbe0a75916747895f0cd6afef0aab448697fa8d729627f9d"
+    },
+    {
+      "config": "d6da87db03dae6821c2c556dd29a56f5a29d98348f6ce29d7a81817b6cefebcf",
+      "fork": true,
+      "key": "exp3/seed103/gauss_fork_8000_q_low_edm",
+      "module": "exp3",
+      "seed": 103,
+      "steps": [
+        12000
+      ],
+      "summary": "4ddea2d5222436c9d84020b58bd7470967aabb607c00a14b9705fb5ff0135718"
+    },
+    {
+      "config": "7f244b0144aaa599229ffcc1c514680aee1989faf71cfc744991db56b8394ccf",
+      "fork": true,
+      "key": "exp3/seed103/gauss_fork_8000_qw_control_edm",
+      "module": "exp3",
+      "seed": 103,
+      "steps": [
+        12000
+      ],
+      "summary": "4fd1c7630fdcd572b029983ef6103f64836273d0e7485857275b3a7d73b95642"
+    },
+    {
+      "config": "fcc217ed9484386d931d2cb0e45eaabb611a48d28287d2bb6282fde6934dbd2e",
+      "fork": false,
+      "key": "exp3/seed103/gauss_m4_edm",
+      "module": "exp3",
+      "seed": 103,
+      "steps": [
+        0,
+        500,
+        1000,
+        1500,
+        2000,
+        3000,
+        4000,
+        6000,
+        8000,
+        10000,
+        12000,
+        15000,
+        18000,
+        21000,
+        24000,
+        27000,
+        30000
+      ],
+      "summary": "9c426bc27ccc63c0460f2439821c6f8733f01cfa9f3e796e222590f244dc9e95"
+    },
+    {
+      "config": "f41a7f1fc83193ae48317c81f346f526dff686a016ff555a52ecf09977baf871",
+      "fork": false,
+      "key": "exp3/seed103/gauss_m4_min_snr_5",
+      "module": "exp3",
+      "seed": 103,
+      "steps": [
+        0,
+        500,
+        1000,
+        1500,
+        2000,
+        3000,
+        4000,
+        6000,
+        8000,
+        10000,
+        12000,
+        15000,
+        18000,
+        21000,
+        24000,
+        27000,
+        30000
+      ],
+      "summary": "92065ed840d967f57462853a723d2a48a176e3aecf7dd2f276a66bb1f411d5ec"
+    },
+    {
+      "config": "e19b29d1e3f4631b1c81505d963cd5ca44fdaa41b48afbc822c01b65a21bedc9",
+      "fork": false,
+      "key": "exp3/seed103/nongauss_m3_edm",
+      "module": "exp3",
+      "seed": 103,
+      "steps": [
+        0,
+        500,
+        1000,
+        1500,
+        2000,
+        3000,
+        4000,
+        6000,
+        8000,
+        10000,
+        12000,
+        15000,
+        18000,
+        21000,
+        24000,
+        27000,
+        30000
+      ],
+      "summary": "7bf0427dd676e394ee63134e1bccd97016d63e9c195d8772cb05a2395b692faa"
+    },
+    {
+      "config": "49599476677b01b1c9ef670694da87091d8e56fc2231077941493d998f367c16",
+      "fork": false,
+      "key": "exp3/seed103/nongauss_m3_min_snr_5",
+      "module": "exp3",
+      "seed": 103,
+      "steps": [
+        0,
+        500,
+        1000,
+        1500,
+        2000,
+        3000,
+        4000,
+        6000,
+        8000,
+        10000,
+        12000,
+        15000,
+        18000,
+        21000,
+        24000,
+        27000,
+        30000
+      ],
+      "summary": "2970e5b9ca3041d99119f155e05c67a871484ac4a6cb841d4843901900cb9f90"
+    },
+    {
+      "config": "57392a1a439869d92c5ae0d5bdff2f81a3cf5933e1542e76743c15dda3baa46a",
+      "fork": false,
+      "key": "exp3/seed103/nongauss_m3_q_low_edm",
+      "module": "exp3",
+      "seed": 103,
+      "steps": [
+        0,
+        500,
+        1000,
+        1500,
+        2000,
+        3000,
+        4000,
+        6000,
+        8000,
+        10000,
+        12000,
+        15000,
+        18000,
+        21000,
+        24000,
+        27000,
+        30000
+      ],
+      "summary": "4cd709ac365746c5636d5cae39920c3a78087ea1b3f6dc2c1b40f8506b17df10"
+    },
+    {
+      "config": "d82a2f057004ec7207db6f8168adf748fd3f74d5440333f12aaa4e258e92827a",
+      "fork": false,
+      "key": "exp3/seed103/nongauss_m3_qw_control_edm",
+      "module": "exp3",
+      "seed": 103,
+      "steps": [
+        0,
+        500,
+        1000,
+        1500,
+        2000,
+        3000,
+        4000,
+        6000,
+        8000,
+        10000,
+        12000,
+        15000,
+        18000,
+        21000,
+        24000,
+        27000,
+        30000
+      ],
+      "summary": "f0ad25065cb59c8ba0173786a53877bdc11e44d4278591ed80d5d4fef325cda9"
+    },
+    {
+      "config": "915ff6b638b2246a1823614688c921e9c6822afcb01dd211e4f6917ff05a0eb8",
+      "fork": true,
+      "key": "exp3/seed103/nongauss_fork_1000_min_snr_5",
+      "module": "exp3",
+      "seed": 103,
+      "steps": [
+        5000
+      ],
+      "summary": "84eba00b686d6748ad5e948be95896777804bbf779e48dc938f3f0cbfb618312"
+    },
+    {
+      "config": "d4c2102cd9b84a5e60727839d7b8f82a6df7e7545c203f8db51d3b944641b946",
+      "fork": true,
+      "key": "exp3/seed103/nongauss_fork_1000_q_low_edm",
+      "module": "exp3",
+      "seed": 103,
+      "steps": [
+        5000
+      ],
+      "summary": "683b1803ccb9530370e35819d5dcba56361b18429eaa81dfd6c6ae1413959a01"
+    },
+    {
+      "config": "e6b0ccd733578a164f8c7e91ae6ea21b33d437bd67e833933502968eaee81141",
+      "fork": true,
+      "key": "exp3/seed103/nongauss_fork_1000_qw_control_edm",
+      "module": "exp3",
+      "seed": 103,
+      "steps": [
+        5000
+      ],
+      "summary": "27e7a508a638398a21851a1fdb72b757a15f803cf9fad2d0b278f7fb41fe90b9"
+    },
+    {
+      "config": "fc3a171ef46a1ea023fd267ce87b72e288bc57b6e48ccec956d2910b13166de4",
+      "fork": true,
+      "key": "exp3/seed103/nongauss_fork_2000_min_snr_5",
+      "module": "exp3",
+      "seed": 103,
+      "steps": [
+        6000
+      ],
+      "summary": "b940133cf423ed6294da25c24bc947a2d5ec1b6af2eb44a047f17e3638bd103c"
+    },
+    {
+      "config": "6a9d21299f29d385333687a8b7c6a97fa19b464878ddfb4e69a3956d4ba85d14",
+      "fork": true,
+      "key": "exp3/seed103/nongauss_fork_2000_q_low_edm",
+      "module": "exp3",
+      "seed": 103,
+      "steps": [
+        6000
+      ],
+      "summary": "8193612773a553224cf578a51c3cde9b3d288266736d2a96001e5ee736c9ab62"
+    },
+    {
+      "config": "77bda15aa5e34bfe9c383ed3224091df59238f2595b0f6fd812e7b75bafab157",
+      "fork": true,
+      "key": "exp3/seed103/nongauss_fork_2000_qw_control_edm",
+      "module": "exp3",
+      "seed": 103,
+      "steps": [
+        6000
+      ],
+      "summary": "940ac8c8fa3bbca5670903ff24dcdffe890006a908edb42569f595cecdc21f73"
+    },
+    {
+      "config": "d76bedb6132076e9d701b1269b05f9ab2e225cdfb674a192953769f40ac2e88a",
+      "fork": true,
+      "key": "exp3/seed103/nongauss_fork_4000_min_snr_5",
+      "module": "exp3",
+      "seed": 103,
+      "steps": [
+        8000
+      ],
+      "summary": "5b51693891cc3cbbae0d19f3dbc785ef4f4c14cda80575be6cba7a71328e7e6a"
+    },
+    {
+      "config": "c7d234322c09cad191ff4f4c9ce515cd436af4085ca811b03ed73858f95580b8",
+      "fork": true,
+      "key": "exp3/seed103/nongauss_fork_4000_q_low_edm",
+      "module": "exp3",
+      "seed": 103,
+      "steps": [
+        8000
+      ],
+      "summary": "281a9136408f15065ea19a1864f2cdebc706c477345971800a1f846bd54f6d5a"
+    },
+    {
+      "config": "296f4c1dec8faa8843b5c58bf6a3817efbfdf68ca34146d34876a58276d896ff",
+      "fork": true,
+      "key": "exp3/seed103/nongauss_fork_4000_qw_control_edm",
+      "module": "exp3",
+      "seed": 103,
+      "steps": [
+        8000
+      ],
+      "summary": "a889eb1b2fbfa5d0f138ae5c6834be25e5a82f10ac18201de76758d5837ff4ae"
+    },
+    {
+      "config": "0ac9180863015b8a62e99505dfbc95c4c8ef9ac2856181700fc5e4fa570fa1c1",
+      "fork": true,
+      "key": "exp3/seed103/nongauss_fork_8000_min_snr_5",
+      "module": "exp3",
+      "seed": 103,
+      "steps": [
+        12000
+      ],
+      "summary": "18e7aabb4dec9ae4b1753a45e2b459ba5ebc7587d648c0bae2ea1d8dda6f800c"
+    },
+    {
+      "config": "2f7640baf1fec037d35ad030dc23610972e7632bf59070269cc9919e5f98d19f",
+      "fork": true,
+      "key": "exp3/seed103/nongauss_fork_8000_q_low_edm",
+      "module": "exp3",
+      "seed": 103,
+      "steps": [
+        12000
+      ],
+      "summary": "975914165d170543839edc598e0d1a606112fb1b42a12e24f30e15b3fe1f5f27"
+    },
+    {
+      "config": "490e0669631fd80513521205c12f98be25a30a44a6861086a9c65005a41cf5c4",
+      "fork": true,
+      "key": "exp3/seed103/nongauss_fork_8000_qw_control_edm",
+      "module": "exp3",
+      "seed": 103,
+      "steps": [
+        12000
+      ],
+      "summary": "d2ac7ae99779d5208a9784fff21e434d8244638ff97fe57d9f84151e0e8c9f1b"
+    },
+    {
+      "config": "a3f7ea30e5a63033494babb8d65d71acd20e56ce0c6f2125d6f843758678a12d",
+      "fork": false,
+      "key": "exp3/seed103/nongauss_m4_edm",
+      "module": "exp3",
+      "seed": 103,
+      "steps": [
+        0,
+        500,
+        1000,
+        1500,
+        2000,
+        3000,
+        4000,
+        6000,
+        8000,
+        10000,
+        12000,
+        15000,
+        18000,
+        21000,
+        24000,
+        27000,
+        30000
+      ],
+      "summary": "7fc152cb8ac78ea2b6754991374cc28b2449e2c81e27f2be02a2a1b1b4e229ea"
+    },
+    {
+      "config": "57cc76a89dcddf8c84dfeedc5a9240fb7dd7f63f385ff50ee1bd461b6eca3cf3",
+      "fork": false,
+      "key": "exp3/seed103/nongauss_m4_min_snr_5",
+      "module": "exp3",
+      "seed": 103,
+      "steps": [
+        0,
+        500,
+        1000,
+        1500,
+        2000,
+        3000,
+        4000,
+        6000,
+        8000,
+        10000,
+        12000,
+        15000,
+        18000,
+        21000,
+        24000,
+        27000,
+        30000
+      ],
+      "summary": "3cd106104a8903df458d543e6edb3a43298b3d8704010bd6b6a38bd0749982f3"
+    },
+    {
+      "config": "4313c2421383d1d87d20847e48b94c0069c6d241a22dc30b8670db62e29489d6",
+      "fork": false,
+      "key": "exp3/seed103/gmm_m3_edm",
+      "module": "exp3",
+      "seed": 103,
+      "steps": [
+        0,
+        500,
+        1000,
+        1500,
+        2000,
+        3000,
+        4000,
+        6000,
+        8000,
+        10000,
+        12000,
+        15000,
+        18000,
+        21000,
+        24000,
+        27000,
+        30000
+      ],
+      "summary": "e96ea18e915976f0983a2c7ba6121e7a590694f44deb862a50448dc624faf8c7"
+    },
+    {
+      "config": "f46ed818058fc0aad4d26f6edf310145bc45c9bc6a18fbd8e035aaa0086279a7",
+      "fork": false,
+      "key": "exp3/seed103/gmm_m3_min_snr_5",
+      "module": "exp3",
+      "seed": 103,
+      "steps": [
+        0,
+        500,
+        1000,
+        1500,
+        2000,
+        3000,
+        4000,
+        6000,
+        8000,
+        10000,
+        12000,
+        15000,
+        18000,
+        21000,
+        24000,
+        27000,
+        30000
+      ],
+      "summary": "a3b47ca75d043fd2ec26458f38c9f31e43d295133de79f028c1522272c26f910"
+    },
+    {
+      "config": "a283ad523745de8f2ea3cf7732c58119718824e1e350c16f1c8a620e9183161a",
+      "fork": false,
+      "key": "exp3/seed103/gmm_m3_q_low_edm",
+      "module": "exp3",
+      "seed": 103,
+      "steps": [
+        0,
+        500,
+        1000,
+        1500,
+        2000,
+        3000,
+        4000,
+        6000,
+        8000,
+        10000,
+        12000,
+        15000,
+        18000,
+        21000,
+        24000,
+        27000,
+        30000
+      ],
+      "summary": "c25b9db318a01ffd9fc3fadd959362b5281dcc3c01a0ba5cfef54c4b7c443e8d"
+    },
+    {
+      "config": "4961a069aa9f9c3ccd9df317faa48b16b90052247f7e9a618e865b841b450798",
+      "fork": false,
+      "key": "exp3/seed103/gmm_m3_qw_control_edm",
+      "module": "exp3",
+      "seed": 103,
+      "steps": [
+        0,
+        500,
+        1000,
+        1500,
+        2000,
+        3000,
+        4000,
+        6000,
+        8000,
+        10000,
+        12000,
+        15000,
+        18000,
+        21000,
+        24000,
+        27000,
+        30000
+      ],
+      "summary": "2aee5514516f542f15286e20c889b6343130194e25b6fc2c1fe566cdf683c157"
+    },
+    {
+      "config": "fd5c1d98e26f4a1295869b37029b8d538cdd629e577cf8837f42831de6b88a65",
+      "fork": true,
+      "key": "exp3/seed103/gmm_fork_1000_min_snr_5",
+      "module": "exp3",
+      "seed": 103,
+      "steps": [
+        5000
+      ],
+      "summary": "3e624fa062fe9ebdbde31742ae72f5310c5be22178364d6eb5bb7aaeeb16ebf5"
+    },
+    {
+      "config": "456cf805d7bf54384622a6504308c8fe0890f4122f509f31c4e85b30519dc079",
+      "fork": true,
+      "key": "exp3/seed103/gmm_fork_1000_q_low_edm",
+      "module": "exp3",
+      "seed": 103,
+      "steps": [
+        5000
+      ],
+      "summary": "c1b3b99a814522f4ed3c0b2a4c9789ed7f3f143e52c7715d2b762089b3e08f57"
+    },
+    {
+      "config": "f554e0b234ce779b2da973e8f3eaa7b5a6d9b50cad6d9fb6810528cb1ae47f35",
+      "fork": true,
+      "key": "exp3/seed103/gmm_fork_1000_qw_control_edm",
+      "module": "exp3",
+      "seed": 103,
+      "steps": [
+        5000
+      ],
+      "summary": "5850feeda2825d330f2916ff9200e0d45f6688c21920c0b9f5755f46130d3908"
+    },
+    {
+      "config": "557af1d485b9d7a14b90a07295a045e2fdcf6b6f98b43319258afe6d6539813e",
+      "fork": true,
+      "key": "exp3/seed103/gmm_fork_2000_min_snr_5",
+      "module": "exp3",
+      "seed": 103,
+      "steps": [
+        6000
+      ],
+      "summary": "17ccc4c37aafa99c157aec3311788fb6a3326e345ec6d5e3bed1a9619daf25a9"
+    },
+    {
+      "config": "7c02922a229260efb7898723e8a7449c6845d405e34616e7d570ada3602fab61",
+      "fork": true,
+      "key": "exp3/seed103/gmm_fork_2000_q_low_edm",
+      "module": "exp3",
+      "seed": 103,
+      "steps": [
+        6000
+      ],
+      "summary": "a59cb536f03ddfca8ee5cc19b97b98ee6aeee53b4b1ae6b2127a5abfdb992292"
+    },
+    {
+      "config": "88c450b71d06c87b2710e6833abbd0247e69209c3d46642e26718778ec2ba152",
+      "fork": true,
+      "key": "exp3/seed103/gmm_fork_2000_qw_control_edm",
+      "module": "exp3",
+      "seed": 103,
+      "steps": [
+        6000
+      ],
+      "summary": "07b0407e359d8ef8ca4488d61ef15c294fd14d136254c3f1abd407de6b1c1e32"
+    },
+    {
+      "config": "440b3d52c35797244e3744ba119dccd6a196c3c09a451861eb4f9892d2d392df",
+      "fork": true,
+      "key": "exp3/seed103/gmm_fork_4000_min_snr_5",
+      "module": "exp3",
+      "seed": 103,
+      "steps": [
+        8000
+      ],
+      "summary": "add32838366886bd5ef5801ea8f782f0457cc8df1a74ab5b4fb665135a3d562c"
+    },
+    {
+      "config": "d019eb5293d1d5b920e1e5b69404cd4d262a34ee35d71756ba96e4fc862b6bae",
+      "fork": true,
+      "key": "exp3/seed103/gmm_fork_4000_q_low_edm",
+      "module": "exp3",
+      "seed": 103,
+      "steps": [
+        8000
+      ],
+      "summary": "f227fffe539dbcaa5c048d57e3d71a0e2c9bda6dde9cb8eca9c2eee3f4a48792"
+    },
+    {
+      "config": "08971fb8d78c88b6627b8549540d393cb3e348acc904c363ae3ddeaae85abfe8",
+      "fork": true,
+      "key": "exp3/seed103/gmm_fork_4000_qw_control_edm",
+      "module": "exp3",
+      "seed": 103,
+      "steps": [
+        8000
+      ],
+      "summary": "ccd4aa63310e5434b198111b065fb0586f73214904e4325cb6c56befb854efb8"
+    },
+    {
+      "config": "ccaf3bddb71352daf847e7b04e96229ed2eb2db34ddeea38216362580b98d31a",
+      "fork": true,
+      "key": "exp3/seed103/gmm_fork_8000_min_snr_5",
+      "module": "exp3",
+      "seed": 103,
+      "steps": [
+        12000
+      ],
+      "summary": "7eff6ee1defeb466ced9b569af64932fcf8695861e64274e9ba1bc0b30dfe935"
+    },
+    {
+      "config": "5d3a8bf4b28b920f7efb4ba34430be37281a0cee404ea918b81e99cc4b53475c",
+      "fork": true,
+      "key": "exp3/seed103/gmm_fork_8000_q_low_edm",
+      "module": "exp3",
+      "seed": 103,
+      "steps": [
+        12000
+      ],
+      "summary": "7c4cbc5443ca6f15298544ecb4b807497ffe009235b7dc22a07a1db5a3779cfc"
+    },
+    {
+      "config": "4cd90c783d61e00db7fc2b5a88c454c18bce3c40ed6bf83fdc6c4ab130e6cfbc",
+      "fork": true,
+      "key": "exp3/seed103/gmm_fork_8000_qw_control_edm",
+      "module": "exp3",
+      "seed": 103,
+      "steps": [
+        12000
+      ],
+      "summary": "d136f799033887844842298711fb1c88862599a04d53f5525f1e9616d7ce2cd2"
+    },
+    {
+      "config": "f9231dd0516f7254728329684f92cac94cda49c2d16afc7d4f8273581318e51f",
+      "fork": false,
+      "key": "exp3/seed103/gmm_m4_edm",
+      "module": "exp3",
+      "seed": 103,
+      "steps": [
+        0,
+        500,
+        1000,
+        1500,
+        2000,
+        3000,
+        4000,
+        6000,
+        8000,
+        10000,
+        12000,
+        15000,
+        18000,
+        21000,
+        24000,
+        27000,
+        30000
+      ],
+      "summary": "ebda368fe139fb44aea7a38eae4a7656966a34e9a2ef8926fe252d90ec308496"
+    },
+    {
+      "config": "02a44c7ca1425057cccee544b43789f31dc6c9c1b547a8910a19b3915cd3af6b",
+      "fork": false,
+      "key": "exp3/seed103/gmm_m4_min_snr_5",
+      "module": "exp3",
+      "seed": 103,
+      "steps": [
+        0,
+        500,
+        1000,
+        1500,
+        2000,
+        3000,
+        4000,
+        6000,
+        8000,
+        10000,
+        12000,
+        15000,
+        18000,
+        21000,
+        24000,
+        27000,
+        30000
+      ],
+      "summary": "50f189f1aaaf7b9da6c98ce3cd89a9fc994f471311e86b703d91d84c16b03b20"
+    },
+    {
+      "config": "ee3cd445a5b25f3f573ea03f2ec6b2ca3fde0ccf0911c8edfe7f8a78cb9a5da8",
+      "fork": false,
+      "key": "exp3/seed104/gauss_m3_edm",
+      "module": "exp3",
+      "seed": 104,
+      "steps": [
+        0,
+        500,
+        1000,
+        1500,
+        2000,
+        3000,
+        4000,
+        6000,
+        8000,
+        10000,
+        12000,
+        15000,
+        18000,
+        21000,
+        24000,
+        27000,
+        30000
+      ],
+      "summary": "f2701f2a10d9aceb66cd8e44e3917d57185997bdf2e6ca973352a45d5a15afd0"
+    },
+    {
+      "config": "c656c8df9b0be6ada65967d6efbc475de51c98c6c9fd3f892532e1a27233d307",
+      "fork": false,
+      "key": "exp3/seed104/gauss_m3_min_snr_5",
+      "module": "exp3",
+      "seed": 104,
+      "steps": [
+        0,
+        500,
+        1000,
+        1500,
+        2000,
+        3000,
+        4000,
+        6000,
+        8000,
+        10000,
+        12000,
+        15000,
+        18000,
+        21000,
+        24000,
+        27000,
+        30000
+      ],
+      "summary": "c2324a08ff6d47f1d7b19d62999f8c043a80673a3a43d710ea450a20cbed27e6"
+    },
+    {
+      "config": "84fea4b985264165746553e8e049819df38a8e5e81faa722d07a44a66d882529",
+      "fork": false,
+      "key": "exp3/seed104/gauss_m3_q_low_edm",
+      "module": "exp3",
+      "seed": 104,
+      "steps": [
+        0,
+        500,
+        1000,
+        1500,
+        2000,
+        3000,
+        4000,
+        6000,
+        8000,
+        10000,
+        12000,
+        15000,
+        18000,
+        21000,
+        24000,
+        27000,
+        30000
+      ],
+      "summary": "9efe6f413fe7e1bed963af75b2d3ded11d386172b0d5d459160f2036f5b66cc4"
+    },
+    {
+      "config": "62210084a755c2d5d8809d7de727c4242bf3c28a3143ab031cc2b0aafccdf615",
+      "fork": false,
+      "key": "exp3/seed104/gauss_m3_qw_control_edm",
+      "module": "exp3",
+      "seed": 104,
+      "steps": [
+        0,
+        500,
+        1000,
+        1500,
+        2000,
+        3000,
+        4000,
+        6000,
+        8000,
+        10000,
+        12000,
+        15000,
+        18000,
+        21000,
+        24000,
+        27000,
+        30000
+      ],
+      "summary": "5e5d21a28094e50b744cbb99340b1dad2730ab0083dd5eeaa6ce4cea84bcbf47"
+    },
+    {
+      "config": "d78101ddc914b6db7b3b027222aecdd245d2530052f0104f60dcfafb1512df65",
+      "fork": true,
+      "key": "exp3/seed104/gauss_fork_1000_min_snr_5",
+      "module": "exp3",
+      "seed": 104,
+      "steps": [
+        5000
+      ],
+      "summary": "2b4455295ed1b8ffdf1841955c4e64a5b94f6e781d2ca24e4e0f20023942ce32"
+    },
+    {
+      "config": "b02f217ad17768fb5250e367abbc9a8a94fe0ca4c4f2633c373f3be1c091ade6",
+      "fork": true,
+      "key": "exp3/seed104/gauss_fork_1000_q_low_edm",
+      "module": "exp3",
+      "seed": 104,
+      "steps": [
+        5000
+      ],
+      "summary": "482d4297a9853189bac9028071d1bd704e016be309cf72e538723ac8a2d0458a"
+    },
+    {
+      "config": "141cd9c62a4b7df0573da5060041da12f3968f71cd2f0b4fb7886adbefa2b334",
+      "fork": true,
+      "key": "exp3/seed104/gauss_fork_1000_qw_control_edm",
+      "module": "exp3",
+      "seed": 104,
+      "steps": [
+        5000
+      ],
+      "summary": "3d019f3b8bb73d6752629273c8d3bbb144f6fcb5516eb29eb475ad01d93f99e4"
+    },
+    {
+      "config": "a75afa65f952eeb1965fd8073d98e8285b054966aa949e2d3f1b730e81264cff",
+      "fork": true,
+      "key": "exp3/seed104/gauss_fork_2000_min_snr_5",
+      "module": "exp3",
+      "seed": 104,
+      "steps": [
+        6000
+      ],
+      "summary": "cb703456d7ed67370b3323d12dfe5d0681af120fe85c607dbd031aaa6e1f789e"
+    },
+    {
+      "config": "442ec2f84254a7781a12e1dfe690f04049577827d89f50be32df5f95a6cdef37",
+      "fork": true,
+      "key": "exp3/seed104/gauss_fork_2000_q_low_edm",
+      "module": "exp3",
+      "seed": 104,
+      "steps": [
+        6000
+      ],
+      "summary": "2bcf1be564aedd966cd036cafd16a1a5d47a20647b65c1127003d67cc439a0d8"
+    },
+    {
+      "config": "64a42fe3cf9be9ff76bd83628c82f5c3fb22ce00666d7fa2764c77fe7bb9139e",
+      "fork": true,
+      "key": "exp3/seed104/gauss_fork_2000_qw_control_edm",
+      "module": "exp3",
+      "seed": 104,
+      "steps": [
+        6000
+      ],
+      "summary": "98092391f28b97da37c244aff6a5b5d6691e71f1930bff4eb135aca06de5a2ba"
+    },
+    {
+      "config": "5f410da9806b75ef46dc87bc81e05367789d1b2ae932bcf13136364c59d33a9f",
+      "fork": true,
+      "key": "exp3/seed104/gauss_fork_4000_min_snr_5",
+      "module": "exp3",
+      "seed": 104,
+      "steps": [
+        8000
+      ],
+      "summary": "4e8d51eac423db87c2667efb1b8a4e17067c6ba9b895ba6d1d4ff71b1f728657"
+    },
+    {
+      "config": "a6a5f45f14435b05b1de4f824bbd9cf7bc66f498e82b523f6a47330c178806eb",
+      "fork": true,
+      "key": "exp3/seed104/gauss_fork_4000_q_low_edm",
+      "module": "exp3",
+      "seed": 104,
+      "steps": [
+        8000
+      ],
+      "summary": "fe666e3c9d01c4ed937269c2bafce810ec7d2d42baa082c6e1061e77b82e5b92"
+    },
+    {
+      "config": "26fc3aa73e60abd455de394f5c32312949bf1d84933287fa31275de875c48ec2",
+      "fork": true,
+      "key": "exp3/seed104/gauss_fork_4000_qw_control_edm",
+      "module": "exp3",
+      "seed": 104,
+      "steps": [
+        8000
+      ],
+      "summary": "be8e6ac01dd5e5922d304894b51f8e49f958f3f9aec7e44302b476ea7fbabf48"
+    },
+    {
+      "config": "16c9983c3a2331df2a32bdcd587c39712c44684a1c28eda610e2a7f17c832fad",
+      "fork": true,
+      "key": "exp3/seed104/gauss_fork_8000_min_snr_5",
+      "module": "exp3",
+      "seed": 104,
+      "steps": [
+        12000
+      ],
+      "summary": "8a151d201b51076371a6b588cdd321ae6caf7b08264e4abeb89aace8969ee408"
+    },
+    {
+      "config": "1063c723931eafbcad97425269172c8ac8fae139b2fdc64040346eb813bddabb",
+      "fork": true,
+      "key": "exp3/seed104/gauss_fork_8000_q_low_edm",
+      "module": "exp3",
+      "seed": 104,
+      "steps": [
+        12000
+      ],
+      "summary": "fd80ff25f5933663c7b94e02d090c405d9edbd22e9cc08ed6adf7e86a0400e87"
+    },
+    {
+      "config": "81690502655c8b4c869fc8111af93d48cfe9b2c212e27f0af4aac20a96d61087",
+      "fork": true,
+      "key": "exp3/seed104/gauss_fork_8000_qw_control_edm",
+      "module": "exp3",
+      "seed": 104,
+      "steps": [
+        12000
+      ],
+      "summary": "94aa51528c4081fed93da46b72430654f75b41f6e196d4a1eec19f50605d6864"
+    },
+    {
+      "config": "cab28a5e1c69c5dd787a0e7d09501a49f52649568bf0f9c12509f5e870f67647",
+      "fork": false,
+      "key": "exp3/seed104/gauss_m4_edm",
+      "module": "exp3",
+      "seed": 104,
+      "steps": [
+        0,
+        500,
+        1000,
+        1500,
+        2000,
+        3000,
+        4000,
+        6000,
+        8000,
+        10000,
+        12000,
+        15000,
+        18000,
+        21000,
+        24000,
+        27000,
+        30000
+      ],
+      "summary": "5193b4c29d5fb32fcc5c108c53734fc2927eed9206b8aed038ce9d003b8b7429"
+    },
+    {
+      "config": "20a71f80a83680e80ed2059ba1ee7f639c04fa73a2b2ad60ca025f2e3327fb21",
+      "fork": false,
+      "key": "exp3/seed104/gauss_m4_min_snr_5",
+      "module": "exp3",
+      "seed": 104,
+      "steps": [
+        0,
+        500,
+        1000,
+        1500,
+        2000,
+        3000,
+        4000,
+        6000,
+        8000,
+        10000,
+        12000,
+        15000,
+        18000,
+        21000,
+        24000,
+        27000,
+        30000
+      ],
+      "summary": "0e0e36e6ea6ff267a5b995c1bf4190a371bd771a8bdacd35393495924edada14"
+    },
+    {
+      "config": "76795d40e389f9c84f7cee623c3689c8be4cbe72edd5fe5faefdd50bd13baf07",
+      "fork": false,
+      "key": "exp3/seed104/nongauss_m3_edm",
+      "module": "exp3",
+      "seed": 104,
+      "steps": [
+        0,
+        500,
+        1000,
+        1500,
+        2000,
+        3000,
+        4000,
+        6000,
+        8000,
+        10000,
+        12000,
+        15000,
+        18000,
+        21000,
+        24000,
+        27000,
+        30000
+      ],
+      "summary": "3c3eca2f1491ad0d8b2dde59fab7c076230a74437432476b1bf9a7e1e8199661"
+    },
+    {
+      "config": "1399d96134a05467090bc3868888a647079aa9b0fd9cda6fccd4ef5b7846d296",
+      "fork": false,
+      "key": "exp3/seed104/nongauss_m3_min_snr_5",
+      "module": "exp3",
+      "seed": 104,
+      "steps": [
+        0,
+        500,
+        1000,
+        1500,
+        2000,
+        3000,
+        4000,
+        6000,
+        8000,
+        10000,
+        12000,
+        15000,
+        18000,
+        21000,
+        24000,
+        27000,
+        30000
+      ],
+      "summary": "b9fcaac4610f3ce1474df437822b56cb3497b8d5bf2f8be04975355bfa6266ba"
+    },
+    {
+      "config": "399148f0db878de4fd6f0899e3d6c409253106c068dc07234a59c21603b48699",
+      "fork": false,
+      "key": "exp3/seed104/nongauss_m3_q_low_edm",
+      "module": "exp3",
+      "seed": 104,
+      "steps": [
+        0,
+        500,
+        1000,
+        1500,
+        2000,
+        3000,
+        4000,
+        6000,
+        8000,
+        10000,
+        12000,
+        15000,
+        18000,
+        21000,
+        24000,
+        27000,
+        30000
+      ],
+      "summary": "4e7ce9972a12f563e0a9f9ea61d58a84b9946320a6546ca830f0121ceb108b4e"
+    },
+    {
+      "config": "465219e45f915876c247b7950d84b677c4331d685d625b515e9d056308636545",
+      "fork": false,
+      "key": "exp3/seed104/nongauss_m3_qw_control_edm",
+      "module": "exp3",
+      "seed": 104,
+      "steps": [
+        0,
+        500,
+        1000,
+        1500,
+        2000,
+        3000,
+        4000,
+        6000,
+        8000,
+        10000,
+        12000,
+        15000,
+        18000,
+        21000,
+        24000,
+        27000,
+        30000
+      ],
+      "summary": "484287ad25436d5d558e5c75728f92509911a019427efe209710b9a93fe2360e"
+    },
+    {
+      "config": "29069d31a9d6ef2a5b0d8bfb3909d412bdec92d23e75596ab909f6a2a2b8c142",
+      "fork": true,
+      "key": "exp3/seed104/nongauss_fork_1000_min_snr_5",
+      "module": "exp3",
+      "seed": 104,
+      "steps": [
+        5000
+      ],
+      "summary": "ae6bf1d5d90eb9a4aae53eaec9b18762a86232485b954a4232fc9af9889dc581"
+    },
+    {
+      "config": "8f6e3c70942ac2b30ee45e60a721ce40e772d0ae9ca643df561c0600c4782707",
+      "fork": true,
+      "key": "exp3/seed104/nongauss_fork_1000_q_low_edm",
+      "module": "exp3",
+      "seed": 104,
+      "steps": [
+        5000
+      ],
+      "summary": "d162b0f7a324cff59b83e6dbad3a88b8a5f7f52699b5f2a4af8366a1f76c1566"
+    },
+    {
+      "config": "7cfe55917a30e515b84f87f7aee0e96b86951d3643b0d6c92648c4657358aaef",
+      "fork": true,
+      "key": "exp3/seed104/nongauss_fork_1000_qw_control_edm",
+      "module": "exp3",
+      "seed": 104,
+      "steps": [
+        5000
+      ],
+      "summary": "daa8dd67bfd61a092e0afcdb1a2b428ee7a9e35fdbb490eef4fac81c12904a2e"
+    },
+    {
+      "config": "b715df3be41b4ebbc1a970968ad7f4fbaf28f02937db92d778241ab47e98cf0f",
+      "fork": true,
+      "key": "exp3/seed104/nongauss_fork_2000_min_snr_5",
+      "module": "exp3",
+      "seed": 104,
+      "steps": [
+        6000
+      ],
+      "summary": "7155ff2088c40a39c674f5ebba06c067d10c575c24bf87ecdceece79bada4779"
+    },
+    {
+      "config": "e1b8b3571773b2e58e444a6993d66beaa5c42920eaf7d6553dd516d26ad89eb3",
+      "fork": true,
+      "key": "exp3/seed104/nongauss_fork_2000_q_low_edm",
+      "module": "exp3",
+      "seed": 104,
+      "steps": [
+        6000
+      ],
+      "summary": "930e9967ea69ed747030c5b4ab6f8ecbe8afa628040fbb0226e6968639d0d519"
+    },
+    {
+      "config": "ed27b581a05af6cc6d588691723b5ffbb940dbe1f6cf2cc07c1f1b1f0dc27216",
+      "fork": true,
+      "key": "exp3/seed104/nongauss_fork_2000_qw_control_edm",
+      "module": "exp3",
+      "seed": 104,
+      "steps": [
+        6000
+      ],
+      "summary": "da9bc8770d232612b8a0058d5fa3dd66ebd0b8e69b67385a094f256fd671d9f6"
+    },
+    {
+      "config": "2d07ea6ccf8293c53e3d3b8796c5210f1bfbf20e2d047d612ff50c0aa6ffd156",
+      "fork": true,
+      "key": "exp3/seed104/nongauss_fork_4000_min_snr_5",
+      "module": "exp3",
+      "seed": 104,
+      "steps": [
+        8000
+      ],
+      "summary": "5e5e2d73a568f4d4e2a2488d8946834bbfcff34909c131c5e1ba5e17dbb4ca9d"
+    },
+    {
+      "config": "f05d2bbc8898a93840e0a5a22f19498b2a6f9c2f62f12d2b6716016847d32380",
+      "fork": true,
+      "key": "exp3/seed104/nongauss_fork_4000_q_low_edm",
+      "module": "exp3",
+      "seed": 104,
+      "steps": [
+        8000
+      ],
+      "summary": "f4f60da9ebb522eb8e35631ec3ed1f7936667a7ccf9fcb89089ade4f69c9b0ae"
+    },
+    {
+      "config": "7b4e4fb3a158873dd0a1e6e4e4b79cc43e6c1bae0d6d29dae3de3bff4ece1860",
+      "fork": true,
+      "key": "exp3/seed104/nongauss_fork_4000_qw_control_edm",
+      "module": "exp3",
+      "seed": 104,
+      "steps": [
+        8000
+      ],
+      "summary": "42c5dcca743efd1dd5337d4303401d6656dc88df692a0826d2da25587d3fa030"
+    },
+    {
+      "config": "0f8aafa44cb6a2f020604b689380b0459c9db96023ddb708074b91845a906e55",
+      "fork": true,
+      "key": "exp3/seed104/nongauss_fork_8000_min_snr_5",
+      "module": "exp3",
+      "seed": 104,
+      "steps": [
+        12000
+      ],
+      "summary": "69c05f19a91fcdbab9e61639a0ecb2e32070e1b11e981774d0f18b67466599b9"
+    },
+    {
+      "config": "8de0f67b83a3861c79b9a5fb8aa2376c4abe1e5a7f96a37128e12b29f7e22d0a",
+      "fork": true,
+      "key": "exp3/seed104/nongauss_fork_8000_q_low_edm",
+      "module": "exp3",
+      "seed": 104,
+      "steps": [
+        12000
+      ],
+      "summary": "1e2fc6b15505bfddba31c399de5f5f36db09eb0703defe9d5e6ff89da1c12d39"
+    },
+    {
+      "config": "d8c9ef8d09029cd3c5a8f5d08fc2154bbfb0c2976ef224fca040093010c4d9e2",
+      "fork": true,
+      "key": "exp3/seed104/nongauss_fork_8000_qw_control_edm",
+      "module": "exp3",
+      "seed": 104,
+      "steps": [
+        12000
+      ],
+      "summary": "800fcb35ae92031b04d27b933580d6762c05309a9dca3086f55a73940a55afec"
+    },
+    {
+      "config": "dd65d87dcdcc3189f50591fcb117e758a93791eadf25630d5f6884a10149026b",
+      "fork": false,
+      "key": "exp3/seed104/nongauss_m4_edm",
+      "module": "exp3",
+      "seed": 104,
+      "steps": [
+        0,
+        500,
+        1000,
+        1500,
+        2000,
+        3000,
+        4000,
+        6000,
+        8000,
+        10000,
+        12000,
+        15000,
+        18000,
+        21000,
+        24000,
+        27000,
+        30000
+      ],
+      "summary": "e136a57a7a5ce20088ce62047ed30d3f0b32244a7ef66a9a84abef879b14aa8c"
+    },
+    {
+      "config": "a7264f300a7a4c2be94964329a05b5ae1ed6dec9ca149189ce964f0bb9f5bca1",
+      "fork": false,
+      "key": "exp3/seed104/nongauss_m4_min_snr_5",
+      "module": "exp3",
+      "seed": 104,
+      "steps": [
+        0,
+        500,
+        1000,
+        1500,
+        2000,
+        3000,
+        4000,
+        6000,
+        8000,
+        10000,
+        12000,
+        15000,
+        18000,
+        21000,
+        24000,
+        27000,
+        30000
+      ],
+      "summary": "6e54a2364fac88349858b30ac7629440980d004bead6565b1dc62e46554dfd42"
+    },
+    {
+      "config": "6e424bd54a9e96f64e7bf1ff523c92f50d01d950d4ad4767db26c9d9e21b2688",
+      "fork": false,
+      "key": "exp3/seed104/gmm_m3_edm",
+      "module": "exp3",
+      "seed": 104,
+      "steps": [
+        0,
+        500,
+        1000,
+        1500,
+        2000,
+        3000,
+        4000,
+        6000,
+        8000,
+        10000,
+        12000,
+        15000,
+        18000,
+        21000,
+        24000,
+        27000,
+        30000
+      ],
+      "summary": "edb0f169092700548ad22a268e9c6e7c8c7c78685b5fb93436fa3b3b7e6a74c5"
+    },
+    {
+      "config": "f5494003d24971da156857f9225c5ac080cc4c2b5e759c15957ef900b7472902",
+      "fork": false,
+      "key": "exp3/seed104/gmm_m3_min_snr_5",
+      "module": "exp3",
+      "seed": 104,
+      "steps": [
+        0,
+        500,
+        1000,
+        1500,
+        2000,
+        3000,
+        4000,
+        6000,
+        8000,
+        10000,
+        12000,
+        15000,
+        18000,
+        21000,
+        24000,
+        27000,
+        30000
+      ],
+      "summary": "41f796b98b44ec33d7f475df03fa213e9e132f77da6e6a22b78989a5dddd2028"
+    },
+    {
+      "config": "7d664effdef591aea9bb0eea6123126412bc0010cd02c95017c9fc38a7070088",
+      "fork": false,
+      "key": "exp3/seed104/gmm_m3_q_low_edm",
+      "module": "exp3",
+      "seed": 104,
+      "steps": [
+        0,
+        500,
+        1000,
+        1500,
+        2000,
+        3000,
+        4000,
+        6000,
+        8000,
+        10000,
+        12000,
+        15000,
+        18000,
+        21000,
+        24000,
+        27000,
+        30000
+      ],
+      "summary": "5bf564ced509479739b064a192039bdd5bb126ccf10b3aab264741298e910ccf"
+    },
+    {
+      "config": "f638bbaa3fee09b07ba01dbc0e12c903ae6f9337fa15fd86632c216798dd3a30",
+      "fork": false,
+      "key": "exp3/seed104/gmm_m3_qw_control_edm",
+      "module": "exp3",
+      "seed": 104,
+      "steps": [
+        0,
+        500,
+        1000,
+        1500,
+        2000,
+        3000,
+        4000,
+        6000,
+        8000,
+        10000,
+        12000,
+        15000,
+        18000,
+        21000,
+        24000,
+        27000,
+        30000
+      ],
+      "summary": "f3b890cc558c019b0084ce3493bf030df8c73e7289d10bfbdb90c3355d374f36"
+    },
+    {
+      "config": "f440c7a7b064a158ea3ae8afa53df71cd082cc28e684d3775bd4e1b062465db3",
+      "fork": true,
+      "key": "exp3/seed104/gmm_fork_1000_min_snr_5",
+      "module": "exp3",
+      "seed": 104,
+      "steps": [
+        5000
+      ],
+      "summary": "2d0a9eeca00dc1a2f738aa458e181d414a122442a4ab745e79f1b4096f71056f"
+    },
+    {
+      "config": "1c6351c706685914c4de0f119d121cbde5e55350e644bc84515b7f0b1bd22ac8",
+      "fork": true,
+      "key": "exp3/seed104/gmm_fork_1000_q_low_edm",
+      "module": "exp3",
+      "seed": 104,
+      "steps": [
+        5000
+      ],
+      "summary": "11ab694f18863dd639670eeec21e559161bdfc67d129a30dc01cd07ab9c2fe63"
+    },
+    {
+      "config": "f2ad4247e3c66441ebf99c340d2f4663dfd4219f7537c5b54c95ee912c6b8a62",
+      "fork": true,
+      "key": "exp3/seed104/gmm_fork_1000_qw_control_edm",
+      "module": "exp3",
+      "seed": 104,
+      "steps": [
+        5000
+      ],
+      "summary": "4b2efa6ee39f93ab1057cdc0fac460bd68c634bcf59e27b8566922538b0f0e76"
+    },
+    {
+      "config": "ac09c0305547055f423de91e7636d04177e1dfb3f4445c6ffa8858a18fa6fadf",
+      "fork": true,
+      "key": "exp3/seed104/gmm_fork_2000_min_snr_5",
+      "module": "exp3",
+      "seed": 104,
+      "steps": [
+        6000
+      ],
+      "summary": "8d5cb14f6fc35fad0f68fd3b34fee228437d5a96fa523000ec6d332ed3ab2c07"
+    },
+    {
+      "config": "919609eb9b262b38220975b608ed4a972fbb4d23c8ddb905ed5654eff584d9a0",
+      "fork": true,
+      "key": "exp3/seed104/gmm_fork_2000_q_low_edm",
+      "module": "exp3",
+      "seed": 104,
+      "steps": [
+        6000
+      ],
+      "summary": "f2108b9b4bac1303a5d61803be9ef7afcc9a53a2e69ff28ceead1cb1c3b7f25b"
+    },
+    {
+      "config": "e29d1207e5bb8eee0ef023c6b24739be4c78803eb48766ce265ce49b20c4c3b1",
+      "fork": true,
+      "key": "exp3/seed104/gmm_fork_2000_qw_control_edm",
+      "module": "exp3",
+      "seed": 104,
+      "steps": [
+        6000
+      ],
+      "summary": "d1e869b2659f2f33d72a3a3ae3c61413add84d042e22cfd72f9ec7c52d78f2f1"
+    },
+    {
+      "config": "1e953d721482c28687b9b3f97bf8f544646cac3fcf982e3f7b2f2c6c35cfced3",
+      "fork": true,
+      "key": "exp3/seed104/gmm_fork_4000_min_snr_5",
+      "module": "exp3",
+      "seed": 104,
+      "steps": [
+        8000
+      ],
+      "summary": "41e02dd6df0d099f6230f44da0552d8621298adff4ae2f569b3194218a4332ab"
+    },
+    {
+      "config": "21e35f97953c22bbdcab441cb1ae48f724b0a26486a8c4c0c68cd8f07926808b",
+      "fork": true,
+      "key": "exp3/seed104/gmm_fork_4000_q_low_edm",
+      "module": "exp3",
+      "seed": 104,
+      "steps": [
+        8000
+      ],
+      "summary": "4d6d37fe20131cac0054e480bb8e6b3dbe09ecd4e5f1b26fce3da3783790ed1f"
+    },
+    {
+      "config": "5fe2375a5bf342e9e1ad591d7368d5809b203ce8a038271a356e5f74011f390d",
+      "fork": true,
+      "key": "exp3/seed104/gmm_fork_4000_qw_control_edm",
+      "module": "exp3",
+      "seed": 104,
+      "steps": [
+        8000
+      ],
+      "summary": "509bfc76f99acc3ab45cdc069d3f1be88776d8a014cd3af85bce64695dd2767e"
+    },
+    {
+      "config": "8c792978b33e3cdf084d6d5d26b94d267f0bef87d97a316b41e65a3288c28fda",
+      "fork": true,
+      "key": "exp3/seed104/gmm_fork_8000_min_snr_5",
+      "module": "exp3",
+      "seed": 104,
+      "steps": [
+        12000
+      ],
+      "summary": "0b6c5b4e763e120f51e7e0e8f73911e42f7d8544973403ef98be17c30447acbf"
+    },
+    {
+      "config": "fa544225b31cb424c2820557c9b58dd34d3a771b3795def1812ab285b57d0c35",
+      "fork": true,
+      "key": "exp3/seed104/gmm_fork_8000_q_low_edm",
+      "module": "exp3",
+      "seed": 104,
+      "steps": [
+        12000
+      ],
+      "summary": "bdd441a36e641886a4a60ee759156c9621f4781a2abc2163509b3117c4d07a1e"
+    },
+    {
+      "config": "f50cd3eac2fdd3ed77e38c8a9f42828f53be74a6ae04b586187ab1ac5af5d967",
+      "fork": true,
+      "key": "exp3/seed104/gmm_fork_8000_qw_control_edm",
+      "module": "exp3",
+      "seed": 104,
+      "steps": [
+        12000
+      ],
+      "summary": "73ec696cb15e98381dc7be02e6ad5da7fcba957813e80c0022753e230390ce2c"
+    },
+    {
+      "config": "be74ea9fa188bc192502aba4dcd59a8466e2e4eafc80f69956ac568f5b01dee0",
+      "fork": false,
+      "key": "exp3/seed104/gmm_m4_edm",
+      "module": "exp3",
+      "seed": 104,
+      "steps": [
+        0,
+        500,
+        1000,
+        1500,
+        2000,
+        3000,
+        4000,
+        6000,
+        8000,
+        10000,
+        12000,
+        15000,
+        18000,
+        21000,
+        24000,
+        27000,
+        30000
+      ],
+      "summary": "4c2a765259859ca30426d2bc16b57d0309f04eb74b27406aad1925ba79c3d877"
+    },
+    {
+      "config": "a687b602b26977115d9cf2f8072bcd958bd8b068b029ac6bc5a5ff22c477483b",
+      "fork": false,
+      "key": "exp3/seed104/gmm_m4_min_snr_5",
+      "module": "exp3",
+      "seed": 104,
+      "steps": [
+        0,
+        500,
+        1000,
+        1500,
+        2000,
+        3000,
+        4000,
+        6000,
+        8000,
+        10000,
+        12000,
+        15000,
+        18000,
+        21000,
+        24000,
+        27000,
+        30000
+      ],
+      "summary": "168c1c76b8a1d48616482d4d57949630edfcc96bbbadef603b0239a3c7e462c3"
+    },
+    {
+      "config": "e88b3d1784c33bd9d4d8a4645b4246fa7c9ba397db317b0e6a3c9669ed2626e3",
+      "fork": false,
+      "key": "exp3/seed105/gauss_m3_edm",
+      "module": "exp3",
+      "seed": 105,
+      "steps": [
+        0,
+        500,
+        1000,
+        1500,
+        2000,
+        3000,
+        4000,
+        6000,
+        8000,
+        10000,
+        12000,
+        15000,
+        18000,
+        21000,
+        24000,
+        27000,
+        30000
+      ],
+      "summary": "1cede460c74e42e5459e8db490767eeb073879509b2da55d3413e2befae74f74"
+    },
+    {
+      "config": "d214c4b779a6e5fe19f06184eee27afacbdd1cf0b05cdb180a9192ed60f0fe12",
+      "fork": false,
+      "key": "exp3/seed105/gauss_m3_min_snr_5",
+      "module": "exp3",
+      "seed": 105,
+      "steps": [
+        0,
+        500,
+        1000,
+        1500,
+        2000,
+        3000,
+        4000,
+        6000,
+        8000,
+        10000,
+        12000,
+        15000,
+        18000,
+        21000,
+        24000,
+        27000,
+        30000
+      ],
+      "summary": "23f19a1f717c2d3d4b4bf2aa9f8c892742202ff017d1663019832b65c0745f50"
+    },
+    {
+      "config": "f23bce9a68a16ecf9558daffd692a8d4fc9fd7c587196371b3d6945f9b38b11f",
+      "fork": false,
+      "key": "exp3/seed105/gauss_m3_q_low_edm",
+      "module": "exp3",
+      "seed": 105,
+      "steps": [
+        0,
+        500,
+        1000,
+        1500,
+        2000,
+        3000,
+        4000,
+        6000,
+        8000,
+        10000,
+        12000,
+        15000,
+        18000,
+        21000,
+        24000,
+        27000,
+        30000
+      ],
+      "summary": "3bf6c0ebf3f592b09cf87c3367f01bf1fb7843a0e2c0e61250867150defb1bb5"
+    },
+    {
+      "config": "e41b252985dbf4a70b944d36f1cacb1337cc7f3d4bdf48765d30a83e02d002a1",
+      "fork": false,
+      "key": "exp3/seed105/gauss_m3_qw_control_edm",
+      "module": "exp3",
+      "seed": 105,
+      "steps": [
+        0,
+        500,
+        1000,
+        1500,
+        2000,
+        3000,
+        4000,
+        6000,
+        8000,
+        10000,
+        12000,
+        15000,
+        18000,
+        21000,
+        24000,
+        27000,
+        30000
+      ],
+      "summary": "cc31cca55340aad9167cae06c01bd99c072a1084a71d25f9248ec55f60768dcb"
+    },
+    {
+      "config": "8e475b552c3620f399fbf266c992ec2c377e0e145dcf5839deb95c8c035552f1",
+      "fork": true,
+      "key": "exp3/seed105/gauss_fork_1000_min_snr_5",
+      "module": "exp3",
+      "seed": 105,
+      "steps": [
+        5000
+      ],
+      "summary": "da9a7003ba58d703f05fc89e8797b126e487fa1fb4f87ced35c5d3628e0b76c3"
+    },
+    {
+      "config": "7bf2c0c79cecd9dda98f2db62ac9924f9f1ec03406368f79069e923eaeb7c711",
+      "fork": true,
+      "key": "exp3/seed105/gauss_fork_1000_q_low_edm",
+      "module": "exp3",
+      "seed": 105,
+      "steps": [
+        5000
+      ],
+      "summary": "87c3e66b739c334d812aeffcfedeec70ef72529dc55eb47811444bc2253ec1f8"
+    },
+    {
+      "config": "4bcd9465232b85c6be48fbac25f37c4204d4cb27fdd883436011db6909b8657f",
+      "fork": true,
+      "key": "exp3/seed105/gauss_fork_1000_qw_control_edm",
+      "module": "exp3",
+      "seed": 105,
+      "steps": [
+        5000
+      ],
+      "summary": "f9f94020ff1a01db5fda364565fad268fc75bf75c8830b62de9016aa44e33387"
+    },
+    {
+      "config": "cbd02e430002850da95c7fd5ef375488953c4e87c0c28c1d20395da8f5d9f2f2",
+      "fork": true,
+      "key": "exp3/seed105/gauss_fork_2000_min_snr_5",
+      "module": "exp3",
+      "seed": 105,
+      "steps": [
+        6000
+      ],
+      "summary": "89775f146b99ae0934216842e183654d0e33cde66e099af97ad8ff88043479a9"
+    },
+    {
+      "config": "00dead2e07a11cc92a39caaa9d4222aa163e6d5e893d0a2bb8d09a278d2b0135",
+      "fork": true,
+      "key": "exp3/seed105/gauss_fork_2000_q_low_edm",
+      "module": "exp3",
+      "seed": 105,
+      "steps": [
+        6000
+      ],
+      "summary": "f40a342be256f2de94128f311a8d1305a3a7a5306549f7060b927f9be3873ca0"
+    },
+    {
+      "config": "f29c2e2031f4d7340a025be482909866c8c6f73111d2ae5d080083f211ff13b3",
+      "fork": true,
+      "key": "exp3/seed105/gauss_fork_2000_qw_control_edm",
+      "module": "exp3",
+      "seed": 105,
+      "steps": [
+        6000
+      ],
+      "summary": "9b3a26421a502112324eb7fa0d59ac619bf748953d5b533344fa7ec45ca41caa"
+    },
+    {
+      "config": "47c85ce183e91738a4cd4434cb57a198c45e705cd42b29c1bb8ea001daa9dc34",
+      "fork": true,
+      "key": "exp3/seed105/gauss_fork_4000_min_snr_5",
+      "module": "exp3",
+      "seed": 105,
+      "steps": [
+        8000
+      ],
+      "summary": "3bf6945ba3edebd8ef8b89befec4f9e485117460765acc6f713528783e5b7715"
+    },
+    {
+      "config": "a3778b8f3e5dcfda41aae46ba0dda2ab64733e36a126461fd5e5caef50dcf951",
+      "fork": true,
+      "key": "exp3/seed105/gauss_fork_4000_q_low_edm",
+      "module": "exp3",
+      "seed": 105,
+      "steps": [
+        8000
+      ],
+      "summary": "d4c20d0cde0cefb61fd2dcc93e12279336307f7bac5b492f60f61ccc506953c4"
+    },
+    {
+      "config": "524b825a89c723e82f99486c3dbde3cc667f9cec86b5dec8e4bfe44a97ea2b8a",
+      "fork": true,
+      "key": "exp3/seed105/gauss_fork_4000_qw_control_edm",
+      "module": "exp3",
+      "seed": 105,
+      "steps": [
+        8000
+      ],
+      "summary": "07d43148e11b8391b4d74b6c4700b7c439bdfb5f8ba4894cf6fe604b7a7d9ea2"
+    },
+    {
+      "config": "0d0fae921eafe5d82c2be1bf656be1c8be53a72c127dae6aa52e4099e4268357",
+      "fork": true,
+      "key": "exp3/seed105/gauss_fork_8000_min_snr_5",
+      "module": "exp3",
+      "seed": 105,
+      "steps": [
+        12000
+      ],
+      "summary": "820ec42f930ac4df7c639b86ee1567aa42e86b56251944451a4829652d8ca864"
+    },
+    {
+      "config": "9b2269a9c472f170f5eb3b02a8925ae8c1a0e7a723219c968e68d91da0b20b77",
+      "fork": true,
+      "key": "exp3/seed105/gauss_fork_8000_q_low_edm",
+      "module": "exp3",
+      "seed": 105,
+      "steps": [
+        12000
+      ],
+      "summary": "2a27a926fdb7795315dfb19c6441d117241376304030fd8e9d5f4cbc5e5cd16f"
+    },
+    {
+      "config": "1702495f9c62ce1d1f5558b789921fd0c773483ac245582a2af47b7776b4f5c9",
+      "fork": true,
+      "key": "exp3/seed105/gauss_fork_8000_qw_control_edm",
+      "module": "exp3",
+      "seed": 105,
+      "steps": [
+        12000
+      ],
+      "summary": "66a95c1526cbb7c662b5d29a34c03b8e0f5a97892583630ec43ec460ed1abef9"
+    },
+    {
+      "config": "18ee4c68de024b860a4d10dd15045f7f6003386d7853de8b35fa089b59268843",
+      "fork": false,
+      "key": "exp3/seed105/gauss_m4_edm",
+      "module": "exp3",
+      "seed": 105,
+      "steps": [
+        0,
+        500,
+        1000,
+        1500,
+        2000,
+        3000,
+        4000,
+        6000,
+        8000,
+        10000,
+        12000,
+        15000,
+        18000,
+        21000,
+        24000,
+        27000,
+        30000
+      ],
+      "summary": "c100aaf18e3399294ca0a0743e58753390581ab68f00c45446307f9ea93e7aca"
+    },
+    {
+      "config": "471d15a877be9e0216e8b432e08cca144d84a3e26c151ac399fdc54040942814",
+      "fork": false,
+      "key": "exp3/seed105/gauss_m4_min_snr_5",
+      "module": "exp3",
+      "seed": 105,
+      "steps": [
+        0,
+        500,
+        1000,
+        1500,
+        2000,
+        3000,
+        4000,
+        6000,
+        8000,
+        10000,
+        12000,
+        15000,
+        18000,
+        21000,
+        24000,
+        27000,
+        30000
+      ],
+      "summary": "6f2e50ed9be437e7d6ae1fec555e7318dd863479627277a95fdc7276f887277e"
+    },
+    {
+      "config": "10bf852245a8c03a879edfa1f930ea2ffe975897be4e564864ffca5730687b25",
+      "fork": false,
+      "key": "exp3/seed105/nongauss_m3_edm",
+      "module": "exp3",
+      "seed": 105,
+      "steps": [
+        0,
+        500,
+        1000,
+        1500,
+        2000,
+        3000,
+        4000,
+        6000,
+        8000,
+        10000,
+        12000,
+        15000,
+        18000,
+        21000,
+        24000,
+        27000,
+        30000
+      ],
+      "summary": "cc510c89e997e8aad42c11c0356217c99c5557f8e5d40cd6b2a6fc08194f7411"
+    },
+    {
+      "config": "121f47e56a114f96c77b072eac9f5c407729bf4e1b534eab779844275ccecfac",
+      "fork": false,
+      "key": "exp3/seed105/nongauss_m3_min_snr_5",
+      "module": "exp3",
+      "seed": 105,
+      "steps": [
+        0,
+        500,
+        1000,
+        1500,
+        2000,
+        3000,
+        4000,
+        6000,
+        8000,
+        10000,
+        12000,
+        15000,
+        18000,
+        21000,
+        24000,
+        27000,
+        30000
+      ],
+      "summary": "00137b3353ce292d6b82822dd1a35570fa1c0598d785faed0bbf26d85b03e2ca"
+    },
+    {
+      "config": "1c603cf408dde08d89c2f9f12a4e886d0060909e3dfbf053299568726d0bbcb5",
+      "fork": false,
+      "key": "exp3/seed105/nongauss_m3_q_low_edm",
+      "module": "exp3",
+      "seed": 105,
+      "steps": [
+        0,
+        500,
+        1000,
+        1500,
+        2000,
+        3000,
+        4000,
+        6000,
+        8000,
+        10000,
+        12000,
+        15000,
+        18000,
+        21000,
+        24000,
+        27000,
+        30000
+      ],
+      "summary": "5f3ed232b9bb42c38004573213c5fb0509bc791faefcf3967039352f1fb42c87"
+    },
+    {
+      "config": "090af153762ab2e3fceb10869a1f881711e600c9430c9f355f57b5adb90a8a72",
+      "fork": false,
+      "key": "exp3/seed105/nongauss_m3_qw_control_edm",
+      "module": "exp3",
+      "seed": 105,
+      "steps": [
+        0,
+        500,
+        1000,
+        1500,
+        2000,
+        3000,
+        4000,
+        6000,
+        8000,
+        10000,
+        12000,
+        15000,
+        18000,
+        21000,
+        24000,
+        27000,
+        30000
+      ],
+      "summary": "9d353ade471ad12d438f998d64a0b696e35e54117ae46994946df5446a9a3cee"
+    },
+    {
+      "config": "446d5555950f0c4822b1e1d84261388776a4c24f7a03cb2f7b1ad01189ce5720",
+      "fork": true,
+      "key": "exp3/seed105/nongauss_fork_1000_min_snr_5",
+      "module": "exp3",
+      "seed": 105,
+      "steps": [
+        5000
+      ],
+      "summary": "4c9dd96d962ae3a96fa019eae81de27e048a6816bda906e02498035715702c46"
+    },
+    {
+      "config": "335d38f7236a3e723486b2de50d2563938bf9ebf6a1fe501fedf48e96a9d6816",
+      "fork": true,
+      "key": "exp3/seed105/nongauss_fork_1000_q_low_edm",
+      "module": "exp3",
+      "seed": 105,
+      "steps": [
+        5000
+      ],
+      "summary": "137fbd29c5ea1d9bec8b3cb27a0d5eefac6105e34645fcb06db91b442432cddd"
+    },
+    {
+      "config": "7b7e3a3667411a958fab9fa1622435f1eacd9e964378c96cb957ca6568fa0daf",
+      "fork": true,
+      "key": "exp3/seed105/nongauss_fork_1000_qw_control_edm",
+      "module": "exp3",
+      "seed": 105,
+      "steps": [
+        5000
+      ],
+      "summary": "3622ea2ab46cff22b900d501362eac192f59791016b1c961e6ff79d9f2002c5d"
+    },
+    {
+      "config": "a59e48c54c6e70ff7a4ca2102957d65d751c176c4548b108a85beb73cbd07a41",
+      "fork": true,
+      "key": "exp3/seed105/nongauss_fork_2000_min_snr_5",
+      "module": "exp3",
+      "seed": 105,
+      "steps": [
+        6000
+      ],
+      "summary": "e0f0b12f562e77bb19fc330c304b93723d33eacefec33586ef7e9265bdfbb583"
+    },
+    {
+      "config": "1042ffe1335a2e7a7a402760873c149c9c5a36dc859a7f2c576db3cfa68d6478",
+      "fork": true,
+      "key": "exp3/seed105/nongauss_fork_2000_q_low_edm",
+      "module": "exp3",
+      "seed": 105,
+      "steps": [
+        6000
+      ],
+      "summary": "8fe6be3f1fe03f7737de7fa64cebb0087000ebcfcdfe8cbb9252891901e92892"
+    },
+    {
+      "config": "c10973d2057c1d5a8e68003b2e2913e1df98c017ad481f75bb6e201fb2e8c759",
+      "fork": true,
+      "key": "exp3/seed105/nongauss_fork_2000_qw_control_edm",
+      "module": "exp3",
+      "seed": 105,
+      "steps": [
+        6000
+      ],
+      "summary": "02e29a6aac692b13445c02c5939bf78d903896cbf3101b89e8234b371c4fc031"
+    },
+    {
+      "config": "4de33be80615c99ca7a206bb22f9685412c9c0438fe17d6f631fd09b77de2197",
+      "fork": true,
+      "key": "exp3/seed105/nongauss_fork_4000_min_snr_5",
+      "module": "exp3",
+      "seed": 105,
+      "steps": [
+        8000
+      ],
+      "summary": "216e0dfe41f486149a1892c1c13f2a5f458e8c02e772bb4b315a11150efc4280"
+    },
+    {
+      "config": "7166f26862a06022036a8ede6fbdd3d53f992d98e2d3c21dc680463c76fb2a6a",
+      "fork": true,
+      "key": "exp3/seed105/nongauss_fork_4000_q_low_edm",
+      "module": "exp3",
+      "seed": 105,
+      "steps": [
+        8000
+      ],
+      "summary": "252f30333ba6bfe1a5020a0397782b97a9eabe2c6d7670f7ba2cdb262e232b57"
+    },
+    {
+      "config": "6b4a275616eabfc4ae49798f0717180986eee38cb3991959bff044fe103ca756",
+      "fork": true,
+      "key": "exp3/seed105/nongauss_fork_4000_qw_control_edm",
+      "module": "exp3",
+      "seed": 105,
+      "steps": [
+        8000
+      ],
+      "summary": "d10d30fb193dcb27130a05d793467a3d163334972e4ea622fb34d56e09641050"
+    },
+    {
+      "config": "c991845edbf1ca566d80900f4cea6cb980e67c22e2aa22e3f7ba3abe0f9987e2",
+      "fork": true,
+      "key": "exp3/seed105/nongauss_fork_8000_min_snr_5",
+      "module": "exp3",
+      "seed": 105,
+      "steps": [
+        12000
+      ],
+      "summary": "229712117a938ec961374361d23a6a14ecbd2494d991538ea6a5df4431824bcf"
+    },
+    {
+      "config": "f6a4685c7d929b2973d4fd26e65bf9218578d6dba2cb9e764da9b2c8a075a6b3",
+      "fork": true,
+      "key": "exp3/seed105/nongauss_fork_8000_q_low_edm",
+      "module": "exp3",
+      "seed": 105,
+      "steps": [
+        12000
+      ],
+      "summary": "f39f612794a7d0b5ff434dcacbe1142966a9954f3e986e2d94c61e3a7226d984"
+    },
+    {
+      "config": "72dd55fe0150603e6080df93310c195d087362d655e02db611281b22d34fa691",
+      "fork": true,
+      "key": "exp3/seed105/nongauss_fork_8000_qw_control_edm",
+      "module": "exp3",
+      "seed": 105,
+      "steps": [
+        12000
+      ],
+      "summary": "5bdc6b4b30b53741a7528217bdc9b34381c82627ef71db1e6ce420de28230ef1"
+    },
+    {
+      "config": "1d46f31769c54b03e0346d05cba28ff6b636c97abb8cd705ef7bab8be6790122",
+      "fork": false,
+      "key": "exp3/seed105/nongauss_m4_edm",
+      "module": "exp3",
+      "seed": 105,
+      "steps": [
+        0,
+        500,
+        1000,
+        1500,
+        2000,
+        3000,
+        4000,
+        6000,
+        8000,
+        10000,
+        12000,
+        15000,
+        18000,
+        21000,
+        24000,
+        27000,
+        30000
+      ],
+      "summary": "0692d99529d54c656840da71d5b6763b59f3c78b2de28bf6e43d60413439a856"
+    },
+    {
+      "config": "3e36c5c69e220fc773fdcb482ce049ec330361e2ac66a42253523992b16e796a",
+      "fork": false,
+      "key": "exp3/seed105/nongauss_m4_min_snr_5",
+      "module": "exp3",
+      "seed": 105,
+      "steps": [
+        0,
+        500,
+        1000,
+        1500,
+        2000,
+        3000,
+        4000,
+        6000,
+        8000,
+        10000,
+        12000,
+        15000,
+        18000,
+        21000,
+        24000,
+        27000,
+        30000
+      ],
+      "summary": "0419905153fb85579ca6a6ce3c7b77d4210462164101c43542bc55e2990855ed"
+    },
+    {
+      "config": "cf0bd5d53225c1f0773b2150f191ccbebd6ff31c69cf72a94a318c08659130c8",
+      "fork": false,
+      "key": "exp3/seed105/gmm_m3_edm",
+      "module": "exp3",
+      "seed": 105,
+      "steps": [
+        0,
+        500,
+        1000,
+        1500,
+        2000,
+        3000,
+        4000,
+        6000,
+        8000,
+        10000,
+        12000,
+        15000,
+        18000,
+        21000,
+        24000,
+        27000,
+        30000
+      ],
+      "summary": "cafe675106bbe2d25de4d6c9b09a915f159dffe7476298ce032413e1dfb165e3"
+    },
+    {
+      "config": "44882d8b9602721d02d67bee220ada3149a176dfccce996a35d777ca4740edb7",
+      "fork": false,
+      "key": "exp3/seed105/gmm_m3_min_snr_5",
+      "module": "exp3",
+      "seed": 105,
+      "steps": [
+        0,
+        500,
+        1000,
+        1500,
+        2000,
+        3000,
+        4000,
+        6000,
+        8000,
+        10000,
+        12000,
+        15000,
+        18000,
+        21000,
+        24000,
+        27000,
+        30000
+      ],
+      "summary": "a301d93730b6118e80de91c8b290da2041875f541a2395896f55d31c8db0c368"
+    },
+    {
+      "config": "36687740e3019422cd39edceb362c632070429194ebb4f3c8cdf968096989803",
+      "fork": false,
+      "key": "exp3/seed105/gmm_m3_q_low_edm",
+      "module": "exp3",
+      "seed": 105,
+      "steps": [
+        0,
+        500,
+        1000,
+        1500,
+        2000,
+        3000,
+        4000,
+        6000,
+        8000,
+        10000,
+        12000,
+        15000,
+        18000,
+        21000,
+        24000,
+        27000,
+        30000
+      ],
+      "summary": "29f5be03b3df7e71f1b877f338e270a46d0d80d2ee7778e9af76896f4fcb2838"
+    },
+    {
+      "config": "db385e46307cd784db68010106e9b0c4d425a2cdf45187895c481fec93c68fce",
+      "fork": false,
+      "key": "exp3/seed105/gmm_m3_qw_control_edm",
+      "module": "exp3",
+      "seed": 105,
+      "steps": [
+        0,
+        500,
+        1000,
+        1500,
+        2000,
+        3000,
+        4000,
+        6000,
+        8000,
+        10000,
+        12000,
+        15000,
+        18000,
+        21000,
+        24000,
+        27000,
+        30000
+      ],
+      "summary": "1666cfd2ef40d68c1c59486d32b6ce95f61e99d43e7d00cb50d3f733217fb21a"
+    },
+    {
+      "config": "0b882262bbfb7053a23295ea937af98f6a159a029e675ff23ba3e1658b3d4584",
+      "fork": true,
+      "key": "exp3/seed105/gmm_fork_1000_min_snr_5",
+      "module": "exp3",
+      "seed": 105,
+      "steps": [
+        5000
+      ],
+      "summary": "3aa54a1fc5f70970bea7be618d425fbb34251357394d2886e722868cf0ff89d1"
+    },
+    {
+      "config": "276d3922190ffc8ed21bfd77325066406489c247979504b3f108f046e6623696",
+      "fork": true,
+      "key": "exp3/seed105/gmm_fork_1000_q_low_edm",
+      "module": "exp3",
+      "seed": 105,
+      "steps": [
+        5000
+      ],
+      "summary": "dc013a5d5b82ef0dc9bd2fbbd58074165aa9c478a20664014925547ede55c2f8"
+    },
+    {
+      "config": "bff28bbd018a4a40259bd49400e37d5186c6a49589235dab5173540e4f1a39d9",
+      "fork": true,
+      "key": "exp3/seed105/gmm_fork_1000_qw_control_edm",
+      "module": "exp3",
+      "seed": 105,
+      "steps": [
+        5000
+      ],
+      "summary": "6ae20a81132dba9f26d479cf861e4a35fffcde12a62014b9e4b8748c405584e0"
+    },
+    {
+      "config": "df8140c59a0ec0139fdc1dbdfbf24f62d2777fbf64b4835d7808b3b2d79f2d7b",
+      "fork": true,
+      "key": "exp3/seed105/gmm_fork_2000_min_snr_5",
+      "module": "exp3",
+      "seed": 105,
+      "steps": [
+        6000
+      ],
+      "summary": "3bc6358932f747de31eb7f118a801b758dc389730b5b3765592d6dc67e3fe630"
+    },
+    {
+      "config": "4e9b3def477eeba886393fa5e1abb7caf50788b42ad6026816193e918c2a0319",
+      "fork": true,
+      "key": "exp3/seed105/gmm_fork_2000_q_low_edm",
+      "module": "exp3",
+      "seed": 105,
+      "steps": [
+        6000
+      ],
+      "summary": "275a1002f442408538506be77ac86f99feb964a54056ed1877630aefef4c21a9"
+    },
+    {
+      "config": "1970893b553ec117c266faceefd679547bf9be550ff753160cadf37a64e12fb8",
+      "fork": true,
+      "key": "exp3/seed105/gmm_fork_2000_qw_control_edm",
+      "module": "exp3",
+      "seed": 105,
+      "steps": [
+        6000
+      ],
+      "summary": "46a0bddf0ba097d78f0f35745c8f400c15ae01c4bc84e78b3cf66795169b1aa4"
+    },
+    {
+      "config": "357329272cbe0308d1d2bd12f3b374a8b800c4da3e05a1e37dab11031ef194ee",
+      "fork": true,
+      "key": "exp3/seed105/gmm_fork_4000_min_snr_5",
+      "module": "exp3",
+      "seed": 105,
+      "steps": [
+        8000
+      ],
+      "summary": "3581a97045f498269ca26bed0572650cd9f4dc1625d18317c556e34ec7dec881"
+    },
+    {
+      "config": "e41bfaadd110927c3b124c80e94e1d77494c89e6e282cdc0a91714855df1263c",
+      "fork": true,
+      "key": "exp3/seed105/gmm_fork_4000_q_low_edm",
+      "module": "exp3",
+      "seed": 105,
+      "steps": [
+        8000
+      ],
+      "summary": "3b236ad00ecf24c0622335d311f8bd8979589d1f8a906b482033fa75d2793d6d"
+    },
+    {
+      "config": "0d58f2958bdfcbc36db8d4e7d25ae2819782e87b4122976e39405338addc56dc",
+      "fork": true,
+      "key": "exp3/seed105/gmm_fork_4000_qw_control_edm",
+      "module": "exp3",
+      "seed": 105,
+      "steps": [
+        8000
+      ],
+      "summary": "da6e89b2eac2db16257eb127aeacf2d0862834ab3146c7a4fa3c5195799073a0"
+    },
+    {
+      "config": "05d0a3ab65d50fa14a3f298323ecbb83d7558ea69ffcea51d3579e813a8aea5d",
+      "fork": true,
+      "key": "exp3/seed105/gmm_fork_8000_min_snr_5",
+      "module": "exp3",
+      "seed": 105,
+      "steps": [
+        12000
+      ],
+      "summary": "09fd2a93d8ae61b3406fc1a6e85dd37c49dceefe55da76fd2807546c5645f131"
+    },
+    {
+      "config": "244204af767ab999764fcef4dcb03ee73d7f1f504be733ce4d915b94e02e240e",
+      "fork": true,
+      "key": "exp3/seed105/gmm_fork_8000_q_low_edm",
+      "module": "exp3",
+      "seed": 105,
+      "steps": [
+        12000
+      ],
+      "summary": "c533b24f6cbf9bb1638a6e7877c4dedbba4dabd3187d42c5ac41beb02fb74b5d"
+    },
+    {
+      "config": "6a442b808a7e76bc408a0c1ddc8ea4a3e6cf1b65072aa5c894948a9b41c08294",
+      "fork": true,
+      "key": "exp3/seed105/gmm_fork_8000_qw_control_edm",
+      "module": "exp3",
+      "seed": 105,
+      "steps": [
+        12000
+      ],
+      "summary": "6e89e22290838299668b37b71aa6f33e687ed578512acf6220be2a280d83aab1"
+    },
+    {
+      "config": "d6b6c6476af84a53dfd2eb67d53fc9dd7b2f4a7aa3e54987f93f3bfdee445520",
+      "fork": false,
+      "key": "exp3/seed105/gmm_m4_edm",
+      "module": "exp3",
+      "seed": 105,
+      "steps": [
+        0,
+        500,
+        1000,
+        1500,
+        2000,
+        3000,
+        4000,
+        6000,
+        8000,
+        10000,
+        12000,
+        15000,
+        18000,
+        21000,
+        24000,
+        27000,
+        30000
+      ],
+      "summary": "1c9969d3b424386d285dfab9680794b2daadd43073feb2708a0abfd062d35e3d"
+    },
+    {
+      "config": "030ac12639020372f0f0e667503daf99609459c60dbebff4fe4d7e9ab875baf4",
+      "fork": false,
+      "key": "exp3/seed105/gmm_m4_min_snr_5",
+      "module": "exp3",
+      "seed": 105,
+      "steps": [
+        0,
+        500,
+        1000,
+        1500,
+        2000,
+        3000,
+        4000,
+        6000,
+        8000,
+        10000,
+        12000,
+        15000,
+        18000,
+        21000,
+        24000,
+        27000,
+        30000
+      ],
+      "summary": "f6b63220a7418020f471d0acd53512a1c8c1935dbce6b13ec5c8b3d22dc13999"
+    },
+    {
+      "config": "7adb8c4376d5f4b98bb26a2ead5fb55da35fdb6cc2b9b69b98d04eed780f4503",
+      "fork": false,
+      "key": "exp4/seed101/gauss_n256_w256",
+      "module": "exp4",
+      "seed": 101,
+      "steps": [
+        0,
+        500,
+        1000,
+        1500,
+        2000,
+        3000,
+        4000,
+        6000,
+        8000,
+        10000,
+        12000,
+        15000,
+        18000,
+        21000,
+        24000,
+        27000,
+        30000
+      ],
+      "summary": "b50a6ac8323827c722ecce7b34537a16f2c86993361ffeac5b557f7431e36991"
+    },
+    {
+      "config": "c78837638eb0ae28c781f0aba285cf1f042731af12e3c5dd542dd28b4d3338be",
+      "fork": false,
+      "key": "exp4/seed101/gauss_n512_w256",
+      "module": "exp4",
+      "seed": 101,
+      "steps": [
+        0,
+        500,
+        1000,
+        1500,
+        2000,
+        3000,
+        4000,
+        6000,
+        8000,
+        10000,
+        12000,
+        15000,
+        18000,
+        21000,
+        24000,
+        27000,
+        30000
+      ],
+      "summary": "b2948ee54dd6394caa7bb308f6c1c6f77c5f885d3c0a5208962e16851240b14d"
+    },
+    {
+      "config": "13dc108140a3c04f94e90be9993d9c69355ac6297ca788fddcde5d527d848596",
+      "fork": false,
+      "key": "exp4/seed101/nongauss_n128_w64",
+      "module": "exp4",
+      "seed": 101,
+      "steps": [
+        0,
+        500,
+        1000,
+        1500,
+        2000,
+        3000,
+        4000,
+        6000,
+        8000,
+        10000,
+        12000,
+        15000,
+        18000,
+        21000,
+        24000,
+        27000,
+        30000
+      ],
+      "summary": "6a6cb55b00cfb4f7604811775dd5e2aad8cfdae027da42a73c6a3ef010c1a233"
+    },
+    {
+      "config": "7412ecd0ab7763f97e9dd67a029574d9b7147d4da483ac1a50e8376a8c51929f",
+      "fork": false,
+      "key": "exp4/seed101/nongauss_n256_w64",
+      "module": "exp4",
+      "seed": 101,
+      "steps": [
+        0,
+        500,
+        1000,
+        1500,
+        2000,
+        3000,
+        4000,
+        6000,
+        8000,
+        10000,
+        12000,
+        15000,
+        18000,
+        21000,
+        24000,
+        27000,
+        30000
+      ],
+      "summary": "b036bea5685cff8007266b0633ab27856439ac8f3ebe5996fe76e62efa6c7e73"
+    },
+    {
+      "config": "378b37590cac9f2ab7ba8354fbd2f6b863f1103539e8503800daab8068b82085",
+      "fork": false,
+      "key": "exp4/seed101/nongauss_n256_w128",
+      "module": "exp4",
+      "seed": 101,
+      "steps": [
+        0,
+        500,
+        1000,
+        1500,
+        2000,
+        3000,
+        4000,
+        6000,
+        8000,
+        10000,
+        12000,
+        15000,
+        18000,
+        21000,
+        24000,
+        27000,
+        30000
+      ],
+      "summary": "ba6dc69114c04632a00dcfff29f8405e74003aa49dde58349c9d3b87a9e2f35e"
+    },
+    {
+      "config": "aa0c562050e0f8e3746fd943fb94c9b364861eb6c5ee6cacd102d6ee5c14181c",
+      "fork": false,
+      "key": "exp4/seed101/nongauss_n256_w512",
+      "module": "exp4",
+      "seed": 101,
+      "steps": [
+        0,
+        500,
+        1000,
+        1500,
+        2000,
+        3000,
+        4000,
+        6000,
+        8000,
+        10000,
+        12000,
+        15000,
+        18000,
+        21000,
+        24000,
+        27000,
+        30000
+      ],
+      "summary": "d783bb982e56a79d854b324c0a4949f29f97122e9a0486a3e28ef90c4a318686"
+    },
+    {
+      "config": "47303a004d1daca4b2adea78e5834223004b25017ff9f39e566d70ce7ec853ea",
+      "fork": false,
+      "key": "exp4/seed101/nongauss_n512_w64",
+      "module": "exp4",
+      "seed": 101,
+      "steps": [
+        0,
+        500,
+        1000,
+        1500,
+        2000,
+        3000,
+        4000,
+        6000,
+        8000,
+        10000,
+        12000,
+        15000,
+        18000,
+        21000,
+        24000,
+        27000,
+        30000
+      ],
+      "summary": "16599753957b7e34da3f541f547b24f6a11fa6abe38baf40ea7b674acc88d816"
+    },
+    {
+      "config": "445c7fa779cfb40b6e0387a8243687b49d75568de4a1d503462bc47e14fd3747",
+      "fork": false,
+      "key": "exp4/seed101/nongauss_n512_w128",
+      "module": "exp4",
+      "seed": 101,
+      "steps": [
+        0,
+        500,
+        1000,
+        1500,
+        2000,
+        3000,
+        4000,
+        6000,
+        8000,
+        10000,
+        12000,
+        15000,
+        18000,
+        21000,
+        24000,
+        27000,
+        30000
+      ],
+      "summary": "4c38e332f29491b4e78e5b7ba4275af04bdd1e802025be21094e8194396e3c47"
+    },
+    {
+      "config": "50c1583b3ef974d6b4eaa4716c798fe4552b6d3105585da2236c22bb7ec5eb60",
+      "fork": false,
+      "key": "exp4/seed101/nongauss_n512_w256",
+      "module": "exp4",
+      "seed": 101,
+      "steps": [
+        0,
+        500,
+        1000,
+        1500,
+        2000,
+        3000,
+        4000,
+        6000,
+        8000,
+        10000,
+        12000,
+        15000,
+        18000,
+        21000,
+        24000,
+        27000,
+        30000
+      ],
+      "summary": "aac1b8f7bf2f8d955ce5e3dd97ea3037338839e2dd629e66bed4af1c26d794c4"
+    },
+    {
+      "config": "e91425c4fd13f735f694fbd1b0eff8a784911f9234786eef3f408d1ecb6b2b4a",
+      "fork": false,
+      "key": "exp4/seed101/nongauss_n1000_w256",
+      "module": "exp4",
+      "seed": 101,
+      "steps": [
+        0,
+        500,
+        1000,
+        1500,
+        2000,
+        3000,
+        4000,
+        6000,
+        8000,
+        10000,
+        12000,
+        15000,
+        18000,
+        21000,
+        24000,
+        27000,
+        30000
+      ],
+      "summary": "ee8c44ad5c15bf937e1e95c30ed5bf2971c11198b60452006793e12bda58e3e2"
+    },
+    {
+      "config": "2d7b652eeebb626491c20786b78dd910a2ae8553f485978852c34c4efd7788c9",
+      "fork": false,
+      "key": "exp4/seed101/nongauss_n1000_w512",
+      "module": "exp4",
+      "seed": 101,
+      "steps": [
+        0,
+        500,
+        1000,
+        1500,
+        2000,
+        3000,
+        4000,
+        6000,
+        8000,
+        10000,
+        12000,
+        15000,
+        18000,
+        21000,
+        24000,
+        27000,
+        30000
+      ],
+      "summary": "47ae858163292fa3efad6d798eacd42a996c467ed9bc149a6fde980792155af1"
+    },
+    {
+      "config": "8b692241fbc741403940e162d492651ba00917e309ce46bc9490a74df4b774d0",
+      "fork": false,
+      "key": "exp4/seed101/nongauss_n5000_w512",
+      "module": "exp4",
+      "seed": 101,
+      "steps": [
+        0,
+        500,
+        1000,
+        1500,
+        2000,
+        3000,
+        4000,
+        6000,
+        8000,
+        10000,
+        12000,
+        15000,
+        18000,
+        21000,
+        24000,
+        27000,
+        30000
+      ],
+      "summary": "20919a387eb74ef08ed25d9b3c37bb77d06f7c87acc8484fff02319d415567f1"
+    },
+    {
+      "config": "a5a1c1b740b8acdffc472a89b5876f6a7612f1fc138a455da92b0e12f7d4d777",
+      "fork": false,
+      "key": "exp4/seed102/gauss_n256_w256",
+      "module": "exp4",
+      "seed": 102,
+      "steps": [
+        0,
+        500,
+        1000,
+        1500,
+        2000,
+        3000,
+        4000,
+        6000,
+        8000,
+        10000,
+        12000,
+        15000,
+        18000,
+        21000,
+        24000,
+        27000,
+        30000
+      ],
+      "summary": "10a3ac65429e9354e2f8896b2370ea8aa617750f0cdc12a3376ac06253b0df58"
+    },
+    {
+      "config": "eb0afa5611e2c06b7e24ed6fe35862d59bdd020818b29b61ad6290d49a5cf1d2",
+      "fork": false,
+      "key": "exp4/seed102/gauss_n512_w256",
+      "module": "exp4",
+      "seed": 102,
+      "steps": [
+        0,
+        500,
+        1000,
+        1500,
+        2000,
+        3000,
+        4000,
+        6000,
+        8000,
+        10000,
+        12000,
+        15000,
+        18000,
+        21000,
+        24000,
+        27000,
+        30000
+      ],
+      "summary": "6bd4fd7df81c213430be79fb3b5c5a65449f60923f620a249b952c555c1604c3"
+    },
+    {
+      "config": "0db585e88a19c27ff787a074f9b393899b8b65e419bd6ee1345e09ace3976118",
+      "fork": false,
+      "key": "exp4/seed102/nongauss_n128_w64",
+      "module": "exp4",
+      "seed": 102,
+      "steps": [
+        0,
+        500,
+        1000,
+        1500,
+        2000,
+        3000,
+        4000,
+        6000,
+        8000,
+        10000,
+        12000,
+        15000,
+        18000,
+        21000,
+        24000,
+        27000,
+        30000
+      ],
+      "summary": "d9e6f517b297822c314753094e98057f8ab785e99a90ceff9a2ea40b7d208a87"
+    },
+    {
+      "config": "736a22c487cefa69726cbc3ec764a6179dd085b85eecda9e7d6ff82c85e88d59",
+      "fork": false,
+      "key": "exp4/seed102/nongauss_n256_w64",
+      "module": "exp4",
+      "seed": 102,
+      "steps": [
+        0,
+        500,
+        1000,
+        1500,
+        2000,
+        3000,
+        4000,
+        6000,
+        8000,
+        10000,
+        12000,
+        15000,
+        18000,
+        21000,
+        24000,
+        27000,
+        30000
+      ],
+      "summary": "a1e6825527b879da49e588fa23b45b6c461610fbc4ca5e653c43a63dbf919864"
+    },
+    {
+      "config": "94121a97abe1d1b59a2521b5814f5c76c5fc1f5651ea52ce8458f0b1b191ffda",
+      "fork": false,
+      "key": "exp4/seed102/nongauss_n256_w128",
+      "module": "exp4",
+      "seed": 102,
+      "steps": [
+        0,
+        500,
+        1000,
+        1500,
+        2000,
+        3000,
+        4000,
+        6000,
+        8000,
+        10000,
+        12000,
+        15000,
+        18000,
+        21000,
+        24000,
+        27000,
+        30000
+      ],
+      "summary": "a3a25e2df526d890efc0895a2b936729d0e1d22e819ede74ca6015ae556f6293"
+    },
+    {
+      "config": "ac2f021a29505befff0e597ef8378e59e52b431d48b428177d3fb49c9e58f6e5",
+      "fork": false,
+      "key": "exp4/seed102/nongauss_n256_w512",
+      "module": "exp4",
+      "seed": 102,
+      "steps": [
+        0,
+        500,
+        1000,
+        1500,
+        2000,
+        3000,
+        4000,
+        6000,
+        8000,
+        10000,
+        12000,
+        15000,
+        18000,
+        21000,
+        24000,
+        27000,
+        30000
+      ],
+      "summary": "6a34e857d874bb48bc31ff918eeb0d322e1c1413a5c9099701480a5d98c8e5ea"
+    },
+    {
+      "config": "55d985e1ce449c9113edbd8fa7a41f6d860890fb43b01c86bcc307371e578bfc",
+      "fork": false,
+      "key": "exp4/seed102/nongauss_n512_w64",
+      "module": "exp4",
+      "seed": 102,
+      "steps": [
+        0,
+        500,
+        1000,
+        1500,
+        2000,
+        3000,
+        4000,
+        6000,
+        8000,
+        10000,
+        12000,
+        15000,
+        18000,
+        21000,
+        24000,
+        27000,
+        30000
+      ],
+      "summary": "b691a37971c33388ac1f599e88ae19c8f4ae35f6112bf66fcfa69f4832b9d11e"
+    },
+    {
+      "config": "7711074d511442c295b901580864b6a1ba47054fd0694ee16585941b133d904a",
+      "fork": false,
+      "key": "exp4/seed102/nongauss_n512_w128",
+      "module": "exp4",
+      "seed": 102,
+      "steps": [
+        0,
+        500,
+        1000,
+        1500,
+        2000,
+        3000,
+        4000,
+        6000,
+        8000,
+        10000,
+        12000,
+        15000,
+        18000,
+        21000,
+        24000,
+        27000,
+        30000
+      ],
+      "summary": "1acde73182b746ff736f81c44151ee50b9d489415a4a0f2b5e80cc2eeddcea05"
+    },
+    {
+      "config": "7d63f46580bb57aba5d48d39a21ae1161c9396e9cca10bc4d3b9bf2d8f370a47",
+      "fork": false,
+      "key": "exp4/seed102/nongauss_n512_w256",
+      "module": "exp4",
+      "seed": 102,
+      "steps": [
+        0,
+        500,
+        1000,
+        1500,
+        2000,
+        3000,
+        4000,
+        6000,
+        8000,
+        10000,
+        12000,
+        15000,
+        18000,
+        21000,
+        24000,
+        27000,
+        30000
+      ],
+      "summary": "dbd6e16e4936e8bb99fe2a598e63f8917371209f538a8d814a503ae1bdff34a0"
+    },
+    {
+      "config": "7f1d0f25355028adf259d429d3087bedc9230678dbef7485f3fceaafd7fb3bbc",
+      "fork": false,
+      "key": "exp4/seed102/nongauss_n1000_w256",
+      "module": "exp4",
+      "seed": 102,
+      "steps": [
+        0,
+        500,
+        1000,
+        1500,
+        2000,
+        3000,
+        4000,
+        6000,
+        8000,
+        10000,
+        12000,
+        15000,
+        18000,
+        21000,
+        24000,
+        27000,
+        30000
+      ],
+      "summary": "08fed4be4d46d50f988235bab4d4f1d66bab05a3549aab319c84676ae54f1fba"
+    },
+    {
+      "config": "aaeebf2e7a9b0f1e7feda6a96f09e85dc5ecf5f2e31cf3e3a45299e1dae77266",
+      "fork": false,
+      "key": "exp4/seed102/nongauss_n1000_w512",
+      "module": "exp4",
+      "seed": 102,
+      "steps": [
+        0,
+        500,
+        1000,
+        1500,
+        2000,
+        3000,
+        4000,
+        6000,
+        8000,
+        10000,
+        12000,
+        15000,
+        18000,
+        21000,
+        24000,
+        27000,
+        30000
+      ],
+      "summary": "69a44c143a377eee8d6060033e240bd6baa34dc9b79c5987e3680989e18f44bc"
+    },
+    {
+      "config": "391e5f980e73e62df6c3b8f3e4f83097e2ebf466538d5f7e50cf73fa6fbc5f98",
+      "fork": false,
+      "key": "exp4/seed102/nongauss_n5000_w512",
+      "module": "exp4",
+      "seed": 102,
+      "steps": [
+        0,
+        500,
+        1000,
+        1500,
+        2000,
+        3000,
+        4000,
+        6000,
+        8000,
+        10000,
+        12000,
+        15000,
+        18000,
+        21000,
+        24000,
+        27000,
+        30000
+      ],
+      "summary": "911d7c1ead260ee7415156cc26902ecce9cf35ce6b1b78234025c6047ef26cd8"
+    },
+    {
+      "config": "26c8a6705a8d9b83cc565d90899590158f5a236d3b1972a494f346e8db768d16",
+      "fork": false,
+      "key": "exp4/seed103/gauss_n256_w256",
+      "module": "exp4",
+      "seed": 103,
+      "steps": [
+        0,
+        500,
+        1000,
+        1500,
+        2000,
+        3000,
+        4000,
+        6000,
+        8000,
+        10000,
+        12000,
+        15000,
+        18000,
+        21000,
+        24000,
+        27000,
+        30000
+      ],
+      "summary": "01baa8ab4adfa6a919dc5ca2066452da1444ec6024d2e3ad0b484776dc301694"
+    },
+    {
+      "config": "a53f0e0e20e506cc60f9ba672587637fd303c1d2cd57705d63c7f8ab3fd2ce14",
+      "fork": false,
+      "key": "exp4/seed103/gauss_n512_w256",
+      "module": "exp4",
+      "seed": 103,
+      "steps": [
+        0,
+        500,
+        1000,
+        1500,
+        2000,
+        3000,
+        4000,
+        6000,
+        8000,
+        10000,
+        12000,
+        15000,
+        18000,
+        21000,
+        24000,
+        27000,
+        30000
+      ],
+      "summary": "7116cfa851cacff9edf0072b8770572a862a21c7d1a922a1283096ae2ce0e063"
+    },
+    {
+      "config": "88388eb8e09169b5d34c833f347863457bb427553f7af63be51e70a5210dbbca",
+      "fork": false,
+      "key": "exp4/seed103/nongauss_n128_w64",
+      "module": "exp4",
+      "seed": 103,
+      "steps": [
+        0,
+        500,
+        1000,
+        1500,
+        2000,
+        3000,
+        4000,
+        6000,
+        8000,
+        10000,
+        12000,
+        15000,
+        18000,
+        21000,
+        24000,
+        27000,
+        30000
+      ],
+      "summary": "91bc531bae63fdf915b27db52894bc9d8f555962de00d11cd4f41c3826f5f3e5"
+    },
+    {
+      "config": "9d60b118b0f1108317a891de650fa13f5f52c2cff8f823b4895cddc24e461d7d",
+      "fork": false,
+      "key": "exp4/seed103/nongauss_n256_w64",
+      "module": "exp4",
+      "seed": 103,
+      "steps": [
+        0,
+        500,
+        1000,
+        1500,
+        2000,
+        3000,
+        4000,
+        6000,
+        8000,
+        10000,
+        12000,
+        15000,
+        18000,
+        21000,
+        24000,
+        27000,
+        30000
+      ],
+      "summary": "30c0cb630b03c003a42da13ed92cf8efe0ca35c73243d4b2e61e5f6118bbb319"
+    },
+    {
+      "config": "6a3ffac76b69d89914f7f2771a8bfc5d638143b0a45e1d8aba3f05ec969b651f",
+      "fork": false,
+      "key": "exp4/seed103/nongauss_n256_w128",
+      "module": "exp4",
+      "seed": 103,
+      "steps": [
+        0,
+        500,
+        1000,
+        1500,
+        2000,
+        3000,
+        4000,
+        6000,
+        8000,
+        10000,
+        12000,
+        15000,
+        18000,
+        21000,
+        24000,
+        27000,
+        30000
+      ],
+      "summary": "9b5e4d85b7283d174043ad895a8f0cf0a6a5625f59c9b08b59eb5a1dca0ec186"
+    },
+    {
+      "config": "db469cba6aac4cb344caa8d1aa1a944b2827dbff1035b7340d5a0ca38b604e72",
+      "fork": false,
+      "key": "exp4/seed103/nongauss_n256_w512",
+      "module": "exp4",
+      "seed": 103,
+      "steps": [
+        0,
+        500,
+        1000,
+        1500,
+        2000,
+        3000,
+        4000,
+        6000,
+        8000,
+        10000,
+        12000,
+        15000,
+        18000,
+        21000,
+        24000,
+        27000,
+        30000
+      ],
+      "summary": "523d22dc91a6d1d5a255285bfe638efbff73cdd24785f22ed2a356d4704ac050"
+    },
+    {
+      "config": "c16eceeabd71d7af00cc637376299462e2157a03af2682606d3cc70ed5c0ba0a",
+      "fork": false,
+      "key": "exp4/seed103/nongauss_n512_w64",
+      "module": "exp4",
+      "seed": 103,
+      "steps": [
+        0,
+        500,
+        1000,
+        1500,
+        2000,
+        3000,
+        4000,
+        6000,
+        8000,
+        10000,
+        12000,
+        15000,
+        18000,
+        21000,
+        24000,
+        27000,
+        30000
+      ],
+      "summary": "e37a89132910942c06d4040b4bcc6e0e9018a630457c2aa9bee59664ddad5cbd"
+    },
+    {
+      "config": "4d3b57b112f8bb500be588311b041097046f3d548a98d7bbb26dd0d00e3a7047",
+      "fork": false,
+      "key": "exp4/seed103/nongauss_n512_w128",
+      "module": "exp4",
+      "seed": 103,
+      "steps": [
+        0,
+        500,
+        1000,
+        1500,
+        2000,
+        3000,
+        4000,
+        6000,
+        8000,
+        10000,
+        12000,
+        15000,
+        18000,
+        21000,
+        24000,
+        27000,
+        30000
+      ],
+      "summary": "5c41d08648da77907aa9595b3464153b4cac13db5ab83005a2b1a31fd336d495"
+    },
+    {
+      "config": "0788536d55e35323e038b1cd99feed8a51c2a258dcaa6dc46da83c3a862f0aaf",
+      "fork": false,
+      "key": "exp4/seed103/nongauss_n512_w256",
+      "module": "exp4",
+      "seed": 103,
+      "steps": [
+        0,
+        500,
+        1000,
+        1500,
+        2000,
+        3000,
+        4000,
+        6000,
+        8000,
+        10000,
+        12000,
+        15000,
+        18000,
+        21000,
+        24000,
+        27000,
+        30000
+      ],
+      "summary": "6520ffd601c3423e8cc77cc6dd2faedaf20af4c9b9cfcfc991d5dc7b52e07b63"
+    },
+    {
+      "config": "01e1e28d074f15284084e7902c8d832475a60cb1712cbdba93a8cbd5ed71263a",
+      "fork": false,
+      "key": "exp4/seed103/nongauss_n1000_w256",
+      "module": "exp4",
+      "seed": 103,
+      "steps": [
+        0,
+        500,
+        1000,
+        1500,
+        2000,
+        3000,
+        4000,
+        6000,
+        8000,
+        10000,
+        12000,
+        15000,
+        18000,
+        21000,
+        24000,
+        27000,
+        30000
+      ],
+      "summary": "67c3ba051505dfa829e9de1f6e4f1d9581f16b9dbd087b25e9e4e298f7712a19"
+    },
+    {
+      "config": "a280a86632a7ac2310003b08fd0fed4c43822de9bd27ce03ac0d5a17cae2c2bd",
+      "fork": false,
+      "key": "exp4/seed103/nongauss_n1000_w512",
+      "module": "exp4",
+      "seed": 103,
+      "steps": [
+        0,
+        500,
+        1000,
+        1500,
+        2000,
+        3000,
+        4000,
+        6000,
+        8000,
+        10000,
+        12000,
+        15000,
+        18000,
+        21000,
+        24000,
+        27000,
+        30000
+      ],
+      "summary": "c65f442b6798c657e0a572a98b2941d14a388f7aec119a9d0c5e97f8ef65ea32"
+    },
+    {
+      "config": "1d4755d09b5109f15bebd9adb6a80da345a99f2390666eed6ff0224a16e6bd86",
+      "fork": false,
+      "key": "exp4/seed103/nongauss_n5000_w512",
+      "module": "exp4",
+      "seed": 103,
+      "steps": [
+        0,
+        500,
+        1000,
+        1500,
+        2000,
+        3000,
+        4000,
+        6000,
+        8000,
+        10000,
+        12000,
+        15000,
+        18000,
+        21000,
+        24000,
+        27000,
+        30000
+      ],
+      "summary": "69073cad004ccf2f69424910cb3f6b9822bbe2f881c361868bc92b7619720ef9"
+    },
+    {
+      "config": "11a26b730d657c97d2137060e550eed45bbc58eaa35ee704a9634a4d25e034ba",
+      "fork": false,
+      "key": "exp4/seed104/gauss_n256_w256",
+      "module": "exp4",
+      "seed": 104,
+      "steps": [
+        0,
+        500,
+        1000,
+        1500,
+        2000,
+        3000,
+        4000,
+        6000,
+        8000,
+        10000,
+        12000,
+        15000,
+        18000,
+        21000,
+        24000,
+        27000,
+        30000
+      ],
+      "summary": "99e34bbdb07cfefccdb54fb96ede368db27e1763606710f468967353e24c31e6"
+    },
+    {
+      "config": "377d7ce513fec90a52498d93e71871f303a93d43c889053211c38a6755b6d79f",
+      "fork": false,
+      "key": "exp4/seed104/gauss_n512_w256",
+      "module": "exp4",
+      "seed": 104,
+      "steps": [
+        0,
+        500,
+        1000,
+        1500,
+        2000,
+        3000,
+        4000,
+        6000,
+        8000,
+        10000,
+        12000,
+        15000,
+        18000,
+        21000,
+        24000,
+        27000,
+        30000
+      ],
+      "summary": "7524fdfd378dc11d71abcb4bca7bc5c879c80e2460a613634a9de90087562679"
+    },
+    {
+      "config": "1dd27ccc2ee558fb9857cd1419f77e2a698618475ec736ed62d5b9cf910e7a55",
+      "fork": false,
+      "key": "exp4/seed104/nongauss_n128_w64",
+      "module": "exp4",
+      "seed": 104,
+      "steps": [
+        0,
+        500,
+        1000,
+        1500,
+        2000,
+        3000,
+        4000,
+        6000,
+        8000,
+        10000,
+        12000,
+        15000,
+        18000,
+        21000,
+        24000,
+        27000,
+        30000
+      ],
+      "summary": "db9c3aad9b0b5839613ba75813e89683a6be08f84980f53de8dd9253e9ed330f"
+    },
+    {
+      "config": "9c2dc50547ffba1da690aa6c41d65306613c71b40fa0731397908138a40f0404",
+      "fork": false,
+      "key": "exp4/seed104/nongauss_n256_w64",
+      "module": "exp4",
+      "seed": 104,
+      "steps": [
+        0,
+        500,
+        1000,
+        1500,
+        2000,
+        3000,
+        4000,
+        6000,
+        8000,
+        10000,
+        12000,
+        15000,
+        18000,
+        21000,
+        24000,
+        27000,
+        30000
+      ],
+      "summary": "b673b24b1f574197a9af0186e0b6d24ad4ab3c699a39fc5b32cd8c4353400ce3"
+    },
+    {
+      "config": "c12e8ad747e8c574e6e19461b52bcd6a5c0323fbc471faa18394a9f7f0b17f51",
+      "fork": false,
+      "key": "exp4/seed104/nongauss_n256_w128",
+      "module": "exp4",
+      "seed": 104,
+      "steps": [
+        0,
+        500,
+        1000,
+        1500,
+        2000,
+        3000,
+        4000,
+        6000,
+        8000,
+        10000,
+        12000,
+        15000,
+        18000,
+        21000,
+        24000,
+        27000,
+        30000
+      ],
+      "summary": "78c9e3e9525ae25c1c7821c64c84f34f3a5e15e4a2657f84eb2ff1c5a9d02586"
+    },
+    {
+      "config": "ce91d5983f74e578d494d14f3e1ba5854d046350c1a460d3223f4b0b7d03420a",
+      "fork": false,
+      "key": "exp4/seed104/nongauss_n256_w512",
+      "module": "exp4",
+      "seed": 104,
+      "steps": [
+        0,
+        500,
+        1000,
+        1500,
+        2000,
+        3000,
+        4000,
+        6000,
+        8000,
+        10000,
+        12000,
+        15000,
+        18000,
+        21000,
+        24000,
+        27000,
+        30000
+      ],
+      "summary": "0c55f81cb8632a94cda3f231bf84f72274666591e5a3c281785045480955c246"
+    },
+    {
+      "config": "54c5e1f508ca8233f80bfae1289cfe3de9e190fc18681c1bdfa42cd998a983b5",
+      "fork": false,
+      "key": "exp4/seed104/nongauss_n512_w64",
+      "module": "exp4",
+      "seed": 104,
+      "steps": [
+        0,
+        500,
+        1000,
+        1500,
+        2000,
+        3000,
+        4000,
+        6000,
+        8000,
+        10000,
+        12000,
+        15000,
+        18000,
+        21000,
+        24000,
+        27000,
+        30000
+      ],
+      "summary": "c835be8a2faedf6868fc2a8a00c9196068106fa0b203538a73563e69c27f9fca"
+    },
+    {
+      "config": "93229ee41c406c0ca64b88adda3be8440ad7eb3bfce6025eb098c9a2d2dc65f9",
+      "fork": false,
+      "key": "exp4/seed104/nongauss_n512_w128",
+      "module": "exp4",
+      "seed": 104,
+      "steps": [
+        0,
+        500,
+        1000,
+        1500,
+        2000,
+        3000,
+        4000,
+        6000,
+        8000,
+        10000,
+        12000,
+        15000,
+        18000,
+        21000,
+        24000,
+        27000,
+        30000
+      ],
+      "summary": "e9749be40670a69ff34259db45b1f94c52a50766db9b4fbeb26876cd61a60eda"
+    },
+    {
+      "config": "d4801d1fd10f55a4e6b07425a29e87ca1377e0354a48dfabbc9fe52efc622ba4",
+      "fork": false,
+      "key": "exp4/seed104/nongauss_n512_w256",
+      "module": "exp4",
+      "seed": 104,
+      "steps": [
+        0,
+        500,
+        1000,
+        1500,
+        2000,
+        3000,
+        4000,
+        6000,
+        8000,
+        10000,
+        12000,
+        15000,
+        18000,
+        21000,
+        24000,
+        27000,
+        30000
+      ],
+      "summary": "a6b9dc038e9421ed07d17385909c9adfabead9b86d129391a952ed42dea90a25"
+    },
+    {
+      "config": "fd3989932cf51eff80e366fe026a7d5bb62b2c570f15e0bff610b54e7f34e49a",
+      "fork": false,
+      "key": "exp4/seed104/nongauss_n1000_w256",
+      "module": "exp4",
+      "seed": 104,
+      "steps": [
+        0,
+        500,
+        1000,
+        1500,
+        2000,
+        3000,
+        4000,
+        6000,
+        8000,
+        10000,
+        12000,
+        15000,
+        18000,
+        21000,
+        24000,
+        27000,
+        30000
+      ],
+      "summary": "e933cc4aba08aed8c5bf7fae62e078239507dea741f9ab03b5cc4e92727611c0"
+    },
+    {
+      "config": "082fd5b71401c304b60da91f8685aa2a18ab0f2a13af58aa9c173a65e92d6278",
+      "fork": false,
+      "key": "exp4/seed104/nongauss_n1000_w512",
+      "module": "exp4",
+      "seed": 104,
+      "steps": [
+        0,
+        500,
+        1000,
+        1500,
+        2000,
+        3000,
+        4000,
+        6000,
+        8000,
+        10000,
+        12000,
+        15000,
+        18000,
+        21000,
+        24000,
+        27000,
+        30000
+      ],
+      "summary": "d7c8594fa7b73201e5d13ea57e06dc77c93be6a7f0f39738dbda73d36fdc42ec"
+    },
+    {
+      "config": "6b7e44928a80dcfa16213c5306265b6030c7d1d805fb5a0acfacccaf99460311",
+      "fork": false,
+      "key": "exp4/seed104/nongauss_n5000_w512",
+      "module": "exp4",
+      "seed": 104,
+      "steps": [
+        0,
+        500,
+        1000,
+        1500,
+        2000,
+        3000,
+        4000,
+        6000,
+        8000,
+        10000,
+        12000,
+        15000,
+        18000,
+        21000,
+        24000,
+        27000,
+        30000
+      ],
+      "summary": "2119c9d241666588a7e3b5a54f7feae629c2452b3d01502ecdf6341394a88e26"
+    },
+    {
+      "config": "44ecd11eb492a2f0346c0b263f8f91ed99b44ccee30105e52b55cd8a9502e28e",
+      "fork": false,
+      "key": "exp4/seed105/gauss_n256_w256",
+      "module": "exp4",
+      "seed": 105,
+      "steps": [
+        0,
+        500,
+        1000,
+        1500,
+        2000,
+        3000,
+        4000,
+        6000,
+        8000,
+        10000,
+        12000,
+        15000,
+        18000,
+        21000,
+        24000,
+        27000,
+        30000
+      ],
+      "summary": "409cf27c3daa2ac00d53007341aacedffffde18d7525307fa930d697bd0b2ee4"
+    },
+    {
+      "config": "f167db6ce693ec4ba70353ce4d799dbdce770e895ed513589e14f7af5690e13e",
+      "fork": false,
+      "key": "exp4/seed105/gauss_n512_w256",
+      "module": "exp4",
+      "seed": 105,
+      "steps": [
+        0,
+        500,
+        1000,
+        1500,
+        2000,
+        3000,
+        4000,
+        6000,
+        8000,
+        10000,
+        12000,
+        15000,
+        18000,
+        21000,
+        24000,
+        27000,
+        30000
+      ],
+      "summary": "78dbf86f85a7eeafc814486d48233b84b7eab6696b1f34f5ff0c98344ef8b816"
+    },
+    {
+      "config": "d98f93bfdeb987ec6d59a7b2b85b09c83d572820eb4db61f913c383e25f97152",
+      "fork": false,
+      "key": "exp4/seed105/nongauss_n128_w64",
+      "module": "exp4",
+      "seed": 105,
+      "steps": [
+        0,
+        500,
+        1000,
+        1500,
+        2000,
+        3000,
+        4000,
+        6000,
+        8000,
+        10000,
+        12000,
+        15000,
+        18000,
+        21000,
+        24000,
+        27000,
+        30000
+      ],
+      "summary": "c768cc67e4bdf8244b3da9eca37cbf60ad281885144944f9707802a6cc525f74"
+    },
+    {
+      "config": "2a08a3b679f6f2b1e87055896898f011e2925f2b50a83d31fddbf04ecb0177b1",
+      "fork": false,
+      "key": "exp4/seed105/nongauss_n256_w64",
+      "module": "exp4",
+      "seed": 105,
+      "steps": [
+        0,
+        500,
+        1000,
+        1500,
+        2000,
+        3000,
+        4000,
+        6000,
+        8000,
+        10000,
+        12000,
+        15000,
+        18000,
+        21000,
+        24000,
+        27000,
+        30000
+      ],
+      "summary": "c4723570e100a9a5e64cbe638f625f7e3e220e4c6219af5414e771ffaaa395eb"
+    },
+    {
+      "config": "40fa53f0a01eee728fecde9ff6823e30a2f539ec4bf18dca8fe27e001e796839",
+      "fork": false,
+      "key": "exp4/seed105/nongauss_n256_w128",
+      "module": "exp4",
+      "seed": 105,
+      "steps": [
+        0,
+        500,
+        1000,
+        1500,
+        2000,
+        3000,
+        4000,
+        6000,
+        8000,
+        10000,
+        12000,
+        15000,
+        18000,
+        21000,
+        24000,
+        27000,
+        30000
+      ],
+      "summary": "c122b40eb6f70e6d06b8ecc8af3e0c6ef91cd91b9318a8ae1114666c46883d45"
+    },
+    {
+      "config": "cba479a4c89feab1b1d51458fa580ef38fa2cac99787468202fa74d8758dcbdc",
+      "fork": false,
+      "key": "exp4/seed105/nongauss_n256_w512",
+      "module": "exp4",
+      "seed": 105,
+      "steps": [
+        0,
+        500,
+        1000,
+        1500,
+        2000,
+        3000,
+        4000,
+        6000,
+        8000,
+        10000,
+        12000,
+        15000,
+        18000,
+        21000,
+        24000,
+        27000,
+        30000
+      ],
+      "summary": "571459c0d40b09be27ef7dfedc0fff26dfbc96be9d1ce24dd9bf624dd2a25e68"
+    },
+    {
+      "config": "d123b8e321a6fd6cf749793f758d0b95e87865afc0d188edb4eb8d84fbfc47e3",
+      "fork": false,
+      "key": "exp4/seed105/nongauss_n512_w64",
+      "module": "exp4",
+      "seed": 105,
+      "steps": [
+        0,
+        500,
+        1000,
+        1500,
+        2000,
+        3000,
+        4000,
+        6000,
+        8000,
+        10000,
+        12000,
+        15000,
+        18000,
+        21000,
+        24000,
+        27000,
+        30000
+      ],
+      "summary": "187ead3d9f8e9b6866884c9dc55adaa57ae8aec9a48731cc0f1a46626fcf8c5a"
+    },
+    {
+      "config": "3b4e84b30519e61b391e200124507b324955cb9889ed57b12b6a9c38a1b76474",
+      "fork": false,
+      "key": "exp4/seed105/nongauss_n512_w128",
+      "module": "exp4",
+      "seed": 105,
+      "steps": [
+        0,
+        500,
+        1000,
+        1500,
+        2000,
+        3000,
+        4000,
+        6000,
+        8000,
+        10000,
+        12000,
+        15000,
+        18000,
+        21000,
+        24000,
+        27000,
+        30000
+      ],
+      "summary": "16e7e056cc67c5889a8013257332e0461cd60f630b7cbd30e0784865c6a483e5"
+    },
+    {
+      "config": "206e15aab930551a2b5e87b5c858ab040bbc1e61e7fad57982f55630e01e9234",
+      "fork": false,
+      "key": "exp4/seed105/nongauss_n512_w256",
+      "module": "exp4",
+      "seed": 105,
+      "steps": [
+        0,
+        500,
+        1000,
+        1500,
+        2000,
+        3000,
+        4000,
+        6000,
+        8000,
+        10000,
+        12000,
+        15000,
+        18000,
+        21000,
+        24000,
+        27000,
+        30000
+      ],
+      "summary": "2f500f81c68460b29d014a2cac41221dfb48019c7f0897c69039c49878c3f85c"
+    },
+    {
+      "config": "4ccc25b775eff1899fa689be1124281a438ae2087a121dc6549e979c090356ce",
+      "fork": false,
+      "key": "exp4/seed105/nongauss_n1000_w256",
+      "module": "exp4",
+      "seed": 105,
+      "steps": [
+        0,
+        500,
+        1000,
+        1500,
+        2000,
+        3000,
+        4000,
+        6000,
+        8000,
+        10000,
+        12000,
+        15000,
+        18000,
+        21000,
+        24000,
+        27000,
+        30000
+      ],
+      "summary": "7a79ce12b9e101e6bbc026e4bbf7337ec062b835b68eeaf1b062b466222ee1d4"
+    },
+    {
+      "config": "37c6d38145ab3804df26fbb150b616678e20e659f1ac3a1de74a343ab75d3ae7",
+      "fork": false,
+      "key": "exp4/seed105/nongauss_n1000_w512",
+      "module": "exp4",
+      "seed": 105,
+      "steps": [
+        0,
+        500,
+        1000,
+        1500,
+        2000,
+        3000,
+        4000,
+        6000,
+        8000,
+        10000,
+        12000,
+        15000,
+        18000,
+        21000,
+        24000,
+        27000,
+        30000
+      ],
+      "summary": "5e42969904b6510e72bb9f6cdad2d0ea92dabe56172161532c4346379b7708a6"
+    },
+    {
+      "config": "6f8162c945b4180797e46c9fe0bbd3d3231006818e82ef181a26a9f19380233e",
+      "fork": false,
+      "key": "exp4/seed105/nongauss_n5000_w512",
+      "module": "exp4",
+      "seed": 105,
+      "steps": [
+        0,
+        500,
+        1000,
+        1500,
+        2000,
+        3000,
+        4000,
+        6000,
+        8000,
+        10000,
+        12000,
+        15000,
+        18000,
+        21000,
+        24000,
+        27000,
+        30000
+      ],
+      "summary": "4cc016cf101fd4465f074710d461816ab46e5c7f05197c5be79f6750eb0e0eb1"
+    },
+    {
+      "config": "0f99d62059c089b9ef109817899a85e9992e6073012372d7f18d4046137e89db",
+      "fork": false,
+      "key": "cifar/seed101/m5a_n5000_edm",
+      "module": "cifar",
+      "seed": 101,
+      "steps": [
+        0,
+        500,
+        1000,
+        2000,
+        4000,
+        6000,
+        10000,
+        15000,
+        20000,
+        25000,
+        30000,
+        35000,
+        40000,
+        45000,
+        50000
+      ],
+      "summary": "cc12cfdb91945bba139b4ca6cf18e3484626e20f0b8fdaf0e2d9d4ec8408e710"
+    },
+    {
+      "config": "fa181e40dd348296834cdb4858211b5da19893492e648825521f97a94d65053d",
+      "fork": false,
+      "key": "cifar/seed101/m5a_n5000_min_snr_5",
+      "module": "cifar",
+      "seed": 101,
+      "steps": [
+        0,
+        500,
+        1000,
+        2000,
+        4000,
+        6000,
+        10000,
+        15000,
+        20000,
+        25000,
+        30000,
+        35000,
+        40000,
+        45000,
+        50000
+      ],
+      "summary": "c4cc2d9b8490de3d2ff8528863336bd31ad85070f84d9bce294a6c9a31d219fb"
+    },
+    {
+      "config": "c380d1762680dee7e0fb6aba5e36779ef1835bbcb5983da02f3a33b0ced46e00",
+      "fork": false,
+      "key": "cifar/seed101/m5a_n5000_q_low_edm",
+      "module": "cifar",
+      "seed": 101,
+      "steps": [
+        0,
+        500,
+        1000,
+        2000,
+        4000,
+        6000,
+        10000,
+        15000,
+        20000,
+        25000,
+        30000,
+        35000,
+        40000,
+        45000,
+        50000
+      ],
+      "summary": "8d82ff7e205209cd0803a26b986049ccd71fb2de977c870fc356150d813441b2"
+    },
+    {
+      "config": "a1f756c704f9bc8e5745aacbf670b41b68f10546391c9675e11fb0971d9f873e",
+      "fork": false,
+      "key": "cifar/seed101/m5a_n1000_edm",
+      "module": "cifar",
+      "seed": 101,
+      "steps": [
+        0,
+        500,
+        1000,
+        2000,
+        4000,
+        6000,
+        10000,
+        15000,
+        20000,
+        25000,
+        30000,
+        35000,
+        40000,
+        45000,
+        50000
+      ],
+      "summary": "b8560d537a5e605499c0a02e51314dc300a97c9bac836c8d771207bc315c9b21"
+    },
+    {
+      "config": "90e4e4c5899ed71468eea1ce9af4d3cd55c79cc2ed0ca2f14bae230325268acd",
+      "fork": false,
+      "key": "cifar/seed101/m5a_n10000_edm",
+      "module": "cifar",
+      "seed": 101,
+      "steps": [
+        0,
+        500,
+        1000,
+        2000,
+        4000,
+        6000,
+        10000,
+        15000,
+        20000,
+        25000,
+        30000,
+        35000,
+        40000,
+        45000,
+        50000
+      ],
+      "summary": "930ea6f937c44432859d3bac7db4b7685eb06f49fa4bb357a12749f1c19efbc9"
+    },
+    {
+      "config": "165db80fda886e9e64e72a90e412be3a39ab26bffe3dcd5c179e8e225f5a30c7",
+      "fork": false,
+      "key": "cifar/seed101/m5a_n40000_edm",
+      "module": "cifar",
+      "seed": 101,
+      "steps": [
+        0,
+        500,
+        1000,
+        2000,
+        4000,
+        6000,
+        10000,
+        15000,
+        20000,
+        25000,
+        30000,
+        35000,
+        40000,
+        45000,
+        50000
+      ],
+      "summary": "cf84367af9d2e027bd336cb51befa8871aec65b800566b02810c410aa2eac961"
+    },
+    {
+      "config": "48f3b196122fddf9e86b10ac2a6aacc31202e1261457c4d4625c6fcc28f45694",
+      "fork": true,
+      "key": "cifar/seed101/m5a_fork_2000_min_snr_5",
+      "module": "cifar",
+      "seed": 101,
+      "steps": [
+        7000
+      ],
+      "summary": "bd63628c5b724b2b23161a36f5334584ee9230abed5f9e9a2eafec196d459575"
+    },
+    {
+      "config": "d59f674fabaca43c7e4d3510a0be6f298536f903275f669b5b27abe900760317",
+      "fork": true,
+      "key": "cifar/seed101/m5a_fork_10000_min_snr_5",
+      "module": "cifar",
+      "seed": 101,
+      "steps": [
+        15000
+      ],
+      "summary": "34f3c8fcca1517b1c1564077701b0c792b67e8c1641141607c54cf1032ac5efa"
+    },
+    {
+      "config": "49a8d32a74a4c56f95e6afbc64069f815793189a7cfda32aaaa969eedf97d5bc",
+      "fork": true,
+      "key": "cifar/seed101/m5a_fork_20000_min_snr_5",
+      "module": "cifar",
+      "seed": 101,
+      "steps": [
+        25000
+      ],
+      "summary": "c20129a75b47e4c6f94cfd312082c6d6dec562af6605f545b22193b14658ab2f"
+    },
+    {
+      "config": "2ff4712d7648b909a521659d29dd052539128add531ea86664ad1e034bfc72a4",
+      "fork": false,
+      "key": "cifar/seed101/m5b_n5000_edm",
+      "module": "cifar",
+      "seed": 101,
+      "steps": [
+        0,
+        500,
+        1000,
+        2000,
+        4000,
+        6000,
+        10000,
+        15000,
+        20000,
+        25000,
+        30000,
+        35000,
+        40000,
+        45000,
+        50000
+      ],
+      "summary": "4efeece53cac027d58aa79930dc4053243a7bbad829c5883fa6f03a19b29a88a"
+    },
+    {
+      "config": "a93770b622eb2e59d1ce4cb9983e9f32eee08ff00b7134a0648cee76990b60ce",
+      "fork": false,
+      "key": "cifar/seed101/m5b_n5000_min_snr_5",
+      "module": "cifar",
+      "seed": 101,
+      "steps": [
+        0,
+        500,
+        1000,
+        2000,
+        4000,
+        6000,
+        10000,
+        15000,
+        20000,
+        25000,
+        30000,
+        35000,
+        40000,
+        45000,
+        50000
+      ],
+      "summary": "5ba27db056939d8f8bb2697ea7becb9f97f005a7d0f51f5f221f1e634bb4caaa"
+    },
+    {
+      "config": "8895972123616823a37e1105a43af5ba901f4e70fabe6d1ae4de7208bfc8df30",
+      "fork": false,
+      "key": "cifar/seed101/m5b_n5000_q_low_edm",
+      "module": "cifar",
+      "seed": 101,
+      "steps": [
+        0,
+        500,
+        1000,
+        2000,
+        4000,
+        6000,
+        10000,
+        15000,
+        20000,
+        25000,
+        30000,
+        35000,
+        40000,
+        45000,
+        50000
+      ],
+      "summary": "c7c6fd67015f8c928c20e009a29d908e9f44d0ce4ba13d79b1853f02aaca84b3"
+    },
+    {
+      "config": "deaf5badd3041aa27f18a36812fc9187702831b8ddd36f30d5db07d1a29af380",
+      "fork": false,
+      "key": "cifar/seed101/m5b_n1000_edm",
+      "module": "cifar",
+      "seed": 101,
+      "steps": [
+        0,
+        500,
+        1000,
+        2000,
+        4000,
+        6000,
+        10000,
+        15000,
+        20000,
+        25000,
+        30000,
+        35000,
+        40000,
+        45000,
+        50000
+      ],
+      "summary": "d5ea4cdaa4239bff5a4385efc8b34ff85cb76564d4be0818a783c2ede6231f32"
+    },
+    {
+      "config": "c0cb3eb297e64dedc7f006130a553a8fe64787bafce2b6f6a46f0c1301a8c559",
+      "fork": false,
+      "key": "cifar/seed101/m5b_n10000_edm",
+      "module": "cifar",
+      "seed": 101,
+      "steps": [
+        0,
+        500,
+        1000,
+        2000,
+        4000,
+        6000,
+        10000,
+        15000,
+        20000,
+        25000,
+        30000,
+        35000,
+        40000,
+        45000,
+        50000
+      ],
+      "summary": "696b12ddd4e2fcfe7be33f67436637f660eb4bb034fbd9a1d17e9dd91b3b5e2f"
+    },
+    {
+      "config": "27b15376f42c7907681ac10abc6695c4b04d5d0601da52c71b1df22b2e5bf96b",
+      "fork": false,
+      "key": "cifar/seed101/m5b_n40000_edm",
+      "module": "cifar",
+      "seed": 101,
+      "steps": [
+        0,
+        500,
+        1000,
+        2000,
+        4000,
+        6000,
+        10000,
+        15000,
+        20000,
+        25000,
+        30000,
+        35000,
+        40000,
+        45000,
+        50000
+      ],
+      "summary": "87998be74153dca0a77db0b55cbcabc2d4b2dd119652d9f03eb8ca3a8d47d80a"
+    },
+    {
+      "config": "e84e459bae7bba3db6633c979e887575ad981c8d3c27b5ff6474a6dfd50c7de7",
+      "fork": true,
+      "key": "cifar/seed101/m5b_fork_2000_min_snr_5",
+      "module": "cifar",
+      "seed": 101,
+      "steps": [
+        7000
+      ],
+      "summary": "05cbd845fb61f32821d4ea9668d0378fafaa44eb0121d65b54b6ca14663ae462"
+    },
+    {
+      "config": "0e8d122e80c93fa4f4d53701d998a34c6ae100f21517d83efc70a0261ca19299",
+      "fork": true,
+      "key": "cifar/seed101/m5b_fork_10000_min_snr_5",
+      "module": "cifar",
+      "seed": 101,
+      "steps": [
+        15000
+      ],
+      "summary": "d0b4e4d27add785d9ccad3c3276b93ff28ad98b5e78fe51bc12e140af66f6fca"
+    },
+    {
+      "config": "0e1afa4ee0e7b8a4460774d2acefb874eaf17c471c2f53abd8f89bd4ffd6083d",
+      "fork": true,
+      "key": "cifar/seed101/m5b_fork_20000_min_snr_5",
+      "module": "cifar",
+      "seed": 101,
+      "steps": [
+        25000
+      ],
+      "summary": "874555b04a27a78d405114c851364458f2dd2f49d5945c3ba9892ba962e8ee04"
+    },
+    {
+      "config": "1c5634687ee4255a3d5ba90afb0f8a266a865d3ae8486801319cf59953de08b5",
+      "fork": false,
+      "key": "cifar/seed101/m5a_n5000_qw_control_edm",
+      "module": "cifar",
+      "seed": 101,
+      "steps": [
+        0,
+        500,
+        1000,
+        2000,
+        4000,
+        6000,
+        10000,
+        15000,
+        20000,
+        25000,
+        30000,
+        35000,
+        40000,
+        45000,
+        50000
+      ],
+      "summary": "88e829537fb126dc65bbb60c1a493b1f77c9f28e7f0aeed0b7ffa3050601c098"
+    },
+    {
+      "config": "e7ee4356b589a653ca92666f23e5502f72853658c5316ace778ef0ed45ff30cf",
+      "fork": false,
+      "key": "cifar/seed101/m5a_n5000_ch128_edm",
+      "module": "cifar",
+      "seed": 101,
+      "steps": [
+        0,
+        500,
+        1000,
+        2000,
+        4000,
+        6000,
+        10000,
+        15000,
+        20000,
+        25000,
+        30000,
+        35000,
+        40000,
+        45000,
+        50000
+      ],
+      "summary": "6e69ade4b9c11d3fbac718b68a370bc059e58a705908993cb650db98644ad42d"
+    },
+    {
+      "config": "bf32b942c0440f3aed0ac11df70d48ec4ac5a6789d297bc0d9b3774ae4bbed13",
+      "fork": false,
+      "key": "cifar/seed102/m5a_n5000_edm",
+      "module": "cifar",
+      "seed": 102,
+      "steps": [
+        0,
+        500,
+        1000,
+        2000,
+        4000,
+        6000,
+        10000,
+        15000,
+        20000,
+        25000,
+        30000,
+        35000,
+        40000,
+        45000,
+        50000
+      ],
+      "summary": "08249a5d365a4e03af16626e8a498db97c63d04afbcc76eb1a4749ef5de4c546"
+    },
+    {
+      "config": "48d276f2e372272cd97ba118519541d272faac23ddbb5279dcc2d8c25a3efd27",
+      "fork": false,
+      "key": "cifar/seed102/m5a_n5000_min_snr_5",
+      "module": "cifar",
+      "seed": 102,
+      "steps": [
+        0,
+        500,
+        1000,
+        2000,
+        4000,
+        6000,
+        10000,
+        15000,
+        20000,
+        25000,
+        30000,
+        35000,
+        40000,
+        45000,
+        50000
+      ],
+      "summary": "ade23277c2f4679fdf6928de538df86f4ab67d6a2a77c32dba50ba2070a85299"
+    },
+    {
+      "config": "e79230c6ea49a4e8c8b60dbf23539c79823dd8084ea15d5f665cc9a0fb872b23",
+      "fork": false,
+      "key": "cifar/seed102/m5a_n5000_q_low_edm",
+      "module": "cifar",
+      "seed": 102,
+      "steps": [
+        0,
+        500,
+        1000,
+        2000,
+        4000,
+        6000,
+        10000,
+        15000,
+        20000,
+        25000,
+        30000,
+        35000,
+        40000,
+        45000,
+        50000
+      ],
+      "summary": "1245c78ddf3be0b5b0024c8ebb59351151f7bc52147c1dbee2214234924ba2c8"
+    },
+    {
+      "config": "5eeb75975e79278610e05d5323338c9b3ffb898d7c8e4ff3910f86b5c0134fcb",
+      "fork": false,
+      "key": "cifar/seed102/m5a_n1000_edm",
+      "module": "cifar",
+      "seed": 102,
+      "steps": [
+        0,
+        500,
+        1000,
+        2000,
+        4000,
+        6000,
+        10000,
+        15000,
+        20000,
+        25000,
+        30000,
+        35000,
+        40000,
+        45000,
+        50000
+      ],
+      "summary": "d0af332fdc75ca2f528073d42e8c4f481189ae066278e9f2880a48ee1fe893bd"
+    },
+    {
+      "config": "35f931495951855e5fd51907451de74cae5f790173e3454913503d0aea25cee9",
+      "fork": false,
+      "key": "cifar/seed102/m5a_n10000_edm",
+      "module": "cifar",
+      "seed": 102,
+      "steps": [
+        0,
+        500,
+        1000,
+        2000,
+        4000,
+        6000,
+        10000,
+        15000,
+        20000,
+        25000,
+        30000,
+        35000,
+        40000,
+        45000,
+        50000
+      ],
+      "summary": "9b32d94300bbe0266ce0eba704831806212884358f4e7c20090e8169f5b85aa3"
+    },
+    {
+      "config": "ef779f909525fb30384d23663a41a2483ae59e7b46246328a04acae3d868edc5",
+      "fork": false,
+      "key": "cifar/seed102/m5a_n40000_edm",
+      "module": "cifar",
+      "seed": 102,
+      "steps": [
+        0,
+        500,
+        1000,
+        2000,
+        4000,
+        6000,
+        10000,
+        15000,
+        20000,
+        25000,
+        30000,
+        35000,
+        40000,
+        45000,
+        50000
+      ],
+      "summary": "3387f65dd2931024c48f14411a2a24976fdd9c580e96d046b6a15c450a95378d"
+    },
+    {
+      "config": "20b8968bb938ed1c772517e6d5fbf79b3f6fcbac707505a6c764d51b5725c340",
+      "fork": true,
+      "key": "cifar/seed102/m5a_fork_2000_min_snr_5",
+      "module": "cifar",
+      "seed": 102,
+      "steps": [
+        7000
+      ],
+      "summary": "efb14ba61873944d5abe09ff249b0155ef98cd434a303aee646e5933de244f88"
+    },
+    {
+      "config": "e4e29ae6492cf079c87aaa710eba657f79e66eb53ece29cde9b19e094ee582d4",
+      "fork": true,
+      "key": "cifar/seed102/m5a_fork_10000_min_snr_5",
+      "module": "cifar",
+      "seed": 102,
+      "steps": [
+        15000
+      ],
+      "summary": "d666d9ba7e2731764719d750681be98bdf1ec9bfc5aa8459cc47544302879acf"
+    },
+    {
+      "config": "5767daaba9a678fc1c9dac52a3ffd0fbe332d9c0549f7f72b4705f3586980ea1",
+      "fork": true,
+      "key": "cifar/seed102/m5a_fork_20000_min_snr_5",
+      "module": "cifar",
+      "seed": 102,
+      "steps": [
+        25000
+      ],
+      "summary": "a2f4f8fd8195ad6af173a56963adc06f440b4a0bc7cd14f568a51c97e09e147f"
+    },
+    {
+      "config": "3e41c2d9f7f0db30257c6a0f87c3b2578f6ee6b9dbde6c337e141d5c2788bd65",
+      "fork": false,
+      "key": "cifar/seed102/m5b_n5000_edm",
+      "module": "cifar",
+      "seed": 102,
+      "steps": [
+        0,
+        500,
+        1000,
+        2000,
+        4000,
+        6000,
+        10000,
+        15000,
+        20000,
+        25000,
+        30000,
+        35000,
+        40000,
+        45000,
+        50000
+      ],
+      "summary": "9dda321b40b13cc3ac2ca5db639e4d545aae3a4c2d5ff5f100cce8ff0537a2e7"
+    },
+    {
+      "config": "07c499ff39fabb9e1a6ccc6ac491c8ce1d70b4189eadd69bdabacb7f93ae462c",
+      "fork": false,
+      "key": "cifar/seed102/m5b_n5000_min_snr_5",
+      "module": "cifar",
+      "seed": 102,
+      "steps": [
+        0,
+        500,
+        1000,
+        2000,
+        4000,
+        6000,
+        10000,
+        15000,
+        20000,
+        25000,
+        30000,
+        35000,
+        40000,
+        45000,
+        50000
+      ],
+      "summary": "70e7740c68c6260e61470a1d07a23465c5a1e92f6a457dec7d39cdf77b74dc70"
+    },
+    {
+      "config": "4e80c35ac63a1884a6d8ce51f0bf63fee2d52d35477ee7bcc7ccf7058cd5ea5d",
+      "fork": false,
+      "key": "cifar/seed102/m5b_n5000_q_low_edm",
+      "module": "cifar",
+      "seed": 102,
+      "steps": [
+        0,
+        500,
+        1000,
+        2000,
+        4000,
+        6000,
+        10000,
+        15000,
+        20000,
+        25000,
+        30000,
+        35000,
+        40000,
+        45000,
+        50000
+      ],
+      "summary": "2683fc05dbf3efe8e9d4ae2fd826d4967debed30f41631961df20e2bacdd7c83"
+    },
+    {
+      "config": "db0750766d928211599dd23cf9e96b32a5da442e89753f254da3fc398b12b94f",
+      "fork": false,
+      "key": "cifar/seed102/m5b_n1000_edm",
+      "module": "cifar",
+      "seed": 102,
+      "steps": [
+        0,
+        500,
+        1000,
+        2000,
+        4000,
+        6000,
+        10000,
+        15000,
+        20000,
+        25000,
+        30000,
+        35000,
+        40000,
+        45000,
+        50000
+      ],
+      "summary": "aed28613e7317242c4769b05a7ebd269758debc8bc14de32d38b91d9db182541"
+    },
+    {
+      "config": "f521d3012a9dc325f2bbeeeafab42d813e3fa3b9938aed8593fbb64ecace62f3",
+      "fork": false,
+      "key": "cifar/seed102/m5b_n10000_edm",
+      "module": "cifar",
+      "seed": 102,
+      "steps": [
+        0,
+        500,
+        1000,
+        2000,
+        4000,
+        6000,
+        10000,
+        15000,
+        20000,
+        25000,
+        30000,
+        35000,
+        40000,
+        45000,
+        50000
+      ],
+      "summary": "a650a3016d2bddd1144fafb637b6fc5fd5dd51482276aa7d72a577eec99a278d"
+    },
+    {
+      "config": "97c4a1e440f235079d3f142af4708d024c045fb98a4b120f348b8cf86dc51974",
+      "fork": false,
+      "key": "cifar/seed102/m5b_n40000_edm",
+      "module": "cifar",
+      "seed": 102,
+      "steps": [
+        0,
+        500,
+        1000,
+        2000,
+        4000,
+        6000,
+        10000,
+        15000,
+        20000,
+        25000,
+        30000,
+        35000,
+        40000,
+        45000,
+        50000
+      ],
+      "summary": "5195f165181d641384b95dc1ac53bea662173c00aa19b805f37986e441299ac3"
+    },
+    {
+      "config": "cd0ae7f6e881cb5f6d696c47ed7e55a0f04e3366485ebd52cf124323666078ee",
+      "fork": true,
+      "key": "cifar/seed102/m5b_fork_2000_min_snr_5",
+      "module": "cifar",
+      "seed": 102,
+      "steps": [
+        7000
+      ],
+      "summary": "58cec18e9853523a18291d0aaf7316bcba69855d4c3cea69a1275d34e7d58ac7"
+    },
+    {
+      "config": "8be387ff7f0fb947832706d7c2511e7e3decc9f0d56ed485f883160cb664d898",
+      "fork": true,
+      "key": "cifar/seed102/m5b_fork_10000_min_snr_5",
+      "module": "cifar",
+      "seed": 102,
+      "steps": [
+        15000
+      ],
+      "summary": "afc308cd4d2ed9f40d0b80f275c3a7cd639c2d9ee764b5462d67389856df81f7"
+    },
+    {
+      "config": "60925f7f390ade4239947286d11220ec7b9ca38f2a1afde1897aae34b3400119",
+      "fork": true,
+      "key": "cifar/seed102/m5b_fork_20000_min_snr_5",
+      "module": "cifar",
+      "seed": 102,
+      "steps": [
+        25000
+      ],
+      "summary": "69a4f07097167a56c04ca39189b729ddcc5ea92faf99d0eb8b2c843cc807b678"
+    },
+    {
+      "config": "d73e5aac74145f210cc55b97569d35ea19f234980ccd27cfcb882ed8450f52af",
+      "fork": false,
+      "key": "cifar/seed102/m5a_n5000_qw_control_edm",
+      "module": "cifar",
+      "seed": 102,
+      "steps": [
+        0,
+        500,
+        1000,
+        2000,
+        4000,
+        6000,
+        10000,
+        15000,
+        20000,
+        25000,
+        30000,
+        35000,
+        40000,
+        45000,
+        50000
+      ],
+      "summary": "3c1c7800423bfa90e196cd702c63f36663703540307cb63f880dbae64bf297d7"
+    },
+    {
+      "config": "fbb87ee6a734f4419cda844f0e5d9c3931e7ee5adcaaf3307405e6bce448337d",
+      "fork": false,
+      "key": "cifar/seed102/m5a_n5000_ch128_edm",
+      "module": "cifar",
+      "seed": 102,
+      "steps": [
+        0,
+        500,
+        1000,
+        2000,
+        4000,
+        6000,
+        10000,
+        15000,
+        20000,
+        25000,
+        30000,
+        35000,
+        40000,
+        45000,
+        50000
+      ],
+      "summary": "83f007510f9b21d5d5352286d357b53c03a0f83eed820dff9deaa007f339dfcb"
+    },
+    {
+      "config": "2652c654b19b45cec03c9790b40afb1c456fac5ce9321ab9682039f01abbca6d",
+      "fork": false,
+      "key": "cifar/seed103/m5a_n5000_edm",
+      "module": "cifar",
+      "seed": 103,
+      "steps": [
+        0,
+        500,
+        1000,
+        2000,
+        4000,
+        6000,
+        10000,
+        15000,
+        20000,
+        25000,
+        30000,
+        35000,
+        40000,
+        45000,
+        50000
+      ],
+      "summary": "c119ea2edde4b6f364223dbe7363448dd7775296c92501003490b5ec5fb5bdd4"
+    },
+    {
+      "config": "c32673c7720725566d5b8027bfa78028af1081794b3d25b79451cbf6f67dfe9d",
+      "fork": false,
+      "key": "cifar/seed103/m5a_n5000_min_snr_5",
+      "module": "cifar",
+      "seed": 103,
+      "steps": [
+        0,
+        500,
+        1000,
+        2000,
+        4000,
+        6000,
+        10000,
+        15000,
+        20000,
+        25000,
+        30000,
+        35000,
+        40000,
+        45000,
+        50000
+      ],
+      "summary": "15f707a5ebd539c10f00051c60794ee8df017ea76935df7fa6a4b22d3b76db70"
+    },
+    {
+      "config": "3e17b4f1592cdebf7b84c6ff67019d13b4e572bc8cd15df473ff3068b381971c",
+      "fork": false,
+      "key": "cifar/seed103/m5a_n5000_q_low_edm",
+      "module": "cifar",
+      "seed": 103,
+      "steps": [
+        0,
+        500,
+        1000,
+        2000,
+        4000,
+        6000,
+        10000,
+        15000,
+        20000,
+        25000,
+        30000,
+        35000,
+        40000,
+        45000,
+        50000
+      ],
+      "summary": "89302b89bf5e53bd7edd26e41a153f74070d2642273305bafa6a93f5a1d75b6c"
+    },
+    {
+      "config": "66cb3590a0c9a74b16f1c155c50052caf6af1a46b80ab323bb87cbeb43e781b4",
+      "fork": false,
+      "key": "cifar/seed103/m5a_n1000_edm",
+      "module": "cifar",
+      "seed": 103,
+      "steps": [
+        0,
+        500,
+        1000,
+        2000,
+        4000,
+        6000,
+        10000,
+        15000,
+        20000,
+        25000,
+        30000,
+        35000,
+        40000,
+        45000,
+        50000
+      ],
+      "summary": "9392a6901bffa97ddb31809f454f1efd81c7c08c56f049bd7657d79c290e267b"
+    },
+    {
+      "config": "13cce4677382c21a2daecf6f11650314dfa5cea46476fbfe51bded97fd82998b",
+      "fork": false,
+      "key": "cifar/seed103/m5a_n10000_edm",
+      "module": "cifar",
+      "seed": 103,
+      "steps": [
+        0,
+        500,
+        1000,
+        2000,
+        4000,
+        6000,
+        10000,
+        15000,
+        20000,
+        25000,
+        30000,
+        35000,
+        40000,
+        45000,
+        50000
+      ],
+      "summary": "9f540aa72b7e6874b72df332b2639717035b9d8dfa21629409bf594cd61f74ea"
+    },
+    {
+      "config": "ab00417adb89ea4a6f3a5a316c7e27747bac1d63ff096ba55edba672bcc1df74",
+      "fork": false,
+      "key": "cifar/seed103/m5a_n40000_edm",
+      "module": "cifar",
+      "seed": 103,
+      "steps": [
+        0,
+        500,
+        1000,
+        2000,
+        4000,
+        6000,
+        10000,
+        15000,
+        20000,
+        25000,
+        30000,
+        35000,
+        40000,
+        45000,
+        50000
+      ],
+      "summary": "8ed31d965e02e47920d33207a676ed298b31526639d15443ed42fc00f4398192"
+    },
+    {
+      "config": "383a8191e088c4bf1ba7f017920fa7b1404fde09b557dbfffbfdbd2c08169930",
+      "fork": true,
+      "key": "cifar/seed103/m5a_fork_2000_min_snr_5",
+      "module": "cifar",
+      "seed": 103,
+      "steps": [
+        7000
+      ],
+      "summary": "91d6cd55ba11a013290939111cf6a6da11f3aeef2324c1a55005b0b4cbd19bc9"
+    },
+    {
+      "config": "989512ff094665a32d46d770f5149f9cced91c442d90dc4d7f8cb25db6fa8e40",
+      "fork": true,
+      "key": "cifar/seed103/m5a_fork_10000_min_snr_5",
+      "module": "cifar",
+      "seed": 103,
+      "steps": [
+        15000
+      ],
+      "summary": "0a9e77d116d7d5e0e693266a9eaf6f64146a9ab301663eaa6ee3620e514d23e6"
+    },
+    {
+      "config": "b2cc32d133f5c41131962ff68099723973f6f5b6672915d1a8e4f6e1d8accae0",
+      "fork": true,
+      "key": "cifar/seed103/m5a_fork_20000_min_snr_5",
+      "module": "cifar",
+      "seed": 103,
+      "steps": [
+        25000
+      ],
+      "summary": "2d4c98799bae4fe06e92c9c1739dc9e161fe30745da0c58692a1a1d640664795"
+    },
+    {
+      "config": "7f6b6b5ba44c9dfb01a28e2cb152d18762b9061f360b301242b16a9ddadb4483",
+      "fork": false,
+      "key": "cifar/seed103/m5b_n5000_edm",
+      "module": "cifar",
+      "seed": 103,
+      "steps": [
+        0,
+        500,
+        1000,
+        2000,
+        4000,
+        6000,
+        10000,
+        15000,
+        20000,
+        25000,
+        30000,
+        35000,
+        40000,
+        45000,
+        50000
+      ],
+      "summary": "36f6ea125881d11eaf0a59897fe3618e87f0316dd64574d3268a0d5f289f7469"
+    },
+    {
+      "config": "d4de62ec22a3569b7920b480fc807bce8a6a1851d99ba3ff43b5d359b6cf091a",
+      "fork": false,
+      "key": "cifar/seed103/m5b_n5000_min_snr_5",
+      "module": "cifar",
+      "seed": 103,
+      "steps": [
+        0,
+        500,
+        1000,
+        2000,
+        4000,
+        6000,
+        10000,
+        15000,
+        20000,
+        25000,
+        30000,
+        35000,
+        40000,
+        45000,
+        50000
+      ],
+      "summary": "5cd88cbe7c674f4c3d7112d7bf8488d917cb0223984659f0b5aaaed25ff9145b"
+    },
+    {
+      "config": "09a7d57aef1f571ad11696dde3da62c84e73cd78c71ca8a50faf58fa9addf659",
+      "fork": false,
+      "key": "cifar/seed103/m5b_n5000_q_low_edm",
+      "module": "cifar",
+      "seed": 103,
+      "steps": [
+        0,
+        500,
+        1000,
+        2000,
+        4000,
+        6000,
+        10000,
+        15000,
+        20000,
+        25000,
+        30000,
+        35000,
+        40000,
+        45000,
+        50000
+      ],
+      "summary": "d71db983fedf5d622b7960723f6cbe5ad028b344e582a8867fdcb78a4f976e9b"
+    },
+    {
+      "config": "23e019cd964eab0a4c940538f733875c941a439038ecca628b21cd90dcc35fe2",
+      "fork": false,
+      "key": "cifar/seed103/m5b_n1000_edm",
+      "module": "cifar",
+      "seed": 103,
+      "steps": [
+        0,
+        500,
+        1000,
+        2000,
+        4000,
+        6000,
+        10000,
+        15000,
+        20000,
+        25000,
+        30000,
+        35000,
+        40000,
+        45000,
+        50000
+      ],
+      "summary": "7c5f290ae7fe58bc520e85d7d52bded8725f0ad043134f8ba19d44020ede017c"
+    },
+    {
+      "config": "17fcc7929b5e19c255c0fb3483b9088b32cfdf7018b8bc1e17b33b7adec3ed1e",
+      "fork": false,
+      "key": "cifar/seed103/m5b_n10000_edm",
+      "module": "cifar",
+      "seed": 103,
+      "steps": [
+        0,
+        500,
+        1000,
+        2000,
+        4000,
+        6000,
+        10000,
+        15000,
+        20000,
+        25000,
+        30000,
+        35000,
+        40000,
+        45000,
+        50000
+      ],
+      "summary": "23433782b40dae7b8be99215438a73ba544f14d98b8fa44a525160f3014cbafa"
+    },
+    {
+      "config": "74833f82b5fdfe2c9335d2e429dbc7be8386c6bdf474a1014a0b3d9b2b3f2de8",
+      "fork": false,
+      "key": "cifar/seed103/m5b_n40000_edm",
+      "module": "cifar",
+      "seed": 103,
+      "steps": [
+        0,
+        500,
+        1000,
+        2000,
+        4000,
+        6000,
+        10000,
+        15000,
+        20000,
+        25000,
+        30000,
+        35000,
+        40000,
+        45000,
+        50000
+      ],
+      "summary": "a30f2c472ca3273e2564c0bb6cf04fa7280de044ef5c9aa9ff47e661534a1f40"
+    },
+    {
+      "config": "35d5bde6b492dc81df2ad34903942a2a8b939cc2b06952d65324d246619433f3",
+      "fork": true,
+      "key": "cifar/seed103/m5b_fork_2000_min_snr_5",
+      "module": "cifar",
+      "seed": 103,
+      "steps": [
+        7000
+      ],
+      "summary": "7e8c9acad7931348a559e4f86e0d0a3b10fd634cf1e644fb5a8021787013e812"
+    },
+    {
+      "config": "7cb7e0cf29bd26a4765d771fa94e57cadfb7047876b9377af21e68101490f4f9",
+      "fork": true,
+      "key": "cifar/seed103/m5b_fork_10000_min_snr_5",
+      "module": "cifar",
+      "seed": 103,
+      "steps": [
+        15000
+      ],
+      "summary": "a50071f55b9f000339e0c6276af7da921ad6a2328c9f37b6f4de40de01681088"
+    },
+    {
+      "config": "513d3bc332677457617953f3865bbc2686a375efc52914e60dceffc8dbc7d90a",
+      "fork": true,
+      "key": "cifar/seed103/m5b_fork_20000_min_snr_5",
+      "module": "cifar",
+      "seed": 103,
+      "steps": [
+        25000
+      ],
+      "summary": "06f7003d1520102399780f77d7b1b24ede6c0c408a0877e52bdc8395fe53c4f7"
+    },
+    {
+      "config": "7d15a36b379f6cf3559d7675ed9092514e1bc84c3a7420fbb3174e60e5be818b",
+      "fork": false,
+      "key": "cifar/seed103/m5a_n5000_qw_control_edm",
+      "module": "cifar",
+      "seed": 103,
+      "steps": [
+        0,
+        500,
+        1000,
+        2000,
+        4000,
+        6000,
+        10000,
+        15000,
+        20000,
+        25000,
+        30000,
+        35000,
+        40000,
+        45000,
+        50000
+      ],
+      "summary": "35bd66f7fca9d3caefb7b19e58eafd6bedacc318ee736557820bee2412669b60"
+    },
+    {
+      "config": "524b387e815ddaf2215f3be754be7181bb21f341094aa19a83b10bdf02dc5890",
+      "fork": false,
+      "key": "cifar/seed103/m5a_n5000_ch128_edm",
+      "module": "cifar",
+      "seed": 103,
+      "steps": [
+        0,
+        500,
+        1000,
+        2000,
+        4000,
+        6000,
+        10000,
+        15000,
+        20000,
+        25000,
+        30000,
+        35000,
+        40000,
+        45000,
+        50000
+      ],
+      "summary": "7404082a3acbab4d062a858611d4ae60962ab2d39330b76e54da12bc3e38bfe8"
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 # Verified Results & Conclusions Log (`RESULTS_SUMMARY.md`)
 
 > 🌐 **Language / 语言切换**: **English** | [简体中文 (`RESULTS_SUMMARY.zh-CN.md`)](RESULTS_SUMMARY.zh-CN.md)  
-> **Living Scoreboard**: Records all verified quantitative outcomes supporting *"What Governs the Training Dynamics of Diffusion Models?"*. Shift A entries are **complete and verified** (`test` split remains **100% locked** until Day 7 / Dec. 12); Shift B and Shift C append their verified rows below upon completion.
+> Sections 1–3 preserve the A-stage validation record. Section 4 reports the completed confirmation runs and the Dec. 14 test evaluation.
 
 ---
 
@@ -18,7 +18,7 @@ All four conclusions below are verified on **26 Rev. 4 Pilot runs (`seed 0`)**, 
 
 ---
 
-## 2. Exp 1 Multi-Seed Confirmation Summary Table (`seeds 101–105`, 60 Runs, `test` LOCKED)
+## 2. Exp 1 Multi-Seed Confirmation Summary Table (`seeds 101–105`, 60 Runs, validation only)
 
 All metrics evaluated strictly on `val_target` and `val_cal` (mean $\pm$ std across 5 independent paired seeds `101–105`; `all_finite = True` on 60/60 runs):
 
@@ -48,12 +48,27 @@ All metrics evaluated strictly on `val_target` and `val_cal` (mean $\pm$ std acr
 
 ---
 
-## 4. Open Questions & Results Remaining for Shift B & Shift C
+## 4. Confirmation results
 
-| Research Question / Block | Owner | Status | Target Deliverable |
-| :--- | :---: | :---: | :--- |
-| **Exp 2 Fixed-Span Control (`M1` $L^2(q)$ transform)** | Member B | `[ ] Pending` | Verify invariant $D_{\beta^*}$ (`<1e-5`) while shifting $I_{v,b\leftarrow a}$ & $\tau_i(\rho)$ |
-| **Exp 3 Tier A Interventions + 180 Multi-$H$ Task 1b Forks** | Member B | `[ ] Pending` | Causal effects of `Min-SNR-5`, `q_low`, `qw-control`, `{M3,M4}×{EDM,MinSNR}` across 3 dists; $H\in\{1\text{k},2\text{k},4\text{k}\}$ decay curves |
-| **Exp 4 Dense `6×4` $(N\times W)$ Phase Diagram** | Member B | `[ ] Pending` | Separate $(\tau_{\rm gen}, \tau_{\rm over}, \tau_{\rm mem})$ curves & 2D heatmap with per-`(dist,N,seed)` `val_cal` calibration |
-| **CIFAR-10 Paper-Grade `Tier B3+` (36 runs + 18 forks + ODE/SDE)** | Member B / C | `[ ] Pending` | ConvNet (`M5a`) vs. `DiT-S/4` (`M5b`) 4-point $N$-scaling, 2D Fourier modes, KID, Coverage, Affinity, $d_1/d_2$, `C5` ODE vs. SDE |
-| **Final Prospective Evaluation (`test` Unlocked Once Dec. 12)** | Member C | `[ ] Pending` | Per-seed Task 1a/1b RMSE & Task 2 AUROC vs. Baselines 1/2/3/3b + honest predictive-limits table in `paper/main.tex` §6 |
+The B jobs completed on [the documented matrix](HANDOFF_2.md). The [release protocol](SHIFT_C_PROTOCOL.md) covers 90 intervention trajectories, 180 forks, 60 phase trajectories, 42 image trajectories and 18 image forks. The first two experiments retain their validation outcomes. The release covers Experiments 3 and 4 and CIFAR-10.
+
+- In the seed-0 fixed-span validation control, tail half-time fell from 70 to 60 updates in both distributions. Among five non-Gaussian M3 confirmation seeds, Min-SNR changed leading and tail half-times from 60 and 20 to 10 and 134 updates. Mean final test risk increased from 0.01518 to 0.01647.
+- On the finite-data validation histories, 23 of 60 reached the generalization threshold, 30 triggered copying, 9 triggered overfit and 6 triggered both. The mean false positive rate on test controls was 1.025%. Only the pilot-selected cells contributed.
+- At 5,000 training images per model and 50,000 updates, the Heun comparison with 5,000 CIFAR-10 test references gave mean KID of 0.0372 (EDM) and 0.0546 (Min-SNR) for the U-Net, versus 0.0451 and 0.0332 for DiT. The direction held for each of three seeds on each architecture.
+
+### Paired test forecasts
+
+RMSE measures log changes and AUROC ranks risk increases. The local comparator is 3b on forks and 3 elsewhere. Each seed contributes equally, with five synthetic and three image seeds. Synthetic horizons are 2,000 updates and image horizons are 5,000. AUROC omits single-class runs.
+
+| Setting | Task | Runs | JVP | Local | Mean paired difference ± SD |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Exp. 3 | Path RMSE | 90/90 | 382.57 | 2.20 | 380.37 ± 14.83 |
+| Exp. 3 | Fork RMSE | 180/180 | 287.83 | 1.90 | 285.93 ± 14.70 |
+| Exp. 4 | Path RMSE | 60/60 | 432.80 | 2.30 | 430.50 ± 32.32 |
+| CIFAR-10 | Path RMSE | 42/42 | 711.58 | 2.98 | 708.60 ± 26.50 |
+| CIFAR-10 | Fork RMSE | 18/18 | 624.77 | 0.29 | 624.48 ± 30.52 |
+| Exp. 3 | AUROC | 51/90 | 0.876 | 0.552 | +0.324 ± 0.178 |
+| Exp. 4 | AUROC | 33/60 | 0.677 | 0.878 | −0.201 ± 0.096 |
+| CIFAR-10 | AUROC | 36/42 | 0.892 | 0.806 | +0.086 ± 0.060 |
+
+JVP loses on magnitude in every cohort. Risk ranking improves in two cohorts but reverses on finite data. The available origins do not establish an early stopping rule. See [all comparisons](../results/confirmation/test/overall.csv), [each seed](../results/confirmation/test/per_seed.csv), [sample diagnostics](../results/confirmation/test/samples.csv) and [the report](../paper/main.pdf).

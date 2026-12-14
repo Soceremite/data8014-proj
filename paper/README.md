@@ -1,10 +1,18 @@
-# Final Course Project Report (`paper/`)
+# DATA 8014 report
 
-ICLR 2027 LaTeX scaffold for the DATA 8014 (Fall 2026) final report (*What Governs the Training Dynamics of Diffusion Models?*). `proposal/` remains untouched as the original Nov. 8 archive.
+[Read the compiled draft](main.pdf) or [open the source](main.tex). The Dec. 14 build has seven main pages, two pages of references and seven appendix pages. The contributor record and AI disclosure await joint review. The report uses the included ICLR 2027 style for the course project.
 
-- `main.tex` — Final report source (`graphicx`, `booktabs`, `url`, fixed `DATA 8014` metadata, post-`\maketitle` running header, Rev. 3 notation, mandatory `Member Contributions` & `Use of AI Tools`, `\appendix` placeholders for `A+/B+/C+`).
-- `references.bib` — Merged 24-key bibliography (`proposal/references.bib` + `docs/additional_references.bib` + updated JMLR/TMLR/NeurIPS metadata).
-- `iclr2027_conference.sty` / `iclr2027_conference.bst` — Official ICLR 2027 style files.
-- `figs/` — Final vector PDF figures directory.
+## Rebuild from the repository root
 
-Build: `pdflatex -no-shell-escape main.tex && bibtex main && pdflatex -no-shell-escape main.tex && pdflatex -no-shell-escape main.tex` (main text strictly <= 9 pages before `\clearpage\bibliography{references}`).
+Install the project Python dependencies and Tectonic. Keep the source tree intact so the supplementary figure in `results/figs_shift_a` resolves. These commands use the tracked CSVs and do not open any test examples.
+
+```bash
+python -m pytest -q
+python scripts/confirmation_tables.py
+python scripts/confirmation_figures.py
+tectonic -X compile paper/main.tex --keep-logs
+```
+
+The table generator writes `forecast_table.tex`, `paired_tables.tex`, `gap_table.tex`, `image_results.tex` and `image_appendix.tex`. The discussion in `image_commentary.tex` is edited separately. The four vector graphics are copied from `results/figs` to `paper/figs` by the figure generator. The first Tectonic build may need network access for TeX packages.
+
+Check `paper/main.log` for undefined references and overfull boxes. In this build the bibliography starts on page 8. [Results and eligibility](../docs/RESULTS_SUMMARY.md#4-confirmation-results), [test protocol](../docs/SHIFT_C_PROTOCOL.md) and [presentation notes](../docs/PRESENTATION.md) document the supporting evidence.

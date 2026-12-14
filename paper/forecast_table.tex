@@ -1,0 +1,13 @@
+\begin{table}[t]\centering\small
+\caption{Test scores at 2k updates for synthetic data and 5k for images. Each entry gives the seed mean and sample SD. The reference is local trend 3 or 3b. Lower RMSE and higher AUROC are better. Eligible counts refer to runs.}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llrrr}\toprule Cohort & Task & Eligible & JVP & Local trend \\\midrule
+Exp. 3 & 1a RMSE & 90/90 & $382.57\pm 14.81$ & $2.20\pm 0.03$ \\
+Exp. 3 & 1b RMSE & 180/180 & $287.83\pm 14.68$ & $1.90\pm 0.05$ \\
+Exp. 3 & 2 AUROC & 51/90 & $0.876\pm 0.070$ & $0.552\pm 0.121$ \\
+Exp. 4 & 1a RMSE & 60/60 & $432.80\pm 32.33$ & $2.30\pm 0.10$ \\
+Exp. 4 & 2 AUROC & 33/60 & $0.677\pm 0.090$ & $0.878\pm 0.018$ \\
+CIFAR & 1a RMSE & 42/42 & $711.58\pm 26.47$ & $2.98\pm 0.06$ \\
+CIFAR & 1b RMSE & 18/18 & $624.77\pm 30.57$ & $0.29\pm 0.06$ \\
+CIFAR & 2 AUROC & 36/42 & $0.892\pm 0.008$ & $0.806\pm 0.060$ \\
+\bottomrule\end{tabular}\end{table}

@@ -1,0 +1,56 @@
+\section{Analytical checks}
+\paragraph{Posterior formulas.}
+For the two Gaussian controls, including the low-rank example, write the observed coordinate as $a_i=(U^\top y)_i$. The posterior mean in this basis is $\lambda_i a_i/(\lambda_i+\sigma^2)$. For the symmetric mixture in each coordinate, let $b_i=0.9\sqrt{\lambda_i}$ and $v_i=0.19\lambda_i$. Bayes' rule gives $\E[s_i\mid a_i]=\tanh(b_i a_i/(v_i+\sigma^2))$. Averaging the two conditional Gaussian estimates yields
+\[
+   m_i^*(a_i,\sigma)=
+   \frac{v_i a_i+\sigma^2 b_i\tanh\big(b_i a_i/(v_i+\sigma^2)\big)}
+   {v_i+\sigma^2}.
+\]
+For mixture component $k$ with mean $\mu_k$ and covariance $S_k$, define $A_k=S_k+\sigma^2 I$. Weight $\mu_k+S_kA_k^{-1}(y-\mu_k)$ by the normalized values $\pi_k\mathcal N(y;\mu_k,A_k)$ and sum over components. Differentiating the Gaussian convolution gives the independent check $m^*(y,\sigma)=y+\sigma^2\nabla_y\log p_\sigma(y)$. The implementation tests the posterior identity in double precision.
+
+\paragraph{Parameterization.}
+Substitution gives $D_\theta-x=c_{\rm out}(F_\theta-F_{\rm target})$, so any reconstruction weight $w_x$ induces $w_F\propto c_{\rm out}^2 w_x$. Divide by its expectation under the sampling law. EDM yields unit residual weights. The implemented Min-SNR-5 uses $w_x=\min(\sigma^{-2},5)$ before conversion. Density compensation takes $w'_F=w_F q/q'$. This preserves the expected gradient since $q'w'_F=qw_F$, while its second moment depends on $q'$.
+
+For fixed features, differentiating the weighted quadratic gives $H_DB-C$. For any solution $B_*$ of the normal equations the error follows $\dot B-\dot B_*=-H_D(B-B_*)$. Diagonalization yields the continuous and discrete factors in the main text. Under an invertible feature mixing $A$ the moments change to $AH_D A^\top$ and $AC$ and $B$ changes to $A^{-\top}B$. The predictions coincide under this transformation, but the transformed Hessian need not have the original eigenvalues. The numerical GD comparison uses the same estimated moments for both solvers. Fresh corruptions in actual full-batch training may vary between updates.
+
+\section{Experimental record}
+\paragraph{Models and optimizer.}
+All full training runs use fresh initialization. M1 has ten normalized noise basis functions acting on a linear map and an intercept (41,600 coefficients). M2a adds second- and third-order Hermite features on eight principal directions (51,840 coefficients). Both readouts start at zero. M2b trains a linear readout on a frozen random network. M3 and M4 optimize all active network parameters. At width 256 the models have 381,248 and 1,143,744 total parameters. M4 routes bins 1--3, 4--7 and 8--10 to separate towers. The synthetic GD control uses the entire 5,000-example pool and step size 0.25. Adam uses $(0.9,0.999)$, stabilizer $10^{-8}$ and no weight decay. No learning-rate schedule is used. Forks restore optimizer state and random draws at the start step. Original validation artifacts are preserved.
+
+The U-Net has base width 96 with attention at resolution $8\times8$. The transformer has 12 blocks, 6 heads, width 384 and $4\times4$ patches. The archived forward estimates are 1.51 and 1.40 billion multiply-accumulates per image. The capacity control increases the base width to 128. The denoisers use no pretrained image parameters. Only the frozen Inception feature extractor uses supplied pretrained weights. Training uses FP32 for synthetic data and BF16 mixed precision for images. The inline diagnostics and evaluation use FP32. Confirmation training and image evaluation used individual 32 GB GPU workers in the 5090 pool. Synthetic test scoring ran on CPU, with GPU replay for the intervention snapshots.
+
+\paragraph{Prediction windows.}
+Each 1a example uses one mode, target bin and forecast origin. The reference trend is the three-point OLS slope of log error, $(\log(Q_\tau+e)-\log(Q_{\tau-1000}+e))/1000$. Baseline 1 uses the training-loss analogue. The training loss at step zero is missing, so 1,000-step origins are excluded specifically for those comparisons. Baseline 2 scales a scalar train velocity by the current train loss. For risk ranking its score is the negative mean off-diagonal cosine of training gradients. Baseline 1 uses the negative training slope, while baseline 3 uses the validation risk slope. For 3b, rescale the bin slope by the new-to-old ratio of $q_b\E[w_F\mid b]/\sqrt{\E_q[w_F^2]}$ for Adam. The pilot-selected intervention predictor uses stored reweighted directions evaluated at the parent, without access to the fork trajectory.
+
+For synthetic $H=2{,}000$ the archived full-run weight grid gives six usable test origins, at 1k, 2k, 4k, 6k, 8k and 10k. The image $H=5{,}000$ grid gives nine, at 1k and every 5k from 10k to 45k. The full validation histories use the denser 500-step outcomes. No interpolation is applied between test checkpoints. All 180 synthetic forks had only the final weights archived. Exact replay produced the missing 1k and 2k snapshots, with bitwise agreement at the original 4k endpoint for every fork. The release manifest records 390 runs, comprising 90 full synthetic interventions and controls, 180 synthetic forks, 60 phase confirmations, 42 full image runs and 18 image forks. The 42 full image runs cover all 14 named settings per seed. The initial plan's subtotal of 36 undercounted the two-backbone size sweep.
+
+\paragraph{Robustness of the qualitative conclusion.}
+On the complete validation grid, Exp.~3 JVP versus local RMSE is 351.18 versus 1.74 within runs and 287.84 versus 1.89 for forks. Risk ranking gives AUROC 0.839 versus 0.628 on 88 eligible Exp.~3 runs and 0.714 versus 0.877 on 37 Exp.~4 runs. Differences between validation and test can reflect both target noise and origin availability. For CIFAR-10 the validation-grid RMSEs are 806.92 versus 2.58 on paths and 624.77 versus 0.29 on forks. The validation AUROCs are 0.875 versus 0.764 on 41 runs. The pilot grid serves for selection and exploratory analysis. The two M3/M4 collections in Experiments 1 and 3 reuse matched conditions and are never counted as independent replications.
+
+\section{Sample diagnostics and false positives}
+\label{app:copy}
+For each training pool, the first half of the calibration split sets the 1st percentile of $d_1/d_2$, where $d_j$ is the distance to the $j$th training neighbor. The other half supplies an independent reference flag count. Tests require at least 95\% exact-copy recall and 80\% recall at a perturbation of one quarter of the control median nearest distance. The sample criterion combines a flag rate of at least 3\%, one-sided Fisher exact $p<0.001$ against the independent control, lower median nearest distance among flags than among controls, and at least half of the maximum possible distinct neighbor identities. Three consecutive positive checkpoints define onset. This per-checkpoint detector threshold is separate from statistical inference on training seeds.
+
+For synthetic data, 5,000 Heun samples use 30 steps (59 network evaluations). MMD$^2$ is an unbiased estimate averaged over five RBF bandwidth squares 4, 16, 64, 128 and 512. Across the 60 selected cells, the mean validation control flag rate is 0.973\% and the mean realized test false positive rate is 1.025\% (range 0.72--1.36\%). All pass both planted-copy gates. At fixed seed and training size, width comparisons reuse the same pool and calibration.
+
+For images, 5,000 samples are compared with the first 5,000 test references using a cubic polynomial kernel on 2,048 Inception features. Coverage measures the fraction of references with a generated neighbor inside the radius to the fifth other reference. Affinity compares the closest training and test neighbors in feature space using equal pool sizes $\min(N,5000)$ and half credit for ties. For the 42 Heun runs, mean test false positive rates are 1.04\% (pixel) and 1.10\% (features). The copy detectors use the full training pool with Euclidean pixel distance and cosine feature distance separately. False positive rates use the entire 10,000-example test pool. We retain the original 15-checkpoint validation sample series for timing. Neither detector recorded sustained copying in any of the 42 image runs. This says little about copies outside the chosen metrics or after 50k training steps.
+
+\clearpage
+\input{image_appendix}
+\input{gap_table}
+
+\section{Paired test results by training seed}
+\label{app:perseed}
+\input{paired_tables}
+
+\clearpage
+\section{Additional checks and reproducibility}
+The archived pilot extensions vary feature scale, optimizer, dimension and probe size. In the three-seed dimension study the reported top-four kurtosis RMSE fell from 0.624 at dimension 32 to 0.150 at dimension 128, while the tail error remained large. In the curvature audit, high second-order residuals coincided with poor agreement between linearized and finite probes. These exploratory sweeps do not isolate the cause of long-horizon failure. No online scheduler or stopping policy is claimed.
+
+\begin{center}
+\includegraphics[width=\linewidth,height=.57\textheight,keepaspectratio]{../results/figs_shift_a/fig_shift_a_extensions.pdf}
+\end{center}
+\noindent\textbf{Supplementary figure.} Archived synthetic diagnostics from the first experimental stage. See the underlying per-condition CSVs in \texttt{results/ext\_A} for exact settings and variation.
+
+\paragraph{Reproduction.}
+The repository includes the pilot lock, test release, per-run results, architecture-gap summaries and derivation scripts. Test and validation tables are separate. The original experiment scripts operate on a shared artifact root outside Git. The confirmation loader verifies seed, configuration, checkpoint inventory and paired parent identity. Unit checks include normalization, disjoint splits, the fixed-span change, optimizer snapshots, deterministic branch replay, test partitioning and invariance of the predictor to target replacement. The test release is exclusive. Scores can be recomputed from its cached targets without a second release.

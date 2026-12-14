@@ -1,0 +1,19 @@
+\subsection*{Image scale and calibration}
+Means over three seeds at 50k updates with Heun. The last two columns report the realized false positive rates for pixel and Inception distances in percent. The $qw$ control compensates for the sampling bias and the wide U-Net uses base width 128.
+\begin{center}\small\setlength{\tabcolsep}{4pt}\begin{tabular}{llrrrrr}\toprule
+Model & Setting & $N$ & KID & Coverage & Pixel & Feature\\\midrule
+U-Net & EDM & 10000 & 0.0381 & 0.416 & 1.11 & 1.16\\
+U-Net & EDM & 1000 & 0.0773 & 0.251 & 1.05 & 0.87\\
+U-Net & EDM & 40000 & 0.0415 & 0.398 & 1.08 & 1.05\\
+U-Net & Wide & 5000 & 0.0368 & 0.434 & 1.02 & 1.15\\
+U-Net & EDM & 5000 & 0.0372 & 0.417 & 1.02 & 1.15\\
+U-Net & Min-SNR & 5000 & 0.0546 & 0.319 & 1.02 & 1.15\\
+U-Net & Low noise & 5000 & 0.0476 & 0.364 & 1.02 & 1.15\\
+U-Net & Matched $qw$ & 5000 & 0.0459 & 0.370 & 1.02 & 1.15\\
+DiT & EDM & 10000 & 0.0407 & 0.340 & 1.11 & 1.16\\
+DiT & EDM & 1000 & 0.0600 & 0.288 & 1.05 & 0.87\\
+DiT & EDM & 40000 & 0.0441 & 0.316 & 1.08 & 1.05\\
+DiT & EDM & 5000 & 0.0451 & 0.311 & 1.02 & 1.15\\
+DiT & Min-SNR & 5000 & 0.0332 & 0.395 & 1.02 & 1.15\\
+DiT & Low noise & 5000 & 0.0480 & 0.309 & 1.02 & 1.15\\
+\bottomrule\end{tabular}\end{center}

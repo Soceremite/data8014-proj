@@ -92,6 +92,15 @@ The authoritative record with the 12 selected phase cells is `/data/260010097/da
 | :--- | :---: | :--- | :--- | :--- |
 | **Day 0 Audit (Dec. 6)** | Team | `TBD (record exact tools/models)` | Pre-execution spec/code/plan audit & documentation hardening | Team reviewed and approved all Rev. 3 fixes |
 | **Shift A (Dec. 6–8)** | **Yadong Liu (A)** | Antigravity AI Assistant (Gemini) | Env setup (`diffdyn` cu128), Rev. 4+ framing/C1–C5/zero-TBD Master Settings & paper scaffold, paper-grade `M5a` (11.61M UNet) / `M5b` (25.04M `DiT-S/4`, `-7.1%` FLOPs) GPU benchmark & `Tier B3+` lock, dual-res early logging (`trainer.py`, `exp1_analysis.py`), step-0 Adam probe consistency (`exp2_influence.py`), Test 4/7 & OLS residual fixes, 26-run Rev. 4 Pilot + 60-run 5-seed Confirmation (`test` locked), 3-seed Appendix stress tests `A+1`–`A+4` (`ext_a.py`), diagnostic PDFs, and `HANDOFF_1.md` | Verified 7/7 `pytest tests/test_core.py`, GPU `smoke_test.py --device cuda:0`, `M5a/M5b` `-7.1%` FLOPs & `3.69 GB` single-GPU peak VRAM, exact 400k dual-res ODE match (`<4e-4`), `M4` `0.0` cross-tower leakage (10/10 Confirm runs), `A+4` C1 phase transition (`+0.996 → -0.579`), `< 5 MB` (`4.79 MB`) tracked footprint, and `split_manifest.json` SHA-256 integrity |
-| **Shift B (Dec. 9–11)** | `TBD (B)` | `TBD` | `TBD` | Pilot freeze check + Confirmation launch audit |
-| **Shift C (Dec. 12–14)** | `TBD (C)` | `TBD` | `TBD` | Independent metric/figure & LaTeX verification |
+| **Shift B (Dec. 9–11)** | Wenzhe Wang | Codex (as recorded in HANDOFF_2) | Implemented interventions, training forks, the image pipeline and freeze audit. Launched the four cohorts. | Automated checks passed. Joint scientific review is pending. |
+| **Shift C (Dec. 14)** | Wenzhe Wang, draft | Codex | Audited artifacts, ran test evaluation, prepared tables, figures, manuscript and slides. | Regression and build checks are automated. Team review and contributor sign-off remain open. |
 | **Finale (Dec. 15)** | A + B + C | `TBD` | `TBD` | Full-team cross-audit & Q&A rehearsal |
+
+## 5. Confirmation release and audit on Dec. 14
+
+The four B jobs completed all 390 planned identities once the size sweep was counted correctly. The B delivery is commit `d1955ec` on `codex/shift-b`. We checked the manifest and prior release state, then recorded the [scoring decisions](SHIFT_C_PROTOCOL.md) before using the test targets. Job `pt-hofjmnzq` created the exclusive [release record](../results/confirmation/test/test_release.json) at 15:05:38 UTC. This was two days later than scheduled. The test release applies only to that manifest, freeze and scoring plan.
+
+- Use saved weights at both forecast endpoints. Require bitwise endpoint agreement for reconstructed synthetic branches. Keep validation timing curves and test scores separate. See [results](RESULTS_SUMMARY.md#4-confirmation-results).
+- Only final Exp. 4 and image weights receive test sample metrics. Use the existing validation trajectories for event times. The ODE and stochastic comparison covers both EDM image anchors at 5,000 training examples.
+- The first inventory attempt failed during file staging. The corrected audit passed before release. Four queued spot image jobs were suspended and replaced with four completed reserved jobs.
+- The draft identifies the confirmed A and B responsibilities. The group still needs to verify individual contributions, scientific claims and AI disclosures. No automated check substitutes for that review.

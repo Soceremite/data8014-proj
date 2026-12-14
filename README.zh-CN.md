@@ -4,7 +4,9 @@
 > **课程项目**：DATA 8014（2026 秋季，SLAI）— *What Governs the Training Dynamics of Diffusion Models?*（**Rev. 4+ 统一问题、显式条件 `C1–C5` 与零 `TBD` 总设置矩阵**）  
 > **团队成员**：刘亚东（Yadong Liu）· 钱思伊（Siyi Qian）· 王文哲（Wenzhe Wang）  
 > **确定赛程**：**10 天三人接力（`12 月 6 日 – 12 月 15 日`，`12 月 16 日 = 最终报告提交与汇报`）**（`3 + 3 + 3 + 1` 结构）  
-> **当前接力状态**：**`[x] Shift A（第一棒：刘亚东）已全部完成并验证通过`** → **`[ ] Shift B（第二棒）可随时无痛接手`**  
+> **12 月 14 日进展**　A 和 B 已完成，C 的 390 条轨迹和分叉已评测。报告与答辩稿待小组复核贡献和结论。
+>
+> [论文 PDF](paper/main.pdf) · [中文交接](docs/HANDOFF_3.zh-CN.md) · [全部测试结果](results/confirmation/test/overall.csv) · [答辩提纲](docs/PRESENTATION.md)
 > **硬件要求**：**单张 `≥ 6 GB` 显存的 CUDA GPU 即可跑通全部核心与图像实验**（实测峰值显存：64D 合成 `0.03 GB`、论文版 `M5a` UNet `2.28 GB`、论文版 `M5b` `DiT-S/4` `3.69 GB`；零 DDP 依赖；多卡 `--gpus 0,1` 仅作可选加速）
 
 ---
@@ -23,7 +25,7 @@
 | **决策与实机测速日志（`DECISION_LOG`）** | [EN](docs/DECISION_LOG.md) | 已锁定方法学决策（`D-001`–`D-009`）、Day 1 实机测速、Pilot 冻结锁定表（§3）与各棒 AI 工具使用记录 | 全员 | `持续更新` |
 | **顶会文献对齐表（`LITERATURE_MAP`）** | [EN](docs/LITERATURE_MAP.md) | 2021–2026 顶会相关工作映射、已核验出版元数据及 Related Work 差异化定位 | 第三棒写作用 | `已完成` |
 | **交接文档标准模板（`HANDOFF_TEMPLATE`）** | [EN](docs/HANDOFF_TEMPLATE.md) | 供第二棒在 12 月 11 日晚撰写 `docs/HANDOFF_2.md` 使用的标准化交接模板 | 第二棒（Day 6） | `模板就绪` |
-| **ICLR 2027 最终报告工作区（`paper/`）** | [main.tex](paper/main.tex) \| [README](paper/README.md) | 官方 ICLR 2027 模板（**正文严守 ≤ 9.0 页** + 附录不限页），已同步 Rev. 4+ 框架与零旧稿残留 | 第三棒 + 全员 | `脚手架就绪` |
+| **ICLR 2027 最终报告工作区（`paper/`）** | [main.tex](paper/main.tex) \| [README](paper/README.md) | 官方 ICLR 2027 模板（**正文严守 ≤ 9.0 页** + 附录不限页），已同步 Rev. 4+ 框架与零旧稿残留 | 第三棒 + 全员 | `初稿已编译` |
 
 ---
 
@@ -37,8 +39,8 @@
 ```mermaid
 flowchart TD
     Q["中心问题: C1-C5 显式条件下的 RQ1-RQ3"] --> A["Shift A (Days 1-3, 已完成): 精确理论, M1-M4, Exp 1 (26 Pilot + 60 Confirm), A+1..4, Tier B3+ 测速"]
-    A --> B["Shift B (Days 4-6, 下一棒): Exp 2 M1 对照, Exp 3 + 180 多视野分叉, Exp 4 6x4 相图, CIFAR-10 Tier B3+ (36 Runs + 18 Forks), prospective_eval 与主速度锁定"]
-    B --> C["Shift C (Days 7-9): 12月12日一次性解锁 test, 逐 Seed Task 1a/1b/2 评估, 4 张正文矢量图, 编译 paper/main.tex (<= 9.0页)"]
+    A --> B["第二棒  先导规则冻结和 390 条训练轨迹及分叉"]
+    B --> C["第三棒  12 月 14 日独立评测、配对比较、图表与论文"]
     C --> D["Finale (Day 10 -> 12月16日): 全员交叉审计, 汇总 Sec 7-8 贡献与 AI 记录, Q&A 彩排与正式提交"]
 ```
 
@@ -52,7 +54,7 @@ flowchart TD
 **实验主次分级（严格聚焦 ≤ 9.0 页正文 + 不限页附录）**：
 - **合成核心主轴**：协方差完全一致的对比组 `Gauss-Spec`（$\alpha=1.5$）vs. `NonGauss-4thPair`（$\kappa_4=-1.3122$）。
 - **合成结构对照**：平坦谱 `Gauss-Spec`（$\alpha=0.5$）、低秩子空间 `Gauss-LowRank`（$r\in\{8,16\}$）、跨坐标非线性 `GMM-Cross`（$K=8$）。
-- **真实图像核心（已锁定论文版 `Tier B3+`）**：**36 full CIFAR-10 runs + 18 短期 Task 1b 分叉**（`M5a` 11.61M UNet vs. `M5b` 25.04M `DiT-S/4`，**`-7.1% ≤ ±15%` 算力对齐**，峰值显存 `3.69 GB`；$N\in\{1\text{k},5\text{k},10\text{k},40\text{k}\}$，关闭水平翻转，零泄露 2D 径向傅里叶环，离线 NFE 匹配 Heun-35 PF-ODE vs. EDM SDE）。
+- **真实图像核心（已锁定论文版 `Tier B3+`）**：**42 full CIFAR-10 runs + 18 短期 Task 1b 分叉**（`M5a` 11.61M UNet vs. `M5b` 25.04M `DiT-S/4`，**`-7.1% ≤ ±15%` 算力对齐**，峰值显存 `3.69 GB`；$N\in\{1\text{k},5\text{k},10\text{k},40\text{k}\}$，关闭水平翻转，四个径向 DCT 频段，离线 NFE 匹配 Heun-35 PF-ODE vs. EDM SDE）。
 - **附录深度压测（`A+/B+/C+`）**：`A+1..4`（已完成）、`B+1..2`（扩展图像缩放与 ODE/SDE 解耦）、`C+1..2`（机制引导在线调度器与离线早停分析）。
 
 ---
@@ -64,8 +66,8 @@ flowchart TD
 | 棒次与日期 | 负责人 | 核心科研与工程职责 | 当前状态 | 交付门控 / 交接产物 |
 | :--- | :---: | :--- | :---: | :--- |
 | **Shift A（第一棒）**<br>`Days 1–3`（12.6–12.8） | **Member A**<br>（刘亚东） | Rev. 4+ 规范（`RQ1–RQ3`、`C1–C5`、总设置表）、环境与缓存、论文版 `M5a`/`M5b` 实机测速、4 分布精确 $m^*$ 与零泄露切分、400k 双分辨率 ODE、`M1–M4`、双分辨率训练器与离线 Heun ODE/SDE、在线 FP32 Exp 2 探针（10-JVP + step-0 修复）、**26 Pilot + 60 Confirm Exp 1**、**4 套 3-seed 压测 `A+1..4`** | **`[x] 已完成`** | `7/7 pytest`、GPU `smoke_test`、`HANDOFF_1` 与 `RESULTS_SUMMARY` 已推送 `origin/master` |
-| **Shift B（第二棒）**<br>`Days 4–6`（12.9–12.11） | **Member B**<br>（待确认：钱思伊 / 王文哲） | **Exp 2**（`M1` $L^2(q)$ 固定张成对照）、**Exp 3 Tier A**（3 分布 × 干预：`12` Pilot / `60` Confirm + `36` Pilot / `180` Confirm 多视野 $H\in\{1\text{k},2\text{k},4\text{k}\}$ Task 1b 分叉）、**Exp 4**（per-`(dist,N,seed)` `val_cal` 复制检测器 + 密集 `6×4` 二维相图：`60` Confirm）、**CIFAR-10 `Tier B3+`**（`M5a` UNet & `M5b` `DiT-S/4`：`36` runs + `18` forks + 离线 ODE vs. SDE）、最小 `prospective_eval.py`（Pilot `seed 0` JVP vs. 1-step 审计与主速度锁定） | **`[ ] 下一棒`** | `DECISION_LOG.md` §3 主预测速度锁定、Confirmation 启动、`HANDOFF_2.md`（12.11 晚） |
-| **Shift C（第三棒）**<br>`Days 7–9`（12.12–12.14） | **Member C**<br>（待确认：钱思伊 / 王文哲） | 汇总全部 Confirmation 结果、**12 月 12 日一次性解锁 `test` 集**、完成 **Task 1a/1b & Task 2** 全量评估（逐 seed 报告与配对 $\Delta_s$，对比 Baselines 1/2/3/3b）、绘制 4 张紧凑正文矢量 PDF + 附录图表、撰写并编译 **`paper/main.tex`（正文严守 ≤ 9.0 页 + 附录不限页）**、仓库清理与汇报 PPT 初稿 | **`[ ] 待开展`** | 干净 `paper/main.pdf`（≤ 9.0 页，零 `??`）、更新 `RESULTS_SUMMARY`、PPT 初稿 |
+| **Shift B** | 王文哲 | 实验 2–4、图像训练、先导规则冻结和确认训练 | 已完成 | [交接](docs/HANDOFF_2.md) |
+| **Shift C** | 王文哲整理初稿，成员贡献待复核 | 独立测试、配对比较、图表、论文与答辩初稿 | 待小组审阅 | [中文交接](docs/HANDOFF_3.zh-CN.md) |
 | **Finale（全员收口）**<br>`Day 10`（12.15）→ 12.16 | **全员（A + B + C）** | 全员交叉核对公式/符号/表格结论；从各棒日志汇总 **Member Contributions (§7)** 与 **Use of AI Tools (§8)**；45–60 分钟答辩 Q&A 彩排 | **`[ ] 待开展`** | **12 月 16 日 SLAI 最终报告、代码库提交与现场汇报** |
 
 *(请钱思伊与王文哲在 Day 4 开始前于 [`docs/PROJECT_PLAN.md`](docs/PROJECT_PLAN.md) §1.2 和 [`docs/DECISION_LOG.md`](docs/DECISION_LOG.md) §4 确认谁任 Member B / Member C。)*
@@ -87,41 +89,11 @@ flowchart TD
 
 ---
 
-## 4. 接下来的人如何立刻接手
+## 4. 如何复核实验
 
-### 第二棒（Member B，`Shift B`，Days 4–6 / `12 月 9–11 日`）— 5 步无痛上手
-完整代码入口与依赖顺序见 **[`docs/SHIFT_GUIDES.zh-CN.md`](docs/SHIFT_GUIDES.zh-CN.md)** 与 **[`docs/HANDOFF_1.zh-CN.md`](docs/HANDOFF_1.zh-CN.md)**：
-
-1. **拉取代码并登记分工**：
-   ```bash
-   git pull origin master
-   ```
-   在 [`docs/PROJECT_PLAN.md`](docs/PROJECT_PLAN.md) §1.2 与 [`docs/DECISION_LOG.md`](docs/DECISION_LOG.md) §4 中填好 `Member B` / `Member C` 姓名。
-2. **激活环境并指向团队共享权重/数据目录**（已镜像至全员可访问的 `/afs2/202612/260010204/data8014-proj`，内含 CIFAR-10 `341 MB`、双份 InceptionV3 权重 `196 MB`、26 Pilot `600 MB` 与 60 Confirm `1.7 GB`）：
-   ```bash
-   export DIFF_SHARED_DIR=/afs2/202612/260010204/data8014-proj
-   export TORCH_HOME=$DIFF_SHARED_DIR/torch_cache
-   export OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 MKL_THREADING_LAYER=GNU
-   ln -sfn "$DIFF_SHARED_DIR/data" data
-   conda activate diffdyn
-   ```
-3. **跑一遍 2 分钟单卡自检（`cuda:0` 单卡足够）**：
-   ```bash
-   python scripts/smoke_test.py --device cuda:0
-   ```
-   确认看到 `7 passed`（0 警告）与 `[smoke_test] ALL CHECKS PASSED`。
-4. **按依赖顺序推进 Days 4–6 模块**（详见 [`docs/SHIFT_GUIDES.zh-CN.md`](docs/SHIFT_GUIDES.zh-CN.md) §2 第 4 步与 [`docs/EXPERIMENTAL_SPEC.zh-CN.md`](docs/EXPERIMENTAL_SPEC.zh-CN.md) §6.3）：
-   - **Day 4（12 月 9 日）**：**Exp 2** `M1` $L^2(q)$ 单位范数固定张成对照（`NoiseRBFBasis.transform_basis(M)`）→ **Exp 3 Tier A** 三分布干预（`Gauss-Spec`、`NonGauss-4thPair`、`GMM-Cross`：`12` Pilot / `60` Confirm；直接复用 Shift A `M3`/`M4` EDM 基线）+ **4k 步多视野 Task 1b 分叉**（$H\in\{1\text{k},2\text{k},4\text{k}\}$，`36` Pilot / `180` Confirm）。
-   - **Day 5（12 月 10 日）**：**Exp 4** 离线 per-`(dist,N,seed)` `val_cal` 复制检测器（`src/probes/exp4_memorization.py`）+ 密集 `6×4` $(N\times W)$ 二维相图（`60` Confirm runs）→ 将 `scripts/check_env_5090.py` 中已测速验证的 `M5a`/`M5b` 移入 `src/models/image_edm.py` + 2D 径向傅里叶环（关闭 hflip）+ 离线 Heun-35 ODE / EDM SDE + KID/Coverage/Affinity + $d_1/d_2$。
-   - **Day 6（12 月 11 日）**：实现最小 `src/analysis/prospective_eval.py`（严格 $\tau \ge 1{,}000$；Baselines 1/3/3b 严格筛选 `is_canonical_grid == 1`），在 Pilot `seed 0` 上审计 `v_hat_val_jvp` 与 `v_hat_val_emp` 并在 [`docs/DECISION_LOG.md`](docs/DECISION_LOG.md) §3 锁定主预测速度；启动剩余 Confirmation 长跑（容器未装 `tmux` 时使用 `nohup ... > run.log 2>&1 &`），更新 [`docs/RESULTS_SUMMARY.zh-CN.md`](docs/RESULTS_SUMMARY.zh-CN.md) 并撰写 `docs/HANDOFF_2.md`。
-5. **绝对红线**：
-   - **Shift B 全程严禁评估 `test` 集**（`results/split_manifest.json` SHA-256 `70c126ae...`，保留至 **12 月 12 日**一次性解锁）。
-   - **严禁把大文件提交进 Git**（`*.pt`、`probes/`、`mode_curves.npz`、`samples/`、`data/` 与 `ProjectGuidelines.pdf` 均已 `.gitignore`，保持跟踪的 `results/` `< 5 MB`）。
-
-### 第三棒预告（Member C，`Shift C`，Days 7–9 / `12 月 12–14 日`）
-在 `docs/HANDOFF_2.md` 就绪后拉取仓库，于 **12 月 12 日**执行 `scripts/eval_offline.py --allow-test-unlock` **一次性解锁 `test` 集**，运行全量逐 seed `prospective_eval.py`（5 合成 + 3 CIFAR-10 seed 全部逐一报告，零跨检查点伪重复 $p$ 值），绘制 4 张正文矢量 PDF 与附录图表，编译 **`paper/main.tex`（严守 ≤ 9.0 页正文，零 `??`）**，更新 `docs/RESULTS_SUMMARY` 并完成汇报 PPT 初稿，迎接 **12 月 15 日全员彩排**。
-
----
+1. [B 的交接记录](docs/HANDOFF_2.md)和[先导实验选择](docs/PILOT_FREEZE.json)保留了训练和冻结时的状态。
+2. [C 的交接记录](docs/HANDOFF_3.zh-CN.md)列出实际评测范围。测试集已于 12 月 14 日解锁一次。结果在 [test](results/confirmation/test) 和 [val_target](results/confirmation/val_target) 分目录存放，不需要再解锁。
+3. 使用下节环境运行 `python -m pytest -q`，再按[论文构建说明](paper/README.md)重建图表和 PDF。复核汇总表无需 GPU 和原始数据。
 
 ## 5. 环境配置与单卡优先运行规范
 
@@ -173,9 +145,9 @@ OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 MKL_THREADING_LAYER=GNU python scripts/smoke
 
 ## 7. DATA 8014 最终提交合规检查表
 
-- [ ] **论文排版（`paper/main.tex`）**：使用官方 ICLR 2027 LaTeX 模板（`paper/iclr2027_conference.sty`），填写 `DATA 8014` 课程元信息，`\maketitle` 后覆盖页眉，清除全部开题报告残留。
-- [ ] **页数红线**：正文严格 **≤ 9.0 页**（含置于 `\clearpage\bibliography{references}` 之前的 **Member Contributions (§7)** 与 **Use of AI Tools (§8)**）；所有 `A+/B+/C+` 深度压测严格放至不限页数的附录。
-- [ ] **文献核验（`paper/references.bib`）**：全部文献键（含 `wang2026lowdim` JMLR 27(179) 与核验后的 `gu2023memorization` TMLR 2025、`ho2022video` NeurIPS 2022）正确引用，零 `??` 报错。
-- [ ] **零泄露与统计诚实**：`test` 集严锁至 **Day 7（12 月 12 日）** 一次性解锁；全部 5 合成（`101–105`）与 3 CIFAR-10（`101–103`）配对 seed 逐一汇报并给配对差值（严禁跨检查点伪重复 $p$ 值）；诚实记录失效边界。
+- [x] **论文排版（`paper/main.tex`）**：使用官方 ICLR 2027 LaTeX 模板（`paper/iclr2027_conference.sty`），填写 `DATA 8014` 课程元信息，`\maketitle` 后覆盖页眉，清除全部开题报告残留。
+- [x] **页数红线**：正文严格 **≤ 9.0 页**（含置于 `\clearpage\bibliography{references}` 之前的 **Member Contributions (§7)** 与 **Use of AI Tools (§8)**）；所有 `A+/B+/C+` 深度压测严格放至不限页数的附录。
+- [x] 正文引用了文献库中的 24 条记录。编译没有未解析的引用。
+- [x] 12 月 14 日记录一次性测试解锁。附录和结果文件分别报告各个种子与配对差。
 - [ ] **仓库清洁度**：私有仓库干净无硬编码凭据与大体积二进制文件，`ProjectGuidelines.pdf`、`.zip`、模型权重与临时草稿完全排除在 Git 历史之外。
 - [ ] **全员汇报一致（12 月 16 日）**：三位成员于 12 月 15 日完成联排，均能清晰阐述核心思想、数学公式与实验结论。

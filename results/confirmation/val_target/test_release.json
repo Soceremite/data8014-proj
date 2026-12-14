@@ -1,0 +1,15 @@
+{
+  "freeze": "371026d4421c8acf849ac63319b93d87e8e24c8b7b407aea5cbf8c103eb32a20",
+  "manifest": "9f93527bd60b63312bb2d636c59c371d84224a2f736f6105169373e9ac4c0516",
+  "rows": 390,
+  "target_n": 10000,
+  "sampler_n": 5000,
+  "velocity": "jvp",
+  "target_grid": "all saved pairs, plus bit-exact synthetic fork reconstructions",
+  "gen_grid": "last checkpoint, exp4 and cifar, paired SDE on both N5000 EDM anchors",
+  "code": {
+    "run_shift_c.py": "c7a97949216a52a1adeb785a4c0de605fcb70efbb6339be9ea4706f7e9e43ab5",
+    "prospective_eval.py": "f9417bcfce5f023e9d1195982b5c73d1277507820ea79da1db4e039dd81011e6"
+  },
+  "utc": "2026-12-14T15:05:38.475429+00:00"
+}

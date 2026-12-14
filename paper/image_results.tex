@@ -1,0 +1,11 @@
+\begin{table}[t]\centering\small
+\caption{CIFAR-10 at 50k training steps and $N=5{,}000$. Each entry averages three seeds. Heun and stochastic EDM use the same 5,000 initial latents per seed and 69 function evaluations. Lower KID and higher coverage are better.}
+\setlength{\tabcolsep}{5pt}\begin{tabular}{lllrrr}\toprule Model & Loss & Sampler & KID & Coverage & Affinity \\\midrule
+U-Net & EDM & Heun & 0.0372 & 0.417 & 0.521\\
+U-Net & Min-SNR & Heun & 0.0546 & 0.319 & 0.521\\
+U-Net & EDM & Stochastic & 0.0320 & 0.423 & 0.530\\
+DiT & EDM & Heun & 0.0451 & 0.311 & 0.517\\
+DiT & Min-SNR & Heun & 0.0332 & 0.395 & 0.523\\
+DiT & EDM & Stochastic & 0.0478 & 0.305 & 0.501\\
+\bottomrule\end{tabular}\end{table}
+\input{image_commentary}

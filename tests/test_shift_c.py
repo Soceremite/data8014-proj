@@ -54,3 +54,39 @@ def test_target_swap_has_no_predictor_effect(tmp_path, monkeypatch):
     assert all(a["predicted"] == b["predicted"] and a["actual"] != b["actual"]
                for a, b in zip(before, after))
 
+
+def test_paired_comparisons_align_origins_and_drop_one_class_auc():
+    import pandas as pd
+    from src.analysis.confirmation import comparisons
+    rows = []
+    for task in ("1a", "2"):
+        for step, jvp, target in [(1000, 5., 0.), (2000, 3., 1.)]:
+            scores = {"jvp": jvp, "baseline3": target}
+            if step > 1000:
+                scores["baseline1"] = 4.
+            for method, pred in scores.items():
+                rows.append(dict(seed=101, module="exp3", run="r", task=task, step=step,
+                                 horizon=2000, mode="x", bin=0, actual=target,
+                                 predictor=method, predicted=pred))
+    table = comparisons(pd.DataFrame(rows)).set_index(["task", "comparator"])
+    assert table.loc[("1a", "baseline1"), "n"] == 1
+    assert table.loc[("1a", "baseline1"), "jvp"] == 2
+    assert table.loc[("1a", "baseline3"), "jvp"] == pytest.approx(np.sqrt(14.5))
+    assert np.isnan(table.loc[("2", "baseline1"), "delta"])
+    assert table.loc[("2", "baseline3"), "delta"] == -1
+
+
+def test_seed_weights_independent_of_run_counts():
+    import pandas as pd
+    from src.analysis.confirmation import paired_tables
+    pairs = pd.DataFrame(dict(seed=[101, 101, 102, 102], run=["a", "b", "a", "b"],
+                              jvp=[1., 0., 1., np.nan], reference=[0., 0., 0., .5],
+                              delta=[1., 0., 1., np.nan], n=[10, 20, 5, 7]))
+    pairs = pairs.assign(module="exp3", task="2", horizon=2000, comparator="baseline3")
+    seeds, results = paired_tables(pairs)
+    assert list(seeds.n) == [30, 5]
+    row = results.iloc[0]
+    assert (row.eligible, row.total, row.seeds) == (3, 4, 2)
+    assert row.jvp == row.delta == .75 and row.reference == 0
+    assert row.delta_sd == pytest.approx(np.std([.5, 1.], ddof=1))
+

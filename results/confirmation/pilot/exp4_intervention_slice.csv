@@ -1,0 +1,4 @@
+run,seed,dist,n,width,tau_gen,tau_over_candidate,tau_over,tau_mem,offline_complete,tau_gen_epochs
+nongauss_n1000_w256_min_snr_5,0,NonGauss-4thPair,1000,256,,5500,,,True,
+nongauss_n1000_w256_q_low_edm,0,NonGauss-4thPair,1000,256,,2500,,,True,
+nongauss_n1000_w256_qw_control_edm,0,NonGauss-4thPair,1000,256,3500.0,10000,,,True,224.0

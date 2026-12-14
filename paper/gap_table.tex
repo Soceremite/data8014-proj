@@ -1,0 +1,13 @@
+\subsection*{Predicting the gap between architectures}
+Subtract the log change of M3 from M4 or that of the U-Net from DiT. Match training conditions, seed, origin, mode and noise bin. Each entry averages per-pair test RMSE over six matched settings per seed. We compare fixed training trajectories at the primary horizon. These pairs do not switch architecture during training.
+\begin{center}\small\begin{tabular}{llrrr}\toprule
+Cohort & Seed & JVP & Local trend & $\Delta$\\\midrule
+CIFAR & 101 & 808.202 & 0.745 & 807.457\\
+CIFAR & 102 & 915.157 & 0.817 & 914.341\\
+CIFAR & 103 & 990.360 & 0.769 & 989.591\\
+Exp. 3 & 101 & 322.728 & 1.483 & 321.245\\
+Exp. 3 & 102 & 369.736 & 1.621 & 368.114\\
+Exp. 3 & 103 & 312.331 & 1.535 & 310.796\\
+Exp. 3 & 104 & 310.214 & 1.655 & 308.559\\
+Exp. 3 & 105 & 334.667 & 1.503 & 333.164\\
+\bottomrule\end{tabular}\end{center}

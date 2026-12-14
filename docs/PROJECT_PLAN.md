@@ -1,5 +1,7 @@
 # DATA 8014 — 10-Day Three-Person Relay Execution Plan (Rev. 4 — SLAI Dec. 16)
 
+> **Execution update, 14 December 2026.** This document preserves the original schedule and estimates. See [the confirmation protocol](SHIFT_C_PROTOCOL.md) for the actual test release on Dec. 14, the 42 complete image trajectories plus 18 forks, and the use of four radial DCT rings. See [the results](RESULTS_SUMMARY.md#4-confirmation-results) for the measured outcomes.
+
 > **Project**: *What Governs the Training Dynamics of Diffusion Models?*  
 > **Team**: Yadong Liu · Siyi Qian · Wenzhe Wang  
 > **Confirmed Institute & Deadline**: **SLAI** — Proposal submitted Nov. 8, 2026 (`proposal/README.txt`); **Final Report & Presentation = Dec. 16, 2026** (`Dec. 6 – Dec. 15` execution window, `3 + 3 + 3 + 1` relay with handoffs merged into shift evenings).  
@@ -27,8 +29,8 @@ Record the confirmed mapping below and mirror it in `docs/DECISION_LOG.md` befor
 | Shift | Dates | Assigned Author (`Confirm on Dec. 6`) | Primary Ownership |
 | :--- | :--- | :--- | :--- |
 | **Member A** | Dec. 6–8 | **Yadong Liu** (Confirmed) | Infra/benchmark, synthetic $m^*$, exact ODE, `M1–M4`, Heun sampler, Exp 1, inline FP32 Exp 2 probe |
-| **Member B** | Dec. 9–11 | `TBD — Siyi Qian / Wenzhe Wang` | Exp 2 full runs, Exp 3 interventions + forked Task 1b runs, Exp 4 Pilot, CIFAR-10 pipeline, minimal `prospective_eval.py`, Confirmation launch |
-| **Member C** | Dec. 12–14 | `TBD — Siyi Qian / Wenzhe Wang` | Confirmation aggregation, one-time `test` unlock, full Task 1a/1b & Task 2 eval, figures, `paper/main.tex` (≤ 9p), repo cleanup & Slides |
+| **Member B** | Dec. 9–11 | Wenzhe Wang | Exp 2 full runs, Exp 3 interventions + forked Task 1b runs, Exp 4 Pilot, CIFAR-10 pipeline, minimal `prospective_eval.py`, Confirmation launch |
+| **Member C** | Dec. 12–14 | Wenzhe Wang prepared the draft. Team attribution pending | Confirmation aggregation, one-time `test` unlock, full Task 1a/1b & Task 2 eval, figures, `paper/main.tex` (≤ 9p), repo cleanup & Slides |
 
 ### 1.3 Hard Deliverables, Page Budget & Repo Governance (`ProjectGuidelines.pdf` §2, §6, §7, §8)
 - **Final Report (`paper/main.tex`)**: Official **ICLR 2027 LaTeX template** (`paper/iclr2027_conference.sty`, pre-scaffolded in `paper/`; leave `proposal/` untouched as historical archive).

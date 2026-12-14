@@ -4,7 +4,9 @@
 > **Course Project**: DATA 8014 (Fall 2026, SLAI) — **Rev. 4+ (Unified Problem, Explicit Conditions `C1–C5` & Zero-TBD Master Settings)**  
 > **Team**: Yadong Liu · Siyi Qian · Wenzhe Wang  
 > **Schedule**: **10-Day 3-Person Relay (`Dec. 6 – Dec. 15`, `Dec. 16 = Final Report & Presentation`)** (`3 + 3 + 3 + 1` structure)  
-> **Current Relay Status**: **`[x] Shift A (Member A: Yadong Liu) DONE & VERIFIED`** → **`[ ] Shift B (Member B) READY FOR IMMEDIATE TAKEOVER`**  
+> **December 14 update** — A and B are complete. C scored 390 trajectories and forks. The report and presentation are ready for joint review of claims and contributions.
+>
+> [Report PDF](paper/main.pdf) · [Results](docs/RESULTS_SUMMARY.md#4-confirmation-results) · [Chinese handoff](docs/HANDOFF_3.zh-CN.md) · [Presentation notes](docs/PRESENTATION.md)
 > **Hardware Policy**: **Single CUDA GPU (`≥ 6 GB` VRAM) fully sufficient** (verified peak VRAM: `0.03 GB` 64D / `2.28 GB` `M5a` UNet / `3.69 GB` `M5b` `DiT-S/4`; zero DDP; optional `--gpus 0,1` job-level parallelism)
 
 ---
@@ -23,7 +25,7 @@ To keep the repository easy to navigate across shifts, detailed specifications, 
 | **[`docs/DECISION_LOG.md`](docs/DECISION_LOG.md)** | [EN](docs/DECISION_LOG.md) | Locked commitments (`D-001`–`D-009`), Day 1 empirical GPU benchmark, Pilot-freeze registry (§3) & shift-level AI tools log | Everyone | `Living Log` |
 | **[`docs/LITERATURE_MAP.md`](docs/LITERATURE_MAP.md)** | [EN](docs/LITERATURE_MAP.md) | 2021–2026 top-venue literature alignment, published BibTeX metadata & Related Work differentiation | Member C (Writing) | `Complete` |
 | **[`docs/HANDOFF_TEMPLATE.md`](docs/HANDOFF_TEMPLATE.md)** | [EN](docs/HANDOFF_TEMPLATE.md) | Standardized baton-pass template for creating `docs/HANDOFF_2.md` on Dec. 11 evening | Member B (Day 6) | `Template` |
-| **[`paper/main.tex`](paper/main.tex)** ([`paper/README.md`](paper/README.md)) | [LaTeX](paper/main.tex) | Active ICLR 2027 Final Report workspace (**strictly ≤ 9.0p main text** + unlimited Appendix, zero proposal relics) | Member C + All | `Scaffold Ready` |
+| **[`paper/main.tex`](paper/main.tex)** ([`paper/README.md`](paper/README.md)) | [LaTeX](paper/main.tex) | Active ICLR 2027 Final Report workspace (**strictly ≤ 9.0p main text** + unlimited Appendix, zero proposal relics) | Member C + All | `Draft compiled` |
 
 ---
 
@@ -37,8 +39,8 @@ To keep the repository easy to navigate across shifts, detailed specifications, 
 ```mermaid
 flowchart TD
     Q["Central Question: RQ1-RQ3 under Explicit Conditions C1-C5"] --> A["Shift A (Days 1-3, DONE): Exact Theory, M1-M4, Exp 1 (26 Pilot + 60 Confirm), A+1..4, Tier B3+ Benchmark"]
-    A --> B["Shift B (Days 4-6, NEXT): Exp 2 M1 Control, Exp 3 + 180 Multi-H Forks, Exp 4 6x4 Phase Diagram, CIFAR-10 Tier B3+ (36 Runs + 18 Forks), prospective_eval + Velocity Lock"]
-    B --> C["Shift C (Days 7-9): One-Time test Unlock (Dec. 12), Per-Seed Task 1a/1b/2 vs Baselines 1/2/3/3b, 4 Main Vector PDFs, paper/main.tex (<= 9.0p)"]
+    A --> B["Shift B — Pilot freeze and training of 390 trajectories and forks"]
+    B --> C["Shift C — Dec. 14 test release, paired scores, figures and report"]
     C --> D["Finale (Day 10 -> Dec. 16): Team Cross-Audit, Sec 7-8 Contributions & AI Log, Q&A Rehearsal & SLAI Submission"]
 ```
 
@@ -52,7 +54,7 @@ Full mathematical definitions and zero-TBD hyperparameters live in [`docs/EXPERI
 **Scope Hierarchy (Strictly Targeting a ≤ 9.0-Page Main Text + Unlimited Appendix)**:
 - **Primary Synthetic Core**: Covariance-matched `Gauss-Spec` ($\alpha=1.5$) vs. `NonGauss-4thPair` ($\kappa_4=-1.3122$).
 - **Secondary Synthetic Controls**: `Gauss-Spec` ($\alpha=0.5$), `Gauss-LowRank` ($r\in\{8,16\}$), and `GMM-Cross` ($K=8$).
-- **Natural-Image Core (Locked Paper-Grade `Tier B3+`)**: **36 full CIFAR-10 runs + 18 short Task 1b forks** (`M5a` UNet `11.61M` vs. `M5b` `DiT-S/4` `25.04M`, **`-7.1% ≤ ±15%` FLOPs match**, peak VRAM `3.69 GB`; $N\in\{1\text{k}, 5\text{k}, 10\text{k}, 40\text{k}\}$, hflip OFF, 2D radial Fourier rings, offline NFE-matched Heun-35 PF-ODE vs. EDM SDE).
+- **Natural-Image Core (Locked Paper-Grade `Tier B3+`)**: **42 full CIFAR-10 runs + 18 short Task 1b forks** (`M5a` UNet `11.61M` vs. `M5b` `DiT-S/4` `25.04M`, **`-7.1% ≤ ±15%` FLOPs match**, peak VRAM `3.69 GB`; $N\in\{1\text{k}, 5\text{k}, 10\text{k}, 40\text{k}\}$, hflip OFF, four radial DCT rings, offline NFE-matched Heun-35 PF-ODE vs. EDM SDE).
 - **Appendix-Only Stress Tests (`A+/B+/C+`)**: `A+1..4` (completed), `B+1..2` (extended CIFAR-10 scaling & ODE/SDE decoupling), `C+1..2` (mechanism-guided scheduler & offline early-stopping analysis).
 
 ---
@@ -64,8 +66,8 @@ Full day-by-day checklists and handoff gates live in [`docs/SHIFT_GUIDES.md`](do
 | Shift & Dates | Owner | Core Scientific & Engineering Ownership | Status | Exit Gate / Deliverable |
 | :--- | :---: | :--- | :---: | :--- |
 | **Shift A**<br>`Days 1–3` (`Dec. 6–8`) | **Member A**<br>*(Yadong Liu)* | Rev. 4+ framing (`RQ1–RQ3`, `C1–C5`, Master Settings), env & caches, paper-grade `M5a`/`M5b` GPU benchmark, 4 exact synthetic $m^*$ + disjoint splits, 400k dual-res ODE, `M1–M4`, dual-res trainer + offline Heun ODE/SDE, inline FP32 Exp 2 probe (10-JVP + step-0 fix), **26 Pilot + 60 Confirm Exp 1**, **four 3-seed `A+1..4` stress tests** | **`[x] DONE`** | `7/7 pytest`, GPU `smoke_test.py`, `HANDOFF_1.md` & `RESULTS_SUMMARY.md` pushed to `origin/master` |
-| **Shift B**<br>`Days 4–6` (`Dec. 9–11`) | **Member B**<br>*(Confirm Siyi Qian / Wenzhe Wang)* | **Exp 2** (`M1` $L^2(q)$ fixed-span control), **Exp 3 Tier A** (3 dists × interventions: `12` Pilot / `60` Confirm + `36` Pilot / `180` Confirm multi-$H$ Task 1b forks), **Exp 4** (per-`(dist,N,seed)` `val_cal` copy detector + dense `6×4` phase diagram: `60` Confirm), **CIFAR-10 `Tier B3+`** (`M5a` UNet & `M5b` `DiT-S/4`: `36` runs + `18` forks + offline ODE vs. SDE), minimal `prospective_eval.py` (Pilot `seed 0` JVP vs. 1-step audit & velocity lock) | **`[ ] NEXT`** | `DECISION_LOG.md` §3 primary velocity lock, Confirmation jobs running/done, `HANDOFF_2.md` (`Dec. 11` eve) |
-| **Shift C**<br>`Days 7–9` (`Dec. 12–14`) | **Member C**<br>*(Confirm Siyi Qian / Wenzhe Wang)* | Aggregate all Confirmation runs, **unlock `test` ONCE (`Dec. 12`)**, full **Task 1a/1b & Task 2** evaluation vs. Baselines 1/2/3/3b (every seed reported individually + paired $\Delta_s$), 4 compact main-text vector PDFs + Appendix figs, write & compile **`paper/main.tex` (strictly ≤ 9.0p main text + unlimited Appendix)**, repo cleanup & presentation slides | **`[ ] Pending`** | Clean `paper/main.pdf` (≤ 9.0p, zero `??`), updated `RESULTS_SUMMARY.md`, Slides draft |
+| **Shift B** | Wenzhe Wang | Experiments 2–4, image pipeline, pilot freeze and confirmation training | Complete | [Handoff](docs/HANDOFF_2.md) |
+| **Shift C** | Wenzhe Wang prepared the draft. Team attribution pending | Test release, paired comparisons, figures, paper and presentation | Draft ready | [Protocol](docs/SHIFT_C_PROTOCOL.md) |
 | **Finale**<br>`Day 10` (`Dec. 15`) → `Dec. 16` | **All (`A + B + C`)** | Full-team cross-audit of equations, signs, tables, and claims; finalize **Member Contributions (§7)** & **Use of AI Tools (§8)** from shift logs; 45–60 min Q&A rehearsal | **`[ ] Pending`** | **Dec. 16 SLAI Final Report, Clean Repo & Live Presentation** |
 
 *(Member B and Member C: confirm the exact `Siyi Qian / Wenzhe Wang` assignment in [`docs/PROJECT_PLAN.md`](docs/PROJECT_PLAN.md) §1.2 and [`docs/DECISION_LOG.md`](docs/DECISION_LOG.md) §4 before starting Day 4.)*
@@ -87,41 +89,11 @@ Four core mechanistic conclusions are already established across **26 Pilot runs
 
 ---
 
-## 4. How the Next Member Takes Over RIGHT NOW
+## 4. Reproduce the confirmation analysis
 
-### Incoming Member B (`Shift B`, Days 4–6 / `Dec. 9–11`) — 5-Step Onboarding
-Detailed instructions and exact file/function pointers live in **[`docs/SHIFT_GUIDES.md`](docs/SHIFT_GUIDES.md)** and **[`docs/HANDOFF_1.md`](docs/HANDOFF_1.md)**:
-
-1. **Pull & Lock Role Assignment**:
-   ```bash
-   git pull origin master
-   ```
-   Fill in `Member B` / `Member C` names in [`docs/PROJECT_PLAN.md`](docs/PROJECT_PLAN.md) §1.2 and [`docs/DECISION_LOG.md`](docs/DECISION_LOG.md) §4.
-2. **Activate Environment, Shared Weights & Data** (mirrored in team-accessible `/afs2/202612/260010204/data8014-proj`, holding cached CIFAR-10 `341 MB`, both InceptionV3 weights `196 MB`, 26 Pilot runs `600 MB`, and 60 Confirm runs `1.7 GB`):
-   ```bash
-   export DIFF_SHARED_DIR=/afs2/202612/260010204/data8014-proj
-   export TORCH_HOME=$DIFF_SHARED_DIR/torch_cache
-   export OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 MKL_THREADING_LAYER=GNU
-   ln -sfn "$DIFF_SHARED_DIR/data" data
-   conda activate diffdyn
-   ```
-3. **Run the 2-Minute Single-GPU Self-Check (`cuda:0` Sufficient)**:
-   ```bash
-   python scripts/smoke_test.py --device cuda:0
-   ```
-   Confirm `7 passed` (0 warnings) and `[smoke_test] ALL CHECKS PASSED`.
-4. **Execute Shift B Modules in Exact Dependency Order** (see [`docs/SHIFT_GUIDES.md`](docs/SHIFT_GUIDES.md) §2 Step 4 & [`docs/EXPERIMENTAL_SPEC.md`](docs/EXPERIMENTAL_SPEC.md) §6.3):
-   - **Day 4 (`Dec. 9`)**: **Exp 2** `M1` $L^2(q)$ unit-norm fixed-span control (`NoiseRBFBasis.transform_basis(M)`) → **Exp 3 Tier A** across 3 dists (`Gauss-Spec`, `NonGauss-4thPair`, `GMM-Cross`: `12` Pilot / `60` Confirm; reuse Shift A `M3`/`M4` EDM baselines) + **4k-step multi-$H$ Task 1b forks** ($H\in\{1\text{k},2\text{k},4\text{k}\}$, `36` Pilot / `180` Confirm).
-   - **Day 5 (`Dec. 10`)**: **Exp 4** offline per-`(dist,N,seed)` `val_cal` copy detector (`src/probes/exp4_memorization.py`) + dense `6×4` $(N\times W)$ phase diagram (`60` Confirm runs) → move benchmark-verified `M5a`/`M5b` from `scripts/check_env_5090.py` into `src/models/image_edm.py` + 2D radial Fourier rings (hflip OFF) + offline Heun-35 ODE / EDM SDE + KID/Coverage/Affinity + $d_1/d_2$.
-   - **Day 6 (`Dec. 11`)**: Implement minimal `src/analysis/prospective_eval.py` (strictly $\tau \ge 1{,}000$; filter Baselines 1/3/3b to `is_canonical_grid == 1`), audit `v_hat_val_jvp` vs. `v_hat_val_emp` on Pilot `seed 0` to lock the primary velocity in [`docs/DECISION_LOG.md`](docs/DECISION_LOG.md) §3, launch Confirmation jobs (`nohup ... > run.log 2>&1 &` if `tmux` is unavailable), update [`docs/RESULTS_SUMMARY.md`](docs/RESULTS_SUMMARY.md), and write `docs/HANDOFF_2.md`.
-5. **Non-Negotiable Guardrails**:
-   - **NEVER evaluate on `test`** during Shift B (`results/split_manifest.json` SHA-256 `70c126ae...`; `test` stays **100% locked** until Day 7 / Dec. 12).
-   - **NEVER commit** large artifacts (`*.pt`, `probes/`, `mode_curves.npz`, `samples/`, `data/`, `ProjectGuidelines.pdf`); keep tracked `results/` `< 5 MB`.
-
-### Incoming Member C Preview (`Shift C`, Days 7–9 / `Dec. 12–14`)
-Pull `master` after `docs/HANDOFF_2.md`, unlock `test` **once** on **Dec. 12** (`scripts/eval_offline.py --allow-test-unlock`), run full per-seed `prospective_eval.py` (5 synthetic + 3 CIFAR-10 seeds individually; zero pooled-checkpoint $p$-values), generate the 4 main-text vector PDFs + Appendix figures, compile `paper/main.tex` (**≤ 9.0p main text**, zero `??`), update `docs/RESULTS_SUMMARY.md`, and draft slides for the **Dec. 15 full-team rehearsal**.
-
----
+1. [Shift B](docs/HANDOFF_2.md) and the [pilot lock](docs/PILOT_FREEZE.json) record the training and selection decisions.
+2. Read the [Shift C protocol](docs/SHIFT_C_PROTOCOL.md). The test set was released once on Dec. 14. Use the [test](results/confirmation/test) and [validation](results/confirmation/val_target) tables separately. No further release is needed.
+3. Run `python -m pytest -q` in the environment below and [rebuild the paper](paper/README.md) from compact tables. Checking these results needs no GPU or raw datasets.
 
 ## 5. Environment Setup & Execution Policy
 
@@ -173,9 +145,9 @@ OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 MKL_THREADING_LAYER=GNU python scripts/smoke
 
 ## 7. DATA 8014 Final Submission Compliance Checklist
 
-- [ ] **Format (`paper/main.tex`)**: Official ICLR 2027 LaTeX template (`paper/iclr2027_conference.sty`), `DATA 8014` metadata, running header overridden after `\maketitle`, zero proposal draft relics.
-- [ ] **Page Limit**: Main text strictly **≤ 9.0 pages** (including concise **Member Contributions (§7)** & **Use of AI Tools (§8)** before `\clearpage\bibliography{references}`); all `A+/B+/C+` extensions strictly in the unlimited Appendix.
-- [ ] **References (`paper/references.bib`)**: All previously uncited keys (including `wang2026lowdim` JMLR 27(179)) and verified published metadata (`gu2023memorization` TMLR 2025, `ho2022video` NeurIPS 2022) cleanly cited with zero `??`.
-- [ ] **Zero-Leakage & Statistical Honesty**: Keep `test` locked until **Day 7 (Dec. 12)**; report all 5 synthetic (`101–105`) and 3 CIFAR-10 (`101–103`) confirmation seeds individually + paired differences (zero pooled-checkpoint pseudoreplication $p$-values); document predictive limits honestly.
+- [x] **Format (`paper/main.tex`)**: Official ICLR 2027 LaTeX template (`paper/iclr2027_conference.sty`), `DATA 8014` metadata, running header overridden after `\maketitle`, zero proposal draft relics.
+- [x] **Page Limit**: Main text strictly **≤ 9.0 pages** (including concise **Member Contributions (§7)** & **Use of AI Tools (§8)** before `\clearpage\bibliography{references}`); all `A+/B+/C+` extensions strictly in the unlimited Appendix.
+- [x] All 24 bibliography entries appear in the paper. The build has no unresolved citations.
+- [x] The test release was recorded on Dec. 14. The appendix and result files show seed-level paired differences.
 - [ ] **Repository Hygiene**: Private `main`/`master` repo clean, zero hardcoded credentials or raw binary dumps, `ProjectGuidelines.pdf`, `.zip`, checkpoints, and scratch notes excluded from Git history.
 - [ ] **Presentation & Team Alignment (Dec. 16)**: All 3 members rehearse on Dec. 15 and can explain every core idea, equation, and result.

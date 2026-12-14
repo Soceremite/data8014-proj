@@ -1,7 +1,7 @@
 # 已验证结果与核心结论汇总（`RESULTS_SUMMARY.zh-CN.md`）
 
 > 🌐 **语言切换 / Language**: [English](RESULTS_SUMMARY.md) | **简体中文**  
-> **动态战报**：系统汇总所有直接回答 *“What Governs the Training Dynamics of Diffusion Models?”* 的定量结果。第一棒（Shift A）数据已**全部完成并核验**（`test` 集仍保持 **100% 锁定**，留待 Day 7 / 12 月 12 日一次性解锁）；第二、三棒完成后直接在 §4 追加新结果即可。
+> 前三节保留 A 阶段的验证结果。第 4 节更新至 2026 年 12 月 14 日，列出确认实验和独立测试结果。
 
 ---
 
@@ -18,7 +18,7 @@
 
 ---
 
-## 2. Exp 1 多 Seed Confirmation 总表（`seeds 101–105`，60 Runs，`test` 严格锁定）
+## 2. Exp 1 多 Seed Confirmation 总表（`seeds 101–105`，60 Runs，仅验证集）
 
 以下全部为 5 个独立配对 seed（`101–105`）在 `val_target` / `val_cal` 上的均值 $\pm$ 标准差（60/60 全部 `all_finite = True`）：
 
@@ -48,12 +48,11 @@
 
 ---
 
-## 4. 待 Shift B 与 Shift C 补齐的剩余核心结论
+## 4. 12 月 14 日确认结果
 
-| 待解决研究问题 / 模块 | 负责人 | 状态 | 目标产出 |
-| :--- | :---: | :---: | :--- |
-| **Exp 2 固定张成对照（`M1` $L^2(q)$ 基变换）** | Member B | `[ ] 待开展` | 验证 $D_{\beta^*}$ 不变（`<1e-5`）而 $I_{v,b\leftarrow a}$ 与 $\tau_i(\rho)$ 发生可预测偏移 |
-| **Exp 3 Tier A 干预 + 180 多视野 Task 1b 分叉** | Member B | `[ ] 待开展` | `Min-SNR-5`、`q_low`、`qw-control`、`{M3,M4}×{EDM,MinSNR}` 在 3 分布上的因果重塑及 $H\in\{1\text{k},2\text{k},4\text{k}\}$ 衰减曲线 |
-| **Exp 4 密集 `6×4` $(N\times W)$ 二维相图** | Member B | `[ ] 待开展` | per-`(dist,N,seed)` `val_cal` 校准下的 $(\tau_{\rm gen}, \tau_{\rm over}, \tau_{\rm mem})$ 分离曲线与 2D 相图 |
-| **CIFAR-10 论文版 `Tier B3+`（36 runs + 18 forks + ODE/SDE）** | Member B / C | `[ ] 待开展` | `M5a` UNet vs. `M5b` `DiT-S/4` 4 点 $N$-缩放、2D 傅里叶频段、KID/Coverage/Affinity/$d_1/d_2$、**C5** ODE vs. SDE 解耦 |
-| **最终前瞻评估（12 月 12 日一次性解锁 `test`）** | Member C | `[ ] 待开展` | 逐 seed 报告 Task 1a/1b RMSE & Task 2 AUROC vs. Baselines 1/2/3/3b，并完成 `paper/main.tex`（≤ 9 页正文） |
+B 的四组训练任务已完成。C 按[冻结协议](SHIFT_C_PROTOCOL.md)对 390 条训练轨迹和分叉评分。完整解释、实际参数、任务号与重现命令见[中文交接](HANDOFF_3.zh-CN.md)。A 的实验 1 和 B 的实验 2 保留验证集结果。
+
+- 非高斯共享网络换用 Min-SNR 后，验证集前四个方向的误差减半时间从 60 步缩短到 10 步，尾部从 20 步延长到 134 步。5 个种子的最终平均测试风险从 0.01518 上升到 0.01647。
+- [独立测试](../results/confirmation/test/overall.csv)中，JVP 在全部 5 组幅度预测上都落后于局部趋势。预测风险上升时，干预实验、有限数据实验、图像实验的平均 AUROC 差分别为 +0.324、−0.201、+0.086。
+- 有限数据实验验证历史中，60 次训练有 30 次触发持续复制，其中 24 次没有检测到去噪过拟合。该比例只适用于先导实验所选的条件。
+- 从 5,000 张图像训练的模型各生成 5,000 张图像，与 5,000 张官方测试参考图比较。改用 Min-SNR 后，U-Net 的平均 KID 升高 0.0174，DiT 降低 0.0118。KID 越低越好。
