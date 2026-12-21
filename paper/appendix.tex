@@ -56,4 +56,20 @@ The archived pilot extensions vary feature scale, optimizer, dimension and probe
 \noindent\textbf{Supplementary figure.} Archived synthetic diagnostics from the first experimental stage. See the underlying per-condition CSVs in \texttt{results/ext\_A} for exact settings and variation.
 
 \paragraph{Reproduction.}
-The repository includes the pilot lock, test release, per-run results, architecture-gap summaries and derivation scripts. Test and validation tables are separate. The original experiment scripts operate on a shared artifact root outside Git. The confirmation loader verifies seed, configuration, checkpoint inventory and paired parent identity. Unit checks include normalization, disjoint splits, the fixed-span change, optimizer snapshots, deterministic branch replay, test partitioning and invariance of the predictor to target replacement. The test release is exclusive. Scores can be recomputed from its cached targets without a second release.
+The repository includes the pilot lock, test release, per-run results, architecture-gap summaries and derivation scripts. Test and validation tables are separate. The original experiment scripts operate on a shared artifact root outside Git. The confirmation loader verifies seed, configuration, checkpoint inventory and paired parent identity. Unit checks include normalization, disjoint splits, the fixed-span change, optimizer snapshots, deterministic branch replay, test partitioning, invariance of the predictor to target replacement, exact HW3 MCR$^2$ coding-rate formulas, batched GPU Adam parity, and locked-seed isolation guards. The test release is exclusive. Scores can be recomputed from its cached targets without a second release.
+
+\clearpage
+\section{Fresh-seed representation geometry and causal extensions}
+\label{app:ext}
+All experiments in this appendix run strictly on fresh, disjoint seeds (201--205 synthetic; 201--203 CIFAR-10) using the exact EDM $F$-space normalization ($\E_q[w_F]=1$), 1\%-FPR calibrated copy detectors, and locked-seed isolation guards (\texttt{src/extensions/}). None of the locked Shift~C confirmation artifacts or SHA-256 release files are modified.
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=\linewidth]{figs/solutions_synthetic.pdf}
+\caption{Fresh-seed (201--205, 5 seeds) synthetic causal solutions. \textbf{A (Module~S-W):} \texttt{NonGauss-4thPair} Pareto plane of leading-mode half-time vs.\ final $R_{\rm test}$; cosine-annealed Min-SNR$\to$EDM achieves the lowest $R_{\rm test}$ while M3SplitHead (+8.6\% params) matches M4 (+200\%) on early speed. \textbf{B (Module~S-M):} Causal early stopping ($\tau_{\rm cand}$ and $\mathrm{val\text{-}min}$) eliminates copying across all 31/31 copying runs while leaving generalizing $N=5\text{k}$ untouched. \textbf{C (Module~S-P):} Only causally calibrated $K=50$ live-Adam shadow rollouts strictly beat \texttt{zero\_pred} ($R^2>0$) across all three cohorts.}
+\label{fig:solsyn}
+\end{figure}
+
+\input{ext_phase1_tables}
+\clearpage
+\input{ext_phase2_tables}

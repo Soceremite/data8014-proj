@@ -1,131 +1,70 @@
-# DATA 8014 presentation notes
+# DATA 8014 Presentation Notes — Deep Representation Learning Perspective
 
-Yadong Liu, Siyi Qian and Wenzhe Wang · 16 December 2026
+Yadong Liu, Siyi Qian and Wenzhe Wang · DATA 8014 (Fall 2026) Final Presentation
 
-The editable deck is a separate draft. These notes reproduce the speaking points and evidence for slides 1–10 and two backup slides. The [report](../paper/main.pdf) contains the four main figures and all primary paired comparisons.
+These speaking notes align our final presentation directly with **DATA 8014 (Deep Representation Learning)**—connecting low-dimensional subspace compression (`wang2026lowdim`), coding rate $R_\epsilon(Z)$ & MCR² rate reduction $\Delta R_\epsilon$, the edge of memorization (`buchanan2025edge`), and architectural bottlenecks (U-Net spatial skips vs. patchified global-attention DiT-S/4). All new representation-geometry and causal-solution experiments ran strictly on **fresh disjoint seeds** (`201–205` synthetic; `201–203` CIFAR-10) without touching the locked confirmation test release (`101–105` / `101–103`).
 
-## 1. What governs the training dynamics of diffusion models?
+---
 
-Introduce the team and the goal. We look at denoising updates during training, then check what they tell us about finished samples.
+## Slide 1. Title — What Governs the Training Dynamics of Diffusion Models?
+- **Core thesis**: Training trajectories of multi-scale EDM denoisers are governed by four interacting mechanisms rooted in **representation learning**: (1) low-dimensional compression vs. memorization de-compression, (2) cross-noise parameter sharing & architectural bottlenecks, (3) noise-weighting geometry, and (4) optimizer curvature & momentum.
+- **Evidence base**: 390 locked confirmation runs (`101–105` / `101–103`) + 200+ fresh-seed representation-geometry & causal-intervention runs (`201–205` / `201–203`).
 
-DATA 8014 report, abstract.
+## Slide 2. Models & Unified EDM Setup
+- **Unified Diffusion Framework**: Continuous-$\sigma$ EDM preconditioning trained from scratch (`Heun` ODE sampling; plus fixed-weight `EDM SDE` control).
+- **64D Synthetic Ladder**: `M1` (linear time-RBF, 41.6k) → `M2a`/`M2b` (fixed Hermite / frozen random MLP) → `M3` (shared 4-layer MLP, 381k) → `M3SplitHead` (shared trunk + 3 noise readout heads, +8.6% params) → `M4` (3 disjoint towers, +200% params).
+- **CIFAR-10 FLOPs-Matched Backbones**: `M5a UNet32` (11.61M, 1.51 GMACs, `32×32` + `16×16` skips + `8×8` bottleneck attn) vs. `M5b DiT-S/4` (25.04M, 1.40 GMACs, `4×4` patches → 64 tokens, 12 global AdaLN blocks, **no spatial skips**), plus exact 11.61M `BottleneckedUNet32` causal skip ablations.
 
-## 2. What can one training update tell us?
+## Slide 3. Representation & Parameter Sharing Invert Learning Order (Fig. 1)
+- Linear `M1` halves leading modes first (`10` vs. `52` tail updates); shared neural `M3` inverts order (`86` vs. `20`).
+- Splitting noise scales into 3 towers (`M4`, +200% params) accelerates leading modes **2.5–2.9×** (`86→30` Gauss; `60→24` NonGauss).
+- **Fresh-seed causal localization (`M3SplitHead`, only +8.6% params)**: recovers **90–100%** of `M4`'s early leading speedup (`70→30` Gauss, `58→22` NonGauss), proving early cross-noise conflict lives mainly at the linear readout—while exposing a NonGauss kurtosis caveat (`0.113→0.353`) from hard head switching.
 
-A mode is a direction or subspace in the data. On synthetic data, we can compute the ideal denoiser and ask how fast the learned model approaches it. Keep optimizer updates separate from the reverse steps used to generate a sample.
+## Slide 4. Representation Geometry: Spontaneous MCR² & Low-Rank Compression (Fig. 4A–B)
+- Measuring unit-normalized hidden representations $Z_\sigma$ via DATA 8014 coding rate $R_{0.5}(Z)$, MCR² $\Delta R_{0.5}(Z\mid\Pi)$, and effective rank $r_{\rm eff}(Z)$ (fresh seeds `201–205`):
+  - **`GMM-Cross` ($K=8$ clusters)**: Raw input (`18.4→6.9`) and frozen `M2b` (`43.4→26.3`) lose cluster separation monotonically, whereas trained `M3`/`M4` spontaneously produce a sharp **inverted-U MCR² peak at mid-$\sigma$ speciation bin 4** ($\Delta R_{0.5} = \mathbf{68.8\text{–}70.4\text{ bits}}$ vs. `40.4` frozen `M2b`, `14.1` raw input). Cross-scale CKA proves `M4` specializes low/mid scales (`0.362` on LowRank) where `M3` couples them (`0.632`).
+  - **`Gauss-LowRank` ($r=8$, `wang2026lowdim`)**: Frozen `M2b` fails to filter 56D orthogonal noise at high $\sigma$ ($r_{\rm eff}=78.3$, only `46.2%` signal energy), whereas `M3`/`M4` compress rank **4×** ($r_{\rm eff}=19.8\text{–}21.1$), matching Bayes subspace projection (`97%` signal energy, 14× lower $R_*$).
 
-DATA 8014 experimental design, synthetic controls and CIFAR-10 transfer Project report, sections 1 to 4. Experimental specification, sections 1 and 3.
+## Slide 5. Crossing the Edge of Memorization Reverses Compression (Figs. 3 & 4C)
+- **Locked confirmation (`60` finite-sample runs)**: Strict temporal ordering $\tau_{\rm gen} < \tau_{\rm cand} < \tau_{\rm mem}$ holds **100%** (`15/15` and `30/30`; median lead `8,750` updates). Requiring 1-step probe corroboration ($\tau_{\rm over}$) misses `41/50` true overfitters due to curvature + momentum (`C1+C3`).
+- **Fresh-seed representation mechanism (`R2`, `NonGauss N=256, w=512` vs. `N=5k`)**:
+  - Before $\tau_{\rm cand}=1\text{k}$, both compress low-$\sigma$ $R_{0.5}$ from `168–194` down to `69–79 bits` ($r_{\rm eff}\approx 21$).
+  - Past $\tau_{\rm cand}$, generalizing `N=5k` stays compressed (`116 bits`, flat Jacobian RMS `0.985`), whereas memorizing `N=256` (`47.9%` copy) **explodes 3.6× in coding rate (`79 → 287 bits`)**, jumps **6.4× in effective rank (`21.7 → 138.5`)**, opens a `+34.7`-bit train–val gap, and suffers **Voronoi Jacobian collapse (`0.989 → 0.520`)** (`buchanan2025edge`).
+- **Causal solution (`S-M`, fresh seeds `201–205`)**: Online causal early stopping (`stop_tau_cand` / `stop_val_min_causal`) eliminates copying in **31/31** copying runs (`0/40` positives; `47.9% → 1.2%/0.5%`), cuts $R_{\rm test}$ up to 30×, saves 73–93% compute, with zero false triggers on `N=5k`.
 
-## 3. The network changes which features it learns first
+## Slide 6. CIFAR-10 $N=1{,}000$: Causal Skip-Bottleneck Ladder & 384D Rank (Fig. 6A)
+| Arm (`N=1k`, fresh seeds `201–203`) | Policy | KID ↓ | Cov % | Pix. copy % ↓ | $R_{\rm test}$ ↓ | Mid-$\sigma$ $r_{\rm eff}$ | Low-$\sigma$ $\Delta_{\rm tv} R$ |
+| :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| `U-Net` (11.61M, `32+16` skips) | 50k | 0.0696 | 26.6 | **16.92** | 0.789 | **117.9** | +0.18 |
+| `U-Net no-skip32` (seed 201 gate) | 50k | 0.0625 | 29.2 | 19.66 | 0.624 | 108.5 | +0.88 |
+| **`U-Net no-skip32+16`** (11.61M, pure `8×8`) | 50k | **0.0693** | **30.6** | **6.61 (-61%)** | **0.467** | **32.1 (-3.7×)** | **+9.43** |
+| `U-Net` (11.61M) | Stop $\tau_{\rm cand}$ (7.5k) | 0.0799 | 24.2 | **0.66 (-26×)** | **0.254** | **40.9** | +1.16 |
+| `DiT-S/4` (25.04M, `8×8` global attn) | 50k | **0.0550** | 29.5 | **0.90** | 0.607 | **28.0** | **-2.43** |
+| `DiT-S/4` (25.04M) | Stop $\tau_{\rm cand}$ (9.5k) | 0.0951 | 17.9 | 0.22 | 0.263 | 19.1 | +0.50 |
 
-| Cohort | Leading modes 1–4 | Tail modes 33–64 |
-| --- | ---: | ---: |
-| Linear model | 10 | 52 |
-| Shared network | 86 | 20 |
-| Separate networks | 30 | 20 |
+- **Falsification first**: Zeroing only `32×32` skip `h1` fails (`19.66%` copy) because `16×16` skip `h2` still bypasses the bottleneck.
+- **Causal proof**: Zeroing **both** spatial skips (`no_skip32_16`, exact 11.61M params) collapses U-Net's mid-$\sigma$ 384D effective rank **3.67× (`117.9 → 32.1`)**, matching `DiT-S/4` (`28.0`), and cuts pixel copying **61%** (`3/3` seeds) while improving Coverage `+4.0 pp`. Residual copying (`6.6%` vs `0.9%`) maps directly to low-$\sigma$ bottleneck de-compression (`+9.43` vs `-2.43 bits`).
+- **Stopping trade-off**: Causal $\tau_{\rm cand}$ stopping slashes U-Net copying **26×** (6.7× compute savings), but hurts slow-memorizing DiT (`KID 0.055 → 0.095`).
 
-The linear model reaches the leading threshold first. Both neural networks learn the tail first. The separate model has three times as many total parameters. It activates one tower per example, so total capacity remains a possible explanation.
+## Slide 7. Loss Weighting Inverts Across Architectures — Fixed by Cosine Annealing (Figs. 2 & 6B)
+- **Root cause**: Under $\E_q[w_F]=1$, static `Min-SNR-5` puts **89–92%** of total weight in mid-$\sigma$ bins `3–5`, starving bins `0` and `9` by **2,340×–4,680×**.
+- **Consequence**: Speeds `M3` leading modes (`60→10`) yet worsens synthetic $R_{\rm test}$ and flips across CIFAR-10 backbones at $N=5\text{k}$ (U-Net KID `0.0372→0.0546`, Cov `-9.8 pp`; DiT KID `0.0451→0.0332`, Cov `+8.4 pp`). Even expectation-preserving $qw$ delays `M3` (`86→192`), proving gradient variance matters.
+- **Verified fix (`Annealed MSNR`, cosine Min-SNR → EDM, exact $\E_q[w_F]=1$)**:
+  - **64D synthetic (5 fresh seeds)**: Lowest $R_{\rm test}$ of all 6 arms (`0.00449` Gauss `4/5`, `0.01466` NonGauss `5/5`), 5.8–7× leading speedup, removes `5–13×` extreme-bin starvation.
+  - **CIFAR-10 $N=5\text{k}$ (3 fresh seeds `201–203`)**: On U-Net, `Annealed MSNR` beats static `Min-SNR-5` on `3/3` seeds (`KID 0.0531 → 0.0381 ± 0.0039`, `Cov 30.3% → 40.2%`) and edges out pure `EDM` (`0.0389 ± 0.0019`, `2/3` seeds); on `DiT-S/4`, it beats `EDM` `3/3` (`0.0459 → 0.0327 ± 0.0031`, `Cov 32.4% → 39.8%`) and `Min-SNR-5` `2/3` (`0.0334 ± 0.0005`), attaining the best cross-architecture average (`KID 0.0354` vs `0.0424` EDM / `0.0432` Min-SNR-5; `Cov 40.0%` vs `37.0%`/`34.7%`), while still trailing pure EDM slightly on scalar `R_test` (`0/3` seeds) and U-Net Coverage (`40.2%` vs `41.6%`).
 
-Experiment 1, validation targets. Each model uses Adam. Lower values mean faster learning. results/shift_a_exp1_confirm_val_summary.csv, Gaussian M1 Adam, M3 and M4, seeds 101 to 105.
+## Slide 8. Prospective Forecasting: Why 1-Step JVP Fails Magnitude & How $K=50$ Shadow Fixes It (Fig. 5 & Table 6)
+- **Locked confirmation**: Uncalibrated 1-step JVP fails RMSE in all 5 cohorts (`288–712` vs. `0.29–2.98` local trends) because positive constant-LR curvature cancels `54–94%` of each linear step; yet JVP beats local trends on secondary Spearman ordering in **4/5 cohorts** (`+0.28` to `+0.55`, vs. `-0.422` for 1-step `emp` on CIFAR forks).
+- **Fresh-seed causal repair (`S-P`, 5 seeds)**:
+  - `jvp_raw` (`394–615`), `shadow_K50_pow` (`13.6–19.8`), and even `jvp_causal_cal` (`0.689–0.813`) all fail to beat `zero_pred` (`0.588–0.737`).
+  - **Only `shadow_K50_cal`** achieves positive $R^2$ across all 3 cohorts (`Exp 3 1a: 0.547 [5/5]`, `Exp 3 1b forks: 0.692 [5/5]`, `Exp 4 1a: 0.586 [4/5]`) and nearly triples window-1k `tau_cand` overfit corroboration (`5/25 → 14/25`, confirming `C1+C3`).
+  - **Honest limit**: A single noisy 50-step rollout still loses to 1,000-step local trends on monotonic Exp. 4 Task 2 risk AUROC (`0.600` vs. `0.940`).
 
-## 4. Min-SNR changes learning order in the shared model
+## Slide 9. Synthesis & Takeaways for DATA 8014
+1. **Generalization = Compression; Memorization = De-compression**: Directly measured via $R_\epsilon(Z)$, MCR² $\Delta R_\epsilon$, $r_{\rm eff}$, and Voronoi Jacobian collapse on both synthetic and CIFAR-10 models.
+2. **Architecture IS a Representation Bottleneck**: Removing U-Net's multi-scale skips matches DiT's mid-$\sigma$ effective rank (`32.1` vs `28.0`) and removes 61% of its pixel copying at matched parameters.
+3. **Principled Practical Fixes with Clear Boundaries**: `Annealed MSNR` cures extreme-bin starvation; causal $\tau_{\rm cand}$ early stopping stops copying in fast-memorizing models (`31/31` synthetic, `26×` U-Net) without hurting generalizing controls (but shouldn't be applied blindly to slow-memorizing DiTs); $K=50$ calibrated shadow rollouts beat `zero_pred` where 1-step JVP cannot.
 
-| Network | Weighting | Leading modes | Tail modes |
-| --- | --- | --- | --- |
-| Shared | EDM | 60 | 20 |
-| Shared | Min-SNR-5 | 10 | 134 |
-| Separate | EDM | 24 | 20 |
-| Separate | Min-SNR-5 | 54 | 30 |
-
-Each row changes the loss weighting while retaining the same training split and optimizer within an architecture. The non-Gaussian shared network also has higher final test risk under Min-SNR, despite learning the leading modes earlier.
-
-Experiment 3, validation targets. EDM is the reference loss weighting. Each condition uses 5,000 training examples. results/confirmation/val_target/outcomes.csv, non-Gaussian M3 and M4 paired comparisons.
-
-## 5. We forecast from a single training checkpoint
-
-We freeze Adam’s previous second moment and omit the accumulated first moment. The measurement isolates a marginal update. For a fork we restore model weights, optimizer state, step and random draws before changing the objective. The outcome stays hidden when making the prediction.
-
-The pilot fixed the forecast rule. Only scoring uses held-out test outcomes. paper/main.tex, sections 3 and 6. docs/SHIFT_C_PROTOCOL.md. src/analysis/prospective_eval.py.
-
-## 6. Magnitude blows up, but relative ordering survives in 4 of 5 cohorts
-
-| Test cohort | Runs | JVP RMSE ↓ | Local RMSE ↓ | JVP Spearman ρ ↑ | Local Spearman ρ ↑ |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| Synthetic paths (Exp. 3) | 90 | 382.57 | 2.20 | +0.319 | −0.052 |
-| Synthetic forks (Exp. 3) | 180 | 287.83 | 1.90 | +0.275 | −0.001 |
-| Finite data (Exp. 4) | 60 | 432.80 | 2.30 | +0.303 | +0.048 |
-| Image paths (CIFAR-10) | 42 | 711.58 | 2.98 | +0.310 | +0.401 |
-| Image forks (CIFAR-10) | 18 | 624.77 | 0.29 | +0.550 | +0.283 |
-
-On the pre-registered primary RMSE metric, JVP loses in every cohort by two orders of magnitude because positive constant-LR curvature cancels 54–94% of each linear step and extrapolating by 2k–5k steps inflates amplitude 100–1000× (ground-truth target SD is only 0.50–0.64 synthetic / 0.085 CIFAR-10, so even Baseline 3 has negative R²). Separating ordering (secondary Spearman ρ in `per_run.csv`) shows JVP beats local trends on 4 of 5 cohorts (5/5 synthetic seeds and 3/3 CIFAR fork seeds, while 1-step `emp` inverts to −0.422 on CIFAR forks).
-
-Experiments 3 and 4 use five seeds. CIFAR-10 uses three. Each comparison uses the same forecast origins. results/confirmation/test/overall.csv and per_run.csv, Tasks 1a and 1b at 2k and 5k.
-
-## 7. Risk ranking improves in two of three settings
-
-| Cohort | JVP | Local trend |
-| --- | ---: | ---: |
-| Interventions | 0.876 | 0.552 |
-| Finite data | 0.677 | 0.878 |
-| CIFAR-10 | 0.892 | 0.806 |
-
-AUROC compares the ranking of origins with and without a future risk increase within each run. One-class runs have no valid comparison. CIFAR-10 has three seed differences of +0.114, +0.127 and +0.017. They share the official test images. Ranking is a different question from predicting the magnitude of a change.
-
-We exclude runs where risk always rose or never rose. We average runs within seed, then average seeds. results/confirmation/test/overall.csv and per_seed.csv, Task 2 against baseline 3.
-
-## 8. Loss overfit precedes all copying; the first-order probe gate misses 41/50
-
-| Validation event (60 runs) | Loss overfit (τ_cand) | Probe-gated (τ_over) | Total |
-| --- | ---: | ---: | ---: |
-| Sustained copying (τ_mem) | 30 | 6 | 30 |
-| No copying | 20 | 3 | 30 |
-| Total | 50 | 9 | 60 |
-
-Every single copying run (30/30) triggered sustained loss-based denoising overfit beforehand (τ_cand < τ_mem in 30/30 cases, median lead 8,750 updates; final R_test = 0.30–1.05), while 20/50 overfitting runs never crossed the copying threshold by 30k updates. Requiring first-order probe corroboration inside [τ_cand, τ_cand + 1,000] dropped detected overfit from 50 to 9 (5 fell in sparse probe gaps; 36 still had negative first-order inner product under constant-LR curvature/momentum). None of the 9 corroborated onsets had an earlier positive JVP warning on the 2k test-pair grid.
-
-Experiment 4, validation histories for 12 conditions across five seeds. results/confirmation/test/outcomes.csv and warnings.csv, Experiment 4. paper/main.tex §5.4 and paper/appendix.tex.
-
-## 9. Loss weighting and small-N copying both depend on architecture
-
-| Model | Setting | N | KID ↓ | Coverage ↑ | Raw pixel copy % |
-| --- | --- | ---: | ---: | ---: | ---: |
-| U-Net | EDM | 5,000 | 0.0372 | 41.7% | 0.46% |
-| U-Net | Min-SNR | 5,000 | 0.0546 | 31.9% | 0.97% |
-| DiT | EDM | 5,000 | 0.0451 | 31.1% | 0.25% |
-| DiT | Min-SNR | 5,000 | 0.0332 | 39.5% | 0.54% |
-| U-Net | EDM | 1,000 | 0.0773 | 25.1% | 17.10% |
-| DiT | EDM | 1,000 | 0.0600 | 28.8% | 1.17% |
-
-At N=5,000, Min-SNR hurts U-Net (−9.8 pp coverage) and helps DiT (+8.4 pp) across all three seeds while raising test denoising risk for both. At N=1,000, U-Net reaches 17.10% raw pixel copying (277–373 distinct training images per seed, p < 10⁻¹¹², affinity 0.601; filtered only by the heuristic unique_fraction ≥ 0.5 collapse gate at 0.368–0.400), whereas FLOPs-matched DiT stays near the 1% calibration floor (1.17%, affinity 0.542).
-
-Heun sampling with 69 network evaluations (5,000 generated vs. 5,000 test images). results/confirmation/test/samples.csv and outcomes.csv.
-
-## 10. What governs diffusion training dynamics, and what did we test?
-
-Four interacting mechanisms govern trajectories: (1) representation & feature evolution, (2) cross-noise sharing × loss weighting interacted with architecture, (3) gradient variance & optimizer geometry (even expectation-preserving qw slows M3 from 86 to 192 updates), and (4) data–capacity–sampler coupling. We tested four concrete interventions (split-tower M4, Min-SNR/q_low/qw, optimizer sweeps, and stochastic EDM sampling)—none is a universal fix. First-order JVP preserves directional ordering (Spearman ρ) but fails uncalibrated long-horizon magnitude prediction and probe-gated early stopping; next work should test calibrated or short multi-step rollouts on fresh seeds.
-
-Project report, sections 5 to 7. results/confirmation/test/overall.csv, per_run.csv, samples.csv and outcomes.csv.
-
-## 11. Q&A   How did we keep the test set separate?
-
-| Data split | Synthetic | CIFAR-10 |
-| --- | --- | --- |
-| Validation probe | 2,000 | 2,500 |
-| Validation target | 2,000 | 2,500 |
-| Calibration | 20,000 | 5,000 |
-| Test | 10,000 | 10,000 |
-
-Validation targets track acquisition and support pilot decisions. The two halves of the calibration pool set a copy threshold and supply independent control counts. There are six primary test origins for synthetic trajectories and nine for images. We use no interpolation. The training-loss baseline loses the first origin. The 180 synthetic branches reproduced the saved four-thousand-step endpoint bit for bit. The release register covers all 390 trajectories and forks.
-
-The table lists split sizes. Each risk evaluation assigns 1,000 test examples to each of ten noise bins. docs/SHIFT_C_PROTOCOL.md. results/confirmation/test/test_release.json. paper/appendix.tex.
-
-## 12. Q&A   Does the sampler change the conclusion?
-
-| Model | Heun | Stochastic | Change |
-| --- | --- | --- | --- |
-| U-Net | 0.0372 | 0.0320 | −0.0052 |
-| DiT | 0.0451 | 0.0478 | +0.0028 |
-
-Heun uses a deterministic reverse trajectory. The stochastic variant adds churn with fixed weights and matching initial noise. A difference at this setting establishes sampler sensitivity for the measured configurations. Generalization to other losses or sizes is untested.
-
-Means over three seeds at 50,000 updates. We calculate differences before rounding the KID values. results/confirmation/test/samples.csv, m5a_n5000_edm and m5b_n5000_edm, Heun and edm_sde.
+## Backup Slides (Q&A)
+- **Zero-leakage test discipline**: 4 SHA-256 locked Shift C release files untouched; all extensions strictly on disjoint seeds `201–205` / `201–203` (`29/29` automated tests passing).
+- **Sampler separation at fixed weights**: Heun-35 vs. Stochastic EDM (`69 NFE`, paired initial noise) lowers U-Net KID (`0.0372 → 0.0320`, 3/3) while raising DiT KID (`0.0451 → 0.0478`), illustrating De Bruijn's MSE-denoiser vs. reverse-sampler separation.

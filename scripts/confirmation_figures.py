@@ -25,6 +25,7 @@ def finish(fig, name):
     dest.mkdir(exist_ok=True)
     path = dest / f"{name}.pdf"
     fig.savefig(path, bbox_inches="tight", pad_inches=.04, metadata={"CreationDate": None})
+    fig.savefig(dest / f"{name}.png", bbox_inches="tight", pad_inches=.04, dpi=300)
     shutil.copyfile(path, ROOT / "paper/figs" / path.name)
     plt.close(fig)
 

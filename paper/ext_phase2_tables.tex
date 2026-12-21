@@ -1,0 +1,40 @@
+\begin{table}[h!]
+\centering
+\caption{Fresh-seed (201--203) CIFAR-10 $N{=}1{,}000$ causal skip-bottleneck ablation, causal early stopping ($\tau_{\rm cand}$), and matched 384D internal representation geometry (Module~M2). Single-skip ablations (\texttt{no\_skip32}, \texttt{skip32\_drop05}) are seed-201 gate diagnostics; primary arms report 3-seed means.}
+\label{tab:ext_cifar_m2}
+\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{llrrrrrrrr}
+\toprule
+Arm & Policy & Seeds & KID ($\downarrow$) & Cov\% & Pix.\ copy\% & $R_{\rm test}$ & $R_{0.5}^{\rm mid}$ & $r_{\rm eff}^{\rm mid}$ & $\Delta_{\rm tv} R^{\rm low}$ \\
+\midrule
+U-Net (11.6M) & 50k & 3 & 0.0696 & 26.6 & 16.92 & 0.789 & 273.3 & 117.9 & +0.18 \\
+U-Net (11.6M) & Stop $\tau_{\rm cand}$ & 3 & 0.0799 & 24.2 & 0.66 & 0.254 & 158.1 & 40.9 & +1.16 \\
+U-Net no-skip32 & 50k & 1 & 0.0625 & 29.2 & 19.66 & 0.624 & 263.3 & 108.5 & +0.88 \\
+U-Net skip32-drop & 50k & 1 & 0.0623 & 34.1 & 22.54 & 0.568 & 262.9 & 106.8 & +2.24 \\
+U-Net skip32-drop & Stop $\tau_{\rm cand}$ & 1 & 0.0721 & 26.3 & 0.32 & 0.255 & 164.2 & 40.1 & -0.90 \\
+\textbf{U-Net no-skip32+16} & 50k & 3 & 0.0693 & 30.6 & 6.61 & 0.467 & 162.1 & 32.1 & +9.43 \\
+DiT-S/4 (25.0M) & 50k & 3 & 0.0550 & 29.5 & 0.90 & 0.607 & 149.1 & 28.0 & -2.43 \\
+DiT-S/4 (25.0M) & Stop $\tau_{\rm cand}$ & 3 & 0.0951 & 17.9 & 0.22 & 0.263 & 84.2 & 19.1 & +0.50 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h!]
+\centering
+\caption{Fresh-seed (201--203) CIFAR-10 $N{=}5{,}000$ cross-architecture weighting comparison (Module~W-CIFAR, Heun-35 at 50k updates).}
+\label{tab:ext_cifar_w}
+\small\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{llrrrrrr}
+\toprule
+Backbone & Schedule & Seeds & KID ($\downarrow$) & Cov\% ($\uparrow$) & $R_{\rm test}$ ($\downarrow$) & Affinity & Pix.\ copy\% \\
+\midrule
+U-Net & EDM & 3 & 0.0389 $\pm$ 0.0019 & 41.6 & 0.2599 & 0.524 & 0.43 \\
+U-Net & Min-SNR-5 & 3 & 0.0531 $\pm$ 0.0047 & 30.3 & 0.3032 & 0.529 & 1.19 \\
+U-Net & \textbf{Annealed MSNR} & 3 & 0.0381 $\pm$ 0.0039 & 40.2 & 0.2796 & 0.527 & 0.92 \\
+\midrule
+DiT-S/4 & EDM & 3 & 0.0459 $\pm$ 0.0047 & 32.4 & 0.2470 & 0.535 & 0.31 \\
+DiT-S/4 & Min-SNR-5 & 3 & 0.0334 $\pm$ 0.0005 & 39.1 & 0.2609 & 0.528 & 0.55 \\
+DiT-S/4 & \textbf{Annealed MSNR} & 3 & 0.0327 $\pm$ 0.0031 & 39.8 & 0.2499 & 0.523 & 0.36 \\
+\bottomrule
+\end{tabular}
+\end{table}
