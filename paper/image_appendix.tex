@@ -1,19 +1,19 @@
-\subsection*{Image scale and calibration}
-Means over three seeds at 50k updates with Heun. The last two columns report the realized false positive rates for pixel and Inception distances in percent. The $qw$ control compensates for the sampling bias and the wide U-Net uses base width 128.
-\begin{center}\small\setlength{\tabcolsep}{4pt}\begin{tabular}{llrrrrr}\toprule
-Model & Setting & $N$ & KID & Coverage & Pixel & Feature\\\midrule
-U-Net & EDM & 10000 & 0.0381 & 0.416 & 1.11 & 1.16\\
-U-Net & EDM & 1000 & 0.0773 & 0.251 & 1.05 & 0.87\\
-U-Net & EDM & 40000 & 0.0415 & 0.398 & 1.08 & 1.05\\
-U-Net & Wide & 5000 & 0.0368 & 0.434 & 1.02 & 1.15\\
-U-Net & EDM & 5000 & 0.0372 & 0.417 & 1.02 & 1.15\\
-U-Net & Min-SNR & 5000 & 0.0546 & 0.319 & 1.02 & 1.15\\
-U-Net & Low noise & 5000 & 0.0476 & 0.364 & 1.02 & 1.15\\
-U-Net & Matched $qw$ & 5000 & 0.0459 & 0.370 & 1.02 & 1.15\\
-DiT & EDM & 10000 & 0.0407 & 0.340 & 1.11 & 1.16\\
-DiT & EDM & 1000 & 0.0600 & 0.288 & 1.05 & 0.87\\
-DiT & EDM & 40000 & 0.0441 & 0.316 & 1.08 & 1.05\\
-DiT & EDM & 5000 & 0.0451 & 0.311 & 1.02 & 1.15\\
-DiT & Min-SNR & 5000 & 0.0332 & 0.395 & 1.02 & 1.15\\
-DiT & Low noise & 5000 & 0.0480 & 0.309 & 1.02 & 1.15\\
+\subsection*{Image scale, copying rates and calibration}
+Means over three seeds at 50k updates with Heun, sorted numerically by sample size $N$. The final three columns report raw pixel copy rate (\%) and realized test false positive rates (\%) for pixel and Inception detectors. At $N=1{,}000$, U-Net reaches 17.10\% pixel copying (277--373 distinct training images per seed, Fisher $p<10^{-112}$) but is filtered by the heuristic $\text{unique\_fraction}\ge 0.5$ collapse gate ($0.368$--$0.400$), whereas DiT remains near the 1\% calibration floor (1.17\%).
+\begin{center}\footnotesize\setlength{\tabcolsep}{3.5pt}\begin{tabular}{llrrrrrrrr}\toprule
+Model & Setting & $N$ & $R_{\rm test}$ & KID & Cov. & Aff. & Pix. copy & Pix. FPR & Feat. FPR\\\midrule
+U-Net & EDM & 1000 & 0.798 & 0.0773 & 0.251 & 0.601 & 17.10 & 1.05 & 0.87\\
+U-Net & EDM & 5000 & 0.256 & 0.0372 & 0.417 & 0.521 & 0.46 & 1.02 & 1.15\\
+U-Net & EDM & 10000 & 0.240 & 0.0381 & 0.416 & 0.514 & 0.07 & 1.11 & 1.16\\
+U-Net & EDM & 40000 & 0.237 & 0.0415 & 0.398 & 0.513 & 0.00 & 1.08 & 1.05\\
+U-Net & Min-SNR & 5000 & 0.303 & 0.0546 & 0.319 & 0.521 & 0.97 & 1.02 & 1.15\\
+U-Net & Low noise & 5000 & 0.327 & 0.0476 & 0.364 & 0.513 & 0.17 & 1.02 & 1.15\\
+U-Net & Matched $qw$ & 5000 & 0.248 & 0.0459 & 0.370 & 0.510 & 0.27 & 1.02 & 1.15\\
+U-Net & Wide & 5000 & 0.292 & 0.0368 & 0.434 & 0.527 & 0.60 & 1.02 & 1.15\\
+DiT & EDM & 1000 & 0.601 & 0.0600 & 0.288 & 0.542 & 1.17 & 1.05 & 0.87\\
+DiT & EDM & 5000 & 0.246 & 0.0451 & 0.311 & 0.517 & 0.25 & 1.02 & 1.15\\
+DiT & EDM & 10000 & 0.241 & 0.0407 & 0.340 & 0.515 & 0.13 & 1.11 & 1.16\\
+DiT & EDM & 40000 & 0.240 & 0.0441 & 0.316 & 0.515 & 0.00 & 1.08 & 1.05\\
+DiT & Min-SNR & 5000 & 0.261 & 0.0332 & 0.395 & 0.523 & 0.54 & 1.02 & 1.15\\
+DiT & Low noise & 5000 & 0.258 & 0.0480 & 0.309 & 0.503 & 0.18 & 1.02 & 1.15\\
 \bottomrule\end{tabular}\end{center}

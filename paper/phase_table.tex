@@ -1,0 +1,17 @@
+\subsection*{Exp. 4 per-cell overfitting, probe corroboration and copying}
+Each row summarizes all five confirmation seeds (101--105) for one pilot-selected finite-sample cell. Loss overfit ($\tau_{\rm cand}$) counts sustained rising validation loss with falling fixed-training loss; probe-gated ($\tau_{\rm over}$) additionally requires a positive first-order inner product inside $[\tau_{\rm cand},\tau_{\rm cand}+1{,}000]$. Medians are reported in thousands of updates over triggering seeds; final $R_{\rm test}$ and copy rate (\%) are means at 30k updates on locked test targets.
+\begin{center}\footnotesize\setlength{\tabcolsep}{3.6pt}\begin{tabular}{lrrrrrrrrrr}\toprule
+Dist. & $N$ & $W$ & Gen & $\tau_{\rm cand}$ & $\tau_{\rm over}$ & Copy & Med $\tau_{\rm cand}$ & Med $\tau_{\rm mem}$ & $R_{\rm test}$ & Copy \% \\\midrule
+Gauss & 256 & 256 & 0/5 & 5/5 & 1/5 & 5/5 & 1k & 4k & 0.896 & 19.36 \\
+Gauss & 512 & 256 & 5/5 & 5/5 & 0/5 & 5/5 & 3k & 12k & 0.539 & 7.76 \\
+NonGauss & 128 & 64 & 0/5 & 5/5 & 1/5 & 0/5 & 3k & -- & 0.508 & 1.62 \\
+NonGauss & 256 & 64 & 0/5 & 3/5 & 0/5 & 0/5 & 22k & -- & 0.091 & 0.96 \\
+NonGauss & 256 & 128 & 0/5 & 5/5 & 0/5 & 5/5 & 3k & 15k & 0.667 & 5.33 \\
+NonGauss & 256 & 512 & 0/5 & 5/5 & 3/5 & 5/5 & 1k & 3k & 1.054 & 48.00 \\
+NonGauss & 512 & 64 & 5/5 & 1/5 & 0/5 & 0/5 & 9.5k & -- & 0.026 & 0.67 \\
+NonGauss & 512 & 128 & 1/5 & 5/5 & 0/5 & 0/5 & 7.5k & -- & 0.195 & 2.18 \\
+NonGauss & 512 & 256 & 0/5 & 5/5 & 2/5 & 5/5 & 3k & 12k & 0.547 & 7.31 \\
+NonGauss & 1000 & 256 & 5/5 & 5/5 & 2/5 & 0/5 & 10k & -- & 0.219 & 2.69 \\
+NonGauss & 1000 & 512 & 2/5 & 5/5 & 0/5 & 5/5 & 3.5k & 18k & 0.296 & 5.83 \\
+NonGauss & 5000 & 512 & 5/5 & 1/5 & 0/5 & 0/5 & 26k & -- & 0.018 & 0.76 \\
+\bottomrule\end{tabular}\end{center}

@@ -48,27 +48,27 @@ All metrics evaluated strictly on `val_target` and `val_cal` (mean $\pm$ std acr
 
 ---
 
-## 4. Confirmation results
+## 4. Confirmation results (Updated After Full Cross-Audit)
 
 The B jobs completed on [the documented matrix](HANDOFF_2.md). The [release protocol](SHIFT_C_PROTOCOL.md) covers 90 intervention trajectories, 180 forks, 60 phase trajectories, 42 image trajectories and 18 image forks. The first two experiments retain their validation outcomes. The release covers Experiments 3 and 4 and CIFAR-10.
 
-- In the seed-0 fixed-span validation control, tail half-time fell from 70 to 60 updates in both distributions. Among five non-Gaussian M3 confirmation seeds, Min-SNR changed leading and tail half-times from 60 and 20 to 10 and 134 updates. Mean final test risk increased from 0.01518 to 0.01647.
-- On the finite-data validation histories, 23 of 60 reached the generalization threshold, 30 triggered copying, 9 triggered overfit and 6 triggered both. The mean false positive rate on test controls was 1.025%. Only the pilot-selected cells contributed.
-- At 5,000 training images per model and 50,000 updates, the Heun comparison with 5,000 CIFAR-10 test references gave mean KID of 0.0372 (EDM) and 0.0546 (Min-SNR) for the U-Net, versus 0.0451 and 0.0332 for DiT. The direction held for each of three seeds on each architecture.
+- **Learning order & architecture-dependent loss reversal**: In the seed-0 fixed-span validation control, tail half-time fell from 70 to 60 updates in both distributions. Among five non-Gaussian M3 confirmation seeds, Min-SNR changed leading and tail half-times from 60 and 20 to 10 and 134 updates while mean final test risk increased from 0.01518 to 0.01647; on split-tower M4, leading half-time instead slowed from 24 to 54 updates. On Gaussian M3, the expectation-preserving `qw` control still slowed leading modes to 192 updates (vs. 86 EDM, 168 biased low-noise sampling), ruling out expected-objective-only accounts.
+- **Finite-sample overfitting vs. copying (`tau_over_candidate` vs. `tau_over` vs. `tau_mem`)**: Across the 60 finite-data validation histories, 23 reached $\tau_{\rm gen}$, **50/60 triggered loss-based denoising overfit ($\tau_{\rm cand}$)**, and **30/60 triggered sustained copying ($\tau_{\rm mem}$)**. Crucially, **30/30 copying runs exhibited loss-based denoising overfit beforehand** ($\tau_{\rm cand} < \tau_{\rm mem}$ in 30/30 cases, median lead 8,750 updates; final $R_{\rm test}=0.30$--$1.05$), while 20/50 overfitting runs never crossed the copying threshold by 30k steps. Adding the first-order probe gate ($\tau_{\rm over}$, inside $[\tau_{\rm cand}, \tau_{\rm cand}+1{,}000]$) dropped detected overfit from 50 to 9 runs (6 overlapping copying; 5 fell in sparse probe gaps and 36 had negative first-order inner product under constant-LR curvature/momentum). Mean realized test FPR was 1.025%.
+- **CIFAR-10 `Tier B3+` architecture inversion & `N=1,000` pixel copying**: At $N=5{,}000$ and 50k updates (Heun vs. 5,000 test references), switching from EDM to Min-SNR worsened U-Net KID ($0.0372\to 0.0546$, Coverage $-9.8$ pp) while improving DiT-S/4 KID ($0.0451\to 0.0332$, Coverage $+8.4$ pp) on 3/3 seeds, even though test denoising risk rose for both ($0.256\to 0.303$; $0.246\to 0.261$). At $N=1{,}000$, U-Net reached **17.10% raw pixel copying** (15.04--18.64%, 277--373 distinct training images/seed, Fisher $p<10^{-112}$, Affinity 0.601) and was filtered only by the heuristic `unique_fraction >= 0.5` collapse gate (`0.368--0.400`), whereas DiT stayed near the 1% calibration floor (1.17%, Affinity 0.542, KID 0.0600 vs. 0.0773). On fixed EDM weights (69 NFEs), stochastic sampling improved U-Net KID ($0.0372\to 0.0320$, 3/3 seeds) but slightly raised DiT KID ($0.0451\to 0.0478$, mixed signs).
 
-### Paired test forecasts
+### Paired test forecasts (Primary RMSE / AUROC & Secondary Spearman $\rho$)
 
-RMSE measures log changes and AUROC ranks risk increases. The local comparator is 3b on forks and 3 elsewhere. Each seed contributes equally, with five synthetic and three image seeds. Synthetic horizons are 2,000 updates and image horizons are 5,000. AUROC omits single-class runs.
+Primary RMSE measures log changes and primary AUROC ranks risk increases; secondary Spearman $\rho$ (from `test/per_run.csv`) measures within-run cross-mode/bin ordering. Local comparator is baseline 3b on forks and 3 elsewhere (5 synthetic / 3 image paired seeds; $H=2\text{k}$ synthetic, $5\text{k}$ CIFAR-10).
 
-| Setting | Task | Runs | JVP | Local | Mean paired difference ± SD |
-| --- | --- | ---: | ---: | ---: | ---: |
-| Exp. 3 | Path RMSE | 90/90 | 382.57 | 2.20 | 380.37 ± 14.83 |
-| Exp. 3 | Fork RMSE | 180/180 | 287.83 | 1.90 | 285.93 ± 14.70 |
-| Exp. 4 | Path RMSE | 60/60 | 432.80 | 2.30 | 430.50 ± 32.32 |
-| CIFAR-10 | Path RMSE | 42/42 | 711.58 | 2.98 | 708.60 ± 26.50 |
-| CIFAR-10 | Fork RMSE | 18/18 | 624.77 | 0.29 | 624.48 ± 30.52 |
-| Exp. 3 | AUROC | 51/90 | 0.876 | 0.552 | +0.324 ± 0.178 |
-| Exp. 4 | AUROC | 33/60 | 0.677 | 0.878 | −0.201 ± 0.096 |
-| CIFAR-10 | AUROC | 36/42 | 0.892 | 0.806 | +0.086 ± 0.060 |
+| Setting | Task | Runs | JVP | Local | Mean paired $\Delta \pm$ SD | Secondary Spearman $\rho$ (JVP vs. Local, wins) |
+| --- | --- | ---: | ---: | ---: | ---: | :--- |
+| Exp. 3 | Path RMSE (1a) | 90/90 | 382.57 | 2.20 | $+380.37 \pm 14.83$ | **`+0.319`** vs. `-0.052` ($\Delta=+0.372$, 5/5) |
+| Exp. 3 | Fork RMSE (1b) | 180/180 | 287.83 | 1.90 | $+285.93 \pm 14.70$ | **`+0.275`** vs. `-0.001` ($\Delta=+0.276$, 5/5) |
+| Exp. 4 | Path RMSE (1a) | 60/60 | 432.80 | 2.30 | $+430.50 \pm 32.32$ | **`+0.303`** vs. `+0.048` ($\Delta=+0.256$, 5/5) |
+| CIFAR-10 | Path RMSE (1a) | 42/42 | 711.58 | 2.98 | $+708.60 \pm 26.50$ | `+0.310` vs. **`+0.401`** ($\Delta=-0.091$, 0/3; 1-step `-0.257`) |
+| CIFAR-10 | Fork RMSE (1b) | 18/18 | 624.77 | 0.29 | $+624.48 \pm 30.52$ | **`+0.550`** vs. `+0.283` ($\Delta=+0.267$, 3/3; 1-step `-0.422`) |
+| Exp. 3 | Risk AUROC (2) | 51/90 | 0.876 | 0.552 | $+0.324 \pm 0.178$ | 5/5 seeds positive |
+| Exp. 4 | Risk AUROC (2) | 33/60 | 0.677 | 0.878 | $-0.201 \pm 0.096$ | Reverses on small-$N$ severe-overfit cells (`n5000_w512`: 0.935 vs. 0.550) |
+| CIFAR-10 | Risk AUROC (2) | 36/42 | 0.892 | 0.806 | $+0.086 \pm 0.060$ | 3/3 seeds positive (`+0.017` to `+0.127`) |
 
-JVP loses on magnitude in every cohort. Risk ranking improves in two cohorts but reverses on finite data. The available origins do not establish an early stopping rule. See [all comparisons](../results/confirmation/test/overall.csv), [each seed](../results/confirmation/test/per_seed.csv), [sample diagnostics](../results/confirmation/test/samples.csv) and [the report](../paper/main.pdf).
+Uncalibrated JVP loses decisively on magnitude in every cohort because constant-LR positive curvature cancels 54–94% of each linear step and extrapolating by $H=2\text{k}$–$5\text{k}$ amplifies amplitude ~100–1000× (note target $\mathrm{SD}(y)$ is only $0.50$–$0.64$ synthetic / $0.085$ CIFAR-10, so even Baseline 3 has negative $R^2$). Yet directional ordering (Spearman $\rho$) survives on 4 of 5 cohorts. The available origins do not establish an early-stopping rule. See [all comparisons](../results/confirmation/test/overall.csv), [each seed](../results/confirmation/test/per_seed.csv), [sample diagnostics](../results/confirmation/test/samples.csv) and [the report](../paper/main.pdf).
