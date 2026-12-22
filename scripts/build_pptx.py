@@ -236,6 +236,8 @@ def add_open_table(
     col_widths: Sequence[float],
     font_sz: float = 9.8,
     accent_cols: dict[int, RGBColor] | None = None,
+    verdict_col: int | None = None,
+    pad_v: float = 0.04,
 ) -> None:
     """Clean Swiss academic open table (subtle header tint, crisp rows)."""
     n_rows = len(rows) + 1
@@ -252,8 +254,8 @@ def add_open_table(
         c.fill.solid()
         c.fill.fore_color.rgb = SOFT_BG
         c.vertical_anchor = MSO_ANCHOR.MIDDLE
-        c.margin_left = c.margin_right = Inches(0.08)
-        c.margin_top = c.margin_bottom = Inches(0.05)
+        c.margin_left = c.margin_right = Inches(0.07)
+        c.margin_top = c.margin_bottom = Inches(max(0.03, pad_v))
         p = c.text_frame.paragraphs[0]
         p.alignment = PP_ALIGN.LEFT
         r = p.add_run()
@@ -271,17 +273,26 @@ def add_open_table(
             c.fill.solid()
             c.fill.fore_color.rgb = bg
             c.vertical_anchor = MSO_ANCHOR.MIDDLE
-            c.margin_left = c.margin_right = Inches(0.08)
-            c.margin_top = c.margin_bottom = Inches(0.04)
+            c.margin_left = c.margin_right = Inches(0.07)
+            c.margin_top = c.margin_bottom = Inches(pad_v)
             p = c.text_frame.paragraphs[0]
             p.alignment = PP_ALIGN.LEFT
-            p.line_spacing = 1.13
+            p.line_spacing = 1.10
             r = p.add_run()
             r.text = val
             r.font.name = FONT
             r.font.size = Pt(font_sz - 0.3)
-            r.font.bold = j == 0
-            r.font.color.rgb = ac.get(j, INK if j == 0 else BODY)
+            is_verdict = verdict_col is not None and j == verdict_col
+            r.font.bold = (j == 0) or is_verdict
+            if is_verdict:
+                if val.startswith("✓"):
+                    r.font.color.rgb = TEAL
+                elif val.startswith("✗"):
+                    r.font.color.rgb = RED
+                else:
+                    r.font.color.rgb = INDIGO
+            else:
+                r.font.color.rgb = ac.get(j, INK if j == 0 else BODY)
 
 
 def set_notes(slide, text: str) -> None:
@@ -1024,7 +1035,7 @@ Diffusion training is a tug-of-war between low-dimensional compression during ge
     qr1 = qp1.add_run()
     qr1.text = (
         "29/29 automated pytest passing · 4 SHA-256 locked confirmation files untouched · "
-        "Code, 9-page paper & slides pushed to branch shift-d. Thank you!"
+        "Full 14-experiment ledger on final slide (p. 16). Thank you!"
     )
     qr1.font.name = FONT
     qr1.font.size = Pt(10.0)
@@ -1045,7 +1056,7 @@ All 29 automated tests pass and all 4 SHA-256 locked confirmation files remain u
         s,
         "Q&A Backup B1 · Experimental Hygiene & Thresholds",
         "3-Tier Zero-Leakage Audit & CIFAR-10 Threshold Subtleties",
-        "B1 / 2",
+        "B1 / 3",
     )
 
     add_open_table(
@@ -1116,7 +1127,7 @@ All 29 automated tests pass and all 4 SHA-256 locked confirmation files remain u
         s,
         "Q&A Backup B2 · De Bruijn / C5 Sampler Separation",
         "Sampler Separation at Fixed Weights (ODE vs. SDE) & Synthetic Summary",
-        "B2 / 2",
+        "B2 / 3",
     )
     add_pic_fit(s, BASE_FIGS / "solutions_synthetic.png", 0.45, 1.04, 12.43, 3.45)
 
@@ -1160,6 +1171,145 @@ All 29 automated tests pass and all 4 SHA-256 locked confirmation files remain u
     set_notes(
         s,
         """[Q&A Backup B2] If asked how training-time denoising loss relates to final sample quality, this slide shows our fixed-weight sampler counterfactual (C5 / De Bruijn separation): keeping weights and 5,000 initial latents identical, switching ODE to SDE helps U-Net 3/3 yet slightly hurts DiT.""",
+    )
+
+    # =========================================================================
+    # FINAL SLIDE (16 / 16): COMPLETE MASTER SUMMARY OF ALL 14 TRIED EXPERIMENTS
+    # =========================================================================
+    s = new_slide(prs)
+    add_header(
+        s,
+        "Master Summary · All Tried Experiments",
+        "Complete Experimental Ledger: All 14 Tried Interventions, Results & Analysis",
+        "16 / 16",
+    )
+
+    add_open_table(
+        s,
+        0.42,
+        1.03,
+        12.493,
+        5.92,
+        [
+            "Axis",
+            "Tried Intervention (Scope)",
+            "Verdict",
+            "Quantitative Result (vs. Baseline)",
+            "Mechanistic Analysis (Why It Worked / Failed)",
+        ],
+        [
+            [
+                "Optimizer",
+                "Adam / AdamW / EDM2 vs. SGD (64D, 3s)",
+                "✓ Adam",
+                "Adam cuts R* 4.1× vs. SGD (0.0234->0.0058), speeds τ_50^(1-4) 17× (1433->83); EDM2-norm worsens R* (0.0089).",
+                "Adaptive preconditioning accelerates all bands yet preserves neural spectral inversion (83 vs. 20).",
+            ],
+            [
+                "Decoupling",
+                "3-Tower M4 (+200% params, 64D, 5s)",
+                "△ Partial",
+                "τ_50^(1-4) 2.2–3.2× faster (70->32, 58->18), cross-tower JVP=0.000; R_test flat (0.00467 vs. 0.00461).",
+                "Eliminates cross-noise negative transfer (CKA 0.36 vs. 0.63), but 3× params buys early speed only.",
+            ],
+            [
+                "Decoupling",
+                "M3SplitHead (+8.6% params, 64D, 5s)",
+                "△ Partial",
+                "Recovers 90–100% M4 speedup (70->30, 58->22), R_test 0.00453; NonGauss kurtosis worsens (0.113->0.353).",
+                "Isolates early spectral conflict to shared linear readout, but hard bin cuts break 4th-moment continuity.",
+            ],
+            [
+                "Weighting",
+                "Static Min-SNR-5 (64D 5s & CIFAR 3s)",
+                "✗ Arch-Flip",
+                f"64D tail 7.4× slower (20->148); CIFAR DiT improves ({wc['de_kid']}->{wc['dm_kid']}) yet U-Net degrades 3/3 ({wc['ue_kid']}->{wc['um_kid']}).",
+                "Puts 91.9% weight on bins 3–5, starving bin 0 (4,680×) & bin 9 (2,340×); fits DiT, breaks U-Net skips.",
+            ],
+            [
+                "Weighting",
+                "Floored MSNR (c_min=0.25, 64D, 5s)",
+                "△ Partial",
+                "Halves tail lag (148->76), lowers R_test below EDM (0.00454/0.01483), keeps fast τ_50^(1-4)=10.",
+                "Mitigates extreme-bin starvation, though a static floor leaves mild endpoint trade-offs vs. annealing.",
+            ],
+            [
+                "Weighting",
+                "Cosine-Annealed MSNR (64D & CIFAR 3s)",
+                "✓ Verified",
+                f"Lowest 64D R_test (all 6 arms); best CIFAR KID on BOTH U-Net ({wc['ua_kid']}) & DiT ({wc['da_kid']}; mean {wc['avg_ann']}, Cov 40.0%).",
+                "Front-loads mid-σ speed then restores full-scale EDM (E[w_F]=1); limit: CIFAR R_test slightly trails EDM (0/3).",
+            ],
+            [
+                "Memory",
+                "Causal τ_cand Stop (64D 40r & CIFAR 3s)",
+                "✓ Fast-Mem",
+                "Clears 31/31 syn copies (47.9%->0.5%, -73–93% compute); U-Net copy 26×↓ (0.66%); hurts DiT KID (0.055->0.095).",
+                "Exploits 30/30 strict τ_gen<τ_cand<τ_mem law to stop pre-Voronoi rank burst; unsafe on slow-memorizing DiTs.",
+            ],
+            [
+                "Bottleneck",
+                "U-Net no_skip32 (cut h1, CIFAR s201)",
+                "✗ Falsified",
+                "Copying rises 16.9%->19.7%; mid-σ 384D rank stays high (r_eff=108.5, R_0.5=263.3).",
+                "Falsifies single-skip hypothesis: remaining 16×16 skip (h2) still provides a redundant high-rank shortcut.",
+            ],
+            [
+                "Bottleneck",
+                "U-Net skip32_drop05 (CIFAR s201)",
+                "✗ / △ Stop",
+                "50k copy rises to 22.5% (r_eff=106.8, Cov 34.1%); paired with τ_cand stop hits Pareto 0.32% copy, KID 0.0721.",
+                "Soft dropout alone cannot block late-stage copying via h2, yet regularizes cleanly when early-stopped.",
+            ],
+            [
+                "Bottleneck",
+                "U-Net no_skip32+16 (h1+h2, CIFAR 3s)",
+                "✓ Verified",
+                "Exact 11.61M: rank drops 3.67× (117.9->32.1 ≈ DiT 28.0), copy -61% (6.6%), R_test -41%, Cov +4.0 pp (3/3).",
+                "Forces flow through 8×8 CRATE-like bottleneck; residual 6.6% vs. 0.9% gap reflects low-σ conv bias.",
+            ],
+            [
+                "Forecast",
+                "Raw & Cal. 1-Step JVP (64D, 5s)",
+                "✗ Mag. Fail",
+                "Raw RMSE 394–615, cal. 0.69–0.81 (lose to zero_pred 0.59–0.74); misses 41/50 overfitters; ρ=+0.32..+0.55.",
+                "Positive curvature cancels 54–94% of 1-step tangent (C1); Adam momentum rotates steps orthogonal (cos=0.072, C3).",
+            ],
+            [
+                "Forecast",
+                "Power-Law & Raw K=20/50 Shadow (5s)",
+                "✗ Falsified",
+                "Power-law RMSE 13.6–19.8; raw K=20/50 RMSE 0.602–0.759 (all lose to zero_pred); ρ=+0.35..+0.39.",
+                "Short rollouts capture direction, but naive power-law overshoots and raw 50-step deltas need causal scaling.",
+            ],
+            [
+                "Forecast",
+                "Causal Ridge-Cal. K=50 Shadow (5s)",
+                "✓ Verified",
+                "Only predictor beating zero_pred on 3/3 cohorts (0.547/0.692/0.586, R²>0); triples overfit recall (5->14/25).",
+                "Live-Adam rollout captures real curvature (C1) + momentum (C3) at 2.5% cost; limit: noisy Exp. 4 AUROC (0.60 vs. 0.94).",
+            ],
+            [
+                "Sampling",
+                "Fixed-Weight ODE -> SDE (CIFAR 3s)",
+                "△ Arch-Dep.",
+                "Identical weights & 5k latents (69 NFE): U-Net KID improves 3/3 (0.0372->0.0320), DiT worsens (0.0451->0.0478).",
+                "Direct proof of De Bruijn / C5 separation: reverse-sampling geometry decouples sample quality from MSE risk.",
+            ],
+        ],
+        col_widths=[0.98, 2.25, 0.98, 4.18, 4.103],
+        font_sz=8.0,
+        accent_cols={0: INK, 1: INK},
+        verdict_col=2,
+        pad_v=0.024,
+    )
+    add_footer(
+        s,
+        "Complete ledger across Shift A (A+2), locked Shift C (390 runs, seeds 101–105/101–103), and Shift D fresh-seed solutions (201 runs, disjoint seeds 201–205/201–203). ✓ Verified | △ Partial | ✗ Falsified.",
+    )
+    set_notes(
+        s,
+        """[Final Master Ledger — Slide 16 / 16] This final slide compiles every single intervention tried across Shifts A through D—14 experiments in total—with exact seed scope, quantitative outcomes versus baseline, falsification verdicts, and mechanistic root causes. Leaving this slide up during Q&A lets Prof. Ma and reviewers inspect every dead-end, partial trade-off, and verified causal fix in one place.""",
     )
 
     OUT_PPTX.parent.mkdir(parents=True, exist_ok=True)
