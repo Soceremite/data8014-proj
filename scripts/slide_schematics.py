@@ -124,49 +124,57 @@ def make_arch_overview() -> None:
 
 
 def make_unified_mechanism() -> None:
-    """Slide 11 schematic: Unified DATA 8014 Compression vs De-Compression & 4-Lever Causal Map."""
-    fig, ax = plt.subplots(figsize=(10.6, 3.7), dpi=300)
+    """Slide 11 schematic: Minimalist Swiss 2-ink DATA 8014 Compression vs De-Compression & 4-Lever Map."""
+    fig, ax = plt.subplots(figsize=(11.4, 4.15), dpi=300)
     ax.set_xlim(0, 1.0)
     ax.set_ylim(0, 1.0)
     ax.axis("off")
 
-    # Top flow: 3 regimes along training time tau (clean gutters!)
+    INK = "#111827"
+    TEAL2 = "#0F6270"
+    TEAL2_BG = "#EDF7F8"
+    RED2 = "#C0392B"
+    RED2_BG = "#FDF2F1"
+    SLATE2 = "#4B5563"
+    SLATE2_BG = "#F8FAFC"
+    LINE2 = "#CBD5E1"
+
+    # Top flow: 3 regimes along training time tau
     _box(ax, 0.015, 0.56, 0.275, 0.37,
-         r"Regime I: Generalization ($\tau \leq \tau_{\mathrm{gen}}$)",
-         "Low-Dim Representation Compression\n• High-noise r_eff drops 4x (78 -> 20)\n• Mid-sigma MCR^2 peaks (69-70 bits)\n• Smooth Jacobian (train = val = 0.99)",
-         fc=TEAL_BG, ec=TEAL, title_c=TEAL, fs=7.1, sub_fs=6.0, title_y=0.83, sub_y=0.36, pad=0.008)
+         r"Regime I · Generalization ($\tau \leq \tau_{\mathrm{gen}}$)",
+         "Low-Dim Representation Compression\n• High-noise rank drops 4× (78 → 20)\n• Mid-σ MCR² peaks (69–70 bits, 8×8 Gram)\n• Smooth denoiser field (Jacobian = 0.99)",
+         fc=TEAL2_BG, ec=TEAL2, title_c=TEAL2, fs=7.6, sub_fs=6.5, title_y=0.83, sub_y=0.36, pad=0.008)
 
     _box(ax, 0.362, 0.56, 0.275, 0.37,
-         r"Regime II: Overfit Onset ($\tau_{\mathrm{cand}}$)",
-         "Necessary Precursor (30/30, lead 8.8k)\n• Fixed train loss down, val loss up\n• 1-step JVP misses 41/50 (C1 + C3)\n• K=50 live-Adam shadow triples recall",
-         fc=PURPLE_BG, ec=PURPLE, title_c=PURPLE, fs=7.1, sub_fs=6.0, title_y=0.83, sub_y=0.36, pad=0.008)
+         r"Regime II · Overfit Onset ($\tau_{\mathrm{cand}}$)",
+         "Necessary Precursor (30/30, lead 8.8k)\n• Fixed train ↓ while val ↑ (3 consecutive)\n• 1-step JVP misses 41/50 (C1 + C3)\n• K=50 live-Adam shadow triples recall",
+         fc=SLATE2_BG, ec=INK, title_c=INK, fs=7.6, sub_fs=6.5, title_y=0.83, sub_y=0.36, pad=0.008)
 
     _box(ax, 0.710, 0.56, 0.275, 0.37,
-         r"Regime III: Memorization ($\tau \geq \tau_{\mathrm{mem}}$)",
-         "Representation De-Compression\n• Low-sigma R_0.5 explodes 3.6x (79->287)\n• Voronoi Jacobian collapses (0.99->0.52)\n• U-Net skips inflate rank 3.7x -> 17% copy",
-         fc=ORANGE_BG, ec=ORANGE, title_c=ORANGE, fs=7.1, sub_fs=6.0, title_y=0.83, sub_y=0.36, pad=0.008)
+         r"Regime III · Memorization ($\tau \geq \tau_{\mathrm{mem}}$)",
+         "Representation De-Compression\n• Low-σ R_0.5 explodes 3.6× (79 → 287 bits)\n• Voronoi Jacobian collapses (0.99 → 0.52)\n• U-Net skips inflate rank 3.7× → 17% copy",
+         fc=RED2_BG, ec=RED2, title_c=RED2, fs=7.6, sub_fs=6.5, title_y=0.83, sub_y=0.36, pad=0.008)
 
-    _arrow(ax, 0.300, 0.745, 0.352, 0.745, color=NAVY, lw=1.7,
-           label=r"$\tau_{\mathrm{cand}}$", lx=0.326, ly=0.81, lfs=6.5)
-    _arrow(ax, 0.647, 0.745, 0.700, 0.745, color=ORANGE, lw=1.7,
-           label="+8.8k", lx=0.673, ly=0.81, lfs=6.5)
+    _arrow(ax, 0.300, 0.745, 0.352, 0.745, color=INK, lw=1.8,
+           label=r"$\tau_{\mathrm{cand}}$", lx=0.326, ly=0.815, lfs=7.2)
+    _arrow(ax, 0.647, 0.745, 0.700, 0.745, color=RED2, lw=1.8,
+           label="+8.8k", lx=0.673, ly=0.815, lfs=7.0)
 
-    # Bottom row: 4 Verified Causal Levers with clean spacing
+    # Bottom row: 4 Verified Causal Levers — crisp white cards with clean accent top border
     levers = [
-        ("Lever 1: Annealed MSNR", "Cures 4,680x extreme-bin starvation\nBest syn R_test & CIFAR KID (both archs)\nLimit: slightly trails EDM on R_test/Cov", TEAL, TEAL_BG),
-        ("Lever 2: Skip Bottleneck", "Zeroing h1+h2 matches DiT rank (32 vs 28)\nCuts U-Net copy 61% & R_test 41% (3/3)\nLimit: single h1 removal fails (19.7%)", TEAL, TEAL_BG),
-        ("Lever 3: Causal Stop", "Stops 31/31 syn & 26x U-Net copy\nSaves 73-93% syn / 85% CIFAR compute\nLimit: hurts slow-memorizing DiT KID", PURPLE, PURPLE_BG),
-        ("Lever 4: K=50 Shadow", "Only method beating zero_pred (R^2>0)\nTriples overfit corroboration (5->14/25)\nLimit: noisy for Exp4 Task 2 AUROC", NAVY, SLATE_BG),
+        ("Lever 1 · Annealed MSNR", "Cures 4,680× extreme-bin starvation\nBest syn R_test & CIFAR KID (0.0354)\nLimit: trails EDM slightly on R_test", TEAL2, WHITE),
+        ("Lever 2 · Skip Bottleneck", "Cut h1+h2 → rank 118→32 (≈ DiT 28)\nCuts U-Net copy 61% & R_test 41% (3/3)\nLimit: cutting h1 alone fails (19.7%)", TEAL2, WHITE),
+        ("Lever 3 · Causal Stop", "Eliminates 31/31 syn & 26× U-Net copy\nSaves 73–93% syn / 85% CIFAR compute\nLimit: hurts slow-memorizing DiT KID", INK, WHITE),
+        ("Lever 4 · K=50 Shadow", "Only method beating zero_pred (R²>0)\nTriples overfit recall (5 → 14/25)\nLimit: noisy for Exp4 Task 2 AUROC", INK, WHITE),
     ]
     for i, (t, s, ec, fc) in enumerate(levers):
         x = 0.015 + i * 0.249
-        _box(ax, x, 0.05, 0.223, 0.36, t, s, fc=fc, ec=ec, title_c=ec, fs=7.1, sub_fs=5.9, title_y=0.81, sub_y=0.35, pad=0.008)
+        _box(ax, x, 0.05, 0.223, 0.36, t, s, fc=fc, ec=ec, lw=1.15, title_c=ec, fs=7.4, sub_fs=6.3, title_y=0.81, sub_y=0.35, pad=0.008)
 
-    # Clean non-crossing arrows upward
-    _arrow(ax, 0.126, 0.425, 0.150, 0.548, color=TEAL, lw=1.2)
-    _arrow(ax, 0.375, 0.425, 0.800, 0.548, color=TEAL, lw=1.15, rad=-0.05)
-    _arrow(ax, 0.624, 0.425, 0.500, 0.548, color=PURPLE, lw=1.2)
-    _arrow(ax, 0.873, 0.425, 0.555, 0.548, color=NAVY, lw=1.15, rad=0.05)
+    _arrow(ax, 0.126, 0.425, 0.150, 0.548, color=TEAL2, lw=1.3)
+    _arrow(ax, 0.375, 0.425, 0.800, 0.548, color=TEAL2, lw=1.2, rad=-0.05)
+    _arrow(ax, 0.624, 0.425, 0.500, 0.548, color=INK, lw=1.3)
+    _arrow(ax, 0.873, 0.425, 0.555, 0.548, color=INK, lw=1.2, rad=0.05)
 
     fig.savefig(OUT_FIGS / "unified_mechanism.pdf", bbox_inches="tight", pad_inches=0.04, metadata={"CreationDate": None})
     fig.savefig(OUT_FIGS / "unified_mechanism.png", bbox_inches="tight", pad_inches=0.04, dpi=300)
