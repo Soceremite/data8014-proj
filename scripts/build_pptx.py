@@ -344,10 +344,30 @@ def build_deck() -> Path:
 右侧这幅图直接亮出我们的核心发现：即使没有任何显式 MCR² 损失，端到端训练的扩散去噪器也会在中噪尺度自发把高维隐空间组织成清晰的 8×8 块对角正交子空间；而记忆抄袭则正好是这种低维压缩的失控反转。""")
 
     # =========================================================================
-    # SLIDE 2: ARCHITECTURE & VERSION EVOLUTION (Visual Framework Diffs!)
+    # SLIDE 2 (NEW): DATA 8014 COURSE ALIGNMENT & COMPLETE 11-TRIAL ROADMAP
     # =========================================================================
     s = new_slide(prs)
-    add_header(s, "01 · 任务设定与版本框架演变", "对照框架：我们跨版本具体修改了什么结构？", "2 / 12")
+    add_header(s, "01 · 课程深度契合与完整试错演进链", "紧扣马毅老师 DATA 8014 四大支柱：11 项方案从证伪到修复的全景路线", "2 / 13")
+    add_pic_fit(s, V2_FIGS / "pres_08_course_roadmap.png", 0.45, 1.04, 12.43, 5.02)
+    add_takeaway_strip(
+        s,
+        [
+            ("为何对口 DATA 8014（上）", "不只停留在经验调参，而是直接用 HW1–HW4 / 教材 Ch.2–6 的编码率 R_ε、MCR²、低维子空间与 CRATE 瓶颈几何解剖扩散动力学。", TEAL),
+            ("坚持“先证伪、再立论”（下）", "公开呈现全部 11 项尝试中的每一条死胡同（✗ 单拆 h1、✗ 校准 JVP、✗ 幂律影子），只有跨全新种子打赢反事实基线的才算有效修复。", RED),
+            ("后续 11 页讲什么", "先看版本框架与锁定集四大反常，再沿四条主线逐一呈现高维表征热力图、真实 CIFAR-10 图像实证与最终决策边界。", INK),
+        ],
+        top=6.12, height=0.86, title_sz=10.3, body_sz=9.1,
+    )
+    add_footer(s, "零泄露三层纪律：锁定验证集 390 次运行 (101–105/101–103) 仅用于发现问题；全部表征几何测量与 11 项方案试错均在全新独立种子 (201–205/201–203) 完成。")
+    set_notes(s, """[0:35-1:20] 进入正文前，先用一页总览我们如何深度结合马毅老师这学期的课程，以及我们走过的完整试错演进路线。
+上半部分把我们的四大研究模块精准对齐到 DATA 8014 的 Ch.2–6 和 HW1–HW4：低维子空间滤波 (wang2026lowdim)、记忆相变边界 (buchanan2025edge)、编码率/MCR² 与 De Bruijn 分离、以及 CRATE 式架构压缩瓶颈。
+下半部分如实画出了我们测试过的全部 11 个方案——带红叉的都是我们先证伪的死胡同（比如只切单跳连 h1、直接校准 1 步 JVP、幂律外推影子），带黄三角的是部分有效/有副作用的中间方案（Floored MSNR、SplitHead、skip32_drop05），带绿勾的才是经全新种子证实的因果修复。""")
+
+    # =========================================================================
+    # SLIDE 3: ARCHITECTURE & VERSION EVOLUTION (Visual Framework Diffs!)
+    # =========================================================================
+    s = new_slide(prs)
+    add_header(s, "02 · 任务设定与版本框架演变", "对照框架：我们跨版本具体修改了什么结构？", "3 / 13")
     add_pic_fit(s, V2_FIGS / "pres_01_arch_evolution.png", 0.45, 1.06, 12.43, 4.78)
     add_takeaway_strip(
         s,
@@ -367,7 +387,7 @@ def build_deck() -> Path:
     # SLIDE 3: FOUR STARK ANOMALIES — MINIMALIST KEYNOTE STAT BOARD (NO BOX SOUP!)
     # =========================================================================
     s = new_slide(prs)
-    add_header(s, "02 · 问题与反常现象", "锁定验证集上的四大反常，击穿任何单一视角理论", "3 / 12")
+    add_header(s, "03 · 问题与反常现象", "锁定验证集上的四大反常，击穿任何单一视角理论", "4 / 13")
 
     # Clean 2x2 open hairline grid (NO pastel rectangles!)
     h_div = s.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(0.50), Inches(3.96), Inches(12.333), Inches(0.012))
@@ -432,7 +452,7 @@ def build_deck() -> Path:
     # SLIDE 4: REAL DENOISING FILMSTRIP + CLEAN VISUAL DEFINITIONS (NO FORMULA WALL!)
     # =========================================================================
     s = new_slide(prs)
-    add_header(s, "03 · 去噪物理图像与核心判定条件", "从真实 CIFAR-10 逆向去噪轨迹看表征探针与相变定义", "4 / 12")
+    add_header(s, "04 · 去噪物理图像与核心判定条件", "从真实 CIFAR-10 逆向去噪轨迹看表征探针与相变定义", "5 / 13")
     add_pic_fit(s, V2_FIGS / "pres_07a_cifar_denoising_strip.png", 0.45, 1.04, 12.43, 4.42)
     add_takeaway_strip(
         s,
@@ -452,7 +472,7 @@ def build_deck() -> Path:
     # SLIDE 5: PROF. YI MA HIGHLIGHT I — 3D UNIT-SPHERE MANIFOLD + 8x8 GRAM HEATMAP
     # =========================================================================
     s = new_slide(prs)
-    add_header(s, "04 · 高维表征几何 I · MCR² 自发涌现", "零显式正则下，扩散去噪器在中噪自发涌现 8×8 块对角 MCR² 结构", "5 / 12")
+    add_header(s, "05 · 紧扣 DATA 8014 Ch.4 / HW3 · MCR² 自发涌现", "零显式正则下，扩散去噪器在中噪自发涌现 8×8 块对角 MCR² 结构", "6 / 13")
     add_pic_fit(s, V2_FIGS / "pres_02_mcr2_manifold_gram.png", 0.45, 1.04, 12.43, 4.92)
     add_takeaway_strip(
         s,
@@ -473,7 +493,7 @@ def build_deck() -> Path:
     # SLIDE 6: PROF. YI MA HIGHLIGHT II — LOW-RANK SPECTRUM + 10x10 CKA + SPLITHEAD
     # =========================================================================
     s = new_slide(prs)
-    add_header(s, "05 · 高维表征几何 II · 低秩滤波与跨尺度分化", "高噪 4× 低秩压缩印证子空间理论；CKA 热力图揭示共享耦合与读出冲突", "6 / 12")
+    add_header(s, "06 · 紧扣 DATA 8014 Ch.2 / HW1 (wang2026lowdim) · 低秩滤波与 CKA", "高噪 4× 低秩压缩印证子空间理论；CKA 热力图揭示共享耦合与读出冲突", "7 / 13")
     add_pic_fit(s, V2_FIGS / "pres_03_lowrank_cka_heatmaps.png", 0.45, 1.06, 12.43, 4.78)
     add_takeaway_strip(
         s,
@@ -493,13 +513,13 @@ def build_deck() -> Path:
     # SLIDE 7: REAL CIFAR-10 NOISING STRIP + WEIGHTING STARVATION + ANNEALING HEATMAP
     # =========================================================================
     s = new_slide(prs)
-    add_header(s, "06 · 病因与修复 II · 噪声加权几何", "真实加噪条直击 Min-SNR 4,680× 极端箱饥饿；余弦退火双架构夺冠", "7 / 12")
+    add_header(s, "07 · 病因与试错演进 II · 噪声加权几何", "真实加噪条直击 Min-SNR 4,680× 饥饿；Floored 缓解 → Annealed 双架构夺冠", "8 / 13")
     add_pic_fit(s, V2_FIGS / "pres_05_noise_strip_weighting.png", 0.45, 1.02, 12.43, 5.10)
     add_takeaway_strip(
         s,
         [
-            ("一眼看懂病因（上+中）", "静态 Min-SNR-5 把 91.9% 权重锁死在语义中噪箱 3–5，导致负责细节纹理的 bin 0 饥饿 4,680×、全局布局 bin 9 饥饿 2,340×（U-Net 受损）。", RED),
-            ("余弦退火 Annealed MSNR（左下）", "热力图显示权重随步数平滑从“中噪快学”过渡到“全尺度精修”（严格保持 E[w_F]=1），合成双分布 6 臂最低 R_test。", TEAL),
+            ("病因：4,680× 极端箱饥饿（上+中）", "静态 Min-SNR-5 把 91.9% 权重锁死在中噪 3–5 箱，饿死细节 bin 0 (4,680×) 与全局 bin 9 (2,340×)，重创 U-Net。", RED),
+            ("试错链：Floored → Annealed（左下）", "先试保底 Floored MSNR (c=0.25) 砍半尾延迟 (148→76)；再升级为余弦退火 Annealed MSNR (E[w_F]=1)，合成 6 臂 R_test 最低。", TEAL),
             ("CIFAR-10 3-Seed 实证与边界（右下）", "U-Net 3/3 大幅救回 (0.053→0.0381) 且 2/3 略胜 EDM；DiT 达最佳 0.0327，均值 0.0354 第一（边界：R_test 仍略高于纯 EDM）。", INK),
         ],
         top=6.16, height=0.82, title_sz=10.2, body_sz=9.1,
@@ -514,7 +534,7 @@ def build_deck() -> Path:
     # SLIDE 8: EDGE OF MEMORIZATION — RANK EXPLOSION HEATMAP + TRAIN/VAL SPLIT
     # =========================================================================
     s = new_slide(prs)
-    add_header(s, "07 · 病因与修复 III · 记忆边界的表征解压缩", "跨过 τ_cand 后表征由压缩翻转为秩爆炸、Train/Val 撕裂与 Voronoi 坍缩", "8 / 12")
+    add_header(s, "08 · 紧扣 DATA 8014 §3.3 / HW2 (buchanan2025edge) · 记忆边界", "跨过 τ_cand 后表征由压缩翻转为秩爆炸、Train/Val 撕裂与 Voronoi 坍缩", "9 / 13")
     add_pic_fit(s, V2_FIGS / "pres_04_mem_rank_voronoi.png", 0.45, 1.06, 12.43, 4.82)
     add_takeaway_strip(
         s,
@@ -534,14 +554,14 @@ def build_deck() -> Path:
     # SLIDE 9: THE SHOWSTOPPER — REAL CIFAR-10 PAIRED COPY GALLERY + 384D RANK COLLAPSE
     # =========================================================================
     s = new_slide(prs)
-    add_header(s, "08 · 自然图像重磅实证 (CIFAR-10 N=1k)", "真实像素抄袭对照与 384D 谱坍缩：双空间跳连是 U-Net 记忆的元凶", "9 / 12")
+    add_header(s, "09 · 紧扣 DATA 8014 Ch.5 / HW4 (CRATE 瓶颈几何) · CIFAR-10 N=1k", "真实像素抄袭对照与 384D 谱坍缩：双空间跳连是 U-Net 记忆的元凶", "10 / 13")
     add_pic_fit(s, V2_FIGS / "pres_07b_cifar_copy_and_384d.png", 0.45, 1.04, 12.43, 4.90)
     add_takeaway_strip(
         s,
         [
-            ("左：完全相同初始噪声下的真实对比", "第 2 列 U-Net 50k 几乎像素级照搬第 1 列训练图 (16.9% 抄袭)；切除双跳连 (第 3 列)、早停 (第 4 列) 与 DiT (第 5 列) 均生成全新图像！", RED),
-            ("右：384D 奇异值谱直接对齐 DiT", "等参 (11.61M) 归零 h1+h2 后，U-Net 中噪有效秩暴降 3.67× (118→32 ≈ DiT 28)，像素抄袭砍 61%、R_test 降 41%、Cov 升 +4.0 pp (3/3 种子)。", TEAL),
-            ("两条先证伪边界（反例先报）", "① 只切 32×32 单跳连 h1 无效 (抄袭 19.7%，h2 仍漏过)；② 早停把 U-Net 抄袭压降 26×，但盲目套在慢记忆 DiT 上会伤 KID (0.055→0.095)。", INK),
+            ("左：完全相同初始噪声下的真实对比", "第 2 列 U-Net 50k 几乎像素级照搬第 1 列训练图 (16.9%)；切双跳连 (第 3 列)、早停 (第 4 列) 与 DiT (第 5 列) 均生成全新图像！", RED),
+            ("右：384D 谱直接塌缩并重合 DiT", "等参 (11.61M) 归零 h1+h2 后，U-Net 中噪秩降 3.67× (118→32 ≈ DiT 28)，抄袭砍 61%、R_test 降 41%、Cov +4.0 pp (3/3)。", TEAL),
+            ("完整消融试错链（先证伪再立论）", "✗ 单切 h1 (19.7%) 与 ✗ 单加 Dropout0.5 (22.5%) 均失败（但 Dropout+早停 Pareto 占优 0.32%）；早停降 U-Net 26× 却伤 DiT (0.095)。", INK),
         ],
         top=6.00, height=0.96, title_sz=10.4, body_sz=9.2,
     )
@@ -554,14 +574,14 @@ def build_deck() -> Path:
     # SLIDE 10: 10x10 JVP HEATMAPS + CURVED VALLEY GEOMETRY (FORECASTING REPAIR)
     # =========================================================================
     s = new_slide(prs)
-    add_header(s, "09 · 病因与修复 IV · 跨噪声耦合与曲率盲区", "10×10 JVP 热力图直视负迁移；K=50 活体影子推演破解曲率失效", "10 / 12")
+    add_header(s, "10 · 病因与试错演进 IV · 跨噪声耦合与曲率盲区", "10×10 JVP 热力图直视负迁移；四轮试错唯有校准 K=50 影子胜出", "11 / 13")
     add_pic_fit(s, V2_FIGS / "pres_06_jvp_heatmap_curvature.png", 0.45, 1.06, 12.43, 4.78)
     add_takeaway_strip(
         s,
         [
             ("左+中：实测 10×10 跨噪声 JVP 热力图", "M3 共享网络跨噪声箱剧烈串扰并出现红色负迁移；三塔 M4 呈纯白零背景的 3×3 块对角矩阵（跨塔影响严格 0.000000）。", INK),
-            ("右：为何 1 步 JVP 幅度崩溃 (C1+C3)", "恒定步长平台期正曲率抵消 54–94% 线性步长，叠加 Adam 动量旋转 (cos=0.072)，切线直接冲出弯曲峡谷 (RMSE 394–615)，连因果校准 JVP 也败给零基线。", RED),
-            ("唯一正 R² 修复与诚实上限", "仅校准 K=50 活体 Adam 影子在 3/3 队列击败 zero_pred (0.547/0.692/0.586)，过拟合窗口佐证翻近 3 倍 (5→14/25)；上限：Exp4 Task 2 AUROC 仍输局部趋势 (0.60 vs 0.94)。", TEAL),
+            ("试错淘汰链：三类直觉方案全败给零基线", "✗ 原始 JVP (394–615)、✗ 因果校准 JVP (0.69–0.81)、✗ 幂律外推 (13.6–19.8) 与未校准 K=20/50 影子全输给 zero_pred (0.59–0.74)！", RED),
+            ("唯一正 R² 胜者与诚实上限", "唯有校准 K=50 活体 Adam 影子在 3/3 队列击败 zero_pred (0.547/0.692/0.586)，过拟合佐证翻近 3 倍 (5→14/25)；上限：Task 2 AUROC 输局部趋势 (0.60 vs 0.94)。", TEAL),
         ],
         top=5.94, height=1.00, title_sz=10.4, body_sz=9.1,
     )
@@ -574,7 +594,7 @@ def build_deck() -> Path:
     # SLIDE 11: UNIFIED DATA 8014 REPRESENTATION PICTURE
     # =========================================================================
     s = new_slide(prs)
-    add_header(s, "10 · DATA 8014 统一理论图景", "压缩 vs. 解压缩动力学：四大因果杠杆的全景机理", "11 / 12")
+    add_header(s, "11 · DATA 8014 统一理论图景", "压缩 vs. 解压缩动力学：四大因果杠杆的全景机理", "12 / 13")
     add_pic_fit(s, BASE_FIGS / "unified_mechanism.png", 0.45, 1.06, 12.43, 4.72)
     add_takeaway_strip(
         s,
@@ -593,7 +613,7 @@ def build_deck() -> Path:
     # SLIDE 12: CLEAN SWISS DECISION PLAYBOOK & HONEST BOUNDARIES
     # =========================================================================
     s = new_slide(prs)
-    add_header(s, "11 · 结论与实践决策手册", "四项已验证干预方案的适用条件、收益与诚实失效边界", "12 / 12")
+    add_header(s, "12 · 结论与实践决策手册", "四项已验证干预方案的适用条件、收益与诚实失效边界", "13 / 13")
 
     add_open_table(
         s, 0.50, 1.15, 12.333, 4.25,

@@ -212,9 +212,9 @@ def make_fig1_arch_evolution() -> None:
 
     # Skip highway h1 (32x32) with red CUT X
     _arr(ax, 0.076, 0.312, 0.554, 0.312, color=RED, lw=2.0, ls="--", rad=-0.08)
-    ax.text(0.318, 0.368, "h1 skip (32×32) — Cut alone: FAILS (19.7% copy!)",
-            ha="center", va="center", fontsize=6.9, fontweight="bold", color=RED,
-            bbox=dict(boxstyle="round,pad=0.15", fc="white", ec=RED, lw=0.7), zorder=5)
+    ax.text(0.318, 0.368, "h1 (32×32) — Cut/Drop0.5 alone FAILS (19.7–22.5%), +stop Pareto",
+            ha="center", va="center", fontsize=6.6, fontweight="bold", color=RED,
+            bbox=dict(boxstyle="round,pad=0.14", fc="white", ec=RED, lw=0.7), zorder=5)
 
     # Skip highway h2 (16x16) with teal/red double-cut note
     _arr(ax, 0.192, 0.232, 0.442, 0.232, color=AMBER, lw=1.8, ls="--", rad=-0.06)
@@ -992,6 +992,109 @@ def make_fig7_cifar_real_gallery() -> None:
     save_both(fig_cp, "pres_07b_cifar_copy_and_384d")
 
 
+# =============================================================================
+# FIGURE 8: DATA 8014 Course Alignment (HW1-HW4) & Complete 11-Trial Evolution Map
+# =============================================================================
+def make_fig8_course_roadmap() -> None:
+    """Clean Swiss visual connecting Prof. Yi Ma's DATA 8014 pillars to our complete falsification-first trial chain."""
+    fig, ax = plt.subplots(figsize=(11.8, 5.25), dpi=300)
+    ax.set_xlim(0, 1.0)
+    ax.set_ylim(0, 1.0)
+    ax.axis("off")
+
+    # --- TOP BAND: Direct Alignment with Prof. Yi Ma's DATA 8014 Curriculum (Ch. 2-6 / HW1-HW4) ---
+    ax.text(0.01, 0.968, "A. Direct Alignment with Prof. Yi Ma's DATA 8014 Curriculum (Deep Representation Learning)",
+            fontsize=9.8, fontweight="bold", color=INK)
+    ax.plot([0.01, 0.99], [0.942, 0.942], color=LINE, lw=0.9)
+
+    pillars = [
+        ("Ch. 2 / HW1 · Subspaces", "wang2026lowdim (JMLR 26)", "Gauss-LowRank (r=8)\n4× rank cutoff (78→20)\n97% Bayes energy", TEAL, TEAL_LIGHT),
+        ("Ch. 3 / HW2 · MMSE & §3.3", "buchanan2025edge (NeurIPS 25)", "Strict τ_gen < τ_cand < τ_mem\n3.6× coding-rate burst\nVoronoi Jacobian collapse", RED, RED_LIGHT),
+        ("Ch. 4 / HW3 · MCR² & De Bruijn", "Coding Rate R_ε & ΔR_ε", "Spontaneous 8×8 Gram\nMid-σ ΔR = 69–70 bits\nMSE ≠ Sampler (C5)", INDIGO, "#EEF2FF"),
+        ("Ch. 5–6 / HW4 · CRATE Geometry", "Architecture = Bottleneck", "DiT attn (r_eff=28) vs\nU-Net skips (r_eff=118)\nCut h1+h2 → rank 32!", TEAL, TEAL_LIGHT),
+    ]
+    pw = 0.232
+    for i, (tag, ref, body, col, bg) in enumerate(pillars):
+        x = 0.012 + i * 0.248
+        ax.add_patch(FancyBboxPatch((x, 0.675), pw, 0.245, boxstyle="round,pad=0.005,rounding_size=0.014",
+                                    facecolor=bg, edgecolor=col, lw=1.05, zorder=2))
+        ax.text(x + pw / 2, 0.885, tag, ha="center", va="center", fontsize=8.0, fontweight="bold", color=col, zorder=3)
+        ax.text(x + pw / 2, 0.838, ref, ha="center", va="center", fontsize=6.7, color=SLATE, style="italic", zorder=3)
+        ax.plot([x + 0.018, x + pw - 0.018], [0.812, 0.812], color=col, alpha=0.25, lw=0.8, zorder=3)
+        ax.text(x + pw / 2, 0.742, body, ha="center", va="center", fontsize=7.1, color=INK, linespacing=1.32, zorder=3)
+
+    # --- BOTTOM BAND: Full Falsification-First Trial-and-Error Evolution Across All 4 Tracks ---
+    ax.text(0.01, 0.625, "B. Complete Falsification-First Trial Chain (All 11 Interventions Tested on Fresh Disjoint Seeds 201–205 / 201–203)",
+            fontsize=9.8, fontweight="bold", color=INK)
+    ax.plot([0.01, 0.99], [0.598, 0.598], color=LINE, lw=0.9)
+
+    # Legend strip at top-right of Band B
+    for lx, ltxt, lcol in [(0.62, "✗ Falsified / Failed", RED), (0.76, "△ Partial / Caveat", AMBER), (0.89, "✓ Verified Fix", TEAL)]:
+        ax.text(lx, 0.570, ltxt, ha="left", va="center", fontsize=7.2, fontweight="bold", color=lcol)
+
+    tracks = [
+        (
+            "1. Sharing\n& Order",
+            [
+                ("M3 Shared\nOrder inverted (86 vs 20)", RED, RED_LIGHT),
+                ("M4 3-Tower (+200%)\n✓ 2.5–2.9× speed, 3× size", AMBER, "#FEF3C7"),
+                ("M3SplitHead (+8.6%)\n△ 90–100% speed, NG kurt↓", AMBER, "#FEF3C7"),
+                ("Takeaway\nConflict sits at readout", TEAL, TEAL_LIGHT),
+            ],
+        ),
+        (
+            "2. Noise\nWeighting",
+            [
+                ("Static Min-SNR-5\n✗ Starves bin 0/9 4,680×", RED, RED_LIGHT),
+                ("Floored MSNR (c=.25)\n△ Halves tail delay (148→76)", AMBER, "#FEF3C7"),
+                ("Annealed MSNR (Cos)\n✓ Best syn & CIFAR (0.0354)", TEAL, TEAL_LIGHT),
+                ("Boundary\nR_test / U-Net Cov < EDM", SLATE, LIGHT_BG),
+            ],
+        ),
+        (
+            "3. Copying\n& Bottleneck",
+            [
+                ("no_skip32 (h1 only)\n✗ FAILS: 19.7% copy", RED, RED_LIGHT),
+                ("skip32_drop05 (h1)\n✗ 50k 22.5% | ✓ +stop 0.32%", AMBER, "#FEF3C7"),
+                ("no_skip32_16 (h1+h2)\n✓ Rank 118→32, copy -61%", TEAL, TEAL_LIGHT),
+                ("Causal τ_cand Stop\n✓ 31/31 & 26× | ✗ DiT KID↓", TEAL, TEAL_LIGHT),
+            ],
+        ),
+        (
+            "4. Dynamics\nForecast",
+            [
+                ("1-Step JVP Raw\n✗ RMSE 394–615 (C1+C3)", RED, RED_LIGHT),
+                ("Causal-Cal. JVP\n✗ 0.69–0.81 < zero_pred", RED, RED_LIGHT),
+                ("Pow / Raw K=20,50\n✗ 13.6–19.8 / > zero_pred", RED, RED_LIGHT),
+                ("Cal. K=50 Shadow\n✓ Only R²>0 & 3× recall", TEAL, TEAL_LIGHT),
+            ],
+        ),
+    ]
+
+    row_ys = [0.435, 0.305, 0.175, 0.045]
+    row_h = 0.102
+    xs_step = [0.125, 0.348, 0.571, 0.794]
+    sw = 0.194
+
+    for r_i, (r_lbl, steps) in enumerate(tracks):
+        y = row_ys[r_i]
+        # Left track label
+        ax.text(0.014, y + row_h / 2, r_lbl, ha="left", va="center", fontsize=7.6, fontweight="bold", color=INK)
+        for s_i, (txt, ec, fc) in enumerate(steps):
+            x = xs_step[s_i]
+            ax.add_patch(FancyBboxPatch((x, y), sw, row_h, boxstyle="round,pad=0.004,rounding_size=0.012",
+                                        facecolor=fc, edgecolor=ec, lw=1.0, zorder=2))
+            lines = txt.split("\n")
+            ax.text(x + sw / 2, y + row_h * 0.68, lines[0], ha="center", va="center",
+                    fontsize=7.2, fontweight="bold", color=ec if ec != SLATE else INK, zorder=3)
+            ax.text(x + sw / 2, y + row_h * 0.28, lines[1], ha="center", va="center",
+                    fontsize=6.5, color=INK, zorder=3)
+            if s_i < 3:
+                _arr(ax, x + sw + 0.003, y + row_h / 2, xs_step[s_i + 1] - 0.003, y + row_h / 2, color=MUTED, lw=1.25)
+
+    save_both(fig, "pres_08_course_roadmap")
+
+
 if __name__ == "__main__":
     import argparse
     ap = argparse.ArgumentParser()
@@ -1005,7 +1108,8 @@ if __name__ == "__main__":
         5: make_fig5_noise_strip_weighting,
         6: make_fig6_jvp_heatmap_curvature,
         7: make_fig7_cifar_real_gallery,
+        8: make_fig8_course_roadmap,
     }
-    to_run = args.only if args.only else [1, 2, 3, 4, 5, 6, 7]
+    to_run = args.only if args.only else [1, 2, 3, 4, 5, 6, 7, 8]
     for k in to_run:
         fns[k]()

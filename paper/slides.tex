@@ -107,9 +107,24 @@
 \clearpage
 
 % =========================================================================
-% SLIDE 2: ARCHITECTURE & VERSION EVOLUTION (Visual Framework Diffs)
+% SLIDE 2 (NEW): DATA 8014 COURSE ALIGNMENT & COMPLETE 11-TRIAL ROADMAP
 % =========================================================================
-\slideheader{01 $\cdot$ Task \& Version Evolution}{Architecture Ladder: Exact Structural Changes Across Versions}{2 / 12}
+\slideheader{01 $\cdot$ DATA 8014 Course Alignment \& Trial Chain}{Mapping Prof.\ Yi Ma's Curriculum (Ch.\ 2--6, HW1--4) to All 11 Tested Fixes}{2 / 13}
+
+\noindent\makebox[\textwidth]{\includegraphics[width=0.98\textwidth,height=7.85cm,keepaspectratio]{figs/pres_08_course_roadmap.pdf}}\par\vspace{5pt}
+
+\noindent
+\takeaway{teal}{0.32\textwidth}{Direct DATA 8014 Fit (Top)}{Grounds every diffusion anomaly in Ch.\ 2--6 / HW1--4: low-rank subspaces (\texttt{wang2026lowdim}), edge of memorization (\texttt{buchanan2025edge}), MCR$^2$ coding rate, and CRATE bottlenecks.}\hfill
+\takeaway{redacc}{0.32\textwidth}{Falsification-First Chain (Bottom)}{Explicitly reports every dead-end (\texttt{no\_skip32}, \texttt{cal.\ JVP}, \texttt{power-law shadow}) alongside partial steps (\texttt{Floored MSNR}, \texttt{skip32\_drop05}) and verified fixes.}\hfill
+\takeaway{ink}{0.32\textwidth}{Zero-Leakage Discipline}{390 locked confirmation runs (101--105 / 101--103) diagnose anomalies; all 201 representation \& solution runs use fresh disjoint seeds (201--205 / 201--203).}
+
+\settingfooter{Every tried intervention (both $\times$ falsified dead-ends and $\checkmark$ causal wins) is evaluated against minimal counterfactuals (\texttt{zero\_pred}, vanilla EDM/U-Net) on fresh seeds.}
+\clearpage
+
+% =========================================================================
+% SLIDE 3: ARCHITECTURE & VERSION EVOLUTION (Visual Framework Diffs)
+% =========================================================================
+\slideheader{02 $\cdot$ Task \& Version Evolution}{Architecture Ladder: Exact Structural Changes Across Versions}{3 / 13}
 
 \noindent\makebox[\textwidth]{\includegraphics[width=0.98\textwidth,height=7.55cm,keepaspectratio]{figs/pres_01_arch_evolution.pdf}}\par\vspace{6pt}
 
@@ -124,7 +139,7 @@
 % =========================================================================
 % SLIDE 3: FOUR STARK ANOMALIES — MINIMALIST KEYNOTE STAT BOARD
 % =========================================================================
-\slideheader{02 $\cdot$ Status Quo \& Four Anomalies}{Four Locked-Confirmation Anomalies That Break Single-Factor Theories}{3 / 12}
+\slideheader{03 $\cdot$ Status Quo \& Four Anomalies}{Four Locked-Confirmation Anomalies That Break Single-Factor Theories}{4 / 13}
 
 \vspace{0.35cm}
 \noindent
@@ -163,7 +178,7 @@
 % =========================================================================
 % SLIDE 4: REAL CIFAR-10 DENOISING FILMSTRIP + CLEAN VISUAL DEFINITIONS
 % =========================================================================
-\slideheader{03 $\cdot$ Denoising Regimes \& Exact Criteria}{Real CIFAR-10 Reverse-Denoising Trajectories \& Visual Metric Definitions}{4 / 12}
+\slideheader{04 $\cdot$ Denoising Regimes \& Exact Criteria}{Real CIFAR-10 Reverse-Denoising Trajectories \& Visual Metric Definitions}{5 / 13}
 
 \noindent\makebox[\textwidth]{\includegraphics[width=0.98\textwidth,height=7.35cm,keepaspectratio]{figs/pres_07a_cifar_denoising_strip.pdf}}\par\vspace{8pt}
 
@@ -178,7 +193,7 @@
 % =========================================================================
 % SLIDE 5: PROF. YI MA HIGHLIGHT I — 3D MANIFOLDS + 8x8 GRAM HEATMAPS
 % =========================================================================
-\slideheader{04 $\cdot$ Representation Geometry I}{Pure EDM Denoising Spontaneously Forms 3D Clusters \& 8$\times$8 Block-Diagonal MCR$^2$}{5 / 12}
+\slideheader{05 $\cdot$ DATA 8014 Ch.\ 4 / HW3 $\cdot$ MCR$^2$ Geometry}{Pure EDM Denoising Spontaneously Forms 3D Clusters \& 8$\times$8 Block-Diagonal MCR$^2$}{6 / 13}
 
 \noindent\makebox[\textwidth]{\includegraphics[width=0.98\textwidth,height=7.85cm,keepaspectratio]{figs/pres_02_mcr2_manifold_gram.pdf}}\par\vspace{5pt}
 
@@ -193,7 +208,7 @@
 % =========================================================================
 % SLIDE 6: PROF. YI MA HIGHLIGHT II — LOW-RANK SPECTRUM + 10x10 CKA + SPLITHEAD
 % =========================================================================
-\slideheader{05 $\cdot$ Representation Geometry II}{4$\times$ High-Noise Subspace Filtering \& 10$\times$10 Cross-Scale CKA Heatmaps}{6 / 12}
+\slideheader{06 $\cdot$ DATA 8014 Ch.\ 2 / HW1 (wang2026lowdim)}{4$\times$ High-Noise Subspace Filtering \& 10$\times$10 Cross-Scale CKA Heatmaps}{7 / 13}
 
 \noindent\makebox[\textwidth]{\includegraphics[width=0.98\textwidth,height=7.45cm,keepaspectratio]{figs/pres_03_lowrank_cka_heatmaps.pdf}}\par\vspace{6pt}
 
@@ -208,14 +223,14 @@
 % =========================================================================
 % SLIDE 7: REAL CIFAR-10 NOISING STRIP + WEIGHTING STARVATION + ANNEALING
 % =========================================================================
-\slideheader{06 $\cdot$ Etiology \& Fix II: Noise Weighting}{Real 10-Bin Noising Strip Exposes 4,680$\times$ Starvation; Annealing Wins Both Backbones}{7 / 12}
+\slideheader{07 $\cdot$ Etiology \& Trial Chain II: Noise Weighting}{Real 10-Bin Strip Exposes 4,680$\times$ Starvation; Floored $\to$ Annealed Wins Both Backbones}{8 / 13}
 
 \noindent\makebox[\textwidth]{\includegraphics[width=0.98\textwidth,height=8.05cm,keepaspectratio]{figs/pres_05_noise_strip_weighting.pdf}}\par\vspace{4pt}
 
 \noindent
-\takeaway{redacc}{0.32\textwidth}{Visual Etiology (Top + Mid)}{Static Min-SNR-5 puts 91.9\% weight on mid-$\sigma$ bins 3--5, starving fine-detail bin 0 by 4,680$\times$ and global-layout bin 9 by 2,340$\times$.}\hfill
-\takeaway{teal}{0.32\textwidth}{Annealed MSNR (Bottom Left)}{Cosine annealing smoothly migrates from early mid-$\sigma$ speed to late full-spectrum polish ($\E[w_F]{=}1$), winning synthetic $R_{\rm test}$ across all 6 arms.}\hfill
-\takeaway{ink}{0.32\textwidth}{3-Seed CIFAR Win \& Limit}{Beats Min-SNR-5 3/3 on U-Net ($0.053\to 0.0381$) \& best on DiT ($0.0327$; cross-arch mean \textbf{0.0354}); limit: scalar $R_{\rm test}$ slightly trails pure EDM (0/3).}
+\takeaway{redacc}{0.32\textwidth}{Visual Etiology (Top + Mid)}{Static Min-SNR-5 puts 91.9\% weight on bins 3--5, starving fine-detail bin 0 (4,680$\times$) and global-layout bin 9 (2,340$\times$), damaging U-Net.}\hfill
+\takeaway{teal}{0.32\textwidth}{Trial Chain: Floored $\to$ Annealed}{Floored MSNR ($c_{\min}{=}0.25$) halves tail delay ($148\to 76$); Cosine-Annealed MSNR ($\E[w_F]{=}1$) wins synthetic $R_{\rm test}$ across all 6 arms.}\hfill
+\takeaway{ink}{0.32\textwidth}{3-Seed CIFAR Win \& Limit}{Beats Min-SNR-5 3/3 on U-Net ($0.053\to 0.0381$) \& best on DiT ($0.0327$; mean \textbf{0.0354}); limit: scalar $R_{\rm test}$ slightly trails pure EDM (0/3).}
 
 \settingfooter{Top: real CIFAR-10 images corrupted across all 10 EDM bins; bottom-right: $N{=}5{,}000$, 3 fresh seeds 201--203 (Heun-35, 50k steps), mean $\pm$ SD; average Cov 40.0\%.}
 \clearpage
@@ -223,7 +238,7 @@
 % =========================================================================
 % SLIDE 8: EDGE OF MEMORIZATION — RANK EXPLOSION + TRAIN/VAL SPLIT
 % =========================================================================
-\slideheader{07 $\cdot$ Etiology \& Fix III: Edge of Memorization}{Past $\tau_{\rm cand}$, Representations Explode in Rank \& Tear Train Apart From Val}{8 / 12}
+\slideheader{08 $\cdot$ DATA 8014 \S3.3 / HW2 (buchanan2025edge)}{Past $\tau_{\rm cand}$, Representations Explode in Rank \& Tear Train Apart From Val}{9 / 13}
 
 \noindent\makebox[\textwidth]{\includegraphics[width=0.98\textwidth,height=7.55cm,keepaspectratio]{figs/pres_04_mem_rank_voronoi.pdf}}\par\vspace{6pt}
 
@@ -238,14 +253,14 @@
 % =========================================================================
 % SLIDE 9: THE SHOWSTOPPER — REAL CIFAR-10 PAIRED COPY GALLERY + 384D RANK
 % =========================================================================
-\slideheader{08 $\cdot$ Natural Images (CIFAR-10 N=1k)}{Real Paired-Latent Copying Gallery \& 384D Spectrum Collapse Onto DiT}{9 / 12}
+\slideheader{09 $\cdot$ DATA 8014 Ch.\ 5 / HW4 (CRATE Bottleneck)}{Real Paired-Latent Copying Gallery \& 384D Spectrum Collapse Onto DiT}{10 / 13}
 
 \noindent\makebox[\textwidth]{\includegraphics[width=0.98\textwidth,height=7.85cm,keepaspectratio]{figs/pres_07b_cifar_copy_and_384d.pdf}}\par\vspace{5pt}
 
 \noindent
 \takeaway{redacc}{0.32\textwidth}{Left: Same Noise $\to$ Copy vs.\ Novel}{Starting from identical noise $z_0$, U-Net 50k copies training images pixel-for-pixel (16.9\%); cutting skips, early stopping, and DiT synthesize novel images.}\hfill
 \takeaway{teal}{0.32\textwidth}{Right: 384D Rank Collapses 3.7$\times$}{Zeroing \texttt{h1+h2} (exact 11.61M) drops U-Net's spectrum right onto DiT ($r_{\rm eff}: 118\to 32 \approx 28$), cutting copying 61\%, $R_{\rm test}$ 41\%, Cov $+4.0$ pp (3/3).}\hfill
-\takeaway{ink}{0.32\textwidth}{Two Explicit Falsifications}{\textbullet\ Cutting ONLY \texttt{h1} fails (19.7\% copy; \texttt{h2} leaks). \textbullet\ $\tau_{\rm cand}$ stopping cuts U-Net copy 26$\times$ (0.7\%), yet \emph{hurts} slow-memorizing DiT KID ($0.055\to 0.095$).}
+\takeaway{ink}{0.32\textwidth}{Full Skip-Ablation Trial Chain}{Single \texttt{h1} cut (19.7\%) \& \texttt{Dropout(0.5)} (22.5\%) both fail at 50k (yet \texttt{drop05+stop} Pareto-wins 0.32\%); $\tau_{\rm cand}$ stop cuts U-Net 26$\times$ yet hurts DiT ($0.095$).}
 
 \settingfooter{CIFAR-10 $N{=}1{,}000$, 3 fresh seeds 201--203; left shows real seed-201 flagged U-Net copies paired at identical initial noise $z_0$; right shows real 384D bottleneck/token spectra \& 10-class Gram maps.}
 \clearpage
@@ -253,14 +268,14 @@
 % =========================================================================
 % SLIDE 10: 10x10 JVP HEATMAPS + CURVED VALLEY GEOMETRY
 % =========================================================================
-\slideheader{09 $\cdot$ Etiology \& Fix IV: Forecasting}{Real 10$\times$10 JVP Coupling Heatmaps \& Curved-Valley Shadow Rollout Repair}{10 / 12}
+\slideheader{10 $\cdot$ Etiology \& Trial Chain IV: Forecasting}{Real 10$\times$10 JVP Coupling Heatmaps \& 4-Step Shadow Rollout Elimination}{11 / 13}
 
 \noindent\makebox[\textwidth]{\includegraphics[width=0.98\textwidth,height=7.45cm,keepaspectratio]{figs/pres_06_jvp_heatmap_curvature.pdf}}\par\vspace{6pt}
 
 \noindent
 \takeaway{ink}{0.32\textwidth}{Left + Mid: 10$\times$10 JVP Matrices}{Shared M3 leaks across scales with red negative transfer; 3-tower M4 yields an exact 3$\times$3 block-diagonal matrix with $0.000000$ off-block coupling.}\hfill
-\takeaway{redacc}{0.32\textwidth}{Why 1-Step JVP Fails (C1 + C3)}{Positive constant-LR curvature cancels 54--94\% of each step + Adam momentum rotates updates ($\cos{=}0.072$); even calibrated JVP loses to \texttt{zero\_pred}.}\hfill
-\takeaway{teal}{0.32\textwidth}{Only K=50 Shadow Beats Zero}{Calibrated $K{=}50$ live-Adam shadow achieves $R^2{>}0$ on 3/3 cohorts \& triples overfit recall ($5\to 14/25$); limit: Task 2 AUROC lags local trend ($0.60$ vs.\ $0.94$).}
+\takeaway{redacc}{0.32\textwidth}{Three Eliminated Attempts vs.\ Zero}{Raw JVP (394--615), causal-cal.\ JVP (0.69--0.81), power-law $K{=}50$ (13.6--19.8), and raw $K{=}20/50$ shadow ALL lose to \texttt{zero\_pred} (0.59--0.74).}\hfill
+\takeaway{teal}{0.32\textwidth}{Only Cal.\ K=50 Shadow Beats Zero}{Calibrated $K{=}50$ live-Adam shadow achieves $R^2{>}0$ on 3/3 cohorts \& triples overfit recall ($5\to 14/25$); limit: Task 2 AUROC lags local trend ($0.60$ vs.\ $0.94$).}
 
 \settingfooter{Left/Mid: inline FP32 10$\times$10 JVP coupling (Gauss-Spec step 1k, row-normalized); Right: Module S-P on 5 fresh seeds 201--205 (2.5\% compute overhead, bit-exact Adam+RNG restore).}
 \clearpage
@@ -268,7 +283,7 @@
 % =========================================================================
 % SLIDE 11: UNIFIED DATA 8014 REPRESENTATION PICTURE
 % =========================================================================
-\slideheader{10 $\cdot$ DATA 8014 Theoretical Synthesis}{Compression vs.\ De-Compression Dynamics \& Four Verified Causal Levers}{11 / 12}
+\slideheader{11 $\cdot$ DATA 8014 Theoretical Synthesis}{Compression vs.\ De-Compression Dynamics \& Four Verified Causal Levers}{12 / 13}
 
 \noindent\makebox[\textwidth]{\includegraphics[width=0.98\textwidth,height=7.55cm,keepaspectratio]{figs/unified_mechanism.pdf}}\par\vspace{6pt}
 
@@ -283,7 +298,7 @@
 % =========================================================================
 % SLIDE 12: CLEAN SWISS DECISION PLAYBOOK & HONEST BOUNDARIES
 % =========================================================================
-\slideheader{11 $\cdot$ Conclusion \& Practical Playbook}{Four Verified Interventions, Real Gains \& Honest Failure Boundaries}{12 / 12}
+\slideheader{12 $\cdot$ Conclusion \& Practical Playbook}{Four Verified Interventions, Real Gains \& Honest Failure Boundaries}{13 / 13}
 
 \vspace{0.15cm}
 {\fontsize{8.5}{10.5}\selectfont
