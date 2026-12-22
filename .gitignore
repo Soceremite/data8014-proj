@@ -75,3 +75,4 @@ results/siyi_execution/P3/*/rep_features_*.npz
 # Local-only scale probe tensors and regenerated dense measurements
 results/siyi_scale/aux/*/rep_features_*.npz
 results/siyi_scale/*/detail.npz
+results/siyi_strict/aux/**/rep_features_*.npz

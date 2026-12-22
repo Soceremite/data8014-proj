@@ -1,5 +1,8 @@
 # What determines diffusion training dynamics?
 
+> **现行规则**　训练收敛只按[原生训练与验证 loss](SIYI_LOSS_PLAN.md)判定。下文联合门槛仅作历史诊断，生成偏差不影响 loss 收敛的判定。
+
+
 **DATA 8014 · Siyi | 统一实验执行方案与证据审计**
 
 按本表安排训练。原六份计划保留文献和方法细节，预算不叠加。[I 收敛](SIYI_CONVERGENCE_PLAN.md) · [II 特征学习](SIYI_FEATURE_LEARNING_PLAN.md) · [III 跨噪声](SIYI_CROSS_NOISE_PLAN.md) · [IV 表征](SIYI_REPRESENTATION_PLAN.md) · [V 泛化与记忆](SIYI_GENERALIZATION_PLAN.md) · [VI 综合](SIYI_SYNTHESIS_PLAN.md)
@@ -144,3 +147,7 @@ M3 基准两组时间从初值口径的 90/20 变为固定参照的 100/330 步�
 按[从零训练方案](SIYI_SCALE_PLAN.md)与[独立清单](../results/siyi_scale/plan.csv)运行。覆盖原 13 个条件，扩大样本量、模型宽度及训练时间，加入在线和无归一化对照。第 3 节为历史先导。扩展实验不加载旧模型，不恢复训练。
 
 已完成并核验 [扩展实验报告](SIYI_SCALE_RESULTS.md)。共 78 条从零训练，覆盖主清单与两项补充复核。77 条达到预设局部风险平台，1 条因过拟合信号停止。对旧结论的修订见报告第 2、4 节，尤其是第 7 噪声箱的非线性收益和陡谱生成误差。
+
+## 已替代的联合诊断规则
+
+采用[严格充分收敛复核](SIYI_STRICT_PLAN.md)。原有局部平台和先导结果降级为诊断证据，不可直接进入可靠集合。

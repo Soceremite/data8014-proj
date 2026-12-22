@@ -1,5 +1,7 @@
 # Part I · Optimization and Convergence
 
+> 当前训练收敛只按[训练和验证 loss 的稳定性](SIYI_LOSS_PLAN.md)判定。[复核结果](SIYI_LOSS_RESULTS.md)单列生成诊断。
+
 **研究计划与文献综述 | DATA 8014 · Siyi | 待开展的实验**
 
 > How do data statistics and diffusion training choices affect how fast and how stably a denoiser learns?
