@@ -80,4 +80,4 @@ B 的四组训练任务已完成，C 按[冻结协议](SHIFT_C_PROTOCOL.md)对 3
     - `DiT-S/4`：`EDM` `KID 0.0459 ± 0.0047`（`Cov 32.4%`, `R_test 0.2470`）、`Min-SNR-5` `0.0334 ± 0.0005`（`39.1%`, `0.2609`）、**`Annealed MSNR`** **`0.0327 ± 0.0031`**（`39.8%`, `0.2499`；`3/3` 击败 `EDM`，`2/3` KID 与 `3/3` `R_test` 击败 `Min-SNR-5`）。
     - **跨架构均值**：`Annealed MSNR` 取得最优平均 KID（**`0.0354`** vs. `EDM 0.0424` / `Min-SNR-5 0.0432`）与覆盖率（**`40.0%`** vs. `37.0%` / `34.7%`）；诚实边界为标量 `R_test` 仍小幅高于纯 EDM（`0/3` 种子）且 U-Net 覆盖率略低于纯 EDM（`40.2%` vs. `41.6%`）。
 
-配套交付物：9 页终版论文 [paper/main.pdf](../paper/main.pdf)、16:9 原生矢量幻灯片 [paper/slides.pdf](../paper/slides.pdf)、可编辑双语 PowerPoint [docs/DATA8014_Final_Presentation.pptx](DATA8014_Final_Presentation.pptx) 及 [汇报提纲](PRESENTATION.md)。
+配套交付物：9 页终版论文 [paper/main.pdf](../paper/main.pdf)、16:9 纯英文矢量幻灯片 [paper/slides.pdf](../paper/slides.pdf)、可编辑纯英文 PowerPoint [docs/DATA8014_Final_Presentation.pptx](DATA8014_Final_Presentation.pptx) 及 [汇报提纲](PRESENTATION.md)。

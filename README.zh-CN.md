@@ -5,7 +5,7 @@
 > **团队成员**：刘亚东（Yadong Liu）· 钱思伊（Siyi Qian）· 王文哲（Wenzhe Wang）  
 > **最新进展（分支 `shift-d`）**　Shift A/B/C（**390 次 SHA-256 锁定验证实验**）与 **Shift D**（全新隔离种子 `201–205` / `201–203` 上 **201 次表征几何与因果修复实验**）全部完成并通过验真（**`29/29 pytest` 全绿**，4 个锁定发布文件零改动）。
 >
-> 📄 **[终版 9 页论文 PDF](paper/main.pdf)** · 🖥️ **[15 页矢量幻灯片 PDF](paper/slides.pdf)** · 📊 **[可编辑双语 PPTX](docs/DATA8014_Final_Presentation.pptx)** · 📈 **[中文结果总榜](docs/RESULTS_SUMMARY.zh-CN.md#5-全新种子-data-8014-表征几何诊断与因果修复shift-dseeds-201205--201203)** · 🗣️ **[汇报讲稿](docs/PRESENTATION.md)**
+> 📄 **[终版 9 页论文 PDF](paper/main.pdf)** · 🖥️ **[15 页纯英文矢量幻灯片 PDF](paper/slides.pdf)** · 📊 **[可编辑纯英文 PPTX](docs/DATA8014_Final_Presentation.pptx)** · 📈 **[中文结果总榜](docs/RESULTS_SUMMARY.zh-CN.md#5-全新种子-data-8014-表征几何诊断与因果修复shift-dseeds-201205--201203)** · 🗣️ **[汇报讲稿](docs/PRESENTATION.md)**
 > **硬件要求**：**单张 `≥ 6 GB` 显存 CUDA GPU 即可复现**（峰值显存：64D `0.03 GB`、`M5a` UNet `2.28 GB`、`M5b` `DiT-S/4` `3.69 GB`；零 DDP；支持双卡 RTX 5090 进程级并行）
 
 ---
@@ -25,7 +25,7 @@
 | **顶会文献对齐表（`LITERATURE_MAP`）** | [EN](docs/LITERATURE_MAP.md) | 2021–2026 顶会相关工作映射、已核验出版元数据及 Related Work 差异化定位 | 第三棒写作用 | `已完成` |
 | **交接文档标准模板（`HANDOFF_TEMPLATE`）** | [EN](docs/HANDOFF_TEMPLATE.md) | 供第二棒在 12 月 11 日晚撰写 `docs/HANDOFF_2.md` 使用的标准化交接模板 | 第二棒（Day 6） | `模板就绪` |
 | **终版 9.0 页论文（`paper/main.pdf`）** | [PDF](paper/main.pdf) \| [main.tex](paper/main.tex) | 官方 ICLR 2027 模板（正文精确 **9.0 页** + 13 页文献/附录，零溢出零未定义引用） | 评审 + 全员 | `Shift D 终稿` |
-| **10 分钟极简视觉双格式 PPT** | [矢量 PDF](paper/slides.pdf) \| [可编辑 PPTX](docs/DATA8014_Final_Presentation.pptx) | **15 页（13 主汇报 + 2 备用）**：3D 球面流形、Gram/CKA/JVP 热力图、真实 CIFAR-10 去噪/复制画廊、DATA 8014 课程四支柱对齐、11 项试错链与完整中文备注 | 结课汇报 + 全员 | `Shift D 终稿` |
+| **10 分钟纯英文极简视觉双格式 PPT** | [矢量 PDF](paper/slides.pdf) \| [可编辑 PPTX](docs/DATA8014_Final_Presentation.pptx) | **纯英文 15 页（13 主汇报 + 2 备用）**：3D 球面流形、Gram/CKA/JVP 热力图、真实 CIFAR-10 去噪/复制画廊、DATA 8014 课程四支柱对齐、11 项试错链与英文计时演讲备注 | 结课汇报 + 全员 | `Shift D 终稿` |
 
 ---
 
@@ -112,7 +112,7 @@ flowchart TD
    # 全套 29 项单元测试（18 项原主线+SHA-256 锁校验 + 7 项 Phase-1 + 4 项 Phase-2）
    OMP_NUM_THREADS=1 pytest -q tests/
 
-   # 重建 Shift D 表格、论文图、PPT 视觉主图与可编辑双语 .pptx
+   # 重建 Shift D 表格、论文图、PPT 视觉主图与纯英文可编辑 .pptx
    OMP_NUM_THREADS=1 python scripts/extension_tables.py
    OMP_NUM_THREADS=1 python scripts/extension_figures.py
    OMP_NUM_THREADS=1 python scripts/slide_schematics.py
@@ -182,5 +182,5 @@ OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 MKL_THREADING_LAYER=GNU python scripts/smoke
 - [x] **页数红线**：正文精确 **9.0 页**（含置于 `\clearpage\bibliography{references}` 之前的 **Member Contributions** 与 **Use of AI Tools**），全篇 22 页零溢出、零未定义引用。
 - [x] **文献与零泄露锁**：24 条引用全部核验；4 个 Shift C SHA-256 锁定文件零改动；Shift D 全部实验严守全新独立种子 `201–205` / `201–203`（`29/29 pytest` 全绿）。
 - [x] **仓库清洁度**：`shift-d` 分支干净无硬编码凭据、无模型权重、无 `data` 软链与大体积二进制文件。
-- [x] **双格式极简视觉汇报 PPT**：15 页 `paper/slides.pdf` 与 `docs/DATA8014_Final_Presentation.pptx`（含 3D 球面流形、Gram/CKA/JVP 热力图、真实 CIFAR-10 去噪/复制画廊、DATA 8014 Ch. 2–6 / HW1–HW4 对齐、完整 11 项试错链与 10 分钟中文备注）。
+- [x] **纯英文双格式极简视觉汇报 PPT**：15 页 `paper/slides.pdf` 与 `docs/DATA8014_Final_Presentation.pptx`（页面与 10 分钟演讲备注均纯英文；含 3D 球面流形、Gram/CKA/JVP 热力图、真实 CIFAR-10 去噪/复制画廊、DATA 8014 Ch. 2–6 / HW1–HW4 对齐与完整 11 项试错链）。
 - [ ] **最终提交前核对**：与钱思伊核对 `paper/main.tex` 中 `Member Contributions` 具体分工条目并完成联排。
