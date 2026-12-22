@@ -1,0 +1,12 @@
+arch,n_train,schedule,runs,pixel_calibration,inception_calibration,pixel_positive,inception_positive
+dit,1000,edm,9,9,9,0,0
+dit,5000,annealed_msnr,3,3,3,0,0
+dit,5000,edm,3,3,3,0,0
+dit,5000,min_snr_5,3,3,3,0,0
+unet,1000,edm,9,9,9,0,0
+unet,5000,annealed_msnr,3,3,3,0,0
+unet,5000,edm,3,3,3,0,0
+unet,5000,min_snr_5,3,3,3,0,0
+unet_no_skip32,1000,edm,3,3,3,0,0
+unet_no_skip32_16,1000,edm,9,9,9,2,0
+unet_skip32_drop05,1000,edm,3,3,3,0,0
