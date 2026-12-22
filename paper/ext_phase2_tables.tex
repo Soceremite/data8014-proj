@@ -1,40 +1,45 @@
 \begin{table}[h!]
 \centering
-\caption{Fresh-seed (201--203) CIFAR-10 $N{=}1{,}000$ causal skip-bottleneck ablation, causal early stopping ($\tau_{\rm cand}$), and matched 384D internal representation geometry (Module~M2). Single-skip ablations (\texttt{no\_skip32}, \texttt{skip32\_drop05}) are seed-201 gate diagnostics; primary arms report 3-seed means.}
+\caption{\textbf{Removing both U-Net spatial skips collapses mid-$\sigma$ 384D rank 3.67$\times$ onto DiT and cuts pixel copying 61\% at matched 11.61M parameters.} Fresh-seed (201--203) CIFAR-10 $N{=}1{,}000$ causal skip-bottleneck ablation and early stopping (Module~M2; * marks our interventions). Single-skip ablations are seed-201 gate diagnostics; primary arms report 3-seed means. Best across U-Net arms in \textbf{bold}, second-best \underline{underlined}; DiT-S/4 shown below as no-skip reference.}
 \label{tab:ext_cifar_m2}
-\footnotesize\setlength{\tabcolsep}{3pt}
+\scriptsize\setlength{\tabcolsep}{2.5pt}
 \begin{tabular}{llrrrrrrrr}
 \toprule
-Arm & Policy & Seeds & KID ($\downarrow$) & Cov\% & Pix.\ copy\% & $R_{\rm test}$ & $R_{0.5}^{\rm mid}$ & $r_{\rm eff}^{\rm mid}$ & $\Delta_{\rm tv} R^{\rm low}$ \\
+Arm & Policy & Seeds & KID$\downarrow$ & Cov\%$\uparrow$ & Copy\%$\downarrow$ & $R_{\rm test}\downarrow$ & $R_{0.5}^{\rm mid}$ & $r_{\rm eff}^{\rm mid}$ & $\Delta_{\rm tv} R^{\rm low}$ \\
 \midrule
-U-Net (11.6M) & 50k & 3 & 0.0696 & 26.6 & 16.92 & 0.789 & 273.3 & 117.9 & +0.18 \\
-U-Net (11.6M) & Stop $\tau_{\rm cand}$ & 3 & 0.0799 & 24.2 & 0.66 & 0.254 & 158.1 & 40.9 & +1.16 \\
-U-Net no-skip32 & 50k & 1 & 0.0625 & 29.2 & 19.66 & 0.624 & 263.3 & 108.5 & +0.88 \\
-U-Net skip32-drop & 50k & 1 & 0.0623 & 34.1 & 22.54 & 0.568 & 262.9 & 106.8 & +2.24 \\
-U-Net skip32-drop & Stop $\tau_{\rm cand}$ & 1 & 0.0721 & 26.3 & 0.32 & 0.255 & 164.2 & 40.1 & -0.90 \\
-\textbf{U-Net no-skip32+16} & 50k & 3 & 0.0693 & 30.6 & 6.61 & 0.467 & 162.1 & 32.1 & +9.43 \\
-DiT-S/4 (25.0M) & 50k & 3 & 0.0550 & 29.5 & 0.90 & 0.607 & 149.1 & 28.0 & -2.43 \\
-DiT-S/4 (25.0M) & Stop $\tau_{\rm cand}$ & 3 & 0.0951 & 17.9 & 0.22 & 0.263 & 84.2 & 19.1 & +0.50 \\
+U-Net 11.6M (Base.) & 50k & 3 & 0.0696 & 26.6 & 16.92 & 0.789 & 273.3 & 117.9 & +0.18 \\
+U-Net 11.6M* & Stop $\tau_{\rm cand}$ & 3 & 0.0799 & 24.2 & \underline{0.66} & \textbf{0.254} & 158.1 & 40.9 & +1.16 \\
+U-Net no-skip32 & 50k & 1 & \underline{0.0625} & 29.2 & 19.66 & 0.624 & 263.3 & 108.5 & +0.88 \\
+U-Net skip32-drop & 50k & 1 & \textbf{0.0623} & \textbf{34.1} & 22.54 & 0.568 & 262.9 & 106.8 & +2.24 \\
+U-Net skip32-drop & Stop $\tau_{\rm cand}$ & 1 & 0.0721 & 26.3 & \textbf{0.32} & \underline{0.255} & 164.2 & 40.1 & -0.90 \\
+\textbf{U-Net no-skip32+16*} & 50k & 3 & 0.0693 & \underline{30.6} & 6.61 & 0.467 & 162.1 & 32.1 & +9.43 \\
+\midrule
+DiT-S/4 25.0M (Ref.) & 50k & 3 & \textbf{0.0550} & \textbf{29.5} & 0.90 & 0.607 & 149.1 & 28.0 & -2.43 \\
+DiT-S/4 25.0M & Stop $\tau_{\rm cand}$ & 3 & 0.0951 & 17.9 & \textbf{0.22} & \textbf{0.263} & 84.2 & 19.1 & +0.50 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \begin{table}[h!]
 \centering
-\caption{Fresh-seed (201--203) CIFAR-10 $N{=}5{,}000$ cross-architecture weighting comparison (Module~W-CIFAR, Heun-35 at 50k updates).}
+\caption{\textbf{Cosine-annealed Min-SNR resolves static Min-SNR's architectural inversion and achieves the best KID on both U-Net and DiT-S/4.} Fresh-seed (201--203, 3 seeds) CIFAR-10 $N{=}5{,}000$ weighting comparison (Module~W-CIFAR, Heun-35 at 50k updates). Best per block in \textbf{bold}, second-best \underline{underlined}.}
 \label{tab:ext_cifar_w}
-\small\setlength{\tabcolsep}{4.5pt}
+\footnotesize\setlength{\tabcolsep}{3.5pt}
 \begin{tabular}{llrrrrrr}
 \toprule
-Backbone & Schedule & Seeds & KID ($\downarrow$) & Cov\% ($\uparrow$) & $R_{\rm test}$ ($\downarrow$) & Affinity & Pix.\ copy\% \\
+Backbone & Schedule & Seeds & KID$\downarrow$ & Cov\%$\uparrow$ & $R_{\rm test}\downarrow$ & Aff. & Copy\%$\downarrow$ \\
 \midrule
-U-Net & EDM & 3 & 0.0389 $\pm$ 0.0019 & 41.6 & 0.2599 & 0.524 & 0.43 \\
-U-Net & Min-SNR-5 & 3 & 0.0531 $\pm$ 0.0047 & 30.3 & 0.3032 & 0.529 & 1.19 \\
-U-Net & \textbf{Annealed MSNR} & 3 & 0.0381 $\pm$ 0.0039 & 40.2 & 0.2796 & 0.527 & 0.92 \\
+U-Net & EDM (Base.) & 3 & \underline{0.0389 $\pm$ 0.0019} & \textbf{41.6} & \textbf{0.2599} & 0.524 & \textbf{0.43} \\
+U-Net & Min-SNR-5 (Base.) & 3 & 0.0531 $\pm$ 0.0047 & 30.3 & 0.3032 & 0.529 & 1.19 \\
+U-Net & \textbf{Annealed MSNR (Ours)} & 3 & \textbf{0.0381 $\pm$ 0.0039} & \underline{40.2} & \underline{0.2796} & 0.527 & \underline{0.92} \\
 \midrule
-DiT-S/4 & EDM & 3 & 0.0459 $\pm$ 0.0047 & 32.4 & 0.2470 & 0.535 & 0.31 \\
-DiT-S/4 & Min-SNR-5 & 3 & 0.0334 $\pm$ 0.0005 & 39.1 & 0.2609 & 0.528 & 0.55 \\
-DiT-S/4 & \textbf{Annealed MSNR} & 3 & 0.0327 $\pm$ 0.0031 & 39.8 & 0.2499 & 0.523 & 0.36 \\
+DiT-S/4 & EDM (Base.) & 3 & 0.0459 $\pm$ 0.0047 & 32.4 & \textbf{0.2470} & 0.535 & \textbf{0.31} \\
+DiT-S/4 & Min-SNR-5 (Base.) & 3 & \underline{0.0334 $\pm$ 0.0005} & \underline{39.1} & 0.2609 & 0.528 & 0.55 \\
+DiT-S/4 & \textbf{Annealed MSNR (Ours)} & 3 & \textbf{0.0327 $\pm$ 0.0031} & \textbf{39.8} & \underline{0.2499} & 0.523 & \underline{0.36} \\
+\midrule
+Mean (2 archs) & EDM (Base.) & 6 & \underline{0.0424} & \underline{37.0} & \textbf{0.2534} & 0.529 & \textbf{0.37} \\
+Mean (2 archs) & Min-SNR-5 (Base.) & 6 & 0.0432 & 34.7 & 0.2821 & 0.529 & 0.87 \\
+Mean (2 archs) & \textbf{Annealed MSNR (Ours)} & 6 & \textbf{0.0354} & \textbf{40.0} & \underline{0.2647} & 0.525 & \underline{0.64} \\
 \bottomrule
 \end{tabular}
 \end{table}

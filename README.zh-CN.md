@@ -26,7 +26,7 @@
 | **决策与实机测速日志（`DECISION_LOG`）** | [EN](docs/DECISION_LOG.md) | 已锁定方法学决策（`D-001`–`D-009`）、Day 1 实机测速、Pilot 冻结锁定表（§3）与各棒 AI 工具使用记录 | 全员 | `持续更新` |
 | **顶会文献对齐表（`LITERATURE_MAP`）** | [EN](docs/LITERATURE_MAP.md) | 2021–2026 顶会相关工作映射、已核验出版元数据及 Related Work 差异化定位 | 第三棒写作用 | `已完成` |
 | **交接文档标准模板（`HANDOFF_TEMPLATE`）** | [EN](docs/HANDOFF_TEMPLATE.md) | 供第二棒在 12 月 11 日晚撰写 `docs/HANDOFF_2.md` 使用的标准化交接模板 | 第二棒（Day 6） | `模板就绪` |
-| **终版 9.0 页论文（`paper/main.pdf`）** | [PDF](paper/main.pdf) \| [main.tex](paper/main.tex) | 官方 ICLR 2027 模板（正文精确 **9.0 页** + 13 页文献/附录，零溢出零未定义引用） | 评审 + 全员 | `Shift D 终稿` |
+| **终版 9.0 页论文（`paper/main.pdf`）** | [PDF](paper/main.pdf) \| [main.tex](paper/main.tex) | 官方 ICLR 2027 模板（正文精确 **9.0 页** + 18 页文献/附录，含 Best-Paper 摘要导言、全表加粗/下划线最优次优对比、14 项总表及附录 G 8 图视觉画廊，零溢出） | 评审 + 全员 | `Shift D 终稿` |
 | **10 分钟纯英文极简视觉双格式 PPT** | [矢量 PDF](paper/slides.pdf) \| [可编辑 PPTX](docs/DATA8014_Final_Presentation.pptx) | **纯英文 17 页（13 主汇报 + 2 备用 + 14 项全实验总表 + 末页回归主题四大法则总结）**：3D 球面流形、Gram/CKA/JVP 热力图、真实 CIFAR-10 去噪/复制画廊与英文计时演讲备注 | 结课汇报 + 全员 | `Shift D 终稿` |
 | **零基础中文全景解读与答辩手册** | [中文 PDF](docs/DATA8014_Project_Guide_zh.pdf) \| [LaTeX](docs/DATA8014_Project_Guide_zh.tex) | **无代号大白话通俗讲义**：零基础扩散入门、双战场设计、全项目 14 项试错脉络、17 页 PPT 逐页上台讲稿与 10 个马毅老师视角模拟答辩 Q&A | 零基础速通 / 答辩演练 | `Shift D 终稿` |
 
@@ -209,7 +209,7 @@ OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 MKL_THREADING_LAYER=GNU python scripts/smoke
 ## 7. DATA 8014 最终提交合规检查表
 
 - [x] **论文排版（`paper/main.tex`）**：官方 ICLR 2027 模板，填写 `DATA 8014` 课程元信息，`\maketitle` 后覆盖页眉，清除全部开题报告残留。
-- [x] **页数红线**：正文精确 **9.0 页**（含置于 `\clearpage\bibliography{references}` 之前的 **Member Contributions** 与 **Use of AI Tools**），全篇 22 页零溢出、零未定义引用。
+- [x] **页数红线**：正文精确 **9.0 页**（含置于 `\clearpage\bibliography{references}` 之前的 **Member Contributions** 与 **Use of AI Tools**），含 14 项总表与附录 G 8 图视觉画廊，全篇 27 页零溢出、零未定义引用。
 - [x] **文献与零泄露锁**：24 条引用全部核验；4 个 Shift C SHA-256 锁定文件零改动；Shift D 全部实验严守全新独立种子 `201–205` / `201–203`（`29/29 pytest` 全绿）。
 - [x] **仓库清洁度**：`shift-d` 分支干净无硬编码凭据、无模型权重、无 `data` 软链与大体积二进制文件。
 - [x] **纯英文双格式极简视觉汇报 PPT**：17 页 `paper/slides.pdf` 与 `docs/DATA8014_Final_Presentation.pptx`（页面与 10 分钟演讲备注均纯英文；含 3D 球面流形、Gram/CKA/JVP 热力图、真实 CIFAR-10 去噪/复制画廊、DATA 8014 Ch. 2–6 / HW1–HW4 对齐、14 项全实验汇总总表及末页回归主题四大法则收束）。

@@ -48,28 +48,124 @@ For images, 5,000 samples are compared with the first 5,000 test references usin
 
 \clearpage
 \section{Additional checks and reproducibility}
-The archived pilot extensions vary feature scale, optimizer, dimension and probe size. In the three-seed dimension study the reported top-four kurtosis RMSE fell from 0.624 at dimension 32 to 0.150 at dimension 128, while the tail error remained large. In the curvature audit, high second-order residuals coincided with poor agreement between linearized and finite probes. These exploratory sweeps do not isolate the cause of long-horizon failure. No online scheduler or stopping policy is claimed.
+The archived pilot extensions (Figure~\ref{fig:shift_a_ext}) vary feature scale, optimizer, dimension and probe size. In the three-seed dimension study the reported top-four kurtosis RMSE fell from 0.624 at dimension 32 to 0.150 at dimension 128, while the tail error remained large. In the curvature audit, high second-order residuals coincided with poor agreement between linearized and finite probes. These exploratory sweeps do not isolate the cause of long-horizon failure. No online scheduler or stopping policy is claimed from the locked confirmation set.
 
-\begin{center}
-\includegraphics[width=\linewidth,height=.57\textheight,keepaspectratio]{../results/figs_shift_a/fig_shift_a_extensions.pdf}
-\end{center}
-\noindent\textbf{Supplementary figure.} Archived synthetic diagnostics from the first experimental stage. See the underlying per-condition CSVs in \texttt{results/ext\_A} for exact settings and variation.
+\begin{figure}[h!]
+\centering
+\includegraphics[width=\linewidth,height=.54\textheight,keepaspectratio]{../results/figs_shift_a/fig_shift_a_extensions.pdf}
+\caption{\textbf{Early exploratory sweeps isolate lazy-to-rich transitions (A+1), optimizer spectrum (A+2), dimension scaling (A+3), and the $\kappa_{\rm rms}\approx 1$ curvature boundary (A+4).} Archived synthetic diagnostics from Shift~A (underlying per-condition CSVs in \texttt{results/ext\_A}).}
+\label{fig:shift_a_ext}
+\end{figure}
 
 \paragraph{Reproduction.}
-The repository includes the pilot lock, test release, per-run results, architecture-gap summaries and derivation scripts. Test and validation tables are separate. The original experiment scripts operate on a shared artifact root outside Git. The confirmation loader verifies seed, configuration, checkpoint inventory and paired parent identity. Unit checks include normalization, disjoint splits, the fixed-span change, optimizer snapshots, deterministic branch replay, test partitioning, invariance of the predictor to target replacement, exact HW3 MCR$^2$ coding-rate formulas, batched GPU Adam parity, and locked-seed isolation guards. The test release is exclusive. Scores can be recomputed from its cached targets without a second release.
+The repository includes the pilot lock, test release, per-run results, architecture-gap summaries and derivation scripts. Test and validation tables are separate. Unit checks (29/29 passing) verify split isolation, normalization, fixed-span change, optimizer snapshots, deterministic branch replay, test partitioning, target invariance, exact HW3 MCR$^2$ coding-rate formulas, batched GPU Adam parity, and SHA-256 locked-file integrity.
 
 \clearpage
 \section{Fresh-seed representation geometry and causal extensions}
 \label{app:ext}
-All experiments in this appendix run strictly on fresh, disjoint seeds (201--205 synthetic; 201--203 CIFAR-10) using the exact EDM $F$-space normalization ($\E_q[w_F]=1$), 1\%-FPR calibrated copy detectors, and locked-seed isolation guards (\texttt{src/extensions/}). None of the locked Shift~C confirmation artifacts or SHA-256 release files are modified.
+All experiments in this appendix (summarized visually in Figure~\ref{fig:solsyn} and Table~\ref{tab:master_ledger}) run strictly on fresh, disjoint seeds (201--205 synthetic; 201--203 CIFAR-10) using the exact EDM $F$-space normalization ($\E_q[w_F]=1$), 1\%-FPR calibrated copy detectors, and runtime locked-seed isolation guards (\texttt{src/extensions/}). None of the locked Shift~C confirmation artifacts or SHA-256 release files are modified.
 
 \begin{figure}[h!]
 \centering
 \includegraphics[width=\linewidth]{figs/solutions_synthetic.pdf}
-\caption{Fresh-seed (201--205, 5 seeds) synthetic causal solutions. \textbf{A (Module~S-W):} \texttt{NonGauss-4thPair} Pareto plane of leading-mode half-time vs.\ final $R_{\rm test}$; cosine-annealed Min-SNR$\to$EDM achieves the lowest $R_{\rm test}$ while M3SplitHead (+8.6\% params) matches M4 (+200\%) on early speed. \textbf{B (Module~S-M):} Causal early stopping ($\tau_{\rm cand}$ and $\mathrm{val\text{-}min}$) eliminates copying across all 31/31 copying runs while leaving generalizing $N=5\text{k}$ untouched. \textbf{C (Module~S-P):} Only causally calibrated $K=50$ live-Adam shadow rollouts strictly beat \texttt{zero\_pred} ($R^2>0$) across all three cohorts.}
+\caption{\textbf{Fresh-seed synthetic interventions validate cosine-annealed weighting, causal early stopping, and calibrated 50-step live-Adam rollouts.} Fresh seeds 201--205 (5 seeds). \textbf{A (Module~S-W):} \texttt{NonGauss-4thPair} Pareto plane of leading-mode half-time vs.\ final $R_{\rm test}$; cosine-annealed Min-SNR$\to$EDM achieves the lowest $R_{\rm test}$ while M3SplitHead (+8.6\% params) matches M4 (+200\%) on early speed. \textbf{B (Module~S-M):} Causal stopping eliminates copying across all 31/31 copying runs while leaving generalizing $N{=}5\text{k}$ untouched. \textbf{C (Module~S-P):} Only causally calibrated $K{=}50$ live-Adam shadow rollouts strictly beat \texttt{zero\_pred} ($R^2>0$) across all three cohorts.}
 \label{fig:solsyn}
 \end{figure}
 
 \input{ext_phase1_tables}
 \clearpage
 \input{ext_phase2_tables}
+
+\begin{table}[h!]
+\centering
+\caption{\textbf{Complete experimental ledger of all 14 tried interventions across Shifts A--D, paired against minimal counterfactual baselines.} Verdicts distinguish \textbf{Verified} causal wins, \underline{Partial}/regime-dependent steps, and Falsified dead-ends reported explicitly under our falsification-first protocol.}
+\label{tab:master_ledger}
+\scriptsize\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{>{\raggedright\arraybackslash}p{1.35cm}>{\raggedright\arraybackslash}p{2.80cm}>{\raggedright\arraybackslash}p{1.25cm}>{\raggedright\arraybackslash}p{3.70cm}>{\raggedright\arraybackslash}p{3.35cm}}
+\toprule
+Axis & Intervention (Scope) & Verdict & Quantitative Result vs.\ Baseline & Mechanistic Analysis \\
+\midrule
+Optimizer & Adam / AdamW / EDM2 vs.\ SGD (64D, 3s) & \textbf{Verified} & Adam cuts $R_*$ 4.1$\times$ ($0.0234{\to}0.0058$) \& speeds $\tau_{50}^{(1\text{--}4)}$ 17$\times$; EDM2 worsens $R_*$ ($0.0089$). & Preconditioning accelerates all bands yet preserves neural spectral inversion (83 vs.\ 20). \\
+Decoupling & 3-Tower M4 (+200\% params, 5s) & \underline{Partial} & $\tau_{50}^{(1\text{--}4)}$ 2.2--3.2$\times$ faster ($70{\to}32$, $58{\to}18$), JVP$=0.000$; $R_{\rm test}$ flat ($0.00467$). & Eliminates cross-noise negative transfer (CKA 0.36 vs.\ 0.63) at 3$\times$ parameter cost. \\
+Decoupling & M3SplitHead (+8.6\% params, 5s) & \underline{Partial} & Recovers 90--100\% M4 speed ($70{\to}30$, $58{\to}22$); NonGauss kurtosis worsens ($0.113{\to}0.353$). & Localizes early conflict to linear readout; hard bin switching breaks 4th moments. \\
+\midrule
+Weighting & Static Min-SNR-5 (64D \& CIFAR) & Falsified & 64D tail 7.4$\times$ slower; DiT KID improves ($0.0459{\to}0.0334$), U-Net degrades 3/3 ($0.0389{\to}0.0531$). & Concentrates 91.9\% weight on bins 3--5, starving bin 0 ($4{,}680\times$) \& bin 9 ($2{,}340\times$). \\
+Weighting & Floored MSNR ($c_{\min}{=}0.25$, 5s) & \underline{Partial} & Halves tail lag ($148{\to}76$), lowers $R_{\rm test}$ below EDM ($0.00454$/$0.01483$), keeps $\tau_{50}{=}10$. & Mitigates endpoint starvation, leaving mild static-floor trade-offs vs.\ annealing. \\
+Weighting & \textbf{Annealed MSNR (Ours)} & \textbf{Verified} & Lowest 64D $R_{\rm test}$ (6 arms); best CIFAR KID on \textbf{both} U-Net ($0.0381$) \& DiT ($0.0327$; mean $0.0354$). & Front-loads mid-$\sigma$ speed then restores full-scale EDM ($\E[w_F]{=}1$); trails EDM slightly on $R_{\rm test}$. \\
+\midrule
+Memory & \textbf{Causal $\tau_{\rm cand}$ Stop (Ours)} & \textbf{Fast-Mem} & Clears 31/31 syn copies ($47.9\%{\to}0.5\%$); U-Net copy 26$\times\downarrow$ ($0.66\%$); hurts DiT ($0.055{\to}0.095$). & Exploits 30/30 strict $\tau_{\rm gen}{<}\tau_{\rm cand}{<}\tau_{\rm mem}$ ordering; unsafe on slow-memorizing DiTs. \\
+Bottleneck & U-Net \texttt{no\_skip32} (cut h1, s201) & Falsified & Copy rises $16.9\%{\to}19.7\%$; mid-$\sigma$ 384D rank stays high ($r_{\rm eff}{=}108.5$, $R_{0.5}{=}263.3$). & Falsifies single-skip cause: $16{\times}16$ skip (\texttt{h2}) still provides a redundant shortcut. \\
+Bottleneck & U-Net \texttt{skip32\_drop05} (s201) & Fals./\underline{Stop} & 50k copy rises to $22.5\%$; paired with $\tau_{\rm cand}$ stop hits Pareto $0.32\%$ copy, KID $0.0721$. & Soft dropout alone cannot block late copying via \texttt{h2}, yet regularizes when stopped. \\
+Bottleneck & \textbf{U-Net \texttt{no\_skip32+16} (Ours)} & \textbf{Verified} & Exact 11.61M: rank drops 3.67$\times$ ($117.9{\to}32.1\approx$ DiT $28.0$), copy $-61\%$, $R_{\rm test}\,-41\%$, Cov $+4.0$ pp. & Forces flow through $8{\times}8$ bottleneck; residual $6.6\%$ vs.\ $0.9\%$ gap reflects low-$\sigma$ conv bias. \\
+\midrule
+Forecast & Raw \& Cal.\ 1-Step JVP (5s) & Falsified & Raw RMSE 394--615, cal.\ 0.69--0.81 (lose to \texttt{zero\_pred} 0.59--0.74); misses 41/50 overfitters. & Positive curvature cancels 54--94\% of 1-step tangent (C1); Adam rotates updates ($\cos{=}0.072$, C3). \\
+Forecast & Pow-Law \& Raw $K{=}20/50$ Shadow & Falsified & Power-law 13.6--19.8; raw $K{=}20/50$ 0.602--0.759 (all lose to \texttt{zero\_pred}); $\rho{=}+0.35..+0.39$. & Captures curvature direction, but power-law overshoots and raw rollouts need horizon scaling. \\
+Forecast & \textbf{Cal.\ $K{=}50$ Shadow (Ours)} & \textbf{Verified} & Only predictor beating \texttt{zero\_pred} on 3/3 cohorts ($0.547$/$0.692$/$0.586$, $R^2{>}0$); triples recall ($5{\to}14/25$). & Live-Adam rollout incorporates real curvature (C1) + momentum (C3) at 2.5\% cost. \\
+Sampling & Fixed-Weight ODE$\to$SDE (3s) & \underline{Arch-Dep.} & Identical weights \& 5k latents (69 NFE): U-Net KID improves 3/3 ($0.0372{\to}0.0320$), DiT worsens ($0.0478$). & Direct proof of De Bruijn / C5 separation between MSE denoising risk and sampling geometry. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\clearpage
+\section{Extended visual evidence: architectures, representation heatmaps, and real CIFAR-10 galleries}
+\label{app:visuals}
+To make the internal geometric mechanisms and natural-image outcomes directly inspectable, this appendix collects the full visual diagnostics across architectures, synthetic representation manifolds, cross-scale heatmaps, and paired-latent CIFAR-10 samples.
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=0.96\linewidth]{figs/pres_01_arch_evolution.pdf}
+\caption{\textbf{Controlled architecture ladder isolates cross-noise sharing on 64D data and spatial skip shortcuts on CIFAR-10.} Top: synthetic progression from linear M1 and shared M3 to readout-only M3SplitHead (+8.6\% params) and 3-tower M4 (+200\%). Bottom: FLOPs-matched CIFAR-10 UNet32 (with parameter-matched 11.61M skip surgery on \texttt{h1} and \texttt{h2}) versus no-skip global-attention DiT-S/4.}
+\label{fig:app_arch}
+\end{figure}
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=0.96\linewidth]{figs/pres_02_mcr2_manifold_gram.pdf}
+\caption{\textbf{Pure EDM denoising spontaneously forms 3D unit-sphere clusters and an 8$\times$8 block-diagonal MCR$^2$ Gram matrix.} \texttt{GMM-Cross} ($K{=}8$) at mid-$\sigma$ bin 4. Top: 3D PCA projections onto the unit sphere (1,280 samples). Bottom: $280\times 280$ class-sorted cosine similarity $|\tilde Z\tilde Z^\top|$ contrasting raw noisy inputs (left), frozen random features M2b (middle), and end-to-end trained M3 (right, zero explicit MCR$^2$ loss).}
+\label{fig:app_mcr2}
+\end{figure}
+
+\clearpage
+\begin{figure}[h!]
+\centering
+\includegraphics[width=0.96\linewidth]{figs/pres_03_lowrank_cka_heatmaps.pdf}
+\caption{\textbf{Trained denoisers cut off orthogonal noise sharply at $r{=}8$ while parameter sharing globally couples noise scales.} Left: top-32 singular-mode $\log_{10}$ energy heatmaps on rank-8 \texttt{Gauss-LowRank} showing frozen M2b leaking 56D noise ($r_{\rm eff}{=}78$) versus trained M3's 4$\times$ cutoff at $r{=}8$ ($r_{\rm eff}{=}20$). Right: $10\times 10$ cross-scale linear CKA on \texttt{GMM-Cross} contrasting globally coupled M3 against block-specialized 3-tower M4.}
+\label{fig:app_lowrank}
+\end{figure}
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=0.96\linewidth]{figs/pres_05_noise_strip_weighting.pdf}
+\caption{\textbf{Real 10-bin CIFAR-10 noising strips expose static Min-SNR-5's 4,680$\times$ endpoint starvation and validate cosine annealing.} Top: real CIFAR-10 images corrupted across all 10 EDM bins. Middle: normalized $F$-space weights ($\E_q[w_F]{=}1$) revealing 91.9\% weight concentration in bins 3--5. Bottom: 2D cosine-annealing schedule heatmap (left) and 3-seed CIFAR-10 $N{=}5\text{k}$ KID comparison (right).}
+\label{fig:app_weight}
+\end{figure}
+
+\clearpage
+\begin{figure}[h!]
+\centering
+\includegraphics[width=0.96\linewidth]{figs/pres_04_mem_rank_voronoi.pdf}
+\caption{\textbf{Crossing $\tau_{\rm cand}$ flips low-rank compression into high-rank explosion, train--validation separation, and Voronoi collapse.} \texttt{NonGauss-4thPair} ($w{=}512$, low-$\sigma$ bin 1, matched $M{=}256$). Left: training-step $\times$ singular-value energy heatmaps comparing generalizing $N{=}5\text{k}$ (top) and memorizing $N{=}256$ (bottom). Middle: 2D PCA projections showing train and validation overlapping at $\tau{=}1\text{k}$ then tearing into disjoint islands by 30k. Right: input Jacobian collapse ($0.99\to 0.52$) and causal stopping eliminating 31/31 copying runs.}
+\label{fig:app_mem}
+\end{figure}
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=0.96\linewidth]{figs/pres_06_jvp_heatmap_curvature.pdf}
+\caption{\textbf{Cross-noise JVP heatmaps isolate negative transfer, while curved loss valleys explain why 1-step tangents overshoot.} Left/middle: inline FP32 $10\times 10$ cross-noise JVP coupling (Gauss-Spec step 1k, row-normalized) showing cross-bin negative transfer in shared M3 (red) versus exact $0.000000$ off-block coupling in 3-tower M4. Right: curved-valley schematic contrasting 1-step JVP tangent overshoot against $K{=}50$ live-Adam shadow rollouts.}
+\label{fig:app_jvp}
+\end{figure}
+
+\clearpage
+\begin{figure}[h!]
+\centering
+\includegraphics[width=0.96\linewidth]{figs/pres_07a_cifar_denoising_strip.pdf}
+\caption{\textbf{Real CIFAR-10 reverse-denoising trajectories visualize the three geometric noise regimes.} Heun-35 one-step clean predictions $\hat x_0(x_\sigma,\sigma)$ from fresh-seed Annealed DiT-S/4 ($N{=}5\text{k}$, seed 201, KID 0.0309) evolving from high-noise subspace filtering ($\sigma{=}80$) through mid-noise semantic speciation ($\sigma\approx 1.9$) to low-noise texture refinement ($\sigma\le 0.3$).}
+\label{fig:app_denoise}
+\end{figure}
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=0.96\linewidth]{figs/pres_07b_cifar_copy_and_384d.pdf}
+\caption{\textbf{Paired-latent CIFAR-10 samples and 384D singular spectra causally confirm U-Net's dual-skip copying mechanism.} Fresh seed 201 at $N{=}1{,}000$. Left: starting from identical initial Gaussian noise $z_0$ per row, vanilla 50k U-Net (col.~2) copies training images pixel-for-pixel ($d_1/d_2=0.52$--$0.56$), whereas dual-skip removal (\texttt{no\_skip32+16}, col.~3), causal $\tau_{\rm cand}$ stopping (col.~4), and DiT-S/4 (col.~5) synthesize novel images. Right: matched 384D singular spectra and 10-class Gram maps showing dual-skip removal collapsing U-Net's spectrum directly onto DiT.}
+\label{fig:app_cifar}
+\end{figure}

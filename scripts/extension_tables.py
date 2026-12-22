@@ -1,4 +1,10 @@
-"""Generate compact LaTeX tables for Phase 1 (fresh seeds 201-205) and Phase 2 CIFAR-10 (fresh seeds 201-203)."""
+r"""Generate compact best-paper LaTeX tables for Phase 1 (fresh seeds 201-205) and Phase 2 CIFAR-10 (fresh seeds 201-203).
+
+Formatting conventions:
+- Explicit direction arrows ($\downarrow$ / $\uparrow$) in metric headers.
+- Clear baseline separation and \textbf{bold} best / \underline{underlined} second-best highlights per block.
+- Takeaway-first bold captions.
+"""
 from __future__ import annotations
 
 from pathlib import Path
@@ -9,6 +15,26 @@ ROOT = Path(__file__).resolve().parents[1]
 EXT = ROOT / "results/ext_solutions"
 CIFAR = ROOT / "results/ext_cifar"
 PAPER = ROOT / "paper"
+
+
+def unique_sorted(vals, lower_is_better: bool = True) -> list[float]:
+    clean = [float(v) for v in vals if pd.notna(v)]
+    clean.sort(reverse=not lower_is_better)
+    out: list[float] = []
+    for v in clean:
+        if not out or abs(v - out[-1]) > 1e-12:
+            out.append(v)
+    return out
+
+
+def style_rank(val: float, ranked_unique: list[float], text: str, use_underline: bool = True) -> str:
+    if pd.isna(val) or not ranked_unique:
+        return text
+    if abs(val - ranked_unique[0]) < 1e-12:
+        return f"\\textbf{{{text}}}"
+    if use_underline and len(ranked_unique) >= 2 and abs(val - ranked_unique[1]) < 1e-12:
+        return f"\\underline{{{text}}}"
+    return text
 
 
 def build_phase1_tables() -> None:
@@ -23,34 +49,53 @@ def build_phase1_tables() -> None:
     lines += [
         r"\begin{table}[h!]",
         r"\centering",
-        r"\caption{Fresh-seed (201--205, 5 seeds) weighting and split-head ablations (Module~S-W, 30k updates). Bold marks the best $R_{\rm test}$ per distribution.}",
+        r"\caption{\textbf{Cosine-annealed Min-SNR achieves the lowest 64D test risk across all six arms while SplitHead (+8.6\% params) matches M4 (+200\%) on early speed.} Fresh-seed (201--205, 5 seeds, 30k updates) weighting and readout ablations (Module~S-W; * marks our proposed arms). Best per distribution in \textbf{bold}, second-best \underline{underlined}.}",
         r"\label{tab:ext_sw}",
-        r"\footnotesize\setlength{\tabcolsep}{2.6pt}",
+        r"\scriptsize\setlength{\tabcolsep}{2.4pt}",
         r"\begin{tabular}{llrrrrrrr}",
         r"\toprule",
-        r"Dist. & Arm & Params & $\tau_{50}^{(1\text{--}4)}$ & $\tau_{50}^{(33\text{--}64)}$ & $R_{\rm test}$ & $R_{\rm bin0}$ & $R_{\rm bin9}$ & MMD$^2$ ($\times 10^3$) \\",
+        r"Dist. & Arm & Params & $\tau_{50}^{(1\text{--}4)}\downarrow$ & $\tau_{50}^{(33\text{--}64)}\downarrow$ & $R_{\rm test}\downarrow$ & $R_{\rm bin0}\downarrow$ & $R_{\rm bin9}\downarrow$ & MMD$^2\downarrow$ \\",
         r"\midrule",
     ]
     arm_labels = {
-        "m3_edm": "M3 EDM",
+        "m3_edm": "M3 EDM (Base.)",
         "m3_min_snr_5": "M3 Min-SNR-5",
-        "m3_floored_msnr": "M3 Floored MSNR",
-        "m3_annealed_msnr": "M3 Annealed MSNR",
-        "m3_split_head": "SplitHead (+8.6\\%)",
-        "m4_edm": "M4 (+200\\%)",
+        "m4_edm": "M4 3-Tower (+200\\%)",
+        "m3_floored_msnr": "Floored MSNR*",
+        "m3_annealed_msnr": "Annealed MSNR*",
+        "m3_split_head": "SplitHead (+8.6\\%)*",
     }
+    arm_order = ["m3_edm", "m3_min_snr_5", "m4_edm", "m3_floored_msnr", "m3_annealed_msnr", "m3_split_head"]
     for d_key, d_lbl in [("Gauss-Spec", "Gauss"), ("NonGauss-4thPair", "NonGauss")]:
         sub = sw[sw.dist == d_key]
-        best_r = sub.groupby("arm")["R_test"].mean().min()
-        for arm in ["m3_edm", "m3_min_snr_5", "m3_floored_msnr", "m3_annealed_msnr", "m3_split_head", "m4_edm"]:
+        rows_d = []
+        for arm in arm_order:
             r = sub[sub.arm == arm]
-            rm = r["R_test"].mean()
-            r_str = f"\\textbf{{{rm:.5f}}}" if abs(rm - best_r) < 1e-9 else f"{rm:.5f}"
+            rows_d.append((
+                arm,
+                int(r["params"].iloc[0]),
+                float(r["tau50_band_1_4"].mean()),
+                float(r["tau50_band_33_64"].mean()),
+                float(r["R_test"].mean()),
+                float(r["R_test_bin0"].mean()),
+                float(r["R_test_bin9"].mean()),
+                float(1000 * r["mmd2_multiscale_mean"].mean()),
+            ))
+        rk_t1 = unique_sorted([x[2] for x in rows_d], True)
+        rk_t2 = unique_sorted([x[3] for x in rows_d], True)
+        rk_rt = unique_sorted([x[4] for x in rows_d], True)
+        rk_b0 = unique_sorted([x[5] for x in rows_d], True)
+        rk_b9 = unique_sorted([x[6] for x in rows_d], True)
+        rk_mm = unique_sorted([x[7] for x in rows_d], True)
+        for arm, prm, t1, t2, rt, b0, b9, mm in rows_d:
             lines.append(
-                f"{d_lbl} & {arm_labels[arm]} & {int(r['params'].iloc[0]):,} & "
-                f"{r['tau50_band_1_4'].mean():.0f} & {r['tau50_band_33_64'].mean():.0f} & "
-                f"{r_str} & {r['R_test_bin0'].mean():.5f} & {r['R_test_bin9'].mean():.5f} & "
-                f"{1000*r['mmd2_multiscale_mean'].mean():.3f} \\\\"
+                f"{d_lbl} & {arm_labels[arm]} & {prm:,} & "
+                f"{style_rank(t1, rk_t1, f'{t1:.0f}')} & "
+                f"{style_rank(t2, rk_t2, f'{t2:.0f}')} & "
+                f"{style_rank(rt, rk_rt, f'{rt:.5f}')} & "
+                f"{style_rank(b0, rk_b0, f'{b0:.5f}')} & "
+                f"{style_rank(b9, rk_b9, f'{b9:.5f}')} & "
+                f"{style_rank(mm, rk_mm, f'{mm:.3f}')} \\\\"
             )
         if d_key == "Gauss-Spec":
             lines.append(r"\midrule")
@@ -60,14 +105,14 @@ def build_phase1_tables() -> None:
     lines += [
         r"\begin{table}[h!]",
         r"\centering",
-        r"\caption{Fresh-seed (201--205, 5 seeds) causal anti-memorization early stopping across 6 copying cells and 2 boundary/generalizing controls (Module~S-M). Copy rates are Heun-30 percentages with positive seed counts out of 5.}",
+        r"\caption{\textbf{Causal early stopping eliminates 31/31 synthetic copying runs and cuts test risk up to 29$\times$ with zero false triggers on generalizing controls.} Fresh-seed (201--205, 5 seeds) Heun-30 copy rates (\% with positive seed counts $/5$, MMD$^2\times 10^3$, Module~S-M). Best Copy\% and $R_{\rm test}$ per row in \textbf{bold}, second-best \underline{underlined}.}",
         r"\label{tab:ext_sm}",
-        r"\footnotesize\setlength{\tabcolsep}{2.6pt}",
+        r"\scriptsize\setlength{\tabcolsep}{2.4pt}",
         r"\begin{tabular}{lrrrrrrrrr}",
         r"\toprule",
-        r"& \multicolumn{3}{c}{Final 30k (unstopped)} & \multicolumn{3}{c}{Causal stop $\tau_{\rm cand}$} & \multicolumn{3}{c}{Causal stop $\mathrm{val\text{-}min}$} \\",
+        r"& \multicolumn{3}{c}{Final 30k (Base.)} & \multicolumn{3}{c}{Causal stop $\tau_{\rm cand}$*} & \multicolumn{3}{c}{Causal stop $\mathrm{val\text{-}min}$*} \\",
         r"\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}",
-        r"Cell (Dist., $N$, $W$) & Copy\% & $R_{\rm test}$ & MMD$^2$ ($\times 10^3$) & Step & Copy\% & $R_{\rm test}$ & Step & Copy\% & $R_{\rm test}$ \\",
+        r"Cell (Dist., $N$, $W$) & Copy\%$\downarrow$ & $R_{\rm test}\downarrow$ & MMD$^2\downarrow$ & Step & Copy\%$\downarrow$ & $R_{\rm test}\downarrow$ & Step & Copy\%$\downarrow$ & $R_{\rm test}\downarrow$ \\",
         r"\midrule",
     ]
     cells = [
@@ -85,12 +130,17 @@ def build_phase1_tables() -> None:
         f30 = sub[sub.policy == "final_30k"]
         tc = sub[sub.policy == "stop_tau_cand"]
         vm = sub[sub.policy == "stop_val_min_causal"]
+        c_vals = [100 * f30["copy_rate"].mean(), 100 * tc["copy_rate"].mean(), 100 * vm["copy_rate"].mean()]
+        r_vals = [f30["R_test"].mean(), tc["R_test"].mean(), vm["R_test"].mean()]
+        rk_c = unique_sorted(c_vals, True)
+        rk_r = unique_sorted(r_vals, True)
+        c0 = style_rank(c_vals[0], rk_c, f"{c_vals[0]:.1f}") + f" ({int(f30['copy_positive'].sum())}/5)"
+        c1 = style_rank(c_vals[1], rk_c, f"{c_vals[1]:.1f}") + f" ({int(tc['copy_positive'].sum())}/5)"
+        c2 = style_rank(c_vals[2], rk_c, f"{c_vals[2]:.1f}") + f" ({int(vm['copy_positive'].sum())}/5)"
         lines.append(
-            f"{lbl} & {100*f30['copy_rate'].mean():.1f} ({int(f30['copy_positive'].sum())}/5) & "
-            f"{f30['R_test'].mean():.3f} & {1000*f30['mmd2_multiscale_mean'].mean():.2f} & "
-            f"{tc['ckpt_step'].mean()/1000:.1f}k & {100*tc['copy_rate'].mean():.1f} ({int(tc['copy_positive'].sum())}/5) & "
-            f"{tc['R_test'].mean():.3f} & {vm['ckpt_step'].mean()/1000:.1f}k & "
-            f"{100*vm['copy_rate'].mean():.1f} ({int(vm['copy_positive'].sum())}/5) & {vm['R_test'].mean():.3f} \\\\"
+            f"{lbl} & {c0} & {style_rank(r_vals[0], rk_r, f'{r_vals[0]:.3f}')} & {1000*f30['mmd2_multiscale_mean'].mean():.2f} & "
+            f"{tc['ckpt_step'].mean()/1000:.1f}k & {c1} & {style_rank(r_vals[1], rk_r, f'{r_vals[1]:.3f}')} & "
+            f"{vm['ckpt_step'].mean()/1000:.1f}k & {c2} & {style_rank(r_vals[2], rk_r, f'{r_vals[2]:.3f}')} \\\\"
         )
     lines += [r"\bottomrule", r"\end{tabular}", r"\end{table}", ""]
 
@@ -102,7 +152,7 @@ def build_phase1_tables() -> None:
     lines += [
         r"\begin{table}[h!]",
         r"\centering",
-        f"\\caption{{Fresh-seed (201--205, 5 seeds) 2k-step prospective forecasting with curvature- and momentum-aware live-Adam shadow rollouts (Module~S-P). Only \\texttt{{shadow\\_K50\\_cal}} beats \\texttt{{zero\\_pred}} (positive $R^2$) on all three cohorts; on the {n_c}/30 Exp.~4 $\\tau_{{\\rm cand}}$ runs, $K{{=}}50$ shadow raises $[\\tau_{{\\rm cand}},\\tau_{{\\rm cand}}+1\\text{{k}}]$ overfit corroboration from {jvp_w}/{n_c} (1-step JVP) to {sh_w}/{n_c}.}}",
+        f"\\caption{{\\textbf{{Only causally calibrated $K{{=}}50$ live-Adam shadow rollouts beat the zero predictor across all three cohorts.}} Fresh-seed (201--205, 5 seeds) 2k-step prospective forecasting (Module~S-P); on the {n_c}/30 Exp.~4 $\\tau_{{\\rm cand}}$ runs, $K{{=}}50$ shadow raises $[\\tau_{{\\rm cand}},\\tau_{{\\rm cand}}+1\\text{{k}}]$ overfit corroboration from {jvp_w}/{n_c} (1-step JVP) to {sh_w}/{n_c}. Best per column in \\textbf{{bold}}, second-best \\underline{{underlined}}.}}",
         r"\label{tab:ext_sp}",
         r"\small\setlength{\tabcolsep}{4pt}",
         r"\begin{tabular}{lrrrrrr}",
@@ -113,29 +163,47 @@ def build_phase1_tables() -> None:
         r"\midrule",
     ]
     pred_order = [
-        ("zero_pred", "Zero predictor ($R^2{=}0$)"),
-        ("baseline3", "Local trend 3 / 3b"),
-        ("jvp_raw", "Raw 1-step JVP"),
-        ("jvp_causal_cal", "Causal-cal.\ JVP"),
+        ("zero_pred", "Zero predictor (Base., $R^2{=}0$)"),
+        ("baseline3", "Local trend 3 / 3b (Base.)"),
+        ("jvp_raw", "Raw 1-step JVP (Base.)"),
+        ("jvp_causal_cal", "Causal-cal.\\ 1-step JVP"),
         ("shadow_K50_pow", "Power-law $K{=}50$ shadow"),
         ("shadow_K20_raw", "Raw $K{=}20$ shadow"),
         ("shadow_K50_raw", "Raw $K{=}50$ shadow"),
-        ("shadow_K50_cal", "\\textbf{Causal-cal.\\ $K{=}50$ shadow}"),
+        ("shadow_K50_cal", "Causal-cal.\\ $K{=}50$ shadow (Ours)"),
     ]
-    for pkey, plbl in pred_order:
-        cells_str = []
-        for coh, task in [("exp3", "1a"), ("exp3", "1b"), ("exp4", "1a")]:
+    cohorts = [("exp3", "1a"), ("exp3", "1b"), ("exp4", "1a")]
+    grid_rm = {c: [] for c in cohorts}
+    grid_sp = {c: [] for c in cohorts}
+    vals_table = {}
+    for pkey, _ in pred_order:
+        for coh, task in cohorts:
             pk = "baseline3b" if (pkey == "baseline3" and task == "1b") else pkey
             sub = sp[(sp.cohort == coh) & (sp.task == task) & (sp.predictor == pk)]
-            rm = sub["rmse"].mean()
-            rs = sub["rmse"].std()
-            sm_v = sub["spearman"].mean()
-            rm_s = f"{rm:.1f}" if rm >= 10 else f"{rm:.3f}"
-            if pkey == "shadow_K50_cal":
-                rm_s = f"\\textbf{{{rm_s}}}"
-            sp_s = "---" if np.isnan(sm_v) else f"{sm_v:+.3f}"
+            rm = float(sub["rmse"].mean())
+            sm_v = float(sub["spearman"].mean()) if sub["spearman"].notna().any() else float("nan")
+            vals_table[(pkey, coh, task)] = (rm, sm_v)
+            grid_rm[(coh, task)].append(rm)
+            if not np.isnan(sm_v):
+                grid_sp[(coh, task)].append(sm_v)
+    rk_rm = {c: unique_sorted(grid_rm[c], True) for c in cohorts}
+    rk_sp = {c: unique_sorted(grid_sp[c], False) for c in cohorts}
+
+    for idx_p, (pkey, plbl) in enumerate(pred_order):
+        cells_str = []
+        for coh, task in cohorts:
+            rm, sm_v = vals_table[(pkey, coh, task)]
+            rm_raw = f"{rm:.1f}" if rm >= 10 else f"{rm:.3f}"
+            rm_s = style_rank(rm, rk_rm[(coh, task)], rm_raw)
+            if np.isnan(sm_v):
+                sp_s = "---"
+            else:
+                sp_s = style_rank(sm_v, rk_sp[(coh, task)], f"{sm_v:+.3f}")
             cells_str.append(f"{rm_s} & {sp_s}")
-        lines.append(f"{plbl} & " + " & ".join(cells_str) + r" \\")
+        lbl_fmt = f"\\textbf{{{plbl}}}" if pkey == "shadow_K50_cal" else plbl
+        lines.append(f"{lbl_fmt} & " + " & ".join(cells_str) + r" \\")
+        if idx_p == 2:
+            lines.append(r"\midrule")
     lines += [r"\bottomrule", r"\end{tabular}", r"\end{table}", ""]
 
     out = PAPER / "ext_phase1_tables.tex"
@@ -160,74 +228,150 @@ def build_phase2_tables() -> None:
     lines += [
         r"\begin{table}[h!]",
         r"\centering",
-        r"\caption{Fresh-seed (201--203) CIFAR-10 $N{=}1{,}000$ causal skip-bottleneck ablation, causal early stopping ($\tau_{\rm cand}$), and matched 384D internal representation geometry (Module~M2). Single-skip ablations (\texttt{no\_skip32}, \texttt{skip32\_drop05}) are seed-201 gate diagnostics; primary arms report 3-seed means.}",
+        r"\caption{\textbf{Removing both U-Net spatial skips collapses mid-$\sigma$ 384D rank 3.67$\times$ onto DiT and cuts pixel copying 61\% at matched 11.61M parameters.} Fresh-seed (201--203) CIFAR-10 $N{=}1{,}000$ causal skip-bottleneck ablation and early stopping (Module~M2; * marks our interventions). Single-skip ablations are seed-201 gate diagnostics; primary arms report 3-seed means. Best across U-Net arms in \textbf{bold}, second-best \underline{underlined}; DiT-S/4 shown below as no-skip reference.}",
         r"\label{tab:ext_cifar_m2}",
-        r"\footnotesize\setlength{\tabcolsep}{3pt}",
+        r"\scriptsize\setlength{\tabcolsep}{2.5pt}",
         r"\begin{tabular}{llrrrrrrrr}",
         r"\toprule",
-        r"Arm & Policy & Seeds & KID ($\downarrow$) & Cov\% & Pix.\ copy\% & $R_{\rm test}$ & $R_{0.5}^{\rm mid}$ & $r_{\rm eff}^{\rm mid}$ & $\Delta_{\rm tv} R^{\rm low}$ \\",
+        r"Arm & Policy & Seeds & KID$\downarrow$ & Cov\%$\uparrow$ & Copy\%$\downarrow$ & $R_{\rm test}\downarrow$ & $R_{0.5}^{\rm mid}$ & $r_{\rm eff}^{\rm mid}$ & $\Delta_{\rm tv} R^{\rm low}$ \\",
         r"\midrule",
     ]
-    m2_rows = [
-        ("m2_unet_edm", "final_50k", "U-Net (11.6M)", "50k"),
-        ("m2_unet_edm", "stop_tau_cand", "U-Net (11.6M)", r"Stop $\tau_{\rm cand}$"),
+    m2_unet = [
+        ("m2_unet_edm", "final_50k", "U-Net 11.6M (Base.)", "50k"),
+        ("m2_unet_edm", "stop_tau_cand", "U-Net 11.6M*", r"Stop $\tau_{\rm cand}$"),
         ("m2_unet_no_skip32", "final_50k", r"U-Net no-skip32", "50k"),
         ("m2_unet_skip32_drop05", "final_50k", r"U-Net skip32-drop", "50k"),
         ("m2_unet_skip32_drop05", "stop_tau_cand", r"U-Net skip32-drop", r"Stop $\tau_{\rm cand}$"),
-        ("m2_unet_no_skip32_16", "final_50k", r"\textbf{U-Net no-skip32+16}", "50k"),
-        ("m2_dit_edm", "final_50k", "DiT-S/4 (25.0M)", "50k"),
-        ("m2_dit_edm", "stop_tau_cand", "DiT-S/4 (25.0M)", r"Stop $\tau_{\rm cand}$"),
+        ("m2_unet_no_skip32_16", "final_50k", r"\textbf{U-Net no-skip32+16*}", "50k"),
     ]
-    for arm, pol, lbl, plbl in m2_rows:
-        es = ev[(ev.arm == arm) & (ev.policy == pol)]
-        if len(es) == 0:
-            continue
-        n_s = len(es)
-        layer = "tokens_384" if arm == "m2_dit_edm" else "bottleneck_384"
-        rm = rp[(rp.arm == arm) & (rp.policy == pol) & (rp.layer == layer) & (rp.regime == "mid")]
-        rl = rp[(rp.arm == arm) & (rp.policy == pol) & (rp.layer == layer) & (rp.regime == "low")]
+    m2_dit = [
+        ("m2_dit_edm", "final_50k", "DiT-S/4 25.0M (Ref.)", "50k"),
+        ("m2_dit_edm", "stop_tau_cand", "DiT-S/4 25.0M", r"Stop $\tau_{\rm cand}$"),
+    ]
+
+    def extract_m2(spec_list):
+        out_rows = []
+        for arm, pol, lbl, plbl in spec_list:
+            es = ev[(ev.arm == arm) & (ev.policy == pol)]
+            if len(es) == 0:
+                continue
+            layer = "tokens_384" if arm == "m2_dit_edm" else "bottleneck_384"
+            rm = rp[(rp.arm == arm) & (rp.policy == pol) & (rp.layer == layer) & (rp.regime == "mid")]
+            rl = rp[(rp.arm == arm) & (rp.policy == pol) & (rp.layer == layer) & (rp.regime == "low")]
+            out_rows.append((
+                lbl, plbl, len(es),
+                float(es["kid"].mean()), float(100 * es["coverage_k5"].mean()),
+                float(100 * es["pixel_copy_rate"].mean()), float(es["R_test"].mean()),
+                float(rm["R_eps_train"].mean()), float(rm["eff_rank_train"].mean()),
+                float(rl["delta_R_tv"].mean()),
+            ))
+        return out_rows
+
+    u_rows = extract_m2(m2_unet)
+    d_rows = extract_m2(m2_dit)
+    rk_uk = unique_sorted([x[3] for x in u_rows], True)
+    rk_uc = unique_sorted([x[4] for x in u_rows], False)
+    rk_up = unique_sorted([x[5] for x in u_rows], True)
+    rk_ur = unique_sorted([x[6] for x in u_rows], True)
+    for lbl, plbl, ns, kid, cov, cp, rt, rm_v, reff, dtv in u_rows:
         lines.append(
-            f"{lbl} & {plbl} & {n_s} & {es['kid'].mean():.4f} & {100*es['coverage_k5'].mean():.1f} & "
-            f"{100*es['pixel_copy_rate'].mean():.2f} & {es['R_test'].mean():.3f} & "
-            f"{rm['R_eps_train'].mean():.1f} & {rm['eff_rank_train'].mean():.1f} & "
-            f"{rl['delta_R_tv'].mean():+.2f} \\\\"
+            f"{lbl} & {plbl} & {ns} & "
+            f"{style_rank(kid, rk_uk, f'{kid:.4f}')} & "
+            f"{style_rank(cov, rk_uc, f'{cov:.1f}')} & "
+            f"{style_rank(cp, rk_up, f'{cp:.2f}')} & "
+            f"{style_rank(rt, rk_ur, f'{rt:.3f}')} & "
+            f"{rm_v:.1f} & {reff:.1f} & {dtv:+.2f} \\\\"
+        )
+    lines.append(r"\midrule")
+    rk_dk = unique_sorted([x[3] for x in d_rows], True)
+    rk_dc = unique_sorted([x[4] for x in d_rows], False)
+    rk_dp = unique_sorted([x[5] for x in d_rows], True)
+    rk_dr = unique_sorted([x[6] for x in d_rows], True)
+    for lbl, plbl, ns, kid, cov, cp, rt, rm_v, reff, dtv in d_rows:
+        lines.append(
+            f"{lbl} & {plbl} & {ns} & "
+            f"{style_rank(kid, rk_dk, f'{kid:.4f}', False)} & "
+            f"{style_rank(cov, rk_dc, f'{cov:.1f}', False)} & "
+            f"{style_rank(cp, rk_dp, f'{cp:.2f}', False)} & "
+            f"{style_rank(rt, rk_dr, f'{rt:.3f}', False)} & "
+            f"{rm_v:.1f} & {reff:.1f} & {dtv:+.2f} \\\\"
         )
     lines += [r"\bottomrule", r"\end{tabular}", r"\end{table}", ""]
 
-    # Table 5: CIFAR-10 N=5,000 Cross-Architecture Annealed Weighting (W-CIFAR)
+    # Table 5: CIFAR-10 N=5,000 Cross-Architecture Annealed Weighting (W-CIFAR) + Cross-Arch Mean
     lines += [
         r"\begin{table}[h!]",
         r"\centering",
-        r"\caption{Fresh-seed (201--203) CIFAR-10 $N{=}5{,}000$ cross-architecture weighting comparison (Module~W-CIFAR, Heun-35 at 50k updates).}",
+        r"\caption{\textbf{Cosine-annealed Min-SNR resolves static Min-SNR's architectural inversion and achieves the best KID on both U-Net and DiT-S/4.} Fresh-seed (201--203, 3 seeds) CIFAR-10 $N{=}5{,}000$ weighting comparison (Module~W-CIFAR, Heun-35 at 50k updates). Best per block in \textbf{bold}, second-best \underline{underlined}.}",
         r"\label{tab:ext_cifar_w}",
-        r"\small\setlength{\tabcolsep}{4.5pt}",
+        r"\footnotesize\setlength{\tabcolsep}{3.5pt}",
         r"\begin{tabular}{llrrrrrr}",
         r"\toprule",
-        r"Backbone & Schedule & Seeds & KID ($\downarrow$) & Cov\% ($\uparrow$) & $R_{\rm test}$ ($\downarrow$) & Affinity & Pix.\ copy\% \\",
+        r"Backbone & Schedule & Seeds & KID$\downarrow$ & Cov\%$\uparrow$ & $R_{\rm test}\downarrow$ & Aff. & Copy\%$\downarrow$ \\",
         r"\midrule",
     ]
-    w_rows = [
-        ("w_unet_edm", "U-Net", "EDM"),
-        ("w_unet_minsnr", "U-Net", "Min-SNR-5"),
-        ("w_unet_annealed", "U-Net", r"\textbf{Annealed MSNR}"),
-        ("w_dit_edm", "DiT-S/4", "EDM"),
-        ("w_dit_minsnr", "DiT-S/4", "Min-SNR-5"),
-        ("w_dit_annealed", "DiT-S/4", r"\textbf{Annealed MSNR}"),
+    w_blocks = [
+        ("U-Net", [("w_unet_edm", "EDM (Base.)"), ("w_unet_minsnr", "Min-SNR-5 (Base.)"), ("w_unet_annealed", "Annealed MSNR (Ours)")]),
+        ("DiT-S/4", [("w_dit_edm", "EDM (Base.)"), ("w_dit_minsnr", "Min-SNR-5 (Base.)"), ("w_dit_annealed", "Annealed MSNR (Ours)")]),
     ]
-    for idx_w, (arm, bk, sc) in enumerate(w_rows):
-        es = ev[ev.arm == arm]
-        if len(es) == 0:
-            continue
-        n_s = len(es)
-        km = es["kid"].mean()
-        ks = es["kid"].std() if n_s > 1 else float("nan")
-        k_str = f"{km:.4f} $\\pm$ {ks:.4f}" if np.isfinite(ks) else f"{km:.4f}"
+    per_sched = {"EDM (Base.)": [], "Min-SNR-5 (Base.)": [], "Annealed MSNR (Ours)": []}
+    for bk, arms in w_blocks:
+        b_rows = []
+        for arm, sc in arms:
+            es = ev[ev.arm == arm]
+            if len(es) == 0:
+                continue
+            n_s = len(es)
+            km = float(es["kid"].mean())
+            ks = float(es["kid"].std()) if n_s > 1 else float("nan")
+            cm = float(100 * es["coverage_k5"].mean())
+            rm = float(es["R_test"].mean())
+            af = float(es["train_affinity"].mean())
+            cp = float(100 * es["pixel_copy_rate"].mean())
+            b_rows.append((sc, n_s, km, ks, cm, rm, af, cp))
+            per_sched[sc].append((km, cm, rm, af, cp))
+        rk_k = unique_sorted([x[2] for x in b_rows], True)
+        rk_c = unique_sorted([x[4] for x in b_rows], False)
+        rk_r = unique_sorted([x[5] for x in b_rows], True)
+        rk_p = unique_sorted([x[7] for x in b_rows], True)
+        for sc, n_s, km, ks, cm, rm, af, cp in b_rows:
+            k_raw = f"{km:.4f} $\\pm$ {ks:.4f}" if np.isfinite(ks) else f"{km:.4f}"
+            sc_s = f"\\textbf{{{sc}}}" if "Ours" in sc else sc
+            lines.append(
+                f"{bk} & {sc_s} & {n_s} & "
+                f"{style_rank(km, rk_k, k_raw)} & "
+                f"{style_rank(cm, rk_c, f'{cm:.1f}')} & "
+                f"{style_rank(rm, rk_r, f'{rm:.4f}')} & "
+                f"{af:.3f} & {style_rank(cp, rk_p, f'{cp:.2f}')} \\\\"
+            )
+        lines.append(r"\midrule")
+
+    # Cross-architecture mean block
+    avg_rows = []
+    for sc in ["EDM (Base.)", "Min-SNR-5 (Base.)", "Annealed MSNR (Ours)"]:
+        vals = per_sched[sc]
+        if len(vals) == 2:
+            avg_rows.append((
+                sc,
+                0.5 * (vals[0][0] + vals[1][0]),
+                0.5 * (vals[0][1] + vals[1][1]),
+                0.5 * (vals[0][2] + vals[1][2]),
+                0.5 * (vals[0][3] + vals[1][3]),
+                0.5 * (vals[0][4] + vals[1][4]),
+            ))
+    rk_ak = unique_sorted([x[1] for x in avg_rows], True)
+    rk_ac = unique_sorted([x[2] for x in avg_rows], False)
+    rk_ar = unique_sorted([x[3] for x in avg_rows], True)
+    rk_ap = unique_sorted([x[5] for x in avg_rows], True)
+    for sc, km, cm, rm, af, cp in avg_rows:
+        sc_s = f"\\textbf{{{sc}}}" if "Ours" in sc else sc
         lines.append(
-            f"{bk} & {sc} & {n_s} & {k_str} & {100*es['coverage_k5'].mean():.1f} & "
-            f"{es['R_test'].mean():.4f} & {es['train_affinity'].mean():.3f} & {100*es['pixel_copy_rate'].mean():.2f} \\\\"
+            f"Mean (2 archs) & {sc_s} & 6 & "
+            f"{style_rank(km, rk_ak, f'{km:.4f}')} & "
+            f"{style_rank(cm, rk_ac, f'{cm:.1f}')} & "
+            f"{style_rank(rm, rk_ar, f'{rm:.4f}')} & "
+            f"{af:.3f} & {style_rank(cp, rk_ap, f'{cp:.2f}')} \\\\"
         )
-        if idx_w == 2:
-            lines.append(r"\midrule")
     lines += [r"\bottomrule", r"\end{tabular}", r"\end{table}", ""]
 
     out = PAPER / "ext_phase2_tables.tex"
@@ -261,7 +405,6 @@ def build_phase2_tables() -> None:
         macro_lines.append(f"\\newcommand{{\\{pfx}Cov}}{{{cm:.1f}\\%}}")
         macro_lines.append(f"\\newcommand{{\\{pfx}Rtest}}{{{rm:.4f}}}")
         macro_lines.append(f"\\newcommand{{\\{pfx}Copy}}{{{pm:.2f}\\%}}")
-    # Cross-architecture averages & U-Net recovery percentage
     ue = ev[ev.arm == "w_unet_edm"]["kid"].mean()
     um = ev[ev.arm == "w_unet_minsnr"]["kid"].mean()
     ua = ev[ev.arm == "w_unet_annealed"]["kid"].mean()

@@ -1,55 +1,55 @@
 \begin{table}[h!]
 \centering
-\caption{Fresh-seed (201--205, 5 seeds) weighting and split-head ablations (Module~S-W, 30k updates). Bold marks the best $R_{\rm test}$ per distribution.}
+\caption{\textbf{Cosine-annealed Min-SNR achieves the lowest 64D test risk across all six arms while SplitHead (+8.6\% params) matches M4 (+200\%) on early speed.} Fresh-seed (201--205, 5 seeds, 30k updates) weighting and readout ablations (Module~S-W; * marks our proposed arms). Best per distribution in \textbf{bold}, second-best \underline{underlined}.}
 \label{tab:ext_sw}
-\footnotesize\setlength{\tabcolsep}{2.6pt}
+\scriptsize\setlength{\tabcolsep}{2.4pt}
 \begin{tabular}{llrrrrrrr}
 \toprule
-Dist. & Arm & Params & $\tau_{50}^{(1\text{--}4)}$ & $\tau_{50}^{(33\text{--}64)}$ & $R_{\rm test}$ & $R_{\rm bin0}$ & $R_{\rm bin9}$ & MMD$^2$ ($\times 10^3$) \\
+Dist. & Arm & Params & $\tau_{50}^{(1\text{--}4)}\downarrow$ & $\tau_{50}^{(33\text{--}64)}\downarrow$ & $R_{\rm test}\downarrow$ & $R_{\rm bin0}\downarrow$ & $R_{\rm bin9}\downarrow$ & MMD$^2\downarrow$ \\
 \midrule
-Gauss & M3 EDM & 381,248 & 70 & 20 & 0.00461 & 0.00081 & 0.00066 & 1.036 \\
-Gauss & M3 Min-SNR-5 & 381,248 & 10 & 146 & 0.00650 & 0.00455 & 0.00841 & 1.400 \\
-Gauss & M3 Floored MSNR & 381,248 & 10 & 50 & 0.00454 & 0.00125 & 0.00185 & 1.102 \\
-Gauss & M3 Annealed MSNR & 381,248 & 10 & 146 & \textbf{0.00449} & 0.00083 & 0.00103 & 1.111 \\
-Gauss & SplitHead (+8.6\%) & 414,144 & 30 & 20 & 0.00453 & 0.00071 & 0.00064 & 0.896 \\
-Gauss & M4 (+200\%) & 1,143,744 & 32 & 20 & 0.00467 & 0.00058 & 0.00059 & 0.746 \\
+Gauss & M3 EDM (Base.) & 381,248 & 70 & \textbf{20} & 0.00461 & 0.00081 & 0.00066 & 1.036 \\
+Gauss & M3 Min-SNR-5 & 381,248 & \textbf{10} & 146 & 0.00650 & 0.00455 & 0.00841 & 1.400 \\
+Gauss & M4 3-Tower (+200\%) & 1,143,744 & 32 & \textbf{20} & 0.00467 & \textbf{0.00058} & \textbf{0.00059} & \textbf{0.746} \\
+Gauss & Floored MSNR* & 381,248 & \textbf{10} & \underline{50} & 0.00454 & 0.00125 & 0.00185 & 1.102 \\
+Gauss & Annealed MSNR* & 381,248 & \textbf{10} & 146 & \textbf{0.00449} & 0.00083 & 0.00103 & 1.111 \\
+Gauss & SplitHead (+8.6\%)* & 414,144 & \underline{30} & \textbf{20} & \underline{0.00453} & \underline{0.00071} & \underline{0.00064} & \underline{0.896} \\
 \midrule
-NonGauss & M3 EDM & 381,248 & 58 & 20 & 0.01504 & 0.00382 & 0.00157 & 0.710 \\
-NonGauss & M3 Min-SNR-5 & 381,248 & 10 & 148 & 0.01634 & 0.00762 & 0.00703 & 1.299 \\
-NonGauss & M3 Floored MSNR & 381,248 & 10 & 76 & 0.01483 & 0.00484 & 0.00250 & 0.923 \\
-NonGauss & M3 Annealed MSNR & 381,248 & 10 & 148 & \textbf{0.01466} & 0.00398 & 0.00173 & 0.803 \\
-NonGauss & SplitHead (+8.6\%) & 414,144 & 22 & 20 & 0.01505 & 0.00370 & 0.00158 & 0.639 \\
-NonGauss & M4 (+200\%) & 1,143,744 & 18 & 22 & 0.01513 & 0.00366 & 0.00121 & 0.498 \\
+NonGauss & M3 EDM (Base.) & 381,248 & 58 & \textbf{20} & 0.01504 & 0.00382 & \underline{0.00157} & 0.710 \\
+NonGauss & M3 Min-SNR-5 & 381,248 & \textbf{10} & 148 & 0.01634 & 0.00762 & 0.00703 & 1.299 \\
+NonGauss & M4 3-Tower (+200\%) & 1,143,744 & \underline{18} & \underline{22} & 0.01513 & \textbf{0.00366} & \textbf{0.00121} & \textbf{0.498} \\
+NonGauss & Floored MSNR* & 381,248 & \textbf{10} & 76 & \underline{0.01483} & 0.00484 & 0.00250 & 0.923 \\
+NonGauss & Annealed MSNR* & 381,248 & \textbf{10} & 148 & \textbf{0.01466} & 0.00398 & 0.00173 & 0.803 \\
+NonGauss & SplitHead (+8.6\%)* & 414,144 & 22 & \textbf{20} & 0.01505 & \underline{0.00370} & 0.00158 & \underline{0.639} \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \begin{table}[h!]
 \centering
-\caption{Fresh-seed (201--205, 5 seeds) causal anti-memorization early stopping across 6 copying cells and 2 boundary/generalizing controls (Module~S-M). Copy rates are Heun-30 percentages with positive seed counts out of 5.}
+\caption{\textbf{Causal early stopping eliminates 31/31 synthetic copying runs and cuts test risk up to 29$\times$ with zero false triggers on generalizing controls.} Fresh-seed (201--205, 5 seeds) Heun-30 copy rates (\% with positive seed counts $/5$, MMD$^2\times 10^3$, Module~S-M). Best Copy\% and $R_{\rm test}$ per row in \textbf{bold}, second-best \underline{underlined}.}
 \label{tab:ext_sm}
-\footnotesize\setlength{\tabcolsep}{2.6pt}
+\scriptsize\setlength{\tabcolsep}{2.4pt}
 \begin{tabular}{lrrrrrrrrr}
 \toprule
-& \multicolumn{3}{c}{Final 30k (unstopped)} & \multicolumn{3}{c}{Causal stop $\tau_{\rm cand}$} & \multicolumn{3}{c}{Causal stop $\mathrm{val\text{-}min}$} \\
+& \multicolumn{3}{c}{Final 30k (Base.)} & \multicolumn{3}{c}{Causal stop $\tau_{\rm cand}$*} & \multicolumn{3}{c}{Causal stop $\mathrm{val\text{-}min}$*} \\
 \cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}
-Cell (Dist., $N$, $W$) & Copy\% & $R_{\rm test}$ & MMD$^2$ ($\times 10^3$) & Step & Copy\% & $R_{\rm test}$ & Step & Copy\% & $R_{\rm test}$ \\
+Cell (Dist., $N$, $W$) & Copy\%$\downarrow$ & $R_{\rm test}\downarrow$ & MMD$^2\downarrow$ & Step & Copy\%$\downarrow$ & $R_{\rm test}\downarrow$ & Step & Copy\%$\downarrow$ & $R_{\rm test}\downarrow$ \\
 \midrule
-Gauss, 256, 256 & 20.9 (5/5) & 0.865 & 10.38 & 1.6k & 1.3 (0/5) & 0.036 & 0.9k & 0.6 (0/5) & 0.025 \\
-Gauss, 512, 256 & 8.3 (5/5) & 0.519 & 3.75 & 3.0k & 1.2 (0/5) & 0.023 & 1.4k & 0.6 (0/5) & 0.018 \\
-NonGauss, 256, 128 & 5.5 (5/5) & 0.652 & 5.02 & 2.8k & 0.7 (0/5) & 0.038 & 1.7k & 0.4 (0/5) & 0.034 \\
-NonGauss, 256, 512 & 47.9 (5/5) & 1.090 & 12.41 & 1.0k & 1.2 (0/5) & 0.043 & 0.5k & 0.5 (0/5) & 0.037 \\
-NonGauss, 512, 256 & 7.7 (5/5) & 0.547 & 4.30 & 3.4k & 1.1 (0/5) & 0.040 & 1.9k & 0.6 (0/5) & 0.028 \\
-NonGauss, 1k, 512 & 6.1 (5/5) & 0.301 & 3.37 & 5.4k & 1.0 (0/5) & 0.036 & 2.3k & 0.4 (0/5) & 0.024 \\
-NonGauss, 1k, 256 (bd.) & 2.6 (1/5) & 0.214 & 1.57 & 7.2k & 0.8 (0/5) & 0.029 & 3.4k & 0.5 (0/5) & 0.023 \\
-NonGauss, 5k, 512 (ctrl) & 0.7 (0/5) & 0.018 & 1.73 & 30.0k & 0.7 (0/5) & 0.018 & 18.5k & 0.5 (0/5) & 0.016 \\
+Gauss, 256, 256 & 20.9 (5/5) & 0.865 & 10.38 & 1.6k & \underline{1.3} (0/5) & \underline{0.036} & 0.9k & \textbf{0.6} (0/5) & \textbf{0.025} \\
+Gauss, 512, 256 & 8.3 (5/5) & 0.519 & 3.75 & 3.0k & \underline{1.2} (0/5) & \underline{0.023} & 1.4k & \textbf{0.6} (0/5) & \textbf{0.018} \\
+NonGauss, 256, 128 & 5.5 (5/5) & 0.652 & 5.02 & 2.8k & \underline{0.7} (0/5) & \underline{0.038} & 1.7k & \textbf{0.4} (0/5) & \textbf{0.034} \\
+NonGauss, 256, 512 & 47.9 (5/5) & 1.090 & 12.41 & 1.0k & \underline{1.2} (0/5) & \underline{0.043} & 0.5k & \textbf{0.5} (0/5) & \textbf{0.037} \\
+NonGauss, 512, 256 & 7.7 (5/5) & 0.547 & 4.30 & 3.4k & \underline{1.1} (0/5) & \underline{0.040} & 1.9k & \textbf{0.6} (0/5) & \textbf{0.028} \\
+NonGauss, 1k, 512 & 6.1 (5/5) & 0.301 & 3.37 & 5.4k & \underline{1.0} (0/5) & \underline{0.036} & 2.3k & \textbf{0.4} (0/5) & \textbf{0.024} \\
+NonGauss, 1k, 256 (bd.) & 2.6 (1/5) & 0.214 & 1.57 & 7.2k & \underline{0.8} (0/5) & \underline{0.029} & 3.4k & \textbf{0.5} (0/5) & \textbf{0.023} \\
+NonGauss, 5k, 512 (ctrl) & \underline{0.7} (0/5) & \underline{0.018} & 1.73 & 30.0k & \underline{0.7} (0/5) & \underline{0.018} & 18.5k & \textbf{0.5} (0/5) & \textbf{0.016} \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \begin{table}[h!]
 \centering
-\caption{Fresh-seed (201--205, 5 seeds) 2k-step prospective forecasting with curvature- and momentum-aware live-Adam shadow rollouts (Module~S-P). Only \texttt{shadow\_K50\_cal} beats \texttt{zero\_pred} (positive $R^2$) on all three cohorts; on the 25/30 Exp.~4 $\tau_{\rm cand}$ runs, $K{=}50$ shadow raises $[\tau_{\rm cand},\tau_{\rm cand}+1\text{k}]$ overfit corroboration from 5/25 (1-step JVP) to 14/25.}
+\caption{\textbf{Only causally calibrated $K{=}50$ live-Adam shadow rollouts beat the zero predictor across all three cohorts.} Fresh-seed (201--205, 5 seeds) 2k-step prospective forecasting (Module~S-P); on the 25/30 Exp.~4 $\tau_{\rm cand}$ runs, $K{=}50$ shadow raises $[\tau_{\rm cand},\tau_{\rm cand}+1\text{k}]$ overfit corroboration from 5/25 (1-step JVP) to 14/25. Best per column in \textbf{bold}, second-best \underline{underlined}.}
 \label{tab:ext_sp}
 \small\setlength{\tabcolsep}{4pt}
 \begin{tabular}{lrrrrrr}
@@ -58,14 +58,15 @@ NonGauss, 5k, 512 (ctrl) & 0.7 (0/5) & 0.018 & 1.73 & 30.0k & 0.7 (0/5) & 0.018 
 \cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
 Predictor & RMSE ($\downarrow$) & $\rho$ ($\uparrow$) & RMSE ($\downarrow$) & $\rho$ ($\uparrow$) & RMSE ($\downarrow$) & $\rho$ ($\uparrow$) \\
 \midrule
-Zero predictor ($R^2{=}0$) & 0.588 & --- & 0.737 & --- & 0.604 & --- \\
-Local trend 3 / 3b & 2.638 & -0.079 & 2.108 & -0.038 & 2.307 & +0.106 \\
-Raw 1-step JVP & 614.8 & +0.359 & 394.1 & +0.315 & 495.8 & +0.318 \\
-Causal-cal.\ JVP & 0.802 & +0.363 & 0.813 & +0.315 & 0.689 & +0.216 \\
-Power-law $K{=}50$ shadow & 17.1 & +0.389 & 19.8 & +0.380 & 13.6 & +0.281 \\
-Raw $K{=}20$ shadow & 0.605 & +0.369 & 0.748 & +0.349 & 0.602 & +0.300 \\
-Raw $K{=}50$ shadow & 0.605 & +0.390 & 0.759 & +0.380 & 0.615 & +0.282 \\
-\textbf{Causal-cal.\ $K{=}50$ shadow} & \textbf{0.547} & +0.375 & \textbf{0.692} & +0.369 & \textbf{0.586} & +0.261 \\
+Zero predictor (Base., $R^2{=}0$) & \underline{0.588} & --- & \underline{0.737} & --- & 0.604 & --- \\
+Local trend 3 / 3b (Base.) & 2.638 & -0.079 & 2.108 & -0.038 & 2.307 & +0.106 \\
+Raw 1-step JVP (Base.) & 614.8 & +0.359 & 394.1 & +0.315 & 495.8 & \textbf{+0.318} \\
+\midrule
+Causal-cal.\ 1-step JVP & 0.802 & +0.363 & 0.813 & +0.315 & 0.689 & +0.216 \\
+Power-law $K{=}50$ shadow & 17.1 & \underline{+0.389} & 19.8 & \textbf{+0.380} & 13.6 & +0.281 \\
+Raw $K{=}20$ shadow & 0.605 & +0.369 & 0.748 & +0.349 & \underline{0.602} & \underline{+0.300} \\
+Raw $K{=}50$ shadow & 0.605 & \textbf{+0.390} & 0.759 & \textbf{+0.380} & 0.615 & +0.282 \\
+\textbf{Causal-cal.\ $K{=}50$ shadow (Ours)} & \textbf{0.547} & +0.375 & \textbf{0.692} & \underline{+0.369} & \textbf{0.586} & +0.261 \\
 \bottomrule
 \end{tabular}
 \end{table}

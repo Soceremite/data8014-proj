@@ -1,11 +1,13 @@
 \begin{table}[t]\centering\small
-\caption{CIFAR-10 at 50k training steps and $N=5{,}000$. Each entry averages three seeds. Heun and stochastic EDM use the same 5,000 initial latents per seed and 69 function evaluations. Lower KID and higher coverage are better.}
-\setlength{\tabcolsep}{5pt}\begin{tabular}{lllrrr}\toprule Model & Loss & Sampler & KID & Coverage & Affinity \\\midrule
-U-Net & EDM & Heun & 0.0372 & 0.417 & 0.521\\
-U-Net & Min-SNR & Heun & 0.0546 & 0.319 & 0.521\\
-U-Net & EDM & Stochastic & 0.0320 & 0.423 & 0.530\\
-DiT & EDM & Heun & 0.0451 & 0.311 & 0.517\\
-DiT & Min-SNR & Heun & 0.0332 & 0.395 & 0.523\\
-DiT & EDM & Stochastic & 0.0478 & 0.305 & 0.501\\
+\caption{\textbf{Static Min-SNR-5 and stochastic sampling invert across CIFAR-10 architectures while decoupling from denoising risk.} Three-seed means at 50k steps and $N{=}5{,}000$; Heun and Stochastic EDM share 5,000 initial latents and 69 NFE. Best per architecture in \textbf{bold}, second-best \underline{underlined}.}
+\label{tab:cifar_main}
+\setlength{\tabcolsep}{4.5pt}\begin{tabular}{lllrrrr}\toprule Model & Loss & Sampler & KID ($\downarrow$) & Cov. ($\uparrow$) & $R_{\rm test}$ ($\downarrow$) & Affinity \\\midrule
+U-Net & EDM (Base.) & Heun ODE & \underline{0.0372} & \underline{0.417} & \textbf{0.256} & 0.521\\
+U-Net & Min-SNR-5 & Heun ODE & 0.0546 & 0.319 & \underline{0.303} & 0.521\\
+U-Net & EDM & Stoch. SDE & \textbf{0.0320} & \textbf{0.423} & \textbf{0.256} & 0.530\\
+\midrule
+DiT-S/4 & EDM (Base.) & Heun ODE & \underline{0.0451} & \underline{0.311} & \textbf{0.246} & 0.517\\
+DiT-S/4 & Min-SNR-5 & Heun ODE & \textbf{0.0332} & \textbf{0.395} & \underline{0.261} & 0.523\\
+DiT-S/4 & EDM & Stoch. SDE & 0.0478 & 0.305 & \textbf{0.246} & 0.501\\
 \bottomrule\end{tabular}\end{table}
 \input{image_commentary}
