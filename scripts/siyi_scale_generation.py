@@ -57,7 +57,7 @@ def analyze(r, path):
         assert state["cursor"] == k * 64
         m.load_state_dict(state["model"])
         risk = ((model(y, s) - ideal) @ d.U.float()).square().mean(0)
-        n = 10000 if k in (10000, final) else 2048
+        n = 10000 if k in (10000, 50000, final) else 2048
 
         def sample(net, n=n):
             x = heun_ode_sample(net, n, 64, 0.01, 80, generator=gen(40000 + r.seed))
@@ -68,7 +68,7 @@ def analyze(r, path):
         err = signed.abs()
         oracle = (
             (sample(d.posterior_mean) / d.eigvals).log().abs().mean().item()
-            if k in [10000, final]
+            if k in [10000, 50000, final]
             else None
         )
         assert torch.isfinite(err).all() and torch.isfinite(risk).all()
@@ -94,13 +94,25 @@ def analyze(r, path):
     )
     pd.DataFrame(
         rows,
-        columns=["arm", "seed", "step", "n", "holdout_risk", "holdout_tail", "head", "tail", "overall", "signed_tail", "oracle"],
+        columns=[
+            "arm",
+            "seed",
+            "step",
+            "n",
+            "holdout_risk",
+            "holdout_tail",
+            "head",
+            "tail",
+            "overall",
+            "signed_tail",
+            "oracle",
+        ],
     ).to_csv(path / "generation.csv", index=False)
 
 
 if __name__ == "__main__":
     torch.set_num_threads(1)
-    plan = pd.read_csv(ROOT / "plan.csv")
+    plan = pd.read_csv(ROOT / (sys.argv[3] if len(sys.argv) > 3 else "plan.csv"))
     todo = [
         r
         for i, r in enumerate(plan.itertuples())

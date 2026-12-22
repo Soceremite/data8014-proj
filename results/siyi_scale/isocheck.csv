@@ -1,0 +1,4 @@
+arm,seed,n,width,norm,gamma,target,min_steps,init
+IE20,401,20000,256,1,0,edm,10000,fresh
+IE20,402,20000,256,1,0,edm,10000,fresh
+IE20,403,20000,256,1,0,edm,10000,fresh

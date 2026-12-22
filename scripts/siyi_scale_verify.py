@@ -16,7 +16,9 @@ from scripts.siyi_scale import ROOT, decision, setup, sha, validation
 
 def verify(root: Path = ROOT):
     torch.set_num_threads(1)
-    manifest = pd.read_csv(root / "plan.csv")
+    manifest = pd.concat(
+        [pd.read_csv(root / name) for name in ("plan.csv", "long.csv", "isocheck.csv")]
+    )
     rows = []
     gens = []
     for r in manifest.itertuples():
@@ -80,7 +82,22 @@ def verify(root: Path = ROOT):
             gens.append(g)
     df = pd.DataFrame(
         rows,
-        columns=["arm", "seed", "target", "n", "parameters", "steps", "elapsed_s", "stop", "risk1k", "risk10k", "tail10k", "last_risk", "last_tail", "change_since10k"],
+        columns=[
+            "arm",
+            "seed",
+            "target",
+            "n",
+            "parameters",
+            "steps",
+            "elapsed_s",
+            "stop",
+            "risk1k",
+            "risk10k",
+            "tail10k",
+            "last_risk",
+            "last_tail",
+            "change_since10k",
+        ],
     )
     df.to_csv(root / "validation.csv", index=False)
     print(df.groupby("stop").steps.agg(["sum", "count"]))
@@ -103,6 +120,27 @@ def verify(root: Path = ROOT):
         "signed_tail",
         "oracle",
     ]
+    long = g[g.seed > 406]
+    if not long.empty:
+        long.to_csv(root / "long_generation.csv", index=False)
+        fig, axes = plt.subplots(2, 2, figsize=(10, 7), layout="constrained")
+        for ax, key in zip(
+            axes.flat, ["holdout_risk", "holdout_tail", "tail", "signed_tail"]
+        ):
+            for arm, q in long.groupby("arm"):
+                t = q.pivot(index="step", columns="seed", values=key)
+                line = ax.plot(t.index, t.median(axis=1), label=arm)[0]
+                ax.plot(t.index, t, color=line.get_color(), alpha=0.22)
+            ax.set(
+                title=key,
+                xlabel="Update",
+                xscale="symlog",
+                yscale="linear" if key == "signed_tail" else "log",
+            )
+            ax.legend()
+        fig.savefig(root / "long.png", dpi=160)
+        plt.close(fig)
+    g = g[g.seed <= 406]
     end = g.query("step==10000").groupby("arm")[metrics].median()
     end.to_csv(root / "generation_10k.csv")
     pairs = []
@@ -111,6 +149,7 @@ def verify(root: Path = ROOT):
         ("ME", "M"),
         ("SE", "S"),
         ("IE", "I"),
+        ("IE20", "IE"),
         ("AH", "AL"),
         ("N20", "A0"),
         ("N1", "A0"),
@@ -142,7 +181,16 @@ def verify(root: Path = ROOT):
                 )
     pd.DataFrame(
         pairs,
-        columns=["arm", "reference", "metric", "n", "median_delta", "min_delta", "max_delta", "lower"],
+        columns=[
+            "arm",
+            "reference",
+            "metric",
+            "n",
+            "median_delta",
+            "min_delta",
+            "max_delta",
+            "lower",
+        ],
     ).to_csv(root / "matched_generation.csv", index=False)
     fig, axes = plt.subplots(3, 3, figsize=(14, 10), layout="constrained")
     for j, arms in enumerate(

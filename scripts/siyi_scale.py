@@ -87,7 +87,18 @@ def train(r):
     with (out / "curves.csv").open("w") as f:
         writer = csv.writer(f, lineterminator="\n")
         writer.writerow(
-            ["step", "risk", "mse", "head", "tail", "norm_head", "norm_tail", "low", "high", "train_mse"]
+            [
+                "step",
+                "risk",
+                "mse",
+                "head",
+                "tail",
+                "norm_head",
+                "norm_tail",
+                "low",
+                "high",
+                "train_mse",
+            ]
         )
 
         def evaluate(k):
@@ -124,7 +135,12 @@ def train(r):
         save(0)
         evaluate(0)
         decisions = {}
-        for block in range(50):
+        gates = (
+            [50000, 75000, 100000]
+            if r.min_steps == 50000
+            else [10000, 20000, 30000, 50000]
+        )
+        for block in range(gates[-1] // 1000):
             idx, eps, sigma, order = replay(
                 seed + block * 1000, arm if not block else "A0"
             )
@@ -146,7 +162,7 @@ def train(r):
                     save(k)
             f.flush()
             w.append(np.mean(history[-10:], axis=0).tolist())
-            if k in [10000, 20000, 30000, 50000]:
+            if k in gates:
                 status = decision(w)
                 decisions[k] = status
                 print(out.name, k, status, round(time.time() - t, 1), flush=True)
@@ -169,6 +185,10 @@ def train(r):
 
 if __name__ == "__main__":
     torch.set_num_threads(1)
-    for i, r in enumerate(pd.read_csv(ROOT / "plan.csv").itertuples()):
+    for i, r in enumerate(
+        pd.read_csv(
+            ROOT / (sys.argv[3] if len(sys.argv) > 3 else "plan.csv")
+        ).itertuples()
+    ):
         if i % int(sys.argv[2]) == int(sys.argv[1]):
             train(r)

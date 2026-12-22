@@ -1,0 +1,7 @@
+arm,seed,n,width,norm,gamma,target,min_steps,init
+S,407,5000,256,1,2.0,x0,50000,fresh
+S,408,5000,256,1,2.0,x0,50000,fresh
+S,409,5000,256,1,2.0,x0,50000,fresh
+SE,407,5000,256,1,2.0,edm,50000,fresh
+SE,408,5000,256,1,2.0,edm,50000,fresh
+SE,409,5000,256,1,2.0,edm,50000,fresh

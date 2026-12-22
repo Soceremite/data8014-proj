@@ -18,6 +18,8 @@ def report(root):
     records = []
     for file in sorted(root.glob("*_*/curves.csv")):
         arm, seed = file.parent.name.rsplit("_", 1)
+        if int(seed) > 406:
+            continue
         d = pd.read_csv(file).assign(arm=arm, seed=int(seed))
         assert not d.step.duplicated().any(), file
         assert (np.diff(d.step) > 0).all(), file
