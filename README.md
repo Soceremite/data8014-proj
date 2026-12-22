@@ -5,7 +5,7 @@
 > **Team**: Yadong Liu · Siyi Qian · Wenzhe Wang  
 > **Latest Release (`shift-d`)** — Shifts A, B, C (**390 SHA-256 locked confirmation runs**) and **Shift D** (**201 fresh-seed representation-geometry & causal-intervention runs** on disjoint seeds `201–205` / `201–203`) are complete and verified (`29/29 pytest` passing; zero modifications to all 4 SHA-256 locked release files).
 >
-> 📄 **[Final 9-Page Report PDF](paper/main.pdf)** · 🖥️ **[16-Slide Vector PDF](paper/slides.pdf)** · 📊 **[Editable English PPTX](docs/DATA8014_Final_Presentation.pptx)** · 📈 **[Results Summary](docs/RESULTS_SUMMARY.md#5-fresh-seed-data-8014-representation-geometry--causal-solutions-shift-d-seeds-201205--201203)** · 🗣️ **[Presentation Notes](docs/PRESENTATION.md)**
+> 📄 **[Final 9-Page Report PDF](paper/main.pdf)** · 🖥️ **[17-Slide Vector PDF](paper/slides.pdf)** · 📊 **[Editable English PPTX](docs/DATA8014_Final_Presentation.pptx)** · 📈 **[Results Summary](docs/RESULTS_SUMMARY.md#5-fresh-seed-data-8014-representation-geometry--causal-solutions-shift-d-seeds-201205--201203)** · 🗣️ **[Presentation Notes](docs/PRESENTATION.md)**
 > **Hardware Policy**: **Single CUDA GPU (`≥ 6 GB` VRAM) fully sufficient** (verified peak VRAM: `0.03 GB` 64D / `2.28 GB` `M5a` UNet / `3.69 GB` `M5b` `DiT-S/4`; zero DDP; optional 2× RTX 5090 job-level parallelism)
 
 ---
@@ -25,7 +25,7 @@ To keep the repository easy to navigate across shifts, detailed specifications, 
 | **[`docs/LITERATURE_MAP.md`](docs/LITERATURE_MAP.md)** | [EN](docs/LITERATURE_MAP.md) | 2021–2026 top-venue literature alignment, published BibTeX metadata & Related Work differentiation | Member C (Writing) | `Complete` |
 | **[`docs/HANDOFF_TEMPLATE.md`](docs/HANDOFF_TEMPLATE.md)** | [EN](docs/HANDOFF_TEMPLATE.md) | Standardized baton-pass template for creating `docs/HANDOFF_2.md` on Dec. 11 evening | Member B (Day 6) | `Template` |
 | **[`paper/main.pdf`](paper/main.pdf)** ([`paper/main.tex`](paper/main.tex)) | [PDF](paper/main.pdf) \| [LaTeX](paper/main.tex) | **Final DATA 8014 Report** (exact **9.0p main text** + 13p References/Appendix; zero overfull/undefined refs) | Reviewers + All | `Shift D Final` |
-| **[`paper/slides.pdf`](paper/slides.pdf)** & **[`DATA8014_Final_Presentation.pptx`](docs/DATA8014_Final_Presentation.pptx)** | [Vector PDF](paper/slides.pdf) \| [PPTX](docs/DATA8014_Final_Presentation.pptx) | **10-Min Pure-English Visual-First Presentation** (16 slides: 13 main + 2 Q&A backup + final 14-experiment master summary table with results & mechanistic analysis; timed English speaker notes) | Presentation + All | `Shift D Final` |
+| **[`paper/slides.pdf`](paper/slides.pdf)** & **[`DATA8014_Final_Presentation.pptx`](docs/DATA8014_Final_Presentation.pptx)** | [Vector PDF](paper/slides.pdf) \| [PPTX](docs/DATA8014_Final_Presentation.pptx) | **10-Min Pure-English Visual-First Presentation** (17 slides: 13 main + 2 Q&A backup + 14-experiment master ledger + full-circle closing synthesis answering the title; timed English speaker notes) | Presentation + All | `Shift D Final` |
 
 ---
 
@@ -41,7 +41,7 @@ flowchart TD
     Q["Central Question: RQ1-RQ3 under Explicit Conditions C1-C5"] --> A["Shift A (Days 1-3, DONE): Exact Theory, M1-M4, Exp 1 (26 Pilot + 60 Confirm), A+1..4, Tier B3+ Benchmark"]
     A --> B["Shift B — Pilot freeze and training of 390 trajectories and forks"]
     B --> C["Shift C — Dec. 14 test release, paired scores, figures and report"]
-    C --> D["Shift D (DONE, branch shift-d): DATA 8014 Representation Geometry (R1/R2), 11 Falsification-First Solutions on Fresh Seeds 201-205/201-203, 9p Report & Visual-First 16-Slide Deck"]
+    C --> D["Shift D (DONE, branch shift-d): DATA 8014 Representation Geometry (R1/R2), 11 Falsification-First Solutions on Fresh Seeds 201-205/201-203, 9p Report & Visual-First 17-Slide Deck"]
     D --> E["Finale: Confirm Siyi Qian Contributions & Live Course Presentation"]
 ```
 
@@ -120,7 +120,7 @@ All Shift D diagnostics and interventions ran strictly on **fresh disjoint seeds
    OMP_NUM_THREADS=1 python scripts/generate_presentation_visuals.py --only 1 2 3 4 5 6 8
    OMP_NUM_THREADS=1 python scripts/build_pptx.py
 
-   # Recompile 9-page paper & 16-slide vector PDF offline via Tectonic
+   # Recompile 9-page paper & 17-slide vector PDF offline via Tectonic
    tectonic -X compile paper/main.tex --only-cached
    tectonic -X compile paper/slides.tex --only-cached
    ```
@@ -166,7 +166,7 @@ OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 MKL_THREADING_LAYER=GNU python scripts/smoke
 │   ├── DECISION_LOG.md              # Locked decisions (D-001~D-009), GPU benchmarks & AI tools log
 │   ├── LITERATURE_MAP.md            # 2021-2026 literature alignment & Related Work differentiation
 │   └── HANDOFF_TEMPLATE.md          # Standardized template for HANDOFF_2.md (Dec. 11 eve)
-├── paper/                           # Final 9.0p DATA 8014 Report (main.pdf) + 16-slide Vector Deck (slides.pdf)
+├── paper/                           # Final 9.0p DATA 8014 Report (main.pdf) + 17-slide Vector Deck (slides.pdf)
 ├── proposal/                        # Untouched historical Nov. 8 submitted research proposal archive
 ├── configs/                         # 26 Rev. 4 Exp 1 Pilot YAML configs + smoke_test.yaml
 ├── scripts/                         # Exp runners, confirmation/extension tables & figs, capture_cifar_visuals.py, generate_presentation_visuals.py, build_pptx.py
@@ -183,5 +183,5 @@ OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 MKL_THREADING_LAYER=GNU python scripts/smoke
 - [x] **Page Limit**: Main text strictly **9.0 pages** (including **Member Contributions** & **Use of AI Tools** before `\clearpage\bibliography{references}`); all extensions strictly in the Appendix (22 pages total, zero overfull boxes).
 - [x] **Citations & Zero-Leakage Locks**: All 24 bibliography entries resolved; 4 Shift C SHA-256 locked files untouched; all Shift D experiments strictly on fresh disjoint seeds `201–205` / `201–203` (`29/29 pytest` passing).
 - [x] **Repository Hygiene**: Clean `shift-d` branch with zero hardcoded credentials, raw checkpoints, `data` symlink, or large binary dumps.
-- [x] **Visual-First Pure-English Dual-Format Presentation**: 16-slide `paper/slides.pdf` & `docs/DATA8014_Final_Presentation.pptx` (100% English slides + timed English speaker notes; 3D manifolds, Gram/CKA/JVP heatmaps, real CIFAR-10 denoising/copy galleries, DATA 8014 Ch. 2–6 / HW1–HW4 mapping, full trial roadmap & final 14-experiment master summary table).
+- [x] **Visual-First Pure-English Dual-Format Presentation**: 17-slide `paper/slides.pdf` & `docs/DATA8014_Final_Presentation.pptx` (100% English slides + timed English speaker notes; 3D manifolds, Gram/CKA/JVP heatmaps, real CIFAR-10 denoising/copy galleries, DATA 8014 Ch. 2–6 / HW1–HW4 mapping, 14-experiment master ledger & full-circle closing synthesis).
 - [ ] **Final Team Sign-Off**: Confirm Siyi Qian's contribution entry in `paper/main.tex` before final upload & run live 10-min rehearsal.

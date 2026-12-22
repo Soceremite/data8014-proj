@@ -325,7 +325,7 @@
 \noindent\textcolor{teal}{\rule[-0.75cm]{2.8pt}{1.45cm}}\hspace{10pt}%
 \begin{minipage}[t]{0.95\textwidth}\vspace{0pt}\raggedright
   {\fontsize{11.5}{14.5}\selectfont\bfseries\textcolor{ink}{One-Sentence Answer: Diffusion training dynamics are governed by the competition between low-dimensional representation compression (generalization) and local high-rank de-compression (memorization), mediated by architectural bottlenecks, multi-scale weighting balance, and optimizer curvature.}}\par\vspace{6pt}
-  {\fontsize{9.0}{11}\selectfont\textcolor{muted}{29/29 automated pytest passing $\cdot$ 4 SHA-256 locked confirmation files untouched $\cdot$ Full 14-experiment ledger on final slide (p.\ 16). Thank you!}}
+  {\fontsize{9.0}{11}\selectfont\textcolor{muted}{29/29 automated pytest passing $\cdot$ 4 SHA-256 locked confirmation files untouched $\cdot$ Full 14-experiment ledger (p.\ 16) \& closing synthesis (p.\ 17).}}
 \end{minipage}
 \clearpage
 
@@ -386,7 +386,7 @@
 % =========================================================================
 % FINAL SLIDE (B3 / 3): COMPLETE MASTER SUMMARY OF ALL 14 TRIED EXPERIMENTS
 % =========================================================================
-\slideheader{Master Summary $\cdot$ All Tried Experiments}{Complete Experimental Ledger: All 14 Tried Interventions, Results \& Analysis}{16 / 16}
+\slideheader{Master Summary $\cdot$ All Tried Experiments}{Complete Experimental Ledger: All 14 Tried Interventions, Results \& Analysis}{16 / 17}
 
 \vspace{-2pt}
 {\fontsize{6.9}{8.2}\selectfont
@@ -414,5 +414,60 @@
 \end{tabular}}
 
 \settingfooter{Complete ledger across Shift A (\texttt{A+2}), locked Shift C (390 runs, seeds 101--105/101--103), and Shift D fresh-seed solutions (201 runs, disjoint seeds 201--205/201--203). \sm{\checkmark} = Verified win, \sm{\triangle} = Partial / regime-dependent, \sm{\times} = Falsified.}
+\clearpage
+
+% =========================================================================
+% SLIDE 17 (FINAL CLOSING): FULL-CIRCLE RETURN TO THE CENTRAL THEME
+% =========================================================================
+\slideheader{Closing Synthesis $\cdot$ Returning to Our Central Question}{What Governs the Training Dynamics of Diffusion Models?}{17 / 17}
+
+\vspace{0.08cm}
+\noindent\textcolor{teal}{\rule[-0.78cm]{2.8pt}{1.12cm}}\hspace{10pt}%
+\begin{minipage}[t]{0.96\textwidth}\vspace{0pt}\raggedright
+  {\fontsize{10.5}{13.5}\selectfont\bfseries\textcolor{ink}{Not any single factor (covariance spectrum, expected loss, or parameter count alone)---training dynamics are governed by a geometric tug-of-war between \textcolor{teal}{low-dimensional representation compression} (generalization) and \textcolor{redacc}{local high-rank de-compression} (memorization), coupled across noise scales by architecture, weighting, and curvature.}}
+\end{minipage}
+
+\vspace{0.42cm}
+\noindent
+\begin{minipage}[t]{0.475\textwidth}\vspace{0pt}\raggedright
+  {\fontsize{8.5}{10}\selectfont\bfseries\textcolor{teal}{LAW I $\cdot$ REPRESENTATION GEOMETRY (CH.\ 2 \& 4)}}\par\vspace{3pt}
+  {\fontsize{11.5}{13.5}\selectfont\bfseries\textcolor{ink}{Compression Drives Generalization}}\par\vspace{4pt}
+  {\fontsize{9.0}{12.2}\selectfont\textcolor{body}{Pure EDM denoising executes \textbf{4$\times$ low-rank subspace filtering} (\texttt{wang2026lowdim}) at high $\sigma$ and spontaneously forms \textbf{8$\times$8 block-diagonal MCR$^2$ clusters} ($\Delta R_{0.5}\approx 70$ bits) at mid $\sigma$; neural parameter sharing inverts linear spectral order (86 vs.\ 20).}}
+\end{minipage}\hfill
+\textcolor{hairline}{\rule[-2.65cm]{0.6pt}{3.05cm}}\hfill
+\begin{minipage}[t]{0.475\textwidth}\vspace{0pt}\raggedright
+  {\fontsize{8.5}{10}\selectfont\bfseries\textcolor{teal}{LAW II $\cdot$ MULTI-SCALE BALANCE (WEIGHTING $\times$ ARCH)}}\par\vspace{3pt}
+  {\fontsize{11.5}{13.5}\selectfont\bfseries\textcolor{ink}{Expected Loss Alone Does Not Govern}}\par\vspace{4pt}
+  {\fontsize{9.0}{12.2}\selectfont\textcolor{body}{Gradient variance ($qw$) shifts dynamics at identical $\E[L]$, and static Min-SNR-5 starves extreme bins 2,340--4,680$\times$, flipping sign across backbones. \textbf{Cosine-Annealed MSNR} ($\E[w_F]{=}1$) reconciles both U-Net \& DiT (mean KID \textbf{0.0354}, Cov \textbf{40.0\%}).}}
+\end{minipage}
+
+\vspace{0.35cm}
+\noindent\textcolor{hairline}{\rule{\textwidth}{0.6pt}}
+\vspace{0.35cm}
+
+\noindent
+\begin{minipage}[t]{0.475\textwidth}\vspace{0pt}\raggedright
+  {\fontsize{8.5}{10}\selectfont\bfseries\textcolor{redacc}{LAW III $\cdot$ ARCHITECTURAL BOTTLENECK (CH.\ 5 \& \S3.3)}}\par\vspace{3pt}
+  {\fontsize{11.5}{13.5}\selectfont\bfseries\textcolor{ink}{Skip Capacity Sets the Edge of Memorization}}\par\vspace{4pt}
+  {\fontsize{9.0}{12.2}\selectfont\textcolor{body}{Past $\tau_{\rm cand}$, compression flips into \textbf{3.6$\times$ coding-rate explosion \& Voronoi collapse} (\texttt{buchanan2025edge}). Parameter-matched removal of both U-Net skips (\texttt{h1+h2}, 11.61M) drops 384D rank 3.67$\times$ onto DiT ($118\to 32 \approx 28$), cutting copying 61\%.}}
+\end{minipage}\hfill
+\textcolor{hairline}{\rule[-2.65cm]{0.6pt}{3.05cm}}\hfill
+\begin{minipage}[t]{0.475\textwidth}\vspace{0pt}\raggedright
+  {\fontsize{8.5}{10}\selectfont\bfseries\textcolor{indigo}{LAW IV $\cdot$ CURVATURE \& SAMPLING (C1, C3, C5)}}\par\vspace{3pt}
+  {\fontsize{11.5}{13.5}\selectfont\bfseries\textcolor{ink}{1-Step Tangents \& MSE Risk Decouple}}\par\vspace{4pt}
+  {\fontsize{9.0}{12.2}\selectfont\textcolor{body}{Positive curvature (54--94\% cancellation) and Adam momentum ($\cos{=}0.072$) break 1-step JVP magnitude---requiring \textbf{calibrated $K{=}50$ live-Adam shadows} ($R^2{>}0$ on 3/3 cohorts)---while fixed-weight ODE vs.\ SDE confirms De Bruijn separation.}}
+\end{minipage}
+
+\vfill
+\noindent\textcolor{teal}{\rule{\textwidth}{1.0pt}}\par\vspace{6pt}
+\noindent
+\begin{minipage}[b]{0.55\textwidth}
+  {\fontsize{13.5}{15.5}\selectfont\bfseries\textcolor{teal}{Thank You $\cdot$ Questions \& Discussion}}\par\vspace{2pt}
+  {\fontsize{8.8}{10.5}\selectfont\textcolor{ink}{\textbf{Yadong Liu $\cdot$ Siyi Qian $\cdot$ Wenzhe Wang}} \textcolor{muted}{\quad|\quad DATA 8014 (Fall 2026) $\cdot$ Prof.\ Yi Ma}}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.43\textwidth}\raggedleft
+  {\fontsize{8.5}{10.5}\selectfont\textcolor{muted}{\textbf{591 Verified Runs} (390 Locked + 201 Fresh Seeds)}}\par\vspace{2pt}
+  {\fontsize{8.5}{10.5}\selectfont\textcolor{muted}{29/29 pytest $\cdot$ 4 SHA-256 Locks Intact $\cdot$ Branch \texttt{shift-d}}}
+\end{minipage}
 
 \end{document}

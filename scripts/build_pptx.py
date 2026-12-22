@@ -1035,7 +1035,7 @@ Diffusion training is a tug-of-war between low-dimensional compression during ge
     qr1 = qp1.add_run()
     qr1.text = (
         "29/29 automated pytest passing · 4 SHA-256 locked confirmation files untouched · "
-        "Full 14-experiment ledger on final slide (p. 16). Thank you!"
+        "Full 14-experiment ledger (p. 16) & closing synthesis (p. 17)."
     )
     qr1.font.name = FONT
     qr1.font.size = Pt(10.0)
@@ -1181,7 +1181,7 @@ All 29 automated tests pass and all 4 SHA-256 locked confirmation files remain u
         s,
         "Master Summary · All Tried Experiments",
         "Complete Experimental Ledger: All 14 Tried Interventions, Results & Analysis",
-        "16 / 16",
+        "16 / 17",
     )
 
     add_open_table(
@@ -1309,7 +1309,184 @@ All 29 automated tests pass and all 4 SHA-256 locked confirmation files remain u
     )
     set_notes(
         s,
-        """[Final Master Ledger — Slide 16 / 16] This final slide compiles every single intervention tried across Shifts A through D—14 experiments in total—with exact seed scope, quantitative outcomes versus baseline, falsification verdicts, and mechanistic root causes. Leaving this slide up during Q&A lets Prof. Ma and reviewers inspect every dead-end, partial trade-off, and verified causal fix in one place.""",
+        """[Master Ledger — Slide 16 / 17] This slide compiles every single intervention tried across Shifts A through D—14 experiments in total—with exact seed scope, quantitative outcomes versus baseline, falsification verdicts, and mechanistic root causes.""",
+    )
+
+    # =========================================================================
+    # SLIDE 17 (FINAL CLOSING): FULL-CIRCLE RETURN TO THE CENTRAL THEME
+    # =========================================================================
+    s = new_slide(prs)
+    add_header(
+        s,
+        "Closing Synthesis · Returning to Our Central Question",
+        "What Governs the Training Dynamics of Diffusion Models?",
+        "17 / 17",
+    )
+
+    # Top lead thesis bar (no heavy box!)
+    tbar = s.shapes.add_shape(
+        MSO_SHAPE.RECTANGLE, Inches(0.50), Inches(1.12), Inches(0.055), Inches(0.84)
+    )
+    tbar.fill.solid()
+    tbar.fill.fore_color.rgb = TEAL
+    tbar.line.fill.background()
+
+    ltb = s.shapes.add_textbox(Inches(0.68), Inches(1.08), Inches(12.15), Inches(0.92))
+    ltf = ltb.text_frame
+    ltf.word_wrap = True
+    ltf.margin_left = ltf.margin_right = ltf.margin_top = ltf.margin_bottom = 0
+    lp = ltf.paragraphs[0]
+    lp.line_spacing = 1.22
+    lr = lp.add_run()
+    lr.text = (
+        "Not any single factor (covariance spectrum, expected loss, or parameter count alone)—"
+        "training dynamics are governed by a geometric tug-of-war between low-dimensional "
+        "representation compression (generalization) and local high-rank de-compression "
+        "(memorization), coupled across noise scales by architecture, weighting, and curvature."
+    )
+    lr.font.name = FONT
+    lr.font.size = Pt(12.2)
+    lr.font.bold = True
+    lr.font.color.rgb = INK
+
+    # Clean 2x2 open hairline grid (visual symmetry with Slide 4's Four Anomalies!)
+    ch_div = s.shapes.add_shape(
+        MSO_SHAPE.RECTANGLE, Inches(0.50), Inches(4.24), Inches(12.333), Inches(0.012)
+    )
+    ch_div.fill.solid()
+    ch_div.fill.fore_color.rgb = HAIRLINE
+    ch_div.line.fill.background()
+    cv_div = s.shapes.add_shape(
+        MSO_SHAPE.RECTANGLE, Inches(6.66), Inches(2.20), Inches(0.012), Inches(4.06)
+    )
+    cv_div.fill.solid()
+    cv_div.fill.fore_color.rgb = HAIRLINE
+    cv_div.line.fill.background()
+
+    laws = [
+        (
+            0.52,
+            2.24,
+            "LAW I · REPRESENTATION GEOMETRY (CH. 2 & 4)",
+            TEAL,
+            "Compression Drives Generalization",
+            "Pure EDM denoising executes 4× low-rank subspace filtering (wang2026lowdim) at high σ and spontaneously forms 8×8 block-diagonal MCR² clusters (ΔR_0.5 ≈ 70 bits) at mid σ; neural parameter sharing inverts linear spectral order (86 vs. 20).",
+        ),
+        (
+            6.92,
+            2.24,
+            "LAW II · MULTI-SCALE BALANCE (WEIGHTING × ARCH)",
+            TEAL,
+            "Expected Loss Alone Does Not Govern",
+            f"Gradient variance (qw) shifts dynamics at identical E[L], and static Min-SNR-5 starves extreme bins 2,340–4,680×, flipping sign across backbones. Cosine-Annealed MSNR (E[w_F]=1) reconciles both U-Net & DiT (mean KID {wc['avg_ann']}, Cov 40.0%).",
+        ),
+        (
+            0.52,
+            4.42,
+            "LAW III · ARCHITECTURAL BOTTLENECK (CH. 5 & §3.3)",
+            RED,
+            "Skip Capacity Sets the Edge of Memorization",
+            "Past τ_cand, compression flips into 3.6× coding-rate explosion & Voronoi collapse (buchanan2025edge). Parameter-matched removal of both U-Net skips (h1+h2, 11.61M) drops 384D rank 3.67× onto DiT (118->32 ≈ 28), cutting copying 61%.",
+        ),
+        (
+            6.92,
+            4.42,
+            "LAW IV · CURVATURE & SAMPLING (C1, C3, C5)",
+            INDIGO,
+            "1-Step Tangents & MSE Risk Decouple",
+            "Positive curvature (54–94% cancellation) and Adam momentum (cos=0.072) break 1-step JVP magnitude—requiring calibrated K=50 live-Adam shadows (R²>0 on 3/3 cohorts)—while fixed-weight ODE vs. SDE confirms De Bruijn separation.",
+        ),
+    ]
+    for x, y, tag, col, title, desc in laws:
+        tb = s.shapes.add_textbox(Inches(x), Inches(y), Inches(5.90), Inches(1.86))
+        tf = tb.text_frame
+        tf.word_wrap = True
+        tf.margin_left = tf.margin_right = tf.margin_top = tf.margin_bottom = 0
+        p0 = tf.paragraphs[0]
+        r0 = p0.add_run()
+        r0.text = tag
+        r0.font.name = FONT
+        r0.font.size = Pt(9.0)
+        r0.font.bold = True
+        r0.font.color.rgb = col
+
+        p1 = tf.add_paragraph()
+        p1.space_before = Pt(4)
+        r1 = p1.add_run()
+        r1.text = title
+        r1.font.name = FONT
+        r1.font.size = Pt(13.5)
+        r1.font.bold = True
+        r1.font.color.rgb = INK
+
+        p2 = tf.add_paragraph()
+        p2.space_before = Pt(5)
+        p2.line_spacing = 1.22
+        r2 = p2.add_run()
+        r2.text = desc
+        r2.font.name = FONT
+        r2.font.size = Pt(10.0)
+        r2.font.color.rgb = BODY
+
+    # Bottom closing teal rule + sign-off
+    c_rule = s.shapes.add_shape(
+        MSO_SHAPE.RECTANGLE, Inches(0.50), Inches(6.48), Inches(12.333), Inches(0.022)
+    )
+    c_rule.fill.solid()
+    c_rule.fill.fore_color.rgb = TEAL
+    c_rule.line.fill.background()
+
+    cb_l = s.shapes.add_textbox(Inches(0.50), Inches(6.58), Inches(7.10), Inches(0.72))
+    ctf_l = cb_l.text_frame
+    ctf_l.word_wrap = True
+    ctf_l.margin_left = ctf_l.margin_right = ctf_l.margin_top = ctf_l.margin_bottom = 0
+    cp0 = ctf_l.paragraphs[0]
+    cr0 = cp0.add_run()
+    cr0.text = "Thank You · Questions & Discussion"
+    cr0.font.name = FONT
+    cr0.font.size = Pt(15.5)
+    cr0.font.bold = True
+    cr0.font.color.rgb = TEAL
+
+    cp1 = ctf_l.add_paragraph()
+    cp1.space_before = Pt(3)
+    cr1 = cp1.add_run()
+    cr1.text = "Yadong Liu · Siyi Qian · Wenzhe Wang   |   DATA 8014 (Fall 2026) · Prof. Yi Ma"
+    cr1.font.name = FONT
+    cr1.font.size = Pt(9.8)
+    cr1.font.color.rgb = BODY
+
+    cb_r = s.shapes.add_textbox(Inches(7.75), Inches(6.62), Inches(5.083), Inches(0.68))
+    ctf_r = cb_r.text_frame
+    ctf_r.word_wrap = True
+    ctf_r.margin_left = ctf_r.margin_right = ctf_r.margin_top = ctf_r.margin_bottom = 0
+    rp0 = ctf_r.paragraphs[0]
+    rp0.alignment = PP_ALIGN.RIGHT
+    rr0 = rp0.add_run()
+    rr0.text = "591 Verified Runs (390 Locked + 201 Fresh Seeds)"
+    rr0.font.name = FONT
+    rr0.font.size = Pt(9.6)
+    rr0.font.bold = True
+    rr0.font.color.rgb = INK
+
+    rp1 = ctf_r.add_paragraph()
+    rp1.alignment = PP_ALIGN.RIGHT
+    rp1.space_before = Pt(3)
+    rr1 = rp1.add_run()
+    rr1.text = "29/29 pytest · 4 SHA-256 Locks Intact · Branch shift-d"
+    rr1.font.name = FONT
+    rr1.font.size = Pt(9.2)
+    rr1.font.color.rgb = MUTED
+
+    set_notes(
+        s,
+        """[Closing Slide — 17 / 17] Returning full circle to our title question—What Governs the Training Dynamics of Diffusion Models?
+Across 591 verified runs, no single factor suffices. Instead, four interlocking geometric laws govern training:
+1. Low-dimensional representation compression drives generalization (4x subspace filtering and emergent mid-noise MCR²).
+2. Multi-scale weighting balance matters beyond expected loss—Cosine-Annealed MSNR reconciles U-Net and DiT.
+3. Architectural skip capacity sets the edge of memorization—parameter-matched removal of U-Net's h1+h2 skips collapses rank 3.67x onto DiT and cuts copying 61%.
+4. Optimizer curvature and sampling geometry decouple 1-step tangents and scalar MSE from long-horizon dynamics and sample quality.
+Thank you Prof. Ma and everyone—we look forward to your questions and discussion!""",
     )
 
     OUT_PPTX.parent.mkdir(parents=True, exist_ok=True)
