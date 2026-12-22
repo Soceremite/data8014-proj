@@ -18,7 +18,9 @@ To keep the repository easy to navigate across shifts, detailed specifications, 
 | :--- | :---: | :--- | :---: | :---: |
 | **[`docs/RESULTS_SUMMARY.md`](docs/RESULTS_SUMMARY.md)** | [EN](docs/RESULTS_SUMMARY.md) \| [中文](docs/RESULTS_SUMMARY.zh-CN.md) | **Living Scoreboard**: Shift A (`F1–F4`), Shift C (390 locked runs), & **Shift D (201 fresh-seed DATA 8014 geometry + causal fixes)** | Everyone / Reviewers | `Shift D Verified` |
 | **[`docs/SHIFT_GUIDES.md`](docs/SHIFT_GUIDES.md)** | [EN](docs/SHIFT_GUIDES.md) \| [中文](docs/SHIFT_GUIDES.zh-CN.md) | **Role-by-Role Playbook**: exact ownership (`Member A/B/C/Finale`), **5-step Member B takeover**, Day 4–6 execution order & Member C guide | Member B & Member C | `Active` |
-| **[`docs/HANDOFF_1.md`](docs/HANDOFF_1.md)** | [EN](docs/HANDOFF_1.md) \| [中文](docs/HANDOFF_1.zh-CN.md) | **Shift A → Shift B Handoff**: exact `$DIFF_SHARED_DIR` paths, split SHA-256 checksums, verified metrics & Member B checklist | Member B (Read First) | `Complete` |
+| **[`docs/HANDOFF_1.md`](docs/HANDOFF_1.md)** | [EN](docs/HANDOFF_1.md) \| [中文](docs/HANDOFF_1.zh-CN.md) | **Shift A → Shift B Handoff**: exact `$DIFF_SHARED_DIR` paths, split SHA-256 checksums, verified metrics & Member B checklist | Member B / Reviewers | `Complete` |
+| **[`docs/HANDOFF_2.md`](docs/HANDOFF_2.md)** & **[`PILOT_FREEZE.json`](docs/PILOT_FREEZE.json)** | [EN](docs/HANDOFF_2.md) \| [JSON](docs/PILOT_FREEZE.json) | **Shift B Handoff & Pilot Freeze** *(branch `codex/shift-b`, included in `shift-d`)*: Seed-0 freeze (JVP + 12 Exp 4 cells), Exp 2 audit (`cos=0.072`) & 390-run confirmation training | Member C / Reviewers | `Complete` |
+| **[`docs/HANDOFF_3.zh-CN.md`](docs/HANDOFF_3.zh-CN.md)** & **[`SHIFT_C_PROTOCOL.md`](docs/SHIFT_C_PROTOCOL.md)** | [中文](docs/HANDOFF_3.zh-CN.md) \| [EN](docs/SHIFT_C_PROTOCOL.md) | **Shift C Handoff & Locked Test Release** *(branch `codex/shift-c`, included in `shift-d`)*: Dec. 14 one-time test release (4 SHA-256 locked files), paired JVP/local-trend scores & CIFAR-10 diagnostics | Everyone / Reviewers | `Complete (Locked)` |
 | **[`docs/EXPERIMENTAL_SPEC.md`](docs/EXPERIMENTAL_SPEC.md)** | [EN](docs/EXPERIMENTAL_SPEC.md) \| [中文](docs/EXPERIMENTAL_SPEC.zh-CN.md) | **Single Source of Truth (Rev. 4+)**: falsifiable `RQ1–RQ3`, explicit conditions `C1–C5`, audited math/probe fixes & **Zero-TBD Master Settings Matrix (§6)** | Everyone | `Locked (Rev. 4+)` |
 | **[`docs/PROJECT_PLAN.md`](docs/PROJECT_PLAN.md)** | [EN](docs/PROJECT_PLAN.md) | Date-anchored 10-day SLAI relay schedule (`Dec. 6 – Dec. 15`), Tier A / `Tier B3+` milestones & Appendix plug-ins | Everyone | `Locked (Rev. 4+)` |
 | **[`docs/DECISION_LOG.md`](docs/DECISION_LOG.md)** | [EN](docs/DECISION_LOG.md) | Locked commitments (`D-001`–`D-009`), Day 1 empirical GPU benchmark, Pilot-freeze registry (§3) & shift-level AI tools log | Everyone | `Living Log` |
@@ -77,7 +79,11 @@ Full day-by-day checklists and handoff gates live in [`docs/SHIFT_GUIDES.md`](do
 
 ---
 
-## 3. Verified Results Achieved So Far (Shift A Highlights)
+## 3. End-to-End Verified Results (`Shift A → Shift B → Shift C → Shift D`)
+
+> **Branch Lineage Note**: Branch `shift-d` is built directly on top of `codex/shift-c` (which itself merges `codex/shift-b` and `master`). Every Shift A, B, C, and D script, handoff doc, SHA-256 locked archive (`results/confirmation/`), and fresh-seed artifact (`results/ext_solutions/`, `results/ext_cifar/`) is preserved intact in `shift-d`.
+
+### 3.1 Shift A Highlights — Mode Acquisition, Sharing & `C1/C2` Foundations (`60` Confirm + `A+1..4`)
 
 Four core mechanistic conclusions are already established across **26 Pilot runs (`seed 0`)**, **60 Multi-Seed Confirmation runs (`12 conditions × 5 paired seeds 101–105`, evaluated strictly on `val_target` & `val_cal`; `test` 100% locked)**, and **four 3-seed Appendix stress tests (`A+1..4`)**. Full tables, per-condition metrics, and remaining open questions are tracked in **[`docs/RESULTS_SUMMARY.md`](docs/RESULTS_SUMMARY.md)** ([简体中文](docs/RESULTS_SUMMARY.zh-CN.md)):
 
@@ -90,7 +96,28 @@ Four core mechanistic conclusions are already established across **26 Pilot runs
 
 - **Paper-Grade CIFAR-10 Hardware Benchmark (Verified & Locked as `Tier B3+`)**: `M5a` UNet (`base_ch=96`, **11.61M**, `1,510M MACs/img`, `59.0 steps/s`, FP32 10-JVP `9.81 s`, peak **`2.28 GB`**) vs. canonical `M5b` `DiT-S/4` (`dim=384, d=12, h=6`, **25.04M**, `1,403M MACs/img`, **`-7.1% ≤ ±15%` FLOPs match**, `47.6 steps/s`, FP32 10-JVP `19.75 s`, peak **`3.69 GB`**) → full 36-run `Tier B3+` fits `~14.6 h` on 1× RTX 5090 (or `~7.3 h` across 2 GPUs).
 
-### Shift D Highlights — DATA 8014 Representation Geometry & 11 Falsification-First Solutions (Fresh Seeds `201–205` / `201–203`)
+### 3.2 Shift B Highlights — Pilot Freeze, Exp 2 Audit & 390-Run Confirmation Training *(from `codex/shift-b`)*
+
+Full details in [`docs/HANDOFF_2.md`](docs/HANDOFF_2.md) and [`docs/PILOT_FREEZE.json`](docs/PILOT_FREEZE.json) (`test` split stayed 100% sealed throughout Shift B):
+
+| Shift B Milestone | Scope & Executed Runs | Key Verified Findings | Artifacts |
+| :--- | :--- | :--- | :--- |
+| **Seed-0 Pilot & Freeze** | `4` Exp 2 + `54` Exp 3 (`18` full + `36` forks) + `30` Exp 4 cells + `2` full CIFAR-10 (`+6` forks) | Frozen selector chose JVP velocity (mean `354.04` vs `390.60` 1-step) & `12` phase-boundary Exp 4 cells before unlocking confirmation. | [`PILOT_FREEZE.json`](docs/PILOT_FREEZE.json)<br>[`pilot_forecasts.csv`](results/confirmation/pilot/pilot_forecasts.csv) |
+| **Exp 2 Probe & Shear Basis Audit** | `26` Shift A trajectories + paired identity vs. shear `L²(q)` M1 bases (`seed 0`) | Median empirical/JVP correlation `0.962` (SGD), `0.768` (Adam), `0.473` (GD); **Adam live vs. frozen-preconditioner cosine = `0.072`** (`C3`); shear basis shifts tail $\tau_{50}$ `70 → 60`. | [`HANDOFF_2.md`](docs/HANDOFF_2.md)<br>[`exp2_probe_run_summary.csv`](results/confirmation/pilot/exp2_probe_run_summary.csv) |
+| **390-Run Confirmation Training** | **330 synthetic** (`90` Exp 3 + `180` forks + `60` Exp 4, seeds `101–105`) + **60 CIFAR-10** (`42` full + `18` forks, seeds `101–103`) | Bit-exact checkpoint & optimizer-moment/RNG restore verified on all `180` synthetic + `18` CIFAR forks; validated offline Heun-35 ODE vs. 69-NFE SDE pipeline. | [`HANDOFF_2.md`](docs/HANDOFF_2.md)<br>[`results/confirmation/val_target/`](results/confirmation/val_target/overall.csv) |
+
+### 3.3 Shift C Highlights — Locked Dec. 14 Test Release & Four Anomalies *(from `codex/shift-c`)*
+
+One-time test release on Dec. 14 (`results/confirmation/test/`, **4 files SHA-256 locked**; full breakdown in [`docs/HANDOFF_3.zh-CN.md`](docs/HANDOFF_3.zh-CN.md) & [`docs/SHIFT_C_PROTOCOL.md`](docs/SHIFT_C_PROTOCOL.md)):
+
+| Shift C Discovery | Quantitative Evidence on Locked Test Release (`101–105` / `101–103`) | Artifacts |
+| :--- | :--- | :--- |
+| **JVP Magnitude Collapse vs. Directional Ranking** | Uncalibrated 1-step JVP loses badly on primary **RMSE** across all `5/5` cohorts (`287.8–711.6` vs. Local Trend `0.29–2.98`, due to `54–94%` curvature cancellation `C1`), yet wins secondary **Spearman ordering** on `4/5` cohorts (`+0.28..+0.550`, CIFAR fork `+0.550 vs +0.283`) and Task 2 risk **AUROC** on Exp 3 (`0.876 vs 0.552`) & CIFAR (`0.892 vs 0.806`). | [`overall.csv`](results/confirmation/test/overall.csv)<br>[`per_seed.csv`](results/confirmation/test/per_seed.csv)<br>[`per_run.csv`](results/confirmation/test/per_run.csv) |
+| **Strict Phase Timing (`τ_gen < τ_cand < τ_mem`) & Probe Misses** | Across `60` Exp 4 runs, loss-based overfitting (`τ_cand`) occurs in `50/60`, covering **30/30** sustained-copying runs with **100% strict lead** (median **`8,750` updates**). Adding the 1-step probe gate (`τ_over`) misses `41/50` overfitters (`9/60` pass; `0/42` on CIFAR). At `N=256`, widening `64→512` raises copying `0.96% → 48.00%`. | [`outcomes.csv`](results/confirmation/test/outcomes.csv)<br>[`samples.csv`](results/confirmation/test/samples.csv) |
+| **CIFAR-10 `N=5k`: Min-SNR Sign Flip & ODE→SDE Split** | `Min-SNR-5` degrades **U-Net** `3/3` (`KID 0.0372 → 0.0546`, Cov `-9.8 pp`) yet improves **DiT-S/4** `3/3` (`KID 0.0451 → 0.0332`, Cov `+8.4 pp`) while scalar $R_{\rm test}$ worsens on both. At fixed weights (69 NFE), switching Heun ODE → Stochastic SDE improves U-Net `3/3` (`0.0372 → 0.0320`) yet slightly worsens DiT (`0.0451 → 0.0478`). | [`samples.csv`](results/confirmation/test/samples.csv)<br>[`HANDOFF_3.zh-CN.md`](docs/HANDOFF_3.zh-CN.md) |
+| **CIFAR-10 `N=1k`: 14× Architectural Copying Split** | At 50k updates, smaller **U-Net** (`11.61M`) copies **`17.10%`** of samples (`277–373` distinct prototypes/seed, Fisher $p < 10^{-112}$, Affinity `0.601`, `unique_fraction=0.37–0.40 < 0.50` gate), whereas FLOPs-matched **DiT-S/4** (`25.04M`) stays at **`1.17%`** with better KID (`0.0600 vs 0.0773`). | [`samples.csv`](results/confirmation/test/samples.csv)<br>[`manifest.json`](results/confirmation/test/manifest.json) |
+
+### 3.4 Shift D Highlights — DATA 8014 Representation Geometry & 11 Falsification-First Solutions (Fresh Seeds `201–205` / `201–203`)
 
 All Shift D diagnostics and interventions ran strictly on **fresh disjoint seeds** (zero leakage into locked Shift C seeds `101–105` / `101–103`; all 4 SHA-256 locked files untouched; full breakdown in [`docs/RESULTS_SUMMARY.md`](docs/RESULTS_SUMMARY.md) §5):
 
@@ -159,14 +186,16 @@ OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 MKL_THREADING_LAYER=GNU python scripts/smoke
 ├── .gitignore / .gitattributes      # Excludes raw artifacts/ckpts/data; enforces LF line endings
 ├── docs/
 │   ├── README.md                    # Documentation index
-│   ├── RESULTS_SUMMARY.md / .zh-CN.md    # Verified conclusions (F1-F4), tables & open questions
+│   ├── RESULTS_SUMMARY.md / .zh-CN.md    # Verified conclusions (Shifts A-D), tables & open questions
 │   ├── SHIFT_GUIDES.md / .zh-CN.md       # Role-by-role ownership & 5-step takeover playbooks
-│   ├── HANDOFF_1.md / .zh-CN.md          # Completed Shift A -> Shift B handoff & shared paths
+│   ├── HANDOFF_1.md / .zh-CN.md          # Shift A -> Shift B handoff & shared paths
+│   ├── HANDOFF_2.md / PILOT_FREEZE.json  # Shift B handoff, Seed-0 Pilot Freeze & 390-run training log
+│   ├── HANDOFF_3.zh-CN.md / SHIFT_C_PROTOCOL.md # Shift C Dec. 14 locked test release & scoring protocol
 │   ├── EXPERIMENTAL_SPEC.md / .zh-CN.md  # Rev. 4+ Single Source of Truth: RQ1-RQ3, C1-C5 & Master Settings
-│   ├── PROJECT_PLAN.md              # Date-anchored 10-day SLAI relay plan (Rev. 4+)
-│   ├── DECISION_LOG.md              # Locked decisions (D-001~D-009), GPU benchmarks & AI tools log
-│   ├── LITERATURE_MAP.md            # 2021-2026 literature alignment & Related Work differentiation
-│   └── HANDOFF_TEMPLATE.md          # Standardized template for HANDOFF_2.md (Dec. 11 eve)
+│   ├── PROJECT_PLAN.md / DECISION_LOG.md # 10-day relay schedule, locked decisions & AI tools log
+│   ├── LITERATURE_MAP.md / PRESENTATION.md # 2021-2026 literature alignment & talk notes
+│   ├── DATA8014_Final_Presentation.pptx  # Pure-English 17-slide editable PowerPoint + speaker notes
+│   └── DATA8014_Project_Guide_zh.pdf     # 23-page zero-background Chinese walkthrough, script & Q&A PDF
 ├── paper/                           # Final 9.0p DATA 8014 Report (main.pdf) + 17-slide Vector Deck (slides.pdf)
 ├── proposal/                        # Untouched historical Nov. 8 submitted research proposal archive
 ├── configs/                         # 26 Rev. 4 Exp 1 Pilot YAML configs + smoke_test.yaml

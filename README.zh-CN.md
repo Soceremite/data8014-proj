@@ -18,7 +18,9 @@
 | :--- | :---: | :--- | :---: | :---: |
 | **已验证结果与核心结论汇总** | [简体中文](docs/RESULTS_SUMMARY.zh-CN.md) \| [EN](docs/RESULTS_SUMMARY.md) | **动态战报**：Shift A（`F1–F4`）、Shift C（390 次锁定验证）及 **Shift D（201 次全新种子 DATA 8014 表征几何与因果修复）** | 全员 / 评审查阅 | `Shift D 已验证` |
 | **分角色执行手册与接力指南** | [简体中文](docs/SHIFT_GUIDES.zh-CN.md) \| [EN](docs/SHIFT_GUIDES.md) | **谁做什么 & 怎么接手**：`Member A/B/C/Finale` 职责总表、**第二棒 5 步无痛接手实操**、Days 4–6 依赖顺序与第三棒接手说明 | 第二棒 / 第三棒 | `执行中` |
-| **第一棒完整交接文档（`HANDOFF_1`）** | [简体中文](docs/HANDOFF_1.zh-CN.md) \| [EN](docs/HANDOFF_1.md) | **Shift A → Shift B 交接详情**：`$DIFF_SHARED_DIR` 精确路径、数据切分 SHA-256 校验和、核心实测指标与 Member B 检查清单 | 第二棒必读 | `已完成` |
+| **第一棒完整交接文档（`HANDOFF_1`）** | [简体中文](docs/HANDOFF_1.zh-CN.md) \| [EN](docs/HANDOFF_1.md) | **Shift A → Shift B 交接详情**：`$DIFF_SHARED_DIR` 精确路径、数据切分 SHA-256 校验和、核心实测指标与 Member B 检查清单 | 第二棒 / 评审 | `已完成` |
+| **第二棒交接与先导冻结（`HANDOFF_2`）** | [EN](docs/HANDOFF_2.md) \| [PILOT\_FREEZE](docs/PILOT_FREEZE.json) | **Shift B 交接与冻结锁**（源自 `codex/shift-b`，已完整合入 `shift-d`）：Seed 0 选型冻结（JVP + 12 格 Exp 4）、Exp 2 审计（`cos=0.072`）与 390 条确认轨迹训练 | 第三棒 / 评审 | `已完成` |
+| **第三棒交接与锁定评测（`HANDOFF_3`）** | [简体中文](docs/HANDOFF_3.zh-CN.md) \| [协议](docs/SHIFT_C_PROTOCOL.md) | **Shift C 交接与一次性测试解锁**（源自 `codex/shift-c`，已完整合入 `shift-d`）：12 月 14 日 4 文件 SHA-256 锁定测试发布、配对预测评分与 CIFAR-10 诊断 | 全员 / 评审 | `已完成（锁定）` |
 | **实验与工程总规范（`EXPERIMENTAL_SPEC`）** | [简体中文](docs/EXPERIMENTAL_SPEC.zh-CN.md) \| [EN](docs/EXPERIMENTAL_SPEC.md) | **唯一真相源（Rev. 4+）**：可证伪中心问题 `RQ1–RQ3`、显式成立条件 `C1–C5`、数学/探针修复及**零 `TBD` 总实验设置矩阵（§6）** | 全员 | `已锁定 (Rev. 4+)` |
 | **10 天接力执行计划（`PROJECT_PLAN`）** | [EN](docs/PROJECT_PLAN.md) | 锚定日期的 10 天 SLAI 排期（`12.6–12.15`）、Tier A / 论文版 `Tier B3+` 里程碑与附录压测规划 | 全员 | `已锁定 (Rev. 4+)` |
 | **决策与实机测速日志（`DECISION_LOG`）** | [EN](docs/DECISION_LOG.md) | 已锁定方法学决策（`D-001`–`D-009`）、Day 1 实机测速、Pilot 冻结锁定表（§3）与各棒 AI 工具使用记录 | 全员 | `持续更新` |
@@ -77,7 +79,11 @@ flowchart TD
 
 ---
 
-## 3. 已取得的核心成果（Shift A 阶段性结论）
+## 3. 全流程已验证核心成果（`Shift A → Shift B → Shift C → Shift D`）
+
+> **分支血缘说明**：本分支 `shift-d` 直接拉取并延续自 `codex/shift-c`（已完整包含 `codex/shift-b` 与 `master`），Shift A / B / C / D 的全部代码、交接文档、SHA-256 锁定评测数据（`results/confirmation/`）与全新种子扩展产物（`results/ext_solutions/`、`results/ext_cifar/`）均完整保留在当前分支中。
+
+### 3.1 Shift A 核心成果 — 模态习得、参数共享与 `C1/C2` 机制基础（`60` Confirm + `A+1..4`）
 
 截至目前，已有 **26-run Rev. 4 Pilot（`seed 0`）**、**60-run 多 Seed Confirmation（`12` 条件 × `5` 配对 seed `101–105`，严格仅评 `val_target` & `val_cal`，`test` 100% 锁定）** 与 **4 套 3-Seed 附录压测（`A+1..4`）** 全部跑完核验，直接确立了 4 条核心动力学结论。完整分表与待 Shift B/C 补齐的问题见 **[`docs/RESULTS_SUMMARY.zh-CN.md`](docs/RESULTS_SUMMARY.zh-CN.md)**（[English](docs/RESULTS_SUMMARY.md)）：
 
@@ -90,7 +96,28 @@ flowchart TD
 
 - **论文版 CIFAR-10 扩散骨干实机测速（已锁定 `Tier B3+`）**：`M5a` 标准 UNet（`base_ch=96`, **11.61M**, `1,510M MACs/img`, `59.0 steps/s`, FP32 10-JVP `9.81 s`, 峰值 **`2.28 GB`**）vs. 标准 `M5b` `DiT-S/4`（`dim=384, d=12, h=6`, **25.04M**, `1,403M MACs/img`, **`-7.1% ≤ ±15%` 算力对齐**, `47.6 steps/s`, FP32 10-JVP `19.75 s`, 峰值 **`3.69 GB`**）→ 完整 36-run `Tier B3+` 单张 RTX 5090 约 `14.6 h`（双卡约 `7.3 h`）。
 
-### Shift D 核心成果 — DATA 8014 表征几何与 11 项先证伪因果方案（全新种子 `201–205` / `201–203`）
+### 3.2 Shift B 核心成果 — 先导规则冻结、Exp 2 审计与 390 条确认轨迹训练（源自 `codex/shift-b`）
+
+详见 [`docs/HANDOFF_2.md`](docs/HANDOFF_2.md) 与 [`docs/PILOT_FREEZE.json`](docs/PILOT_FREEZE.json)（Shift B 全程严守 `test` 切分零解锁）：
+
+| Shift B 里程碑 | 覆盖范围与运行量 | 核心验证结果 | 对应产物 |
+| :--- | :--- | :--- | :--- |
+| **Seed 0 先导训练与规则冻结** | `4` 条 Exp 2 + `54` 条 Exp 3（`18` 主轨+`36` 分叉）+ `30` 格 Exp 4 + `2` 条 CIFAR-10（`+6` 分叉） | 在解锁确认集前，按验证 RMSE 锁定 JVP 速度变体（`354.04 vs 390.60`）与 `12` 个相变边界 Exp 4 单元。 | [`PILOT_FREEZE.json`](docs/PILOT_FREEZE.json)<br>[`pilot_forecasts.csv`](results/confirmation/pilot/pilot_forecasts.csv) |
+| **Exp 2 探针与剪切基底审计** | 复用 `26` 条 Shift A 轨迹 + 单位化 `L²(q)` 剪切基底对照（`seed 0`） | 实测经验/JVP 相关性中位数：SGD `0.962`、Adam `0.768`、GD `0.473`；**Adam 实际步与冻结预条件方向余弦仅 `0.072`**（`C3`）；剪切基底令尾部 $\tau_{50}$ 从 `70 → 60`。 | [`HANDOFF_2.md`](docs/HANDOFF_2.md)<br>[`exp2_probe_run_summary.csv`](results/confirmation/pilot/exp2_probe_run_summary.csv) |
+| **390 次确认轨迹全量训练** | **330 条合成**（`90` Exp 3 + `180` 分叉 + `60` Exp 4，seeds `101–105`）+ **60 条 CIFAR-10**（`42` 完整 + `18` 分叉，seeds `101–103`） | 全部 `180` 合成分叉与 `18` 图像分叉逐位恢复模型权重、Adam 一/二阶矩与 RNG 状态，并打通离线 Heun-35 ODE vs. 69-NFE SDE 评测流水线。 | [`HANDOFF_2.md`](docs/HANDOFF_2.md)<br>[`results/confirmation/val_target/`](results/confirmation/val_target/overall.csv) |
+
+### 3.3 Shift C 核心成果 — 12 月 14 日锁定测试解锁与四大反常确立（源自 `codex/shift-c`）
+
+12 月 14 日执行一次性独立测试解锁（`results/confirmation/test/`，**4 个核心文件受 SHA-256 锁定保护**；详见 [`docs/HANDOFF_3.zh-CN.md`](docs/HANDOFF_3.zh-CN.md) 与 [`docs/SHIFT_C_PROTOCOL.md`](docs/SHIFT_C_PROTOCOL.md)）：
+
+| Shift C 锁定验证发现 | 独立测试集定量证据（`101–105` / `101–103`） | 对应产物 |
+| :--- | :--- | :--- |
+| **1 步 JVP 幅度崩溃 vs. 跨模态排序胜出** | 未校准 1 步 JVP 在全部 `5/5` 队列主指标 **RMSE** 惨败给局部趋势（`287.8–711.6` vs `0.29–2.98`，因 `C1` 正曲率抵消 `54–94%`），但次级 **Spearman 排序**在 `4/5` 队列胜出（`+0.28..+0.550`，CIFAR 分叉 `+0.550 vs +0.283`），且 Task 2 风险告警 **AUROC** 在 Exp 3（`0.876 vs 0.552`）与 CIFAR（`0.892 vs 0.806`）领先。 | [`overall.csv`](results/confirmation/test/overall.csv)<br>[`per_seed.csv`](results/confirmation/test/per_seed.csv)<br>[`per_run.csv`](results/confirmation/test/per_run.csv) |
+| **100% 严格时序律（`τ_gen < τ_cand < τ_mem`）与探针漏检** | `60` 条有限数据轨迹中，纯损失过拟合（`τ_cand`）触发 `50/60`，涵盖 **30/30** 全部持续复制轨迹且 **100% 严格提前**（中位提前 **`8,750` 步**）；叠加 1 步探针门控（`τ_over`）漏检 `41/50`（仅 `9/60` 通过，CIFAR 为 `0/42`）。$N=256$ 时宽度 `64→512` 使复制率从 `0.96% → 48.00%`。 | [`outcomes.csv`](results/confirmation/test/outcomes.csv)<br>[`samples.csv`](results/confirmation/test/samples.csv) |
+| **CIFAR-10 `N=5k`：Min-SNR 架构反转 & ODE/SDE 分离** | `Min-SNR-5` 使 **U-Net** `3/3` 变差（`KID 0.0372 → 0.0546`，Cov `-9.8 pp`），却让 **DiT-S/4** `3/3` 改善（`KID 0.0451 → 0.0332`，Cov `+8.4 pp`），而两者测试去噪风险均升高。固定同一套权重（69 NFE）将 Heun ODE 换随机 SDE，U-Net `3/3` 改善（`0.0320`）、DiT 略差（`0.0478`）。 | [`samples.csv`](results/confirmation/test/samples.csv)<br>[`HANDOFF_3.zh-CN.md`](docs/HANDOFF_3.zh-CN.md) |
+| **CIFAR-10 `N=1k`：等算力架构像素复制相差 14 倍** | 50k 步时，参数更小的 **U-Net**（`11.61M`）像素复制率高达 **`17.10%`**（每 seed 命中 `277–373` 张原型图，Fisher $p < 10^{-112}$，Affinity `0.601`，仅因 `unique_fraction=0.37–0.40 < 0.50` 未判严格阳性），而算力对齐的 **DiT-S/4**（`25.04M`）仅 **`1.17%`** 且 KID 更优（`0.0600 vs 0.0773`）。 | [`samples.csv`](results/confirmation/test/samples.csv)<br>[`manifest.json`](results/confirmation/test/manifest.json) |
+
+### 3.4 Shift D 核心成果 — DATA 8014 表征几何与 11 项先证伪因果方案（全新种子 `201–205` / `201–203`）
 
 以下全部诊断与干预均严格运行于**全新隔离种子**（零泄露至锁定验证集 `101–105` / `101–103`，4 个 SHA-256 锁定文件零触碰；详见 [`docs/RESULTS_SUMMARY.zh-CN.md`](docs/RESULTS_SUMMARY.zh-CN.md) 第 5 节）：
 
@@ -158,14 +185,16 @@ OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 MKL_THREADING_LAYER=GNU python scripts/smoke
 ├── .gitignore / .gitattributes      # 排除权重/原始张量/数据；强制 LF 换行符
 ├── docs/
 │   ├── README.md                    # 文档总索引（英 / 中）
-│   ├── RESULTS_SUMMARY.md / .zh-CN.md    # 已验证结论（F1-F4）、核心汇总表与待定论问题
+│   ├── RESULTS_SUMMARY.md / .zh-CN.md    # 全流程已验证结论（Shift A-D）、核心汇总表与待定论问题
 │   ├── SHIFT_GUIDES.md / .zh-CN.md       # 分角色职责总表与第二/三棒接手实操手册
 │   ├── HANDOFF_1.md / .zh-CN.md          # Shift A -> Shift B 完整交接文档与共享目录路径
+│   ├── HANDOFF_2.md / PILOT_FREEZE.json  # Shift B 交接文档、Seed 0 先导冻结锁与 390 条轨迹训练记录
+│   ├── HANDOFF_3.zh-CN.md / SHIFT_C_PROTOCOL.md # Shift C 12 月 14 日锁定测试解锁与评测协议
 │   ├── EXPERIMENTAL_SPEC.md / .zh-CN.md  # Rev. 4+ 单一真相源：RQ1-RQ3、C1-C5 与零 TBD 总设置矩阵
-│   ├── PROJECT_PLAN.md              # 10 天 SLAI 接力排期（Rev. 4+）
-│   ├── DECISION_LOG.md              # 锁定决策（D-001~D-009）、实机测速、确认锁定与 AI 工具日志
-│   ├── LITERATURE_MAP.md            # 2021-2026 顶会文献映射与差异化定位
-│   └── HANDOFF_TEMPLATE.md          # 供 12 月 11 日晚撰写 HANDOFF_2.md 使用的标准模板
+│   ├── PROJECT_PLAN.md / DECISION_LOG.md # 10 天接力排期、锁定决策与 AI 工具日志
+│   ├── LITERATURE_MAP.md / PRESENTATION.md # 2021-2026 顶会文献映射与答辩提纲
+│   ├── DATA8014_Final_Presentation.pptx  # 纯英文 17 页可编辑 PowerPoint（含英文计时演讲备注）
+│   └── DATA8014_Project_Guide_zh.pdf     # 23 页零基础中文全景解读、17 页逐页讲稿与马毅老师模拟 Q&A 手册
 ├── paper/                           # 终版 9.0 页 DATA 8014 论文（main.pdf）与 17 页纯英文矢量幻灯片（slides.pdf）
 ├── proposal/                        # 11 月 8 日已提交开题报告（历史归档，保持不动）
 ├── configs/                         # 26 份 Rev. 4 Exp 1 Pilot 配置 + smoke_test.yaml
