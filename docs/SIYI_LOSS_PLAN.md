@@ -13,3 +13,7 @@
 ## 本地复现
 
 在仓库根目录设置 PYTHONPATH=.，用项目虚拟环境运行 scripts/siyi_loss.py 读取旧档并生成 original.csv。scripts/siyi_loss_fresh.py 只对未通过项从头优化，输出目录已存在时拒绝覆盖。scripts/siyi_loss_report.py 汇总、复算判定并作图。scripts/siyi_loss_sampler.py 只做采样对照。原始逐步 loss 与模型快照依赖本地档案，汇总表和绘图 CSV 随分支保存。参见[复核结果](SIYI_LOSS_RESULTS.md)。
+
+## 第一部分更新
+
+[训练与分布恢复的双重评测](SIYI_RECOVERY_PLAN.md)沿用原生 loss 准入，生成恢复只作研究结果。
