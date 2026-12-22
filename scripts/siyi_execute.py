@@ -64,12 +64,16 @@ def replay(seed, arm):
 
 def config(row):
     if row.phase == "P3":
-        return dict(dist="gmm", between_frac=row.between_frac, dist_seed=int(row.seed))
-    return dict(
-        dist="nongauss" if row.arm == "AN" else "Gauss-Spec",
-        alpha=float(row.gamma),
-        dist_seed=int(row.seed),
-    )
+        return {
+            "dist": "gmm",
+            "between_frac": row.between_frac,
+            "dist_seed": int(row.seed),
+        }
+    return {
+        "dist": "nongauss" if row.arm == "AN" else "Gauss-Spec",
+        "alpha": float(row.gamma),
+        "dist_seed": int(row.seed),
+    }
 
 
 def setup(row):
@@ -114,19 +118,19 @@ def train(row, out):
     u = d.U.float()
     z = (y @ u).reshape(10, 256, 64)
     initial = sha(*m.parameters())
-    info = dict(
-        config=config(row),
-        target=row.target,
-        seed=seed,
-        initial=initial,
-        train=sha(data["train"]),
-        evaluation=sha(y),
-        triples=sha(idx, sigma, eps),
-        sequence=sha(order),
-        tail=sha(order[-12800:]),
-        torch=str(torch.__version__),
-        script=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
-    )
+    info = {
+        "config": config(row),
+        "target": row.target,
+        "seed": seed,
+        "initial": initial,
+        "train": sha(data["train"]),
+        "evaluation": sha(y),
+        "triples": sha(idx, sigma, eps),
+        "sequence": sha(order),
+        "tail": sha(order[-12800:]),
+        "torch": str(torch.__version__),
+        "script": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+    }
 
     def batch(k):
         a = order[k * 64 : (k + 1) * 64]
@@ -140,25 +144,24 @@ def train(row, out):
         if k:
             losses.append(update(m, opt, batch(k - 1), edm))
             if k == 501:
+                import copy
+
+                m2, o2 = copy.deepcopy((m, opt))
                 restore(m2, o2, ck, 500)
                 update(m2, o2, batch(500), edm)
                 assert sha(*m.parameters()) == sha(*m2.parameters())
                 info["restore_next_update"] = True
         if k in SAVE:
             torch.save(
-                dict(
-                    model=m.state_dict(),
-                    optim=opt.state_dict(),
-                    rng=torch.get_rng_state(),
-                    cursor=k * 64,
-                    seed=seed,
-                ),
+                {
+                    "model": m.state_dict(),
+                    "optim": opt.state_dict(),
+                    "rng": torch.get_rng_state(),
+                    "cursor": k * 64,
+                    "seed": seed,
+                },
                 ck / f"{k}.pt",
             )
-            if k == 500:
-                import copy
-
-                m2, o2 = copy.deepcopy((m, opt))
         if k % 10 == 0 or k in (1, 2, 5):
             with torch.no_grad():
                 p = pred(m, edm)(y, s)
@@ -247,7 +250,7 @@ def run(phase, seed, mode):
             start = time.time()
             diagnostics(row, out)
             (out / "done.json").write_text(
-                json.dumps(dict(probe_seconds=time.time() - start))
+                json.dumps({"probe_seconds": time.time() - start})
             )
         print(row.run_id, mode, round(time.time() - t, 2), flush=True)
 

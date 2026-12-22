@@ -13,3 +13,5 @@ AN 全箱平均增益从 −.73161 改善至 −.02066，A0 在 AN 上终点为 
 [Bardone 等 Fig. 1](https://arxiv.org/html/2603.12901v1) 以同网络在原分布与匹配高斯上的误差分离研究统计学习顺序。本地在初始化就存在差距，且 x₀ 误差转 ε 会除以 σ²，极低噪声主导均值。阴性对照 A0 也有差距。1000 步内没有足够证据支持论文式的阶段分离。该数据同时改变多阶边缘矩，不能单独识别四阶依赖。
 
 [逐箱双评](../results/siyi_execution/P2/clone.csv) · [风险](../results/siyi_execution/P2/curves.csv) · [虚拟迁移图](../results/siyi_execution/P2/transfer.png)。后期虚拟更新在低噪声区出现较大损害，P1 已显示虚拟与实际更新并不可靠地同号，本阶段未实际分叉，保留为诊断。
+
+[训练样本矩检查](../results/siyi_execution/P2/moments.csv)显示相对总体协方差的 Frobenius 偏差约 2.14%–4.67%。构造中总体矩相同，克隆差距还会受到有限样本波动影响。

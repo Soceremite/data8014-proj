@@ -1,0 +1,19 @@
+{
+  "config": {
+    "dist": "nongauss",
+    "alpha": 1.5,
+    "dist_seed": 401
+  },
+  "target": "x0",
+  "seed": 401,
+  "initial": "1ccbdb34fce8afe6a412ccc4721b88b40fd972a7f1cc9edddb70582aea8ea85e",
+  "train": "e182d5d898353e13b27bb864223d807f64f5646ca738b8280b19dee167826451",
+  "evaluation": "c17ac74752ee44a84dbd8043907f1e1ab4a753219f1f6b5552471f3b094d0612",
+  "triples": "f6eb6030f738e12909928488f9d3954e633d131fd5ba7f31374f4a88579eb84d",
+  "sequence": "7c20a7c73ca49ea20384f5f5d63c07e069044effb8db6c857a2631f1510e5fd1",
+  "tail": "8432a67b2925bf2130ed13d2726d3de70217768c5a926519bb484f0e4fb288fb",
+  "torch": "2.8.0",
+  "script": "440e58760cd4f36d989401a9847cf2e1905f07534c71472fa09125986513338c",
+  "restore_next_update": true,
+  "train_seconds": 3.0545358657836914
+}

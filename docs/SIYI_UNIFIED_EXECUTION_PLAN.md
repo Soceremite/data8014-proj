@@ -12,17 +12,42 @@
 
 A 为逐步种子中位数，纵轴取对数。B 为单次先导各检查点的正损失变化比例。C 为五种子平均编码率差。D 为 60 条训练中各事件的累计首次出现数。四图的样本、时间和度量不同。
 
+## 执行结果索引
+
+P0–P3 已全部完成。[清单](../results/siyi_execution/planned_runs.csv)的 75 个条目包括 39 条主轨迹和 36 个分叉，分叉不增加独立种子。全部更新的平均样本暴露次数用 kB/N 表示，1000 步为 12.8 轮。[运行验证表](../results/siyi_execution/validation.csv)保留训练与评测时间及脚本哈希。
+
+| 阶段 | 报告与实测图 | 结论边界 |
+|---|---|---|
+| [P0](SIYI_P0.md) | [历史曲线](../results/siyi_execution/P0/curves.png) | CIFAR 的风险与生成指标可能给出不同排序 |
+| [P1](SIYI_P1.md) | [谱](../results/siyi_execution/P1/spectrum.png) · [课程](../results/siyi_execution/P1/order.png) · [实际分叉](../results/siyi_execution/P1/transfer.png) | 标准谱高方差组较早恢复，陡谱需排除初始接近目标；共同尾段后课程优势缩小并换向 |
+| [P2](SIYI_P2.md) | [高斯克隆双评](../results/siyi_execution/P2/clone.png) | 未超过最优线性基准，无法定位高阶学习时间 |
+| [P3](SIYI_P3.md) | [线性探针](../results/siyi_execution/P3/representation.png) · [跨步变化](../results/siyi_execution/P3/representation_dynamics.png) | 表征可读性改善，分类准确率未出现明确中噪声峰 |
+
+实际训练源码见本地提交 13d878c，后续只调整代码格式及恢复验证的副本创建位置。离线重建时在仓库根目录执行以下命令。主程序识别已有完成标记，保留本地权重。需要从零重跑时另用干净目录。已保存的 .pt 与 rep_features_*.npz 仅在本机，权重包含模型与 Adam 状态。数据排列由种子和脚本重建。每臂 trajectory.npz 保存 loss、逐步实际 σ、顺序、谱、验证误差、回归系数与残差。直接预测 x₀ 使用单位权重，EDM 用 1+σ⁻²。
+
+```sh
+export PYTHONPATH=. VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1
+.venv/bin/python scripts/siyi_p0.py
+for phase in P1 P2 P3; do
+  for seed in 401 402 403; do
+    .venv/bin/python scripts/siyi_execute.py "$phase" "$seed" all
+  done
+  .venv/bin/python scripts/siyi_stages.py "$phase"
+done
+.venv/bin/python scripts/siyi_verify_stages.py
+```
+
 ## 1　哪些结果能复用
 
 | 数据与问题 | 直接保留 | 重分析或补做的边界 |
 |---|---|---|
 | I、II.1 · [105 条短训练](../results/siyi_convergence/curves.csv)，21 条件 × 301–305 | 结构、初始化、学习率、谱斜率、参数化、权重、课程的逐步误差 | **已复算** [每维风险](../results/siyi_execution/risk.csv)与[排序](../results/siyi_execution/order.csv)。NPZ 只存四段聚合量，无法还原每个方向、隐藏层或 Adam 状态。仅为缺失读数补训 |
-| I、II · [Exp 1 确认](../results/shift_a_exp1_confirm_val_summary.csv) 12×5、[A2](../results/ext_A/a2_optimizer_spectrum/a2_curves.csv)、[A3](../results/ext_A/a3_dim_scaling/a3_summary.csv) | 模型终点、优化器曲线及方向 1/8/32/64，D=32/64/128 | **待离线** 按同一模型和优化器分层画 A2 原值、A3 逐种子终点。Gauss M3 各维度平均终值约 .00384/.00589/.00751。D 同时改变谱、输入参数量及 N/D，不能断定内在维度效应。r=8 和 r=16 的确认/先导不可混池 |
+| I、II · [Exp 1 确认](../results/shift_a_exp1_confirm_val_summary.csv) 12×5、[A2](../results/ext_A/a2_optimizer_spectrum/a2_curves.csv)、[A3](../results/ext_A/a3_dim_scaling/a3_summary.csv) | 模型终点、优化器曲线及方向 1/8/32/64，D=32/64/128 | **已在 P0 整理** 按同一模型和优化器分层画 A2 原值、A3 逐种子终点。Gauss M3 各维度平均终值约 .00384/.00589/.00751。D 同时改变谱、输入参数量及 N/D，不能断定内在维度效应。r=8 和 r=16 的确认/先导不可混池 |
 | I、III · [Exp 3](../results/confirmation/val_target/outcomes.csv) 18×5 | 三种数据、M3/M4、低噪声采样、权重补偿及 Min-SNR | **已复算** [M3 同种子终点差](../results/siyi_execution/exp3.csv)。[Task 1b](../results/confirmation/val_target/per_run.csv) 有多视野预测分数，可复用预测表现，无法还原单源到各目标的真实一步迁移 |
 | III.1–3 · [Gaussian](../results/pilot_exp1_gauss/exp2_probe_audit.json) 和 [NonGaussian](../results/pilot_exp1_nongauss/exp2_probe_audit.json) | 探针数值检查、阶段变化线索 | **已复算** [符号比例](../results/siyi_execution/influence_sign.csv)。缺逐对矩阵和可恢复权重，补同一状态真实分叉 |
 | IV.1–3 · [R1 分箱](../results/ext_solutions/r1_rep_geometry_bins.csv)及[跨噪声 CKA](../results/ext_solutions/r1_rep_geometry_cka.csv) | 固定末层的几何变化 | **已复算** [两种精度的峰位](../results/siyi_execution/representation_peaks.csv)。跨步 CKA、分类、注入噪声解码需新激活 |
 | V.1–2 · [Exp 4](../results/confirmation/val_target/samples.csv) 12×5，另有 [R2](../results/ext_solutions/r2_memorization_geometry.csv) 40 条 | 固定 N 或 W 的切片，成对事件和终点生成指标 | **已复算** [事件与连续复制率](../results/siyi_execution/events.csv)、[去重历史](../results/siyi_execution/global_history.csv)。Exp 4 的样本评测表仅有 30k 终点。R2 用 201–205，1,440 行去重得 480 个全局点，其中 240 个有复制率。禁止跨批次拼轨迹 |
-| I、IV、V 扩展 · [SW](../results/ext_solutions/sw_summary.csv)、[SM](../results/ext_solutions/sm_summary.csv)、[CIFAR](../results/ext_cifar/) | 已发布的权重策略、早停与终点、U-Net/DiT 外部对照 | **待离线** 同数据量、模型和种子配对，核对校准通过率，分别报 KID、覆盖率、像素及特征复制。仅作外部检查，不用已见测试结果选阈值或调参 |
+| I、IV、V 扩展 · [SW](../results/ext_solutions/sw_summary.csv)、[SM](../results/ext_solutions/sm_summary.csv)、[CIFAR](../results/ext_cifar/) | 已发布的权重策略、早停与终点、U-Net/DiT 外部对照 | **已在 P0 整理** 同数据量、模型和种子配对，核对校准通过率，分别报 KID、覆盖率、像素及特征复制。仅作外部检查，不用已见测试结果选阈值或调参 |
 
 同名配置可能跨表复用。按数据版本、划分、模型、优化器、种子、训练步及配置哈希去重。没有运行标识时分表列示，不加总为独立重复。本地早期 M3 复核使用 101–105 和均值，保留为历史说明，不并入 301–305 的中位数。
 
@@ -105,7 +130,7 @@ M3 基准两组时间从初值口径的 90/20 变为固定参照的 100/330 步�
 | IV 要检验非单调分离度效应 | +3k | 加 G2=.8，保留原两个条件。两点无法给出曲线形状 |
 | V.2 需要训练噪声对复制的因果证据 | +180k | 高斯 N=512、W=256，基准十箱等权与第 4–7 箱各 5%、其余各 80%/6，3 配对种子 × 30k。固定 Heun-30、生成数、校准与随机流。每 500 步测逐箱训练/验证差和生成复制、MMD。若已有完整同协议同种子基准可减半。V.3 参数化长跑暂缓 |
 
-不追加全网格。若课程时间紧，只交 P0 或 P0+P1。评测和生成不计作优化步，单独记录耗时与磁盘。先测种子 401 的资源消耗，超预算先取消可选生成扩展和次要层，再整组推迟 P3 或 P2，不按效果挑种子。旧表不能支持的结论写“未检验”。
+不追加全网格。评测和生成不计作优化步，单独记录耗时与磁盘。先测种子 401 的资源消耗，超预算先取消可选生成扩展和次要层，再整组推迟 P3 或 P2，不按效果挑种子。旧表不能支持的结论写“未检验”。
 
 ## 5　验收与综合交付
 

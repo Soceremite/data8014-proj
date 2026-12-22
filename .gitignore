@@ -68,3 +68,6 @@ Thumbs.db
 ProjectGuidelines.pdf
 What_Governs_the_Training_Dynamics_of_Diffusion_Models_.zip
 docs/diffusion_project_review_*.md
+
+# Regenerable frozen feature tensors (retained locally)
+results/siyi_execution/P3/*/rep_features_*.npz

@@ -1,0 +1,19 @@
+{
+  "config": {
+    "dist": "Gauss-Spec",
+    "alpha": 1.5,
+    "dist_seed": 403
+  },
+  "target": "x0",
+  "seed": 403,
+  "initial": "fe9a4b7674f0eb2e2ae284b1b0b05c631ff7c5f37b0fce1852d37e9a490bdbd2",
+  "train": "fea0a84cc4a5c6200f3c3b68eb88f1316871687061ae2802ef42ebb6be2ce4ca",
+  "evaluation": "668dcbdae8ba2336f8533516c97035a3cdb9d5f1633b4e37247ac7f2decdf239",
+  "triples": "d0d604dca4c37a3b4eea959b3f7b7b0ad869d1e320d0acad62e7cc4e55f16c30",
+  "sequence": "f36828d799d6efa50205a3ccd86e4c989c06db5ae17d9abc9400d5954f52ef33",
+  "tail": "50e4ca662f6ecd517b99b637c0e6631a2fc42d38e0ac256854e37544e958128f",
+  "torch": "2.8.0",
+  "script": "440e58760cd4f36d989401a9847cf2e1905f07534c71472fa09125986513338c",
+  "restore_next_update": true,
+  "train_seconds": 2.750596761703491
+}

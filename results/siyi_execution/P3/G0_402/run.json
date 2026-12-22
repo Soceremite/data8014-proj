@@ -1,0 +1,19 @@
+{
+  "config": {
+    "dist": "gmm",
+    "between_frac": 0.5,
+    "dist_seed": 402
+  },
+  "target": "x0",
+  "seed": 402,
+  "initial": "36dd07e1c8912686892f7008ffae31b872b304ad23c8cc687a7f09614e2db393",
+  "train": "d0340871aeed6b2cee571bb9ebab86eb0c2d0027d7362aa505d277b0684e4668",
+  "evaluation": "5c9e2f7ef27ca2014753487dfefa57a44db27a206779a535264d4382055a6be3",
+  "triples": "c799a07c072affb46a13ef1c6f5f75331a7f07aa02e521c0b942f0f1716f6637",
+  "sequence": "94656daf2c5b05193b90d47fcf1a491dbd0da786b621ba20afb016f7d94fa566",
+  "tail": "4464003eeec1c082e635c9e495e3b8c83774316ed6fe9365c0b77d2bb19002f4",
+  "torch": "2.8.0",
+  "script": "440e58760cd4f36d989401a9847cf2e1905f07534c71472fa09125986513338c",
+  "restore_next_update": true,
+  "train_seconds": 2.912102222442627
+}
