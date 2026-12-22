@@ -1,0 +1,640 @@
+% DATA 8014 (Fall 2026) Complete Chinese Project Walkthrough, 17-Slide Speaking Guide & Defense Q&A Handbook
+% Compiled cleanly with XeTeX / Tectonic + xeCJK (FandolSong + FandolHei + FandolKai)
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[a4paper,top=2.3cm,bottom=2.2cm,left=2.0cm,right=2.0cm,headheight=20pt]{geometry}
+\usepackage{fontspec}
+\usepackage{xeCJK}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage{colortbl}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+
+% Fonts (bundled OpenType fonts, 100% reproducible with Tectonic)
+\setmainfont[
+  BoldFont=texgyretermes-bold.otf,
+  ItalicFont=texgyretermes-italic.otf,
+  BoldItalicFont=texgyretermes-bolditalic.otf
+]{texgyretermes-regular.otf}
+\setsansfont[
+  BoldFont=texgyreheros-bold.otf,
+  ItalicFont=texgyreheros-italic.otf
+]{texgyreheros-regular.otf}
+\setmonofont{lmmono10-regular.otf}
+
+\setCJKmainfont[
+  BoldFont=FandolHei-Regular.otf,
+  ItalicFont=FandolKai-Regular.otf
+]{FandolSong-Regular.otf}
+\setCJKsansfont[BoldFont=FandolHei-Regular.otf]{FandolHei-Regular.otf}
+\setCJKmonofont[BoldFont=FandolHei-Regular.otf]{FandolHei-Regular.otf}
+
+% Restrained Swiss Academic Palette (matching our 17-slide deck)
+\definecolor{ink}{HTML}{111827}
+\definecolor{body}{HTML}{334155}
+\definecolor{muted}{HTML}{64748B}
+\definecolor{hairline}{HTML}{E2E8F0}
+\definecolor{softbg}{HTML}{F8FAFC}
+\definecolor{teal}{HTML}{0F6270}
+\definecolor{teallight}{HTML}{EDF6F7}
+\definecolor{redacc}{HTML}{C0392B}
+\definecolor{redlight}{HTML}{FDF2F2}
+\definecolor{indigo}{HTML}{2C3E7B}
+\definecolor{indigolight}{HTML}{F1F4FA}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=teal,
+  urlcolor=teal,
+  citecolor=teal,
+  pdftitle={从零读懂本项目与结课答辩全攻略：究竟是什么在支配扩散模型的训练动力学？},
+  pdfauthor={Yadong Liu, Siyi Qian, Wenzhe Wang}
+}
+
+% Editorial Spacing
+\linespread{1.35}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.5pt}
+\color{body}
+\setlist[itemize]{leftmargin=1.4em,itemsep=3pt,topsep=3pt,parsep=0pt}
+\setlist[enumerate]{leftmargin=1.6em,itemsep=3pt,topsep=3pt,parsep=0pt}
+
+% Section Typography
+\titleformat{\section}
+  {\Large\sffamily\bfseries\color{ink}}
+  {\textcolor{teal}{\thesection}}{0.6em}{}
+  [\vspace{3pt}\textcolor{teal}{\titlerule[1.1pt]}]
+\titlespacing*{\section}{0pt}{18pt}{8pt}
+
+\titleformat{\subsection}
+  {\large\sffamily\bfseries\color{teal}}
+  {\thesubsection}{0.5em}{}
+\titlespacing*{\subsection}{0pt}{13pt}{5pt}
+
+\titleformat{\subsubsection}
+  {\normalsize\sffamily\bfseries\color{ink}}
+  {\thesubsubsection}{0.5em}{}
+\titlespacing*{\subsubsection}{0pt}{9pt}{3pt}
+
+% Running Header & Footer
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{muted}\sffamily DATA 8014 深度表征学习结课项目 · 零基础全景解读与答辩手册}
+\fancyhead[R]{\footnotesize\color{teal}\sffamily\nouppercase{\leftmark}}
+\fancyfoot[C]{\footnotesize\color{muted}\sffamily 第 \thepage\ 页}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{hairline}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\sectionmark}[1]{\markboth{#1}{}}
+\renewcommand{\contentsname}{目\quad 录}
+
+% Reusable Editorial Blocks (100% page-break friendly)
+\newcommand{\callout}[3]{%
+  \par\vspace{6pt}%
+  \noindent\begin{tabular}{!{\color{#1}\vrule width 2.8pt}>{\columncolor{softbg}\raggedright\arraybackslash}p{\dimexpr\textwidth-15pt}}
+    \vspace{2pt}\textbf{\color{#1}\sffamily #2}\par\vspace{2pt}
+    {\small\color{body}#3}\vspace{3pt}
+  \end{tabular}%
+  \par\vspace{6pt}%
+}
+
+\newcommand{\figblock}[3]{%
+  \par\vspace{6pt}%
+  \begin{center}
+    \includegraphics[width=#1\textwidth,height=0.33\textheight,keepaspectratio]{#2}\par\vspace{4pt}
+    {\footnotesize\color{muted}\sffamily #3}
+  \end{center}
+  \par\vspace{4pt}%
+}
+
+% Slide Walkthrough Block (never orphans header across page breaks)
+\newcommand{\slideguide}[6]{%
+  \par\vspace{7pt}%
+  \noindent\colorbox{teallight}{%
+    \parbox{\dimexpr\textwidth-12pt}{%
+      \vspace{1.5pt}%
+      \begin{tabularx}{\linewidth}{@{}X>{\raggedleft\arraybackslash}p{4.3cm}@{}}
+        \textbf{\color{teal}\sffamily 第 #1 页}\;\textbf{\color{ink}\sffamily #2} & {\footnotesize\color{muted}\sffamily 建议用时：#3}
+      \end{tabularx}%
+      \vspace{1.5pt}%
+    }%
+  }\par\nopagebreak[4]\vspace{4pt}%
+  \textbf{\color{ink}\small 画面与手势重点：}{\small #4}\par\nopagebreak[3]\vspace{2.5pt}%
+  \textbf{\color{teal}\small 推荐大白话讲稿：}{\small\textit{#5}}\par\vspace{2.5pt}%
+  \textbf{\color{muted}\small 衔接提示：}{\footnotesize\color{muted}#6}%
+  \par\vspace{4pt}\noindent\textcolor{hairline}{\rule{\textwidth}{0.4pt}}\par%
+}
+
+% Q&A Defense Block (never orphans question header across page breaks)
+\newcommand{\qablock}[5]{%
+  \par\vspace{7pt}%
+  \noindent\colorbox{indigolight}{%
+    \parbox{\dimexpr\textwidth-12pt}{%
+      \vspace{2.5pt}%
+      \textbf{\color{indigo}\sffamily 尖锐追问 Q#1：#2}%
+      \vspace{2.5pt}%
+    }%
+  }\par\nopagebreak[4]\vspace{4pt}%
+  {\footnotesize\textbf{\color{redacc}【老师想考你什么】}#3\quad \textbf{\color{teal}【建议切页】}#4}\par\nopagebreak[3]\vspace{3pt}%
+  \textbf{\color{ink}\small 标准应答：}{\small #5}%
+  \par\vspace{4pt}\noindent\textcolor{hairline}{\rule{\textwidth}{0.4pt}}\par%
+}
+
+\newcommand{\E}{\mathbb{E}}
+
+\begin{document}
+
+% =========================================================================
+% COVER PAGE (MINIMALIST SWISS EDITORIAL STYLE)
+% =========================================================================
+\thispagestyle{empty}
+\vspace*{0.8cm}
+\noindent\textcolor{teal}{\rule{\textwidth}{2.4pt}}\par\vspace{16pt}
+
+{\sffamily\bfseries\color{teal}\normalsize DATA 8014（2026 秋季 · SLAI）· 马毅老师《深度表征学习》结课项目}\par\vspace{14pt}
+
+{\Huge\sffamily\bfseries\color{ink} 从零读懂本项目与结课答辩全攻略}\par\vspace{10pt}
+{\Large\sffamily\color{body} 究竟是什么在支配扩散模型的训练动力学？\\
+{\normalsize\itshape What Governs the Training Dynamics of Diffusion Models?}}\par\vspace{18pt}
+
+\noindent\textcolor{hairline}{\rule{\textwidth}{0.8pt}}\par\vspace{14pt}
+
+\callout{teal}{这份中文指南专为零基础理解与 10 分钟现场答辩打造}{
+  \begin{itemize}
+    \item \textbf{彻底告别晦涩内部代号}：全文不用 \texttt{M1 / M2b / M3 / M4} 这类代码编号指代模型，全部用“纯线性去噪器”、“共享参数深度网络”、“三塔独立网络”、“切双跳连 U-Net”等一眼看懂的结构真名讲述，并附完整中英速查表。
+    \item \textbf{从零讲透扩散模型与全项目逻辑}：哪怕之前对扩散模型一窍不通，也能按“直觉原理 $\to$ 实验设计 $\to$ 四大反常 $\to$ 14 项先证伪试错 $\to$ 四大因果修复”一步步彻底吃透。
+    \item \textbf{直通 10 分钟课程答辩}：包含 \textbf{17 页纯英文 PPT 的逐页大白话上台讲稿}，以及 \textbf{10 个马毅老师视角最尖锐的模拟追问与滴水不漏的标准回答}。
+  \end{itemize}
+}
+
+\vspace{8pt}
+{\sffamily\bfseries\color{ink} 核心项目卡片（分支 \texttt{shift-d} · 全部数据已验真）}\par\vspace{6pt}
+\noindent
+\begin{tabular}{>{\leavevmode\sffamily\bfseries\color{teal}}p{3.4cm}>{\leavevmode\raggedright\arraybackslash\color{body}}p{12.6cm}}
+  \toprule
+  \rowcolor{softbg} \textcolor{ink}{项目团队} & 刘亚东（Yadong Liu）· 钱思伊（Siyi Qian）· 王文哲（Wenzhe Wang） \\
+  实验总量与纪律 & 总计 \textbf{591 次验证运行}（390 次 SHA-256 锁定验证 + 201 次全新独立种子扩展），\textbf{29/29} 自动化测试全绿，4 个核心锁定文件零变动 \\
+  配套交付物 & 9.0 页终版英文论文（\texttt{paper/main.pdf}）· 17 页纯英文矢量 PPT（\texttt{paper/slides.pdf}）· 可编辑 PPTX（\texttt{docs/DATA8014\_Final\_Presentation.pptx}） \\
+  \rowcolor{softbg} \textcolor{ink}{一句话回答题目} & \textbf{没有任何单一因素能单独支配扩散训练动力学；它本质上是“低维表征压缩（带来泛化）”与“局部高秩解压缩（导致像素抄袭）”之间的几何博弈，由架构瓶颈、多尺度加权平衡与优化器曲率共同调控。} \\
+  \bottomrule
+\end{tabular}
+
+\vspace{14pt}
+\tableofcontents
+\clearpage
+
+% =========================================================================
+% CHAPTER 1: ZERO-TO-ONE DIFFUSION & COURSE ALIGNMENT
+% =========================================================================
+\section{零基础 5 分钟搞懂“扩散模型”与本项目核心问题}
+
+\subsection{扩散模型到底是怎么画画的？（生活中的直觉）}
+
+先忘掉所有复杂的偏微分方程。教一个 AI 凭空画出一张逼真的“猫”照片非常困难，科学家于是发明了一种极其聪明的\textbf{“倒放修图”}思路，叫做\textbf{扩散模型（Diffusion Model）}，一共只有三步：
+
+\begin{enumerate}
+  \item \textbf{正向加噪（把画一步步毁掉）}：拿一张清晰照片 $x$，往上面不断撒高斯白噪声（就像老式电视机没信号时的雪花点）。撒多少雪花由一个数字——\textbf{噪声强度 $\sigma$} 控制：
+  \begin{itemize}
+    \item \textbf{低噪声（$\sigma < 0.2$）}：画面已经非常清晰，只有轻微颗粒——此时决定的是\textbf{边缘、毛发等精细纹理}；
+    \item \textbf{中等噪声（$\sigma \approx 0.5\text{--}3$）}：画面模糊，但隐约能看出中间有一只猫还是汽车——此时决定的是\textbf{物体轮廓与类别语义}；
+    \item \textbf{极高噪声（$\sigma > 10$）}：画面几乎全是纯白雪花——此时只剩\textbf{最粗略的色块和整体构图}。
+  \end{itemize}
+  \item \textbf{训练阶段（只练一件事：当“万能修图师”）}：训练时根本不用教模型怎么凭空画画，只需要不断循环：
+  随机抽一张训练图 $\to$ 随机挑一个噪声强度 $\sigma$ 把图弄脏得到 $x_\sigma$ $\to$ 把\textbf{“脏图 $x_\sigma$ + 当前噪声有多大 $\sigma$”}一起交给神经网络，让它\textbf{猜出原来的干净图}，猜得越准（均方误差 MSE 越小）越好。
+  \item \textbf{生成阶段（逆向去噪：从纯雪花倒着修出新图）}：训练完成后，拿一张完全随机的纯雪花图（$\sigma=80$），让这位修图师分 \textbf{35 步}（我们使用标准 \textbf{Heun-35} 求解器）从高噪到低噪一步步往回修：先修出大局色块，再修出清晰物体，最后精修纹理细节——一张世界上原本不存在的新图就诞生了。
+\end{enumerate}
+
+\figblock{0.96}{../paper/figs/pres_07a_cifar_denoising_strip.pdf}{图 1：我们训练的扩散 Transformer（DiT）在真实 CIFAR-10 上从 $\sigma=80$ 纯雪花逐步逆向去噪的真实预测轨迹。左侧高噪滤除正交噪声，中间 $\sigma\approx 1\text{--}3.5$ 瞬间涌现清晰物体轮廓与语义，右侧低噪精修细节。}
+
+\callout{redacc}{一个极关键的细节——后面所有反常现象的根源！}{
+  现实中我们不会为每个噪声强度 $\sigma$ 单独训练一个神经网络，而是让\textbf{同一个神经网络（同一套权重）同时学会处理从微弱噪点到纯白雪花的所有难度}。这就好比让同一个学生同时备考小学算术、中学几何和大学微积分：不同难度之间既会互相启发，也会\textbf{互相抢参数、互相打架（负迁移）}。
+}
+
+\subsection{我们这个项目到底在研究什么？为何紧扣马毅老师课程？}
+
+市面上大多数扩散模型论文只盯着\textbf{“训练结束后的终点画质”}。我们的项目紧扣论文标题：\textbf{《究竟是什么在支配扩散模型的训练动力学？》}，研究的是\textbf{训练从第 0 步走到第 5 万步的整个动态过程}：
+\begin{itemize}
+  \item \textbf{学习顺序}：网络先学大方向主特征还是先学小细节？不同噪声难度共用一套权重时谁在拖谁后腿？
+  \item \textbf{训练配方}：调整不同噪声难度的损失权重、更换优化器，到底怎样改变训练进程？为何同一招换个架构会彻底反转？
+  \item \textbf{泛化 vs.\ 死记硬背}：样本少时，模型何时从“学会画猫的规律”突然滑坡成“把训练集里的猫原样背下来抄”？
+\end{itemize}
+
+这恰好和马毅老师本学期《深度表征学习（DATA 8014）》教材第 2--6 章与四次大作业的核心思想严丝合缝。马毅老师反复强调：\textbf{好的深度学习，本质是把高维杂乱的数据压缩到低维、紧凑、彼此正交的几何子空间里}。我们直接剖开扩散模型的隐藏层，把课上的四根理论支柱全部落地成了定量实证：
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.22}
+\begin{tabular}{>{\leavevmode\sffamily\bfseries\color{teal}}p{3.2cm}>{\leavevmode\color{ink}}p{4.2cm}>{\leavevmode\color{body}}p{8.2cm}}
+  \toprule
+  \rowcolor{softbg} \textcolor{ink}{DATA 8014 课程模块} & \textcolor{ink}{\textbf{课程核心理论与代表文献}} & \textcolor{ink}{\textbf{本项目如何直接对接并实证}} \\
+  \midrule
+  Ch.\ 2 / HW1 & 低维子空间结构与滤波（\texttt{wang2026lowdim}, JMLR 2026） & 在 8 维低秩数据上实测：共享深度网络在高噪自动砍断 56 维无关噪声，将内部有效维度压缩 \textbf{4 倍}，保留 97\% 理论信号。 \\
+  \rowcolor{softbg} Ch.\ 3 / HW2（§3.3） & 记忆与泛化相变边界（\texttt{buchanan2025edge}, NeurIPS 2025） & 实测跨过验证损失拐点后，表征从低维压缩翻转为 \textbf{3.6 倍编码率暴涨}、训练集与验证集撕裂、雅可比坍缩（Voronoi 记忆盆地）。 \\
+  Ch.\ 4 / HW3 & 编码率 $R_\varepsilon$、MCR² 编码率缩减 $\Delta R_\varepsilon$ 与 De Bruijn 分离 & 首次证实\textbf{零显式正则}的纯去噪网络会在中噪自发涌现 \textbf{8×8 块对角 MCR² 聚类}；并以固定权重 ODE/SDE 验证去噪风险 $\neq$ 采样质量。 \\
+  \rowcolor{softbg} Ch.\ 5--6 / HW4 & CRATE 白盒压缩瓶颈架构几何 & 因果证实：DiT 全局注意力天然等价低秩压缩瓶颈，U-Net 双层跳连绕过瓶颈导致 14 倍抄袭；等参切断双跳连即闭合秩鸿沟。 \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+\figblock{0.96}{../paper/figs/pres_08_course_roadmap.pdf}{图 2：本项目与马毅老师 DATA 8014 课程四大支柱的精准映射（上排），以及我们在全新独立种子上“先证伪、再立论”的全部试错演进路线（下排：红叉为先证伪的死胡同，黄三角为部分有效中间态，青勾为最终证实的因果修复）。}
+
+% =========================================================================
+% CHAPTER 2: EXPERIMENTAL DESIGN & ZERO-CODENAME GLOSSARY
+% =========================================================================
+\section{实验设计、大白话模型对照表与零泄露纪律}
+
+要搞清楚黑盒模型的真实因果，绝不能拿单一模型乱调参。我们的整体设计由三根支柱构成：\textbf{双战场设计}、\textbf{控制变量模型阶梯}和\textbf{三层零泄露种子隔离}。
+
+\subsection{双战场设计：“精确可控物理实验室”+“真实自然图像”}
+
+\begin{itemize}
+  \item \textbf{战场一：64 维可控合成实验室（训练 30,000 步）}。现实照片无法知道“上帝视角下绝对最优的去噪答案 $m^*$”，但在数学构造的 64 维数据上，我们可以精确解析出理论最优去噪器，从而把误差拆解到每一个特征方向。我们设计了 4 组互补数据：
+  \begin{enumerate}
+    \item \textbf{纯高斯分布（\texttt{Gauss-Spec}）}：只有二阶方差结构，不同维度方差按幂律从大到小排列；
+    \item \textbf{同协方差非高斯分布（\texttt{NonGauss-4thPair}）}：故意让它的方差谱和纯高斯 \textbf{100\% 一模一样}，但注入了四阶非高斯结构（类似把圆变成带棱角的几何体），专门检验模型到底是只会看方差，还是真学会了高阶结构；
+    \item \textbf{低秩子空间分布（\texttt{Gauss-LowRank}）}：64 维中真正有用的信号只住在 8 维子空间里（占 95\% 方差），剩下 56 维全是微弱噪底；
+    \item \textbf{8 类别混合高维簇（\texttt{GMM-Cross}）}：8 团旋转各向异性簇，用来检验纯去噪网络会不会自发把 8 个类别分开。
+  \end{enumerate}
+  \item \textbf{战场二：真实彩色自然图像 CIFAR-10（$32\times 32$，训练 50,000 步）}。关闭水平翻转（保证样本级抄袭检测严格准确），将训练集规模设为 \textbf{1,000 / 5,000 / 10,000 / 40,000 张}：用 1,000 张专门逼出小样本像素级抄袭，用 5,000 张专门验证跨架构噪声加权与生成画质。
+\end{itemize}
+
+\subsection{全项目模型大白话对照表（彻底告别神秘代号）}
+
+论文与代码中为了简写，给不同结构起过 \texttt{M1--M5b} 等编号；但你理解与上台演讲时，完全应该用左列的\textbf{直白结构真名}：
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.20}
+\begin{tabular}{>{\leavevmode\sffamily\bfseries\color{ink}}p{3.1cm}>{\leavevmode\color{body}}p{6.2cm}>{\leavevmode\color{teal}}p{4.1cm}>{\leavevmode\raggedright\arraybackslash\color{muted}}p{2.0cm}}
+  \toprule
+  \rowcolor{softbg} \textcolor{ink}{直白结构真名} & \textcolor{ink}{\textbf{它到底长什么样？}} & \textcolor{ink}{\textbf{放入实验的科学目的}} & \textcolor{ink}{\textbf{论文代号}} \\
+  \midrule
+  纯线性去噪器 & 没有隐藏层和激活函数，只对每个噪声档乘一个矩阵做线性变换 & 代表“教科书线性理论”，作为先学主模态的标准对照 & \texttt{M1} \\
+  \rowcolor{softbg} 特征冻死的浅层网络 & 随机初始化隐藏层后锁死权重不更新，只训练最后一层线性输出 & 检验“如果内部表征不能演化，只靠固定特征硬凑会差多少” & \texttt{M2a / M2b} \\
+  共享参数深度网络 & 4 层残差全连接网络（带 LayerNorm，38.1 万参数），所有噪声难度共用一套权重 & 合成战场核心主角：模拟真实扩散模型“单脑兼顾全噪声” & \texttt{M3} \\
+  \rowcolor{softbg} 只拆输出头的深度网络 & 主体与上面完全一致，仅把最后一层线性出口拆成低/中/高噪 3 个头（仅多 8.6\% 参数） & 精准定位病因：跨噪声打架是在大脑深处，还是在末层出口？ & \texttt{M3SplitHead} \\
+  彻底分家的三塔网络 & 低噪、中噪、高噪各建一座完全独立的深度网络（总参数翻 3 倍，114 万，零共享） & 彻底隔离对照：完全不共享参数能否根除跨噪声负迁移？ & \texttt{M4} \\
+  \rowcolor{softbg} 标准 U-Net & 卷积派图像网络（1,161 万参数，1.51 GMACs）：$32\to 16\to 8$ 再放大，带 \textbf{32×32 与 16×16 两条跳连} & 真实图像代表之一：存在两条绕过 8×8 瓶颈的像素直通高速路 & \texttt{M5a / UNet32} \\
+  切跳连手术版 U-Net & 与标准 U-Net \textbf{总参数精确相等（1,161 万）}，人为把单条或双条空间跳连归零切断 & 因果外科手术：强迫像素全走 8×8 压缩核心，检验抄袭是否消失 & \texttt{no\_skip32} 等 \\
+  \rowcolor{softbg} 扩散 Transformer（DiT） & 把图切成 $4\times 4$ 小块，12 层全局自注意力（2,504 万参数，1.40 GMACs，\textbf{无空间跳连}） & 真实图像另一代表：单图计算量与 U-Net 对齐（仅差 7.1\%） & \texttt{M5b / DiT-S/4} \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+\figblock{0.96}{../paper/figs/pres_01_arch_evolution.pdf}{图 3：跨版本架构演变对比图。上半部分为 64 维合成控制变量阶梯，下半部分为 CIFAR-10 计算量对齐的 U-Net 跳连切除手术与 DiT 全局分块注意力对比。}
+
+\subsection{核心指标与四大相变拐点大白话速查}
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{>{\leavevmode\sffamily\bfseries\color{teal}}p{3.5cm}>{\leavevmode\color{body}}p{12.5cm}}
+  \toprule
+  \rowcolor{softbg} \textcolor{ink}{指标 / 拐点名词} & \textcolor{ink}{\textbf{一句人话解释（越低/越高越好）}} \\
+  \midrule
+  去噪测试误差 $R_{\rm test}$ & 修图师在未见过的测试脏图上的平均猜错程度（\textbf{越低越好}）；64 维上可扣除理论噪底算超额风险 $R_*$。 \\
+  \rowcolor{softbg} 生成画质 KID 与覆盖率 Cov & 从纯雪花真正画出来的图有多像真实图（KID \textbf{越低越好}），以及是否覆盖了真实数据的多样花样（Cov \textbf{越高越好}）。 \\
+  像素抄袭率（1\%-FPR 校准） & 找每张生成图在训练集里最近和次近的两张图，算距离比 $d_1/d_2$；若比值小到反常（阈值在验证集上卡在 1\% 误报率），就判定为\textbf{照抄训练集}。 \\
+  \rowcolor{softbg} 编码率 $R_{0.5}$ 与有效秩 $r_{\rm eff}$ & 把隐藏层特征投影到单位球面后测量：编码率越大说明特征在空间铺得越散，有效秩越低说明网络把信息压进了更少的有效维度里。 \\
+  MCR² 编码率缩减 $\Delta R_{0.5}$ & 总体编码率减去各类内部编码率：数值越大，说明不同类别在隐藏空间被推得越开、各自内部压得越紧（马毅老师核心指标）。 \\
+  \rowcolor{softbg} 四大确定性拐点 & \textbf{$\tau_{50}$}（某特征误差连降 3 次至初始一半以下，代表学会速度）；\textbf{$\tau_{\rm gen}$}（验证风险降到 15\% 以下，代表泛化达标）；\textbf{$\tau_{\rm cand}$}（连续 3 个区间训练误差降而验证误差涨，代表损失过拟合开始）；\textbf{$\tau_{\rm mem}$}（生成抄袭率持续 $\ge 3\%$ 且统计显著 $p<10^{-3}$）。 \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{极严苛的三层零泄露科研纪律（共 591 次运行）}
+
+为了彻底杜绝“看着测试集调方案、事后自圆其说”，我们把随机种子切成了严格互不重叠的三层：
+\begin{enumerate}
+  \item \textbf{第一层 · 先导冻结池（Seed 0）}：只用于选定探针位置、测量频率与网格范围，定完后立刻写入冻结文件锁定；
+  \item \textbf{第二层 · 锁定验证池（390 次运行，合成 Seeds 101--105 / CIFAR Seeds 101--103）}：一次性跑完并给 4 个核心文件打上 \textbf{SHA-256 哈希锁}（29 项自动化测试每次核验它们零字节变动）。这一层\textbf{只用来客观暴露反常问题，绝不拿来调优任何修复方案}；
+  \item \textbf{第三层 · 全新独立扩展池（201 次运行，合成 Seeds 201--205 / CIFAR Seeds 201--203）}：代码内置运行时守卫，若传入锁定种子直接抛错拒绝。全部表征几何测量与 14 项干预尝试均在全新独立种子上公开过堂。
+\end{enumerate}
+
+% =========================================================================
+% CHAPTER 3: FULL RESEARCH ROADMAP (4 ANOMALIES -> 4 THREADS -> 14 TRIALS)
+% =========================================================================
+\section{完整研究路线：四大反常 \texorpdfstring{$\to$}{→} 表征病因 \texorpdfstring{$\to$}{→} 14 项试错与因果修复}
+
+\subsection{起点：390 次锁定验证暴露出四个打破教科书的“大反常”}
+
+如果扩散模型的训练动力学只由某一个简单规则决定，下面四个在锁定验证集上观测到的硬反常根本不可能同时发生：
+\begin{enumerate}
+  \item \textbf{反常一 · 神经网络把学习顺序彻底颠倒}：纯线性去噪器严格先学高方差主特征（10 步 vs.\ 52 步），而共享参数深度网络直接倒置为 \textbf{86 步 vs.\ 20 步}；哪怕严格保持期望目标不变、只改抽样分布（方差对照），主特征还会进一步拖慢到 \textbf{192 步}。
+  \item \textbf{反常二 · 热门加权技巧在跨架构上正负反转}：CIFAR-10（5,000 张图）上，静态 \texttt{Min-SNR-5} 让 DiT 画质显著变好（KID $0.045 \to 0.033$，3/3 胜），却让 U-Net 画质严重恶化（KID $0.037 \to 0.055$，覆盖率暴跌 9.8 个百分点，3/3 败），且两者标量去噪误差同时变差。
+  \item \textbf{反常三 · 小参数 U-Net 反而疯狂抄袭 14 倍}：CIFAR-10（1,000 张图）训练 5 万步，参数更少的标准 U-Net（1,161 万）抄袭 \textbf{17.1\%} 训练图（$p < 10^{-112}$），而 2,504 万参数的 DiT 抄袭率仅 \textbf{1.2\%}（贴近 1\% 误报底线）且画质更优。
+  \item \textbf{反常四 · 一阶微分预测“方向排得准，幅度却炸几百倍”}：1 步切线预测在全部 5 个队列里误差炸到 \textbf{288--712}、漏检 41/50 条真实过拟合轨迹，但跨特征快慢排序（Spearman 相关）却在 4/5 队列打赢局部趋势基线（最高达 $+0.55$）。
+\end{enumerate}
+
+下面，我们沿着四条破案战线，逐一展示如何用高维表征几何挖出真病因，并通过先证伪试错找到因果修复方案。
+
+\subsection{战线一：表征自发压缩（MCR² 与低秩滤波）及跨噪声打架定位}
+
+\begin{itemize}
+  \item \textbf{惊艳发现 1（中噪自发涌现 MCR²）}：在 8 类别混合高维数据上，特征冻死的浅层网络把 8 类混成一团；而共享参数深度网络虽然\textbf{没有任何类别标签、也没有加显式 MCR² 损失}，却在中噪档位自发把 8 个类在三维单位球面上推成 8 座孤岛，余弦相似度矩阵自然长出教科书般的 \textbf{8×8 块对角正交结构}（5 种子均值 $\Delta R_{0.5} = 68.8\text{--}70.4\text{ bits}$，对比特征冻死网络 $40.4$ bits 与原始输入 $14.1$ bits），超额风险直降 \textbf{6 倍}！
+  \item \textbf{惊艳发现 2（高噪 4× 低秩过滤，直印 \texttt{wang2026lowdim}）}：在 8 维低秩数据上，特征冻死的网络挡不住 56 维无关噪声（有效秩高达 78，仅保留 46\% 信号）；训练后的深度网络在奇异值第 8 维处切出锐利暗断层，有效秩压缩 \textbf{4 倍}（降到 20），保留 \textbf{97\%} 理论最优信号能量，风险降 \textbf{14 倍}。
+  \item \textbf{跨噪声冲突试错}：10×10 跨噪声特征相似度（CKA）热力图直观显示共享深度网络把 0--6 档死死耦合成一块（存在 33\% 跨档负迁移）。彻底分家的三塔独立网络（+200\% 参数）把跨塔干扰清零并把主特征提速 \textbf{2.2--3.2 倍}；进一步测试仅 +8.6\% 参数的\textbf{只拆输出头网络}，竟立刻拿回了三塔网络 \textbf{90--100\%} 的早期提速（$70\to 30$, $58\to 22$）——成功将早期冲突精准定位到末层共享读出头，同时诚实报告其边界：硬切换档位会在非高斯数据上损伤四阶峰度（$0.113\to 0.353$）。
+\end{itemize}
+
+\figblock{0.94}{../paper/figs/pres_02_mcr2_manifold_gram.pdf}{图 4：8 类别混合数据中噪特征的三维单位球面投影（上）与 280×280 按类排序余弦相似度 Gram 热力图（下）。端到端去噪在零显式正则下自发涌现清晰的 8×8 块对角 MCR² 结构。}
+
+\figblock{0.94}{../paper/figs/pres_03_lowrank_cka_heatmaps.pdf}{图 5：左为 8 维低秩数据的奇异值能量热力图（训练后在虚线 $r=8$ 处出现 4× 截断）；右为 10×10 跨噪声 CKA 热力图（共享网络全局强耦合 vs.\ 三塔独立网络清晰的 3×3 块对角）。}
+
+\subsection{战线二：破解 \texttt{Min-SNR} 架构反转之谜与余弦退火修复}
+
+把 CIFAR-10 十个噪声箱的真实图像和精确归一化权重上下对齐后，病因一目了然：\textbf{静态 \texttt{Min-SNR-5} 把 91.9\% 的总权重全部堆死在中间 3--5 箱，把管精细纹理的 0 号箱饿死了 4,680 倍，把管全局大局的 9 号箱饿死了 2,340 倍}！DiT 靠全局分块注意力，刚好契合聚焦中噪语义；U-Net 靠多尺度卷积跳连把全局和局部纹理对齐，两头饿死几千倍直接崩盘。
+
+我们的两步试错演进：
+\begin{enumerate}
+  \item \textbf{中间尝试 · 保底加权（\texttt{Floored MSNR}, $c_{\min}=0.25$）}：给极端噪声箱设下限，立刻把 64 维尾部延迟砍半（$148\to 76$ 步）且风险低于标准 \texttt{EDM}，但静态保底仍有轻微妥协；
+  \item \textbf{最终方案 · 余弦退火加权（\texttt{Annealed MSNR}）}：全程严格保持期望步长 $\E[w_F]=1$，前期像 \texttt{Min-SNR} 猛拉中噪语义，后期平滑退火回全尺度 \texttt{EDM} 补全细节与大局。在全新 5 种子 64 维测试上拿下全部 6 组最低测试误差；在全新 3 种子 CIFAR-10（5,000 张）上，\textbf{在 U-Net（KID \texttt{0.0381}，3/3 大幅救回静态 \texttt{Min-SNR} 的 \texttt{0.0531}）与 DiT（KID \texttt{0.0327}，全组最佳）双双夺冠}，跨架构均值 \textbf{0.0354}、覆盖率 \textbf{40.0\%} 第一！（诚实边界：CIFAR 标量去噪风险仍略高于纯 \texttt{EDM}，0/3 胜。）
+\end{enumerate}
+
+\figblock{0.94}{../paper/figs/pres_05_noise_strip_weighting.pdf}{图 6：上排为真实 CIFAR-10 图像在 10 个噪声箱的渐变，中排揭露静态 \texttt{Min-SNR-5} 的 4,680 倍极端箱饥饿，左下为余弦退火二维调度热力图，右下为全新 3 种子跨架构 KID 实证。}
+
+\subsection{战线三：有限样本“抄作业”记忆相变、早停与 U-Net 双跳连手术}
+
+\begin{itemize}
+  \item \textbf{表征几何与严格时序律}：在 60 条有限数据轨迹上，三个事件呈现 \textbf{100\% 零例外顺序}：先泛化 $\tau_{\rm gen}$ $\to$ 再验证损失反弹 $\tau_{\rm cand}$ $\to$ 最后爆发抄袭 $\tau_{\rm mem}$（30/30 条严格滞后，中位提前 \textbf{8,750 步}）。剖开隐藏层可见震撼的相变反转：跨过 $\tau_{\rm cand}=1\text{k}$ 后，泛化大样本维持暗紫低秩，而记忆小样本的高阶奇异值骤然燃红爆炸——编码率暴涨 \textbf{3.6 倍}（$79\to 287$ bits）、有效秩飙升 \textbf{6.4 倍}，训练集点在 2D 主空间中从验证集里撕裂成孤立红岛，输入雅可比范数从 $0.99$ 坍缩至 $0.52$（局部 Voronoi 记忆盆地，直印 \texttt{buchanan2025edge}）。
+  \item \textbf{修复一 · 在线因果早停（\texttt{Causal Stop}）}：仅监测验证损失反弹即叫停回滚，在 64 维全新种子上清零 \textbf{31/31} 次抄袭（$47.9\%\to 0.5\%$，省 73--93\% 算力，大样本零误触），在 CIFAR-10 上把 U-Net 抄袭压降 \textbf{26 倍}（$0.66\%$）。\textbf{明确禁区}：绝不可盲目套用于慢记忆的 DiT，会提前掐死其画质（KID $0.055\to 0.095$，覆盖率 $29.5\%\to 17.9\%$）。
+  \item \textbf{修复二 · U-Net 跳连瓶颈外科手术（先证伪再立论的典范）}：
+  \begin{itemize}
+    \item \textcolor{redacc}{\textbf{$\times$ 证伪 1（只切 32×32 跳连 \texttt{no\_skip32}）}}：抄袭反而升至 \textbf{19.7\%}，中噪 384D 有效秩依然高达 \textbf{108.5}；
+    \item \textcolor{redacc}{\textbf{$\times$ 证伪 2（32×32 加 50\% 通道丢弃 \texttt{skip32\_drop05}）}}：跑满 5 万步抄袭 \textbf{22.5\%}（但配合早停可获 0.32\% 抄袭的 Pareto 亮点）；
+    \item \textbf{原因}：剩下的 \textbf{16×16 跳连}仍在充当备用像素抄袭高速路！
+    \item \textcolor{teal}{\textbf{$\checkmark$ 因果证实（等参 1,161 万同时切断 32×32 + 16×16 双跳连 \texttt{no\_skip32+16}）}}：强迫所有信息穿过 8×8 低维压缩核心（类 CRATE 瓶颈）后，U-Net 的 384D 奇异值谱瞬间塌缩并与 DiT 曲线重合——中噪有效秩暴降 \textbf{3.67 倍}（$117.9\to 32.1 \approx$ DiT $28.0$），3/3 全新种子上\textbf{抄袭直砍 61\%}（$16.9\%\to 6.6\%$）、去噪风险降 \textbf{41\%}、覆盖率反升 \textbf{+4.0 个百分点}！诚实边界：与 DiT 仍存 $6.6\%$ vs.\ $0.9\%$ 残差，源于低噪局部卷积本身。
+  \end{itemize}
+\end{itemize}
+
+\figblock{0.94}{../paper/figs/pres_04_mem_rank_voronoi.pdf}{图 7：记忆相变的几何实证。左列为训练步数×奇异值能量热力图（跨过 $\tau_{\rm cand}$ 后 $N=256$ 爆出高秩火焰），中列为训练集与验证集从重叠到彻底撕裂成孤岛，右列为雅可比坍缩与在线早停清零 31/31 次抄袭。}
+
+\figblock{0.94}{../paper/figs/pres_07b_cifar_copy_and_384d.pdf}{图 8：左为完全相同初始随机噪声下的 CIFAR-10 真实对照画廊（标准 U-Net 几乎像素级照搬训练图，而切双跳连、早停与 DiT 均生成全新图像）；右为等参切双跳连后 U-Net 384D 奇异值谱瞬间塌缩重合 DiT。}
+
+\subsection{战线四：弯曲峡谷曲率修复（K=50 活体影子）与去噪/采样分离}
+
+\begin{itemize}
+  \item \textbf{病因几何}：10×10 跨噪声一阶耦合热力图清晰展现了共享网络的跨箱负迁移（红块）对比三塔网络的绝对零背景块对角。但为什么拿一阶切线外推 2,000 步误差炸到 394--615？因为在恒定学习率谷底，\textbf{正曲率抵消了 54\%--94\% 的一步直线降幅}，且 Adam 动量把实际步进方向旋转到与瞬时梯度几乎正交（余弦仅 \textbf{0.072}）——直线切线直接冲穿弯曲峡谷墙！
+  \item \textbf{四轮试错淘汰}：原始 1 步预测（394--615）、因果校准 1 步预测（0.69--0.81）、幂律外推（13.6--19.8）与未校准的 20/50 步推演（0.60--0.76）\textbf{全部输给“预测变化为 0”的零基线（0.59--0.74）}！唯有\textbf{因果岭校准的 50 步活体 Adam 影子推演}（花 2.5\% 算力带着真实动量往前试走 50 步，顺着峡谷转弯）成为唯一在 3/3 队列打赢零基线（正 $R^2$：0.547 / 0.692 / 0.586）的方法，并把过拟合窗口佐证翻了近 \textbf{3 倍}（$5/25 \to 14/25$）；诚实上限是在单调爬升的过拟合告警排序上逊于 1k 步局部趋势（AUROC $0.60$ vs.\ $0.94$）。
+  \item \textbf{去噪 $\neq$ 采样实证（De Bruijn 分离）}：保持训练好的权重和 5,000 个初始噪声完全不变，仅把 69 步确定性 ODE 采样换成随机 SDE 采样，U-Net 画质 3/3 改善（$0.0372\to 0.0320$），DiT 却略变差（$0.0451\to 0.0478$）——直接证明标量 MSE 去噪风险与逆向采样几何本质解耦。
+\end{itemize}
+
+\figblock{0.94}{../paper/figs/pres_06_jvp_heatmap_curvature.pdf}{图 9：左中为实测 10×10 跨噪声一阶耦合热力图（共享网络跨箱串扰红块 vs.\ 三塔网络严格 0.000000 块对角）；右为弯曲峡谷几何解释为何唯有保留动量与曲率的 50 步活体影子能转弯胜出。}
+
+\figblock{0.94}{../paper/figs/unified_mechanism.pdf}{图 10：DATA 8014 统一理论总图——扩散训练动力学是“泛化期低维压缩”与“记忆期高秩解压缩”的几何拔河，由四项已验证的因果杠杆共同调控。}
+
+\subsection{全部 14 项尝试实验完整中文总表（对应 PPT 第 16 页）}
+
+\begin{center}
+\scriptsize
+\renewcommand{\arraystretch}{1.18}
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabular}{>{\leavevmode\sffamily\bfseries\color{ink}}p{1.20cm}>{\leavevmode\sffamily\bfseries\color{ink}}p{3.00cm}>{\leavevmode\sffamily\bfseries}p{1.55cm}>{\leavevmode\color{body}}p{5.00cm}>{\leavevmode\color{body}}p{5.00cm}}
+  \toprule
+  \rowcolor{softbg} \textcolor{ink}{主轴} & \textcolor{ink}{尝试方案（范围）} & \textcolor{ink}{结论判定} & \textcolor{ink}{\textbf{定量结果（对照基线）}} & \textcolor{ink}{\textbf{深层机理分析（为何有效/失败）}} \\
+  \midrule
+  优化器 & Adam / AdamW / EDM2 vs.\ SGD（64D, 3s） & \textcolor{teal}{$\checkmark$ Adam 优} & Adam 压低风险 4.1×（0.0234$\to$0.0058），主特征提速 17×（1433$\to$83）；EDM2 变差（0.0089）。 & 自适应预条件大幅加速全频段，但依然保留神经网的谱顺序倒置（83 vs.\ 20）。 \\
+  \rowcolor{softbg} 架构解耦 & 彻底分家三塔网络（+200\% 参, 5s） & \textcolor{indigo}{$\triangle$ 部分有效} & 主特征提速 2.2--3.2×（70$\to$32, 58$\to$18），跨塔干扰=0.000；终态风险持平（0.00467）。 & 彻底消除跨噪声负迁移（CKA 0.36 vs.\ 0.63），但 3 倍参数只换来早期速度。 \\
+  架构解耦 & 只拆输出头深度网（+8.6\% 参, 5s） & \textcolor{indigo}{$\triangle$ 部分有效} & 恢复三塔 90--100\% 提速（70$\to$30, 58$\to$22），风险 0.00453；非高斯峰度变差（0.113$\to$0.353）。 & 将早期冲突精准定位到末层线性出口，但硬分界切头破坏高阶矩连续性。 \\
+  \rowcolor{softbg} 噪声加权 & 静态 Min-SNR-5（64D 5s \& CIFAR 3s） & \textcolor{redacc}{$\times$ 跨架构反转} & 64D 尾部慢 7.4×（20$\to$148）；CIFAR 上 DiT 变好（0.0459$\to$0.0334）但 U-Net 3/3 变差（0.0389$\to$0.0531）。 & 91.9\% 权重锁死在 3--5 箱，饿死细节 0 箱（4,680×）与全局 9 箱（2,340×），重创 U-Net。 \\
+  噪声加权 & 保底加权 Floored MSNR（64D, 5s） & \textcolor{indigo}{$\triangle$ 部分有效} & 尾部延迟砍半（148$\to$76），终态风险低于标准 EDM（0.00454/0.01483），主模维持 10 步。 & 缓解极端噪声箱饥饿，但静态下界相比退火仍留有轻微两端权衡。 \\
+  \rowcolor{softbg} 噪声加权 & 余弦退火 Annealed MSNR（双战场） & \textcolor{teal}{$\checkmark$ 因果验证} & 64D 六臂最低风险；CIFAR 3 种子在 U-Net（0.0381）与 DiT（0.0327，均值 0.0354，Cov 40\%）双夺冠。 & 前期借中噪加速、后期退回全尺度 EDM（$\E[w_F]=1$）；边界：CIFAR 标量风险略逊 EDM。 \\
+  防记忆 & 在线因果早停（64D 40r \& CIFAR 3s） & \textcolor{teal}{$\checkmark$ 快记忆有效} & 清零 31/31 合成抄袭（47.9\%$\to$0.5\%，省 73--93\% 算力）；U-Net 抄袭降 26×；伤 DiT（0.055$\to$0.095）。 & 利用 30/30 严格时序在秩爆炸前截停；严禁盲目用于慢记忆 DiT。 \\
+  \rowcolor{softbg} 架构瓶颈 & U-Net 只切 32×32 跳连（s201） & \textcolor{redacc}{$\times$ 证伪} & 抄袭反升（16.9\%$\to$19.7\%）；中噪 384D 有效秩依然高达 108.5（编码率 263.3）。 & 证伪单跳连假说：剩余的 16×16 跳连仍在充当高秩像素抄袭备用通道。 \\
+  架构瓶颈 & U-Net 32×32 跳连 50\% 丢弃（s201） & \textcolor{redacc}{$\times$}/\textcolor{indigo}{$\triangle$ 配早停} & 5 万步抄袭升至 22.5\%（秩 106.8，Cov 34.1\%）；但配早停达 Pareto 0.32\% 抄袭、KID 0.0721。 & 软丢弃挡不住后期借道 16×16 跳连抄袭，但配合早停可起良好正则作用。 \\
+  \rowcolor{softbg} 架构瓶颈 & U-Net 等参切双跳连（CIFAR 3s） & \textcolor{teal}{$\checkmark$ 因果验证} & 1,161 万等参：中噪秩暴降 3.67×（117.9$\to$32.1 $\approx$ DiT 28），抄袭降 61\%、风险降 41\%、Cov +4 pp。 & 逼迫数据穿过 8×8 类 CRATE 瓶颈；残余 6.6\% vs.\ 0.9\% 差来自低噪卷积偏置。 \\
+  前瞻预测 & 原始 \& 校准 1 步切线预测（64D, 5s） & \textcolor{redacc}{$\times$ 幅度失败} & 原始 RMSE 394--615、校准 0.69--0.81（均输零基线 0.59--0.74）；漏检 41/50 过拟合；排序 +0.32..+0.55。 & 正曲率抵消 54--94\% 一阶步长，Adam 动量令步进与梯度近正交（余弦 0.072）。 \\
+  \rowcolor{softbg} 前瞻预测 & 幂律外推 \& 未校准 20/50 步影子（5s） & \textcolor{redacc}{$\times$ 证伪} & 幂律 RMSE 13.6--19.8；未校准 20/50 步 0.602--0.759（均输零基线）；排序 +0.35..+0.39。 & 短推演抓住了曲率方向，但幂律外推过冲、原始 50 步增量需因果尺度标定。 \\
+  前瞻预测 & 因果岭校准 50 步活体影子（5s） & \textcolor{teal}{$\checkmark$ 因果验证} & 唯一 3/3 队列赢零基线（0.547/0.692/0.586，$R^2>0$）；过拟合窗口召回翻近 3 倍（5$\to$14/25）。 & 保留真实曲率与 Adam 动量（仅 2.5\% 开销）；边界：单条有噪，Exp.4 AUROC 逊局部趋势。 \\
+  \rowcolor{softbg} 逆向采样 & 固定权重 ODE $\to$ SDE 采样（3s） & \textcolor{indigo}{$\triangle$ 依赖架构} & 权重与 5k 初噪不变（69 步）：U-Net 画质 3/3 变好（0.0372$\to$0.0320），DiT 略变差（0.0451$\to$0.0478）。 & 直接坐实 De Bruijn 分离：逆向采样几何将生成质量与训练期去噪 MSE 解耦。 \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+% =========================================================================
+% CHAPTER 4: SLIDE-BY-SLIDE WALKTHROUGH (ALL 17 SLIDES!)
+% =========================================================================
+\clearpage
+\section{17 页纯英文 PPT 逐页上台讲稿与实操指南}
+
+我们的纯英文双格式幻灯片（\texttt{paper/slides.pdf} 与 \texttt{docs/DATA8014\_Final\_Presentation.pptx}）共 \textbf{17 页}：\textbf{前 13 页为 10 分钟主汇报}（每页约 35--55 秒，总计约 9 分 30 秒，留 30 秒缓冲），\textbf{第 14--15 页为 Q\&A 备用页}，\textbf{第 16 页为全部 14 项尝试实验总表}，\textbf{第 17 页为回归主题收束页}（建议答辩最后 20 秒直接翻到第 17 页定格致谢，或问答时按需切回第 14--16 页）。
+
+\callout{teal}{上台口诀：全程用大白话讲清“故事”，不要照着英文念代码编号！}{
+  哪怕幻灯片图上写着 \texttt{M2b / M3 / M4}，你嘴上直接说\textbf{“特征冻死的网络”、“共享参数的深度网络”、“彻底分家的三塔网络”}——马毅老师和台下同学会听得极其顺畅，觉得你把底层机制吃透了！
+}
+
+\slideguide{1}{Cover · What Governs the Training Dynamics of Diffusion Models?}{0:00--0:30（30 秒）}{
+  手指向右侧那张非常抢眼的 3D 球面散点图和 8×8 棋盘热力图，开场 15 秒就先抓住马毅老师的注意力。
+}{
+  “马老师、各位同学好！今天我们汇报的课题是：究竟是什么在支配扩散模型的训练动力学？右图先亮出我们最呼应这门课的发现：哪怕完全不给类别标签、也不加任何显式 MCR² 损失，端到端纯去噪训练的扩散网络，也会在中等噪声下自发把高维特征整理成清晰的 8×8 块对角正交子空间；而小样本像素抄袭，恰恰是这种低维压缩的失控反转。”
+}{
+  “进入具体结果前，先用一页总览我们怎么紧扣 DATA 8014 课程主线，以及我们走过的完整试错链。”
+}
+
+\slideguide{2}{01 · DATA 8014 Course Alignment \& Trial Chain}{0:30--1:10（40 秒）}{
+  先横扫上半排四个方块（对应教材 Ch.2--6 与 HW1--4），再指下半排的红叉 $\to$ 黄三角 $\to$ 青勾演进链。
+}{
+  “上半排展示了我们如何把扩散动力学的四大问题，精准锚定到马老师课上的四个核心工具：低维子空间滤波、记忆相变边界、MCR² 编码率缩减与 De Bruijn 分离，以及 CRATE 式的压缩瓶颈。下半排是我们坚持‘先证伪、再立论’的完整试错路线——所有带红叉的都是我们先试过但失败的死胡同，比如只切 U-Net 单条跳连、直接校准一阶预测；只有跨全新独立种子打赢反事实基线的，才标成青勾。”
+}{
+  “下面看我们在双战场上具体设计了哪些控制变量模型。”
+}
+
+\slideguide{3}{02 · Task \& Version Evolution（Architecture Ladder）}{1:10--1:45（35 秒）}{
+  上排从左到右滑过合成模型阶梯（纯线性 $\to$ 共享深度网 $\to$ 只拆末层头 $\to$ 三塔独立）；下排重点指 U-Net 上那两条跨越瓶颈的红色跳连线，对比无跳连的 DiT。
+}{
+  “我们在两个战场做对照。上面是 64 维可控合成实验室，我们可以算出理论最优去噪答案，并从纯线性模型、共享参数深度网络，一路对照到仅增加 8.6\% 参数的‘只拆末层输出头’网络和完全独立的三塔网络。下面是真实图像 CIFAR-10，我们把卷积派 U-Net 和 Transformer 派 DiT 的单图计算量严格对齐（仅差 7.1\%）。注意 U-Net 有两条绕过 8×8 瓶颈的空间跳连高速路，我们保持总参数 1,161 万不变对它做切除手术。所有实验严格执行三层零泄露种子隔离。”
+}{
+  “在这套严密框架下，我们在 390 次锁定验证实验里立刻撞见了四个打破直觉的大反常。”
+}
+
+\slideguide{4}{03 · Status Quo \& Four Locked-Confirmation Anomalies}{1:45--2:25（40 秒）}{
+  视线顺时针扫过四个超大醒目数字（86 vs 20、+0.017 vs -0.012、17.1\% vs 1.2\%、RMSE 288--712），制造悬念！
+}{
+  “锁定集给我们抛出了四个谁都解释不通的怪现象：第一，纯线性模型先学大特征后学细节，共享深度网络竟然彻底反过来（86 步 vs 20 步），哪怕期望损失不变也会拖慢到 192 步；第二，热门加权法 Min-SNR-5 在 CIFAR-10 上大幅提升 DiT 画质，却把 U-Net 干废了，且两者去噪误差同时变差；第三，参数更小的 U-Net 在小样本下抄袭 17.1\% 训练图，是大参数 DiT 的 14 倍；第四，一阶切线预测误差炸到几百倍，但跨特征排序却 4/5 赢了基线。”
+}{
+  “接下来我们不用枯燥公式墙，直接从真实图像去噪过程和表征热力图，把这四个谜团一一拆开。”
+}
+
+\slideguide{5}{04 · Denoising Regimes \& Exact Criteria}{2:25--3:00（35 秒）}{
+  手从左到右划过三行真实 CIFAR-10 逆向去噪连环画，点出高噪、中噪、低噪三个物理阶段。
+}{
+  “看这三排真实的 CIFAR-10 逆向去噪预测图：最左高噪在过滤背景杂波；中间 $\sigma$ 从 3.5 降到 1.1 时，物体轮廓和类别语义瞬间成型——这正是我们后面看到 MCR² 爆发的黄金地带；最右低噪则在精修纹理，或者滑向像素抄袭。下方是我们全片统一的三把单位球面无尺度尺子（编码率、MCR² 和有效秩），以及四个严格确定性的相变判定阈值。”
+}{
+  “现在直接看第一组高维表征几何实证——中噪到底发生了什么？”
+}
+
+\slideguide{6}{05 · DATA 8014 Ch. 4 / HW3 · MCR² Geometry}{3:00--3:45（45 秒）}{
+  重点对比左列（原始混杂）、中列（特征冻死网络依然模糊）与右列（端到端深度网络 3D 孤岛 + 锐利 8×8 棋盘热力图）。
+}{
+  “这页直接呼应马老师 Ch.4 和 HW3 的 MCR² 原理。在 8 类混合高维数据的中噪档位，左列原始输入和中列特征冻死网络都把八类混成一团。一旦换上端到端训练的共享深度网络——注意我们完全没有给类别标签，也没有加显式 MCR² 损失——隐藏层特征在三维单位球面上自动推开成 8 座孤立岛屿，余弦相似度热力图长出教科书般的 8×8 块对角矩阵！5 个全新种子上编码率缩减高达 68.8 到 70.4 bits，去噪风险直降 6 倍。”
+}{
+  “说完中噪聚类，再看高噪滤波和跨噪声为什么会打架。”
+}
+
+\slideguide{7}{06 · DATA 8014 Ch. 2 / HW1（Low-Rank \& 10×10 CKA）}{3:45--4:30（45 秒）}{
+  左图指蓝色虚线 $r=8$ 下方的锐利暗断层；右图对比共享网整块深蓝耦合 vs 三塔网 3×3 块对角。
+}{
+  “左图验证马老师团队的低秩子空间理论：在 8 维低秩数据上，特征冻死网络漏过大量 56 维背景噪声（有效秩 78），而训练后的深度网络在虚线 $r=8$ 处切出断崖暗线，高噪有效秩压缩 4 倍到 20，保住 97\% 信号能量。右图 10×10 跨噪声相似度热力图直接暴露了共享参数的代价：不同噪声档被死死绑成一块互相扯后腿，而三塔网络彻底解耦成三块。我们用仅多 8.6\% 参数的‘只拆末层输出头’网络拿回了三塔 90--100\% 的提速，把早期速度冲突精准定位到线性出口层，同时也诚实标出硬切分界对非高斯峰度的损伤。”
+}{
+  “既然不同噪声尺度分工如此鲜明，第二个反常——Min-SNR 架构反转的谜底就呼之欲出了。”
+}
+
+\slideguide{8}{07 · Etiology \& Trial Chain II: Noise Weighting}{4:30--5:20（50 秒）}{
+  手指从最上排两行真实汽车/马的 10 箱加噪图往下指到中间权重条，点出两端 4,680 倍和 2,340 倍的深谷，最后指右下角双架构柱状图。
+}{
+  “把真实 CIFAR-10 图片在 10 个噪声箱的样子和精确归一化权重上下一对齐，病因瞬间清楚了：静态 Min-SNR-5 把 91.9\% 的权重死堆在中间 3--5 箱，把管精细纹理的 0 号箱饿死了 4,680 倍，把管大局的 9 号箱饿死了 2,340 倍！DiT 靠全局分块注意力爱吃中噪，U-Net 靠多尺度卷积对齐两端，直接崩盘。我们沿着试错链先加保底（砍半尾延迟），再升级为严格保持总步长不变的余弦退火加权——前期借中噪加速，后期退回全尺度补齐两头。全新 3 种子实测，它在 U-Net 和 DiT 上双双夺得最佳 KID（均值 0.0354），同时我们如实汇报其标量去噪风险仍略高于纯 EDM。”
+}{
+  “解决了中等样本的加权难题，现在看最惊人的小样本像素抄袭相变。”
+}
+
+\slideguide{9}{08 · DATA 8014 §3.3 / HW2（Edge of Memorization）}{5:20--6:10（50 秒）}{
+  左图指白色虚线 $\tau_{\rm cand}=1\text{k}$ 右侧瞬间燃起的橙红色火焰；中图指从“红蓝融合”撕裂成“孤立红岛”；右图指早停柱子压回 0.5\%。
+}{
+  “这一页用高维表征可视化了教材 §3.3 的记忆相变边界。看左图奇异值热力图：在过拟合拐点 1k 步之前，大样本和小样本都在安静压缩表征；一旦越过 1k，小样本瞬间爆出漫天橙红色高秩火焰，编码率暴涨 3.6 倍！看中间两张散点：1k 时训练点和验证点融为一体，到 3 万步 256 个训练点竟硬生生撕裂成一座孤立红岛，配合雅可比从 0.99 掉到 0.52，这就是局部 Voronoi 记忆盆地。利用‘验证损失反弹 100\% 早于抄袭’的严格顺序，在线因果早停直接把 31 次合成抄袭全部清零，还省了七到九成算力。”
+}{
+  “这套机制在真实图像 CIFAR-10 上是不是也是如此？为什么 U-Net 抄 17\% 而 DiT 不抄？看下一页最硬核的自然图像因果手术！”
+}
+
+\slideguide{10}{09 · DATA 8014 Ch. 5 / HW4（CRATE Bottleneck · CIFAR-10）}{6:10--7:10（60 秒，全场高光！）}{
+  先指左侧 5×5 真实画廊：同一行完全相同的初始噪声，第 2 列 U-Net 像素级照抄第 1 列训练图，而 3/4/5 列全是新图！再指右侧红色曲线塌缩成青色曲线重合黑色 DiT 曲线！
+}{
+  “这是全项目最有视觉冲击力的自然图像因果实证。看左侧画廊，每一行四个模型从一模一样的随机雪花出发：第 2 列标准 U-Net 几乎像素级照搬了第 1 列训练图里的轮船、黑猫和青蛙；而切掉双跳连、早停以及 DiT 全都生成了全新的图！看右侧 384 维真实奇异值谱：标准 U-Net 红线高高飘起（有效秩 118）。我们先证伪了单切 32×32 跳连（19.7\% 依然狂抄）和软丢弃（22.5\%），因为 16×16 跳连还在当备用高速路！一旦保持 1,161 万参数不变、同时切断这两条空间跳连，青色谱线瞬间塌缩并与黑色 DiT 曲线几乎重合（秩从 118 降到 32，紧贴 DiT 的 28），3/3 种子上抄袭直降 61\%、风险降 41\%、覆盖率反升 4 个百分点！同时我们指出因果早停虽降 U-Net 抄袭 26 倍，却会伤到慢记忆的 DiT。”
+}{
+  “最后一块拼图：一阶微分预测为什么幅度炸裂、又该怎么修？”
+}
+
+\slideguide{11}{10 · Etiology \& Trial Chain IV: Forecasting}{7:10--7:55（45 秒）}{
+  左中快扫 10×10 JVP 热力图里的红色负迁移 vs 三塔纯白零背景；重点指右侧“弯曲峡谷”示意图里的红色直线冲墙 vs 青色 50 步影子顺弯转进。
+}{
+  “左中两张真实的 10×10 耦合热力图直接把跨噪声负迁移可视化了：共享网络跨箱串扰发红，三塔网络块外严格为零。右边弯曲峡谷画清了一阶预测幅度爆炸的真相：正曲率抵消了 54--94\% 的一步切线，Adam 动量又把实际步子转到跟梯度几乎垂直（余弦仅 0.072），拿直线硬推 2,000 步必然冲穿峡谷墙。我们测试了三类直觉补丁——校准一阶、幂律外推、未校准影子——全部输给零基线；唯有带着真实 Adam 动量试走 50 步并做因果岭校准的活体影子，以 2.5\% 算力成为唯一在 3/3 队列拿到正 $R^2$ 的方法，并把过拟合窗口佐证翻了近三倍。”
+}{
+  “现在我们把这四条主线合成一张马毅老师课程的统一理论图。”
+}
+
+\slideguide{12}{11 · DATA 8014 Theoretical Synthesis}{7:55--8:35（40 秒）}{
+  手从左到右串起总图里的“压缩（泛化）vs 解压缩（记忆）”天平，再轻点下方四条因果杠杆。
+}{
+  “这张总图把我们全部发现收束进《深度表征学习》的统一框架：扩散模型训练本质是一场几何拔河——泛化期做高噪 4 倍低秩滤波与中噪 MCR² 正交压缩；记忆期则是低噪高秩解压缩与 Voronoi 坍缩。架构跳连、多尺度加权平衡和优化器曲率分别拨动这架天平，也自然导出了四项经全新种子验证的实操杠杆。”
+}{
+  “下一页给出工程师和研究者可直接对照的实践决策手册。”
+}
+
+\slideguide{13}{12 · Conclusion \& Practical Playbook}{8:35--9:25（50 秒）}{
+  按四行快速收口：每项只强调“何时用 + 实测收益 + 红色失效边界”，不要逐字念数字。
+}{
+  “最后我们把四项证实有效的因果杠杆做成一页决策手册，并且坚持把每一招的红色失效边界都并列写清：余弦退火加权适合跨架构默认使用（边界是标量去噪风险略逊纯 EDM）；双跳连瓶颈适合中小样本 U-Net 防抄袭（单切 h1 无效）；因果早停专治快记忆网络（严禁盲目套用于 DiT）；50 步活体影子用于前瞻幅度预测（单调告警排序逊于局部趋势）。”
+}{
+  “最后用 20 秒直接翻到我们的收束页（第 17 页）回答论文题目并致谢（第 14--16 页备查）。”
+}
+
+\slideguide{14}{Q\&A Backup B1 · Zero-Leakage Audit \& Threshold Subtleties}{问答备用（按需切换）}{
+  指三层隔离表和右侧两栏关于 \texttt{unique\_fraction} 与不可约贝叶斯噪底的精确解释。
+}{
+  “如果老师问零泄露怎么保证，看上表：我们有 Seed 0 冻结、390 次 4 文件 SHA-256 锁定、以及 201 次代码硬拒锁定种子的全新池，29 项单元测试全绿。如果问为何 U-Net 抄了 17.1\% 却有 0/3 严格 $\tau_{\rm mem}$，因为抄袭集中在 277--373 张原型图上，唯一近邻占比 0.37--0.40 略低于事前 0.50 的防坍缩门控，提醒我们必须联合汇报抄袭率与唯一原型数。”
+}{
+  “若追问去噪损失与生成质量为何脱钩，切下一页 B2。”
+}
+
+\slideguide{15}{Q\&A Backup B2 · Sampler Separation at Fixed Weights (De Bruijn / C5)}{问答备用（按需切换）}{
+  指左下角表格：完全同一套权重和同一批 5,000 个初噪，仅切换 ODE $\to$ SDE，U-Net 和 DiT 反向变化。
+}{
+  “这页直接实证了 HW3 的 De Bruijn 分离现象：我们把训练好的同一套权重锁死不动，连 5,000 个初始随机噪声都一模一样，仅仅在推理期把 69 步确定性 ODE 换成随机 SDE，U-Net 在 3/3 种子上画质明显变好（0.0372 到 0.0320），DiT 却略微变差（0.0451 到 0.0478）——说明训练期标量 MSE 去噪误差与逆向采样几何本质上是解耦的。”
+}{
+  “如需总览我们做过的全部尝试，切第 16 页总表。”
+}
+
+\slideguide{16}{Master Summary · Complete Ledger of All 14 Tried Experiments}{问答备用 / 考前总览}{
+  一屏展示全部 14 项尝试实验，左侧 7 轴、中间红/靛/青三色判定、右侧定量结果与机理分析。
+}{
+  “这页是我们全项目从 Shift A 到 Shift D 做过的全部 14 项干预实验总账——包括优化器对比、架构解耦、三代噪声加权、因果早停、三代 U-Net 跳连手术、四代前瞻预测以及固定权重采样对照。每一条死胡同（红叉）、部分权衡（靛三角）和经全新种子验证的修复（青勾）都一目了然。”
+}{
+  “最后翻到第 17 页，回归我们的开篇题目。”
+}
+
+\slideguide{17}{Closing Synthesis · Returning to Our Central Question}{9:25--9:55（收尾 30 秒，定格致谢！）}{
+  与第 4 页“四大反常”首尾呼应的 2×2 网格！稳稳念出顶部主题句，轻扫四条支配法则，微笑致谢。
+}{
+  “回到我们开篇提出的问题：究竟是什么在支配扩散模型的训练动力学？跨过 591 次零泄露验证运行，答案清晰而统一：没有任何单一因素能单独支配它；它由‘低维表征压缩（泛化）’与‘局部高秩解压缩（记忆）’的几何博弈主导，具体落脚为表征压缩几何、多尺度加权平衡、架构跳连瓶颈以及曲率与采样分离这四条法则。全套代码、9 页论文与 17 页幻灯片已全部通过 29 项测试并开源在 \texttt{shift-d} 分支。谢谢马老师与各位同学，欢迎批评指正！”
+}{
+  保持停留在第 17 页迎接提问，按问题精准跳转到第 14、15 或 16 页。
+}
+
+% =========================================================================
+% CHAPTER 5: SIMULATED PROF. YI MA DEFENSE Q&A (10 SHARP QUESTIONS!)
+% =========================================================================
+\clearpage
+\section{马毅老师视角深度模拟答辩 Q\&A（10 大尖锐追问与标准回答）}
+
+马毅老师的提问一贯\textbf{直击本质、讨厌空话、极看重表征几何直觉与诚实的理论边界}。下面提前帮你模拟了 10 个最可能被当场考倒的高压问题，每题给出考察意图、建议切页与可直接脱口而出的标准回答。
+
+\qablock{1}{你们训练扩散网络只用了纯粹的去噪 MSE 损失，既没给类别标签，也没加 MCR² 显式正则——凭什么在中噪尺度会自发涌现 8×8 块对角正交子空间？这是必然还是巧合？}{
+  考察你是否真理解了去噪器与 MCR² / 最小描述长度之间的深层数学联系，而不是只在堆实验现象。
+}{第 6 页（3D 球面与 8×8 Gram 热力图）}{
+  “这不是巧合，在混合低维流形（GMM-Cross）的贝叶斯最优去噪器结构里，它有很清晰的几何必然性。在中等噪声尺度（$\sigma\approx 0.5\text{--}1$），最优去噪器 $m^*(x_\sigma,\sigma) = \sum_k p(k\mid x_\sigma)\,\mu_k(x_\sigma)$ 本质上在做两件事：先软推断样本属于 8 个旋转子空间中的哪一个（后验职责 $p(k\mid x_\sigma)$），再把它往对应子空间投影。因为最后一层读出只是线性映射，神经网络要想用低成本同时准确预测 8 个不同旋转方向上的条件均值，最省力的隐层表征几何就是把 8 个簇推成彼此近正交的独立线性子空间——这在几何上恰恰等价于最大化类间编码率缩减 $\Delta R_\varepsilon$！而在极高噪下各簇完全重叠分不开，极低噪下只需微调局部噪声无需全局聚类，所以 $\Delta R_{0.5}$ 在 5 个独立种子上稳定呈现‘倒 U 型’中噪峰值（68.8--70.4 bits）。”
+}
+
+\qablock{2}{你们等参切掉 U-Net 的两条空间跳连后，384 维中噪有效秩已经降到 32.1，几乎和 DiT（28.0）一模一样了——为什么它的像素抄袭率还有 6.6\%，而 DiT 只有 0.9\%？剩下的 5.7 个百分点到底哪来的？}{
+  这是马毅老师最爱追的“剩余误差追根究底”题——看你敢不敢诚实面对未完全闭合的残差。
+}{第 10 页（CIFAR 抄袭画廊与 384D 奇异值谱）}{
+  “这是一个非常关键的残差，我们在论文里也明确把它列为机制边界。中噪有效秩的 3.67 倍坍缩（117.9 降到 32.1）和 61\% 的抄袭削减，已经因果证实了双层空间跳连是 U-Net 抄袭的\textbf{首要元凶}。而剩下的 6.6\% vs.\ 0.9\% 差异，恰恰暴露出两类架构的第二个深层区别：即使切掉跳连，U-Net 的编码器首层和解码器末层依然在 $32\times 32$ 和 $16\times 16$ 全分辨率上做局部 $3\times 3$ 卷积；从我们表里也能看到，切双跳连后的 U-Net 在低噪声档的训练/验证编码率撕裂差（$\Delta_{\rm tv}R^{\rm low} = +9.43$）显著高于 DiT（$-2.43$）。换句话说，DiT 的 $4\times 4$ 分块投影加全局注意力在\textbf{极低噪声像素级}依然保持了更强的结构瓶颈，而局部卷积在低噪下仍具备残余的模板拟合能力。”
+}
+
+\qablock{3}{你们说余弦退火加权 \texttt{Annealed MSNR} 在 CIFAR-10 上对 U-Net 和 DiT 都取得了最好的 KID 画质，但看你们表里的标量测试去噪误差 $R_{\rm test}$，它在 3/3 种子上都比纯 \texttt{EDM} 略高！这不是自相矛盾吗？}{
+  考察你是否能用课程里 De Bruijn 分离（HW3 Part 4）解释“去噪目标≠生成质量”，不回避负面数字。
+}{第 8 页（加权饥饿）+ 第 15 页（B2 采样分离）}{
+  “不仅不矛盾，这恰恰印证了我们全篇反复强调的 De Bruijn / 采样解耦规律！纯 \texttt{EDM} 的优化目标本身就是最小化所有 10 个噪声箱的均匀加权 $R_{\rm test}$，所以按这个标量尺子去量，纯 \texttt{EDM} 占尽主场优势，3/3 略低完全符合预期。但逆向 35 步 Heun 采样并不是均匀消耗 10 个噪声箱的——它在中噪过渡区（bins 3--5）决定了物体全局结构和语义分布（主导 KID 和覆盖率），而在两头极端箱只需不饿死即可保住局部纹理与布局一致性。静态 \texttt{Min-SNR} 饿死两端 4,680 倍导致 U-Net 崩盘；\texttt{Annealed MSNR} 前期充分打磨中噪语义、后期退火把两端补回安全线，用极微小的标量风险代价（DiT 上仅差 0.0029）换来了跨架构双最佳 KID（0.0354）与最高覆盖率（40.0\%）。”
+}
+
+\qablock{4}{你们在 CIFAR-10 $N=1,000$ 上说 U-Net 抄袭了 17.1\%，为什么在你们自己定的严格相变指标 $\tau_{\rm mem}$ 下却是 0/3 阳性？是不是你们的判定标准定砸了？}{
+  考察你的科研诚信与对统计指标边界的深度思考（千万别含糊搪塞！）。
+}{第 14 页（B1 阈值细节）}{
+  “我们主动在正文和附录里把这个现象完全摊开了，它其实是一个极有价值的诊断发现。事前在 Seed 0 上冻结 $\tau_{\rm mem}$ 时，为了防止把‘模式坍缩只生成 1 张图’误判成‘广泛记忆训练集’，我们设了三条联合门槛：抄袭率 $\ge 3\%$、检验 $p<10^{-3}$、以及被抄袭的唯一训练图占比 \texttt{unique\_fraction} $\ge 0.50$。结果在 U-Net $N=1\text{k}$ 上，前两条碾压级触发（抄袭 15.0--18.6\%，Fisher $p<10^{-112}$，中位最近邻距离腰斩 43$\to$22），但 3 个种子一共反复抄了 277--373 张特定的高显著度原型图（比如对比度很强的船和猫），导致 \texttt{unique\_fraction} 落在 0.368--0.400，恰好略低于 0.50 门控。我们严守零事后改阈值纪律，保留 0/3 严格计数，同时指出自然图像记忆具有强烈的‘原型集中性’，后续研究必须把原始抄袭率与唯一近邻覆盖数联合汇报。”
+}
+
+\qablock{5}{你们在第一阶段发现四个反常后，又在后面试了 11 项以上修复方案——怎么保证最后挑出来的 4 个赢家不是对着前面 390 次实验“过拟合”或者数据泄露凑出来的？}{
+  科研方法论底线拷问！直接拿出三层隔离与 SHA-256 锁，气场拉满。
+}{第 14 页（B1 三层零泄露审计表）}{
+  “我们做了工程级硬隔离来杜绝任何泄露：第一，此前 390 次锁定验证运行（合成 101--105、CIFAR 101--103）的 4 个核心定义与清单文件全部上了 SHA-256 哈希锁，自动化测试套件每次运行都会校验它们零字节变动；第二，后期全部 201 次表征几何测量与方案评估，全部运行在代码强校验的全新独立种子池（合成 201--205、CIFAR 201--203）上，代码里甚至硬性拒绝传入任何锁定种子；第三，我们在每条战线都强制跑了最简反事实基线（如 \texttt{zero\_pred}、原版 EDM/U-Net），并且公开汇报了全部 6 项被证伪的失败方案，绝不挑好听的报。”
+}
+
+\qablock{6}{既然一阶 JVP 预测的幅度误差 RMSE 炸到了 300--700、连预测“变化为 0”都打不过，那你们花这么大功夫构建 10×10 跨噪声耦合算子还有什么科学价值？}{
+  考察你能否区分“诊断机制价值”与“长程数值外推价值”，避免全盘自我否定或强行辩护。
+}{第 11 页（10×10 JVP 热力图与弯曲峡谷）}{
+  “这正是我们把‘方向诊断’和‘长程外推’严格剥离开的科学贡献。一阶 JVP 在两个维度上极具不可替代的价值：第一，作为\textbf{即时机制显微镜}，它直接可视化并定量证明了跨噪声参数共享如何产生 33\% 的负迁移（共享网热力图红块 vs.\ 三塔网精确 0.000000 块对角），且在曲率信噪比 $\kappa<0.3$ 的早期线性区与真实单步变化相关性高达 $+0.996$；第二，即便进入高曲率后期，它依然在 4/5 个队列上击败了局部历史趋势的跨模态快慢排序（Spearman 最高 $+0.55$）。而我们通过证伪它的长程幅度外推，精准划出了它的有效边界（$\kappa_{\rm rms} \approx 1$），并由此推导出必须纳入真实曲率与 Adam 动量的 $K=50$ 活体影子方案。”
+}
+
+\qablock{7}{既然一阶预测失败是因为正曲率和 Adam 动量，为什么不直接解析计算二阶 Hessian-Vector Product 来做二阶泰勒修正，反而用“克隆模型往前试走 50 步”这种看起来偏工程的影子推演？}{
+  极专业的技术追问！展示你对优化几何的深刻直觉。
+}{第 11 页（弯曲峡谷图）}{
+  “我们在设计阶段仔细权衡过这两条路，放弃解析二阶展开有两个本质数学原因：第一，在恒定学习率谷壁震荡下，不仅二阶曲率大，Adam 优化器的一阶/二阶矩 $(m_\tau, v_\tau)$ 本身也在随步数非线性滚动演化——单点冻结 Hessian 只能修一步，没法反映连续几十步里 Adam 动量把更新轨迹旋转正交（余弦 0.072）的累积效应，而且遇到跨箱干预分叉时分布本身也在变；第二，计算上 10 噪声箱全耦合的二阶 Hessian-Vector 乘积开销与显存峰值远高于前向+反向。相反，保留真实 $(m_\tau, v_\tau)$ 往前试走 $K=50$ 步（仅占 $H=2,000$ 预测视野的 2.5\% 算力，且精确保存恢复 RNG 与优化器状态），天然、无近似地同时吸收了真实高阶曲率震荡、真实 Adam 预条件滚动和分叉后的新目标梯度。”
+}
+
+\qablock{8}{因果早停在合成数据上 31/31 全胜、在 U-Net 上把抄袭降了 26 倍，为什么一用到 DiT 上反而把 KID 从 0.055 打烂到 0.095？实际训练中我怎么判断该不该用早停？}{
+  考察你对机制边界的落地判断力——能不能给出一句清晰可操作的工程判据。
+}{第 13 页（决策手册）+ 第 10 页（CIFAR M2 结果）}{
+  “背后原因非常干净：$\tau_{\rm cand}$ 早停本质上是在验证去噪损失刚抬头时就急刹车。对于带强跳连的 U-Net 和全连接 MLP，因为存在低秩压缩被绕过的抄袭捷径，验证损失一抬头就紧接着剧烈的局部过拟合和像素抄袭，所以急刹车收益极大；但对于天然自带全局压缩瓶颈的 DiT，在 $N=1,000$ 这种极小样本下，验证去噪损失虽然早早见底微升（$\tau_{\rm cand}$ 很早触发），但它的全局语义生成能力和去噪分布拟合仍在缓慢改善、且几乎不触发像素抄袭（5 万步也才 0.9\%），急刹车反而把它掐死在欠拟合阶段！所以实战判据很明确：\textbf{早停只该用在‘快记忆、无强瓶颈’的架构上，且应配合低噪有效秩/编码率突增或复制率探针共同决策，切忌对慢记忆 Transformer 架构盲目按纯验证损失一刀切}。”
+}
+
+\qablock{9}{你们的自然图像实验是在 $32\times 32$ 的 CIFAR-10 和 1,100 万--2,500 万参数模型上完成的。这套表征压缩与跳连瓶颈结论，放到高分辨率 ImageNet 或 Latent Diffusion（如 Stable Diffusion / FLUX）上还成立吗？}{
+  经典的 Scaling / 外推边界题——最忌盲目吹牛“肯定成立”，要分清哪些大概率成立、哪些可能变化。
+}{第 17 页（四大法则收束页）}{
+  “我们非常诚实地把实验范围锚定在可控 64 维合成与 $32\times 32$ CIFAR-10 上，绝不越界声称已在十亿参数大模型上验证。但从表征几何机理看，有两点强可迁移假设值得下一步在 Latent Diffusion 上检验：第一，现代大模型（如 SD3、FLUX）之所以集体从带高分辨率跳连的 U-Net 转向无空间跳连的 Patchified DiT/MMDiT，除了扩展律之外，我们的因果手术给出了一个全新表征视角——VAE 潜空间压缩 + DiT 无跳连全局瓶颈本身构成了双重低秩防抄袭屏障；第二，\texttt{Min-SNR} 在极端低/高噪的数千倍饥饿是纯数学归一化性质，不依赖分辨率，因此在需要精细高频纹理的高分辨率 U-Net 上，余弦退火加权理论上比静态加权更稳健。真正可能随规模变化的是：超大模型在海量数据（$N \gg$ 参数量）下会大幅推迟记忆相变，届时跨噪声表征冲突与优化器曲率会成为比抄袭更核心的瓶颈。”
+}
+
+\qablock{10}{（马毅老师最爱问的终极问题）如果让你基于这次研究，从零设计下一代既收敛快、又不抄袭、又对表征友好的扩散模型架构和训练范式，你会怎么设计？}{
+  开放式格局题！直接把马毅老师全学期思想 + 你们的四项因果杠杆串成一套优雅的“白盒/表征优先设计蓝图”。
+}{第 12 页（统一理论总图）+ 第 17 页（回归主题页）}{
+  “结合这学期的深度表征学习与我们的四条实证法则，我会从\textbf{架构、加权、监控}三个层面做‘表征压缩优先’的设计：第一，\textbf{架构上坚持强低维瓶颈 + 轻量噪声解耦}——用类似 CRATE / DiT 的全局压缩主干杜绝全分辨率像素直通捷径，只在高/中/低噪声输出端引入平滑门控的轻量噪声专属适配器（避免硬切分界伤高阶矩，同时消除共享读出层的跨尺度负迁移）；第二，\textbf{训练调度上采用严格保期望步长的退火多尺度加权}（\texttt{Annealed MSNR}），前期高效雕塑中噪 MCR² 语义子空间，后期恢复全尺度平衡精修纹理；第三，\textbf{安全监控上用内部表征几何替代单一标量损失}——在线追踪低噪隐藏层的编码率突增与有效秩反弹，一旦观测到从‘压缩’翻转为‘高秩解压缩’的几何相变信号，即刻触发正则增强或精准早停，从源头守住泛化与记忆的边界。”
+}
+
+\vfill
+\noindent\textcolor{teal}{\rule{\textwidth}{1.0pt}}\par\vspace{5pt}
+{\footnotesize\color{muted}\sffamily 祝 10 分钟课程答辩顺利！如需在答辩前把英文 PPT 中残留的 \texttt{M1 / M2b / M3 / M4} 代号也一并替换为直白结构英文名（\texttt{Linear / Frozen-Feat / Shared-MLP / 3-Tower-MLP}），随时告诉我即可一键更新。}
+
+\end{document}

@@ -26,6 +26,7 @@ To keep the repository easy to navigate across shifts, detailed specifications, 
 | **[`docs/HANDOFF_TEMPLATE.md`](docs/HANDOFF_TEMPLATE.md)** | [EN](docs/HANDOFF_TEMPLATE.md) | Standardized baton-pass template for creating `docs/HANDOFF_2.md` on Dec. 11 evening | Member B (Day 6) | `Template` |
 | **[`paper/main.pdf`](paper/main.pdf)** ([`paper/main.tex`](paper/main.tex)) | [PDF](paper/main.pdf) \| [LaTeX](paper/main.tex) | **Final DATA 8014 Report** (exact **9.0p main text** + 13p References/Appendix; zero overfull/undefined refs) | Reviewers + All | `Shift D Final` |
 | **[`paper/slides.pdf`](paper/slides.pdf)** & **[`DATA8014_Final_Presentation.pptx`](docs/DATA8014_Final_Presentation.pptx)** | [Vector PDF](paper/slides.pdf) \| [PPTX](docs/DATA8014_Final_Presentation.pptx) | **10-Min Pure-English Visual-First Presentation** (17 slides: 13 main + 2 Q&A backup + 14-experiment master ledger + full-circle closing synthesis answering the title; timed English speaker notes) | Presentation + All | `Shift D Final` |
+| **[`docs/DATA8014_Project_Guide_zh.pdf`](docs/DATA8014_Project_Guide_zh.pdf)** | [中文 PDF](docs/DATA8014_Project_Guide_zh.pdf) \| [LaTeX](docs/DATA8014_Project_Guide_zh.tex) | **Zero-Background Chinese Walkthrough & Defense Playbook**: codename-free diffusion tutorial, full research roadmap, slide-by-slide script for all 17 slides & 10 Prof. Yi Ma Q&A drills | Onboarding / Defense | `Shift D Final` |
 
 ---
 
