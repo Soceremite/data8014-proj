@@ -1,13 +1,12 @@
 # What Governs the Training Dynamics of Diffusion Models?
 
 > 🌐 **Language / 语言切换**: **English** | [简体中文 (`README.zh-CN.md`)](README.zh-CN.md)  
-> **Course Project**: DATA 8014 (Fall 2026, SLAI) — **Rev. 4+ (Unified Problem, Explicit Conditions `C1–C5` & Zero-TBD Master Settings)**  
+> **Course Project**: DATA 8014 (Fall 2026, SLAI · Prof. Yi Ma's *Deep Representation Learning*) — **Shift D Complete (Representation Geometry, 11 Falsification-First Solutions, 9.0-Page Final Report & Visual-First Dual-Format Slides)**  
 > **Team**: Yadong Liu · Siyi Qian · Wenzhe Wang  
-> **Schedule**: **10-Day 3-Person Relay (`Dec. 6 – Dec. 15`, `Dec. 16 = Final Report & Presentation`)** (`3 + 3 + 3 + 1` structure)  
-> **December 14 update** — A and B are complete. C scored 390 trajectories and forks. The report and presentation are ready for joint review of claims and contributions.
+> **Latest Release (`shift-d`)** — Shifts A, B, C (**390 SHA-256 locked confirmation runs**) and **Shift D** (**201 fresh-seed representation-geometry & causal-intervention runs** on disjoint seeds `201–205` / `201–203`) are complete and verified (`29/29 pytest` passing; zero modifications to all 4 SHA-256 locked release files).
 >
-> [Report PDF](paper/main.pdf) · [Results](docs/RESULTS_SUMMARY.md#4-confirmation-results) · [Chinese handoff](docs/HANDOFF_3.zh-CN.md) · [Presentation notes](docs/PRESENTATION.md)
-> **Hardware Policy**: **Single CUDA GPU (`≥ 6 GB` VRAM) fully sufficient** (verified peak VRAM: `0.03 GB` 64D / `2.28 GB` `M5a` UNet / `3.69 GB` `M5b` `DiT-S/4`; zero DDP; optional `--gpus 0,1` job-level parallelism)
+> 📄 **[Final 9-Page Report PDF](paper/main.pdf)** · 🖥️ **[15-Slide Vector PDF](paper/slides.pdf)** · 📊 **[Editable Dual-Language PPTX](docs/DATA8014_Final_Presentation.pptx)** · 📈 **[Results Summary](docs/RESULTS_SUMMARY.md#5-fresh-seed-data-8014-representation-geometry--causal-solutions-shift-d-seeds-201205--201203)** · 🗣️ **[Presentation Notes](docs/PRESENTATION.md)**
+> **Hardware Policy**: **Single CUDA GPU (`≥ 6 GB` VRAM) fully sufficient** (verified peak VRAM: `0.03 GB` 64D / `2.28 GB` `M5a` UNet / `3.69 GB` `M5b` `DiT-S/4`; zero DDP; optional 2× RTX 5090 job-level parallelism)
 
 ---
 
@@ -17,7 +16,7 @@ To keep the repository easy to navigate across shifts, detailed specifications, 
 
 | Document | Language | What It Covers | Primary Reader | Status |
 | :--- | :---: | :--- | :---: | :---: |
-| **[`docs/RESULTS_SUMMARY.md`](docs/RESULTS_SUMMARY.md)** | [EN](docs/RESULTS_SUMMARY.md) \| [中文](docs/RESULTS_SUMMARY.zh-CN.md) | **Living Scoreboard**: verified conclusions (`F1–F4`), 60-run Exp 1 Confirmation table, `Tier B3+` GPU benchmark & open questions | Everyone / Reviewers | `Shift A Verified` |
+| **[`docs/RESULTS_SUMMARY.md`](docs/RESULTS_SUMMARY.md)** | [EN](docs/RESULTS_SUMMARY.md) \| [中文](docs/RESULTS_SUMMARY.zh-CN.md) | **Living Scoreboard**: Shift A (`F1–F4`), Shift C (390 locked runs), & **Shift D (201 fresh-seed DATA 8014 geometry + causal fixes)** | Everyone / Reviewers | `Shift D Verified` |
 | **[`docs/SHIFT_GUIDES.md`](docs/SHIFT_GUIDES.md)** | [EN](docs/SHIFT_GUIDES.md) \| [中文](docs/SHIFT_GUIDES.zh-CN.md) | **Role-by-Role Playbook**: exact ownership (`Member A/B/C/Finale`), **5-step Member B takeover**, Day 4–6 execution order & Member C guide | Member B & Member C | `Active` |
 | **[`docs/HANDOFF_1.md`](docs/HANDOFF_1.md)** | [EN](docs/HANDOFF_1.md) \| [中文](docs/HANDOFF_1.zh-CN.md) | **Shift A → Shift B Handoff**: exact `$DIFF_SHARED_DIR` paths, split SHA-256 checksums, verified metrics & Member B checklist | Member B (Read First) | `Complete` |
 | **[`docs/EXPERIMENTAL_SPEC.md`](docs/EXPERIMENTAL_SPEC.md)** | [EN](docs/EXPERIMENTAL_SPEC.md) \| [中文](docs/EXPERIMENTAL_SPEC.zh-CN.md) | **Single Source of Truth (Rev. 4+)**: falsifiable `RQ1–RQ3`, explicit conditions `C1–C5`, audited math/probe fixes & **Zero-TBD Master Settings Matrix (§6)** | Everyone | `Locked (Rev. 4+)` |
@@ -25,7 +24,8 @@ To keep the repository easy to navigate across shifts, detailed specifications, 
 | **[`docs/DECISION_LOG.md`](docs/DECISION_LOG.md)** | [EN](docs/DECISION_LOG.md) | Locked commitments (`D-001`–`D-009`), Day 1 empirical GPU benchmark, Pilot-freeze registry (§3) & shift-level AI tools log | Everyone | `Living Log` |
 | **[`docs/LITERATURE_MAP.md`](docs/LITERATURE_MAP.md)** | [EN](docs/LITERATURE_MAP.md) | 2021–2026 top-venue literature alignment, published BibTeX metadata & Related Work differentiation | Member C (Writing) | `Complete` |
 | **[`docs/HANDOFF_TEMPLATE.md`](docs/HANDOFF_TEMPLATE.md)** | [EN](docs/HANDOFF_TEMPLATE.md) | Standardized baton-pass template for creating `docs/HANDOFF_2.md` on Dec. 11 evening | Member B (Day 6) | `Template` |
-| **[`paper/main.tex`](paper/main.tex)** ([`paper/README.md`](paper/README.md)) | [LaTeX](paper/main.tex) | Active ICLR 2027 Final Report workspace (**strictly ≤ 9.0p main text** + unlimited Appendix, zero proposal relics) | Member C + All | `Draft compiled` |
+| **[`paper/main.pdf`](paper/main.pdf)** ([`paper/main.tex`](paper/main.tex)) | [PDF](paper/main.pdf) \| [LaTeX](paper/main.tex) | **Final DATA 8014 Report** (exact **9.0p main text** + 13p References/Appendix; zero overfull/undefined refs) | Reviewers + All | `Shift D Final` |
+| **[`paper/slides.pdf`](paper/slides.pdf)** & **[`DATA8014_Final_Presentation.pptx`](docs/DATA8014_Final_Presentation.pptx)** | [Vector PDF](paper/slides.pdf) \| [PPTX](docs/DATA8014_Final_Presentation.pptx) | **10-Min Visual-First Presentation** (13 main + 2 Q&A backup slides: 3D manifolds, Gram/CKA/JVP heatmaps, real CIFAR-10 denoising/copy galleries, full 11-trial roadmap & Chinese speaker notes) | Presentation + All | `Shift D Final` |
 
 ---
 
@@ -41,7 +41,8 @@ flowchart TD
     Q["Central Question: RQ1-RQ3 under Explicit Conditions C1-C5"] --> A["Shift A (Days 1-3, DONE): Exact Theory, M1-M4, Exp 1 (26 Pilot + 60 Confirm), A+1..4, Tier B3+ Benchmark"]
     A --> B["Shift B — Pilot freeze and training of 390 trajectories and forks"]
     B --> C["Shift C — Dec. 14 test release, paired scores, figures and report"]
-    C --> D["Finale (Day 10 -> Dec. 16): Team Cross-Audit, Sec 7-8 Contributions & AI Log, Q&A Rehearsal & SLAI Submission"]
+    C --> D["Shift D (DONE, branch shift-d): DATA 8014 Representation Geometry (R1/R2), 11 Falsification-First Solutions on Fresh Seeds 201-205/201-203, 9p Report & Visual-First 15-Slide Deck"]
+    D --> E["Finale: Confirm Siyi Qian Contributions & Live Course Presentation"]
 ```
 
 ### Three Operational Research Questions & Five Validity Conditions (`C1–C5`)
@@ -67,8 +68,9 @@ Full day-by-day checklists and handoff gates live in [`docs/SHIFT_GUIDES.md`](do
 | :--- | :---: | :--- | :---: | :--- |
 | **Shift A**<br>`Days 1–3` (`Dec. 6–8`) | **Member A**<br>*(Yadong Liu)* | Rev. 4+ framing (`RQ1–RQ3`, `C1–C5`, Master Settings), env & caches, paper-grade `M5a`/`M5b` GPU benchmark, 4 exact synthetic $m^*$ + disjoint splits, 400k dual-res ODE, `M1–M4`, dual-res trainer + offline Heun ODE/SDE, inline FP32 Exp 2 probe (10-JVP + step-0 fix), **26 Pilot + 60 Confirm Exp 1**, **four 3-seed `A+1..4` stress tests** | **`[x] DONE`** | `7/7 pytest`, GPU `smoke_test.py`, `HANDOFF_1.md` & `RESULTS_SUMMARY.md` pushed to `origin/master` |
 | **Shift B** | Wenzhe Wang | Experiments 2–4, image pipeline, pilot freeze and confirmation training | Complete | [Handoff](docs/HANDOFF_2.md) |
-| **Shift C** | Wenzhe Wang prepared the draft. Team attribution pending | Test release, paired comparisons, figures, paper and presentation | Draft ready | [Protocol](docs/SHIFT_C_PROTOCOL.md) |
-| **Finale**<br>`Day 10` (`Dec. 15`) → `Dec. 16` | **All (`A + B + C`)** | Full-team cross-audit of equations, signs, tables, and claims; finalize **Member Contributions (§7)** & **Use of AI Tools (§8)** from shift logs; 45–60 min Q&A rehearsal | **`[ ] Pending`** | **Dec. 16 SLAI Final Report, Clean Repo & Live Presentation** |
+| **Shift C** | Wenzhe Wang | Test release, paired comparisons, figures, initial report & presentation draft | **`[x] DONE`** | [Protocol](docs/SHIFT_C_PROTOCOL.md) |
+| **Shift D**<br>*(branch `shift-d`)* | **Yadong Liu** | **DATA 8014 Deep Representation Learning synthesis (Ch. 2–6 / HW1–HW4)**: Modules `R1`/`R2` (`GMM-Cross` 3D MCR², `Gauss-LowRank` 4× rank cutoff, `R2` coding-rate burst & Voronoi collapse), `S-W`/`S-M`/`S-P` (172 fresh synthetic runs `201–205`), `M2` CIFAR-10 causal skip-bottleneck ladder & 384D geometry (11 runs), `W-CIFAR` 3-seed cross-arch weighting (18 runs), 9.0p final paper + visual-first dual-format slides | **`[x] DONE`** | `29/29 pytest`, 4 SHA-256 locks intact, [`paper/main.pdf`](paper/main.pdf), [`paper/slides.pdf`](paper/slides.pdf), [`DATA8014_Final_Presentation.pptx`](docs/DATA8014_Final_Presentation.pptx) |
+| **Finale** | **All (`A + B + C`)** | Confirm Siyi Qian's contribution line in `paper/main.tex` & deliver live 10-min presentation | **`[ ] Ready`** | **Final Course Submission & Presentation** |
 
 *(Member B and Member C: confirm the exact `Siyi Qian / Wenzhe Wang` assignment in [`docs/PROJECT_PLAN.md`](docs/PROJECT_PLAN.md) §1.2 and [`docs/DECISION_LOG.md`](docs/DECISION_LOG.md) §4 before starting Day 4.)*
 
@@ -87,13 +89,45 @@ Four core mechanistic conclusions are already established across **26 Pilot runs
 
 - **Paper-Grade CIFAR-10 Hardware Benchmark (Verified & Locked as `Tier B3+`)**: `M5a` UNet (`base_ch=96`, **11.61M**, `1,510M MACs/img`, `59.0 steps/s`, FP32 10-JVP `9.81 s`, peak **`2.28 GB`**) vs. canonical `M5b` `DiT-S/4` (`dim=384, d=12, h=6`, **25.04M**, `1,403M MACs/img`, **`-7.1% ≤ ±15%` FLOPs match**, `47.6 steps/s`, FP32 10-JVP `19.75 s`, peak **`3.69 GB`**) → full 36-run `Tier B3+` fits `~14.6 h` on 1× RTX 5090 (or `~7.3 h` across 2 GPUs).
 
+### Shift D Highlights — DATA 8014 Representation Geometry & 11 Falsification-First Solutions (Fresh Seeds `201–205` / `201–203`)
+
+All Shift D diagnostics and interventions ran strictly on **fresh disjoint seeds** (zero leakage into locked Shift C seeds `101–105` / `101–103`; all 4 SHA-256 locked files untouched; full breakdown in [`docs/RESULTS_SUMMARY.md`](docs/RESULTS_SUMMARY.md) §5):
+
+| DATA 8014 Pillar | Mechanism / Intervention | Fresh-Seed Result (Verified Wins & Honest Failure Boundaries) | Key Figure |
+| :--- | :--- | :--- | :---: |
+| **Ch. 4 / HW3 · MCR²** | Spontaneous mid-$\sigma$ MCR² (`GMM-Cross`, $K=8$) | Trained `M3`/`M4` form an inverted-U mid-$\sigma$ peak (**$\Delta R_{0.5}=68.8\text{–}70.4$ bits**, 8×8 block-diagonal Gram matrix) vs. `40.4` frozen `M2b` & `14.1` raw input (`6×` lower $R_*$). | [`pres_02`](results/figs/pres_v2/pres_02_mcr2_manifold_gram.png) |
+| **Ch. 2 / HW1 · Subspaces** (`wang2026lowdim`) | Low-rank filtering (`r=8`) + `M3SplitHead` (`+8.6%`) | `M3`/`M4` compress high-$\sigma$ rank **4×** (`78.3 → 19.8–21.1`, **97%** Bayes signal energy vs. `46%` `M2b`, `14×` lower $R_*$). `M3SplitHead` recovers `90–100%` of `M4`'s speedup (`70→30`, `58→22`) — caveat: hard switching hurts NonGauss kurtosis (`0.113→0.353`). | [`pres_03`](results/figs/pres_v2/pres_03_lowrank_cka_heatmaps.png) |
+| **Noise Weighting** (`S-W` + `W-CIFAR`) | `Min-SNR-5` (✗) → `Floored MSNR` (△) → **`Annealed MSNR` (✓)** | Static `Min-SNR-5` starves extreme bins `2,340×–4,680×`. `Floored MSNR` (`c=0.25`) halves tail delay (`148→76`). **`Annealed MSNR`** attains lowest 64D $R_{\rm test}$ of all 6 arms AND best 3-seed CIFAR-10 $N=5\text{k}$ KID on **both** U-Net (`0.0381` vs `0.0531` Min-SNR / `0.0389` EDM) and DiT (`0.0327` vs `0.0334`/`0.0459`; mean **`0.0354`**, Cov **`40.0%`**) — boundary: scalar $R_{\rm test}$ slightly trails EDM (`0/3`). | [`pres_05`](results/figs/pres_v2/pres_05_noise_strip_weighting.png) |
+| **§3.3 / HW2 · Edge of Memorization** (`buchanan2025edge`) | Coding-rate explosion + Voronoi collapse + **Causal Stop (`S-M`)** | Past $\tau_{\rm cand}=1\text{k}$, memorizing `N=256` explodes **3.6×** in coding rate (`79→287 bits`), **6.4×** in rank (`22→139`), tears Train apart from Val, and collapses Jacobian (`0.99→0.52`). Online causal stopping eliminates **31/31** synthetic copying runs (`47.9%→0.5%`, saving `73–93%` compute, zero false triggers on `N=5k`). | [`pres_04`](results/figs/pres_v2/pres_04_mem_rank_voronoi.png) |
+| **Ch. 5 / HW4 · CRATE Bottleneck** (`M2`) | `no_skip32` (✗) → `skip32_drop05` (✗/△) → **`no_skip32_16` (✓)** | **Falsified first**: cutting only `h1` (`19.7%`) or `Dropout2d(0.5)` (`22.5%` at 50k; `+stop` Pareto `0.32%`) fails to curb copying. **Causal proof (3/3 seeds)**: zeroing **both `h1+h2`** (exact `11.61M`) collapses U-Net 384D rank **3.67×** (`117.9→32.1 ≈ DiT 28.0`), cuts copying **61%** (`16.9%→6.6%`), $R_{\rm test}$ **-41%**, Cov **+4.0 pp**. Causal $\tau_{\rm cand}$ stopping cuts U-Net copy **26×** (`0.66%`) yet **hurts** slow-memorizing DiT (`KID 0.055→0.095`). | [`pres_07b`](results/figs/pres_v2/pres_07b_cifar_copy_and_384d.png) |
+| **Curvature Forecasting** (`S-P`) | `JVP` (✗) → `Cal. JVP` (✗) → `Pow/Raw Shadow` (✗) → **`Cal. K=50 Shadow` (✓)** | Raw JVP (`394–615`), causal-cal. JVP (`0.69–0.81`), power-law `K=50` (`13.6–19.8`), and raw `K=20/50` all lose to `zero_pred` (`0.59–0.74`). **Only `shadow_K50_cal`** achieves $R^2>0$ across all 3 cohorts (`0.547`/`0.692`/`0.586`) and triples $[\tau_{\rm cand},\tau_{\rm cand}+1\text{k}]$ overfit recall (`5/25→14/25`) — limit: loses to 1k-step local trend on Exp 4 Task 2 AUROC (`0.60 vs 0.94`). | [`pres_06`](results/figs/pres_v2/pres_06_jvp_heatmap_curvature.png) |
+
 ---
 
-## 4. Reproduce the confirmation analysis
+## 4. Reproduce Confirmation Analysis & Shift D Extensions
 
 1. [Shift B](docs/HANDOFF_2.md) and the [pilot lock](docs/PILOT_FREEZE.json) record the training and selection decisions.
-2. Read the [Shift C protocol](docs/SHIFT_C_PROTOCOL.md). The test set was released once on Dec. 14. Use the [test](results/confirmation/test) and [validation](results/confirmation/val_target) tables separately. No further release is needed.
-3. Run `python -m pytest -q` in the environment below and [rebuild the paper](paper/README.md) from compact tables. Checking these results needs no GPU or raw datasets.
+2. Read the [Shift C protocol](docs/SHIFT_C_PROTOCOL.md). The test set was released once on Dec. 14 (`results/confirmation/test` vs `val_target`). All 4 locked files are verified by SHA-256.
+3. **Verify everything (no GPU needed for tests/tables/slides)**:
+   ```bash
+   # Full 29-test suite (18 Shift A/B/C + SHA-256 locks + 7 Phase-1 + 4 Phase-2 tests)
+   OMP_NUM_THREADS=1 pytest -q tests/
+
+   # Rebuild Shift D tables, paper figures, visual-first PPT figures & editable PPTX
+   OMP_NUM_THREADS=1 python scripts/extension_tables.py
+   OMP_NUM_THREADS=1 python scripts/extension_figures.py
+   OMP_NUM_THREADS=1 python scripts/slide_schematics.py
+   OMP_NUM_THREADS=1 python scripts/generate_presentation_visuals.py --only 1 2 3 4 5 6 8
+   OMP_NUM_THREADS=1 python scripts/build_pptx.py
+
+   # Recompile 9-page paper & 15-slide vector PDF offline via Tectonic
+   tectonic -X compile paper/main.tex --only-cached
+   tectonic -X compile paper/slides.tex --only-cached
+   ```
+4. **Re-run Shift D fresh-seed GPU experiments** (`seeds 201–205` synthetic; `201–203` CIFAR-10):
+   - Synthetic geometry & fixes: `src/extensions/ext_rep_geometry.py` (`R1`) and `src/extensions/ext_solutions.py` (`sw`, `sm`+`R2`, `sp`, GPU-batched via `src/extensions/batched_mlp.py`).
+   - CIFAR-10 bottleneck & weighting: `src/extensions/ext_cifar_solutions.py` (`M2` & `W-CIFAR`, with runtime guard refusing locked seeds `{0, 101, 102, 103}`).
+   - Real CIFAR-10 visual assets for Slide 5 & Slide 10: `scripts/capture_cifar_visuals.py` → `scripts/generate_presentation_visuals.py --only 7`.
 
 ## 5. Environment Setup & Execution Policy
 
@@ -132,13 +166,13 @@ OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 MKL_THREADING_LAYER=GNU python scripts/smoke
 │   ├── DECISION_LOG.md              # Locked decisions (D-001~D-009), GPU benchmarks & AI tools log
 │   ├── LITERATURE_MAP.md            # 2021-2026 literature alignment & Related Work differentiation
 │   └── HANDOFF_TEMPLATE.md          # Standardized template for HANDOFF_2.md (Dec. 11 eve)
-├── paper/                           # Active ICLR 2027 Final Report workspace (main.tex <= 9.0p + Appendix)
+├── paper/                           # Final 9.0p DATA 8014 Report (main.pdf) + 15-slide Vector Deck (slides.pdf)
 ├── proposal/                        # Untouched historical Nov. 8 submitted research proposal archive
 ├── configs/                         # 26 Rev. 4 Exp 1 Pilot YAML configs + smoke_test.yaml
-├── scripts/                         # check_env_5090.py, run_exp.py, eval_offline.py, run_shift_a_suite.py, smoke_test.py
-├── src/                             # Core modules (data, models, theory, engine, probes, analysis) + extensions/
-├── tests/                           # 7 staged math & engineering unit tests (pytest 7/7 passing)
-└── results/                         # Tracked Parquet/CSV/JSON summaries & vector PDFs (< 5 MB; raw artifacts git-ignored)
+├── scripts/                         # Exp runners, confirmation/extension tables & figs, capture_cifar_visuals.py, generate_presentation_visuals.py, build_pptx.py
+├── src/                             # Core modules (data, models, theory, engine, probes, analysis) + extensions/ (R1/R2, S-W/S-M/S-P, M2/W-CIFAR)
+├── tests/                           # 29 automated tests (18 Shift A/B/C + SHA-256 locks + 7 Phase-1 + 4 Phase-2; 29/29 passing)
+└── results/                         # Compact CSV/Parquet/JSON summaries (confirmation/, ext_solutions/, ext_cifar/) & figs/pres_v2/
 ```
 
 ---
@@ -146,8 +180,8 @@ OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 MKL_THREADING_LAYER=GNU python scripts/smoke
 ## 7. DATA 8014 Final Submission Compliance Checklist
 
 - [x] **Format (`paper/main.tex`)**: Official ICLR 2027 LaTeX template (`paper/iclr2027_conference.sty`), `DATA 8014` metadata, running header overridden after `\maketitle`, zero proposal draft relics.
-- [x] **Page Limit**: Main text strictly **≤ 9.0 pages** (including concise **Member Contributions (§7)** & **Use of AI Tools (§8)** before `\clearpage\bibliography{references}`); all `A+/B+/C+` extensions strictly in the unlimited Appendix.
-- [x] All 24 bibliography entries appear in the paper. The build has no unresolved citations.
-- [x] The test release was recorded on Dec. 14. The appendix and result files show seed-level paired differences.
-- [ ] **Repository Hygiene**: Private `main`/`master` repo clean, zero hardcoded credentials or raw binary dumps, `ProjectGuidelines.pdf`, `.zip`, checkpoints, and scratch notes excluded from Git history.
-- [ ] **Presentation & Team Alignment (Dec. 16)**: All 3 members rehearse on Dec. 15 and can explain every core idea, equation, and result.
+- [x] **Page Limit**: Main text strictly **9.0 pages** (including **Member Contributions** & **Use of AI Tools** before `\clearpage\bibliography{references}`); all extensions strictly in the Appendix (22 pages total, zero overfull boxes).
+- [x] **Citations & Zero-Leakage Locks**: All 24 bibliography entries resolved; 4 Shift C SHA-256 locked files untouched; all Shift D experiments strictly on fresh disjoint seeds `201–205` / `201–203` (`29/29 pytest` passing).
+- [x] **Repository Hygiene**: Clean `shift-d` branch with zero hardcoded credentials, raw checkpoints, `data` symlink, or large binary dumps.
+- [x] **Visual-First Dual-Format Presentation**: 15-slide `paper/slides.pdf` & `docs/DATA8014_Final_Presentation.pptx` (with 3D manifolds, Gram/CKA/JVP heatmaps, real CIFAR-10 denoising/copy galleries, DATA 8014 Ch. 2–6 / HW1–HW4 mapping, full 11-trial roadmap & Chinese speaker notes).
+- [ ] **Final Team Sign-Off**: Confirm Siyi Qian's contribution entry in `paper/main.tex` before final upload & run live 10-min rehearsal.

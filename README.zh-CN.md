@@ -1,13 +1,12 @@
 # 扩散模型训练动力学的核心支配机制研究（DATA 8014）
 
 > 🌐 **语言切换 / Language**: [English (`README.md`)](README.md) | **简体中文**  
-> **课程项目**：DATA 8014（2026 秋季，SLAI）— *What Governs the Training Dynamics of Diffusion Models?*（**Rev. 4+ 统一问题、显式条件 `C1–C5` 与零 `TBD` 总设置矩阵**）  
+> **课程项目**：DATA 8014（2026 秋季，SLAI · 马毅老师《深度表征学习》）— *What Governs the Training Dynamics of Diffusion Models?*（**Shift D 全量完结：高维表征几何、11 项先证伪因果修复、9.0 页终稿论文与双格式极简视觉 PPT**）  
 > **团队成员**：刘亚东（Yadong Liu）· 钱思伊（Siyi Qian）· 王文哲（Wenzhe Wang）  
-> **确定赛程**：**10 天三人接力（`12 月 6 日 – 12 月 15 日`，`12 月 16 日 = 最终报告提交与汇报`）**（`3 + 3 + 3 + 1` 结构）  
-> **12 月 14 日进展**　A 和 B 已完成，C 的 390 条轨迹和分叉已评测。报告与答辩稿待小组复核贡献和结论。
+> **最新进展（分支 `shift-d`）**　Shift A/B/C（**390 次 SHA-256 锁定验证实验**）与 **Shift D**（全新隔离种子 `201–205` / `201–203` 上 **201 次表征几何与因果修复实验**）全部完成并通过验真（**`29/29 pytest` 全绿**，4 个锁定发布文件零改动）。
 >
-> [论文 PDF](paper/main.pdf) · [中文交接](docs/HANDOFF_3.zh-CN.md) · [全部测试结果](results/confirmation/test/overall.csv) · [答辩提纲](docs/PRESENTATION.md)
-> **硬件要求**：**单张 `≥ 6 GB` 显存的 CUDA GPU 即可跑通全部核心与图像实验**（实测峰值显存：64D 合成 `0.03 GB`、论文版 `M5a` UNet `2.28 GB`、论文版 `M5b` `DiT-S/4` `3.69 GB`；零 DDP 依赖；多卡 `--gpus 0,1` 仅作可选加速）
+> 📄 **[终版 9 页论文 PDF](paper/main.pdf)** · 🖥️ **[15 页矢量幻灯片 PDF](paper/slides.pdf)** · 📊 **[可编辑双语 PPTX](docs/DATA8014_Final_Presentation.pptx)** · 📈 **[中文结果总榜](docs/RESULTS_SUMMARY.zh-CN.md#5-全新种子-data-8014-表征几何诊断与因果修复shift-dseeds-201205--201203)** · 🗣️ **[汇报讲稿](docs/PRESENTATION.md)**
+> **硬件要求**：**单张 `≥ 6 GB` 显存 CUDA GPU 即可复现**（峰值显存：64D `0.03 GB`、`M5a` UNet `2.28 GB`、`M5b` `DiT-S/4` `3.69 GB`；零 DDP；支持双卡 RTX 5090 进程级并行）
 
 ---
 
@@ -17,7 +16,7 @@
 
 | 文档模块 | 双语入口 | 核心内容 | 主要面向 | 当前状态 |
 | :--- | :---: | :--- | :---: | :---: |
-| **已验证结果与核心结论汇总** | [简体中文](docs/RESULTS_SUMMARY.zh-CN.md) \| [EN](docs/RESULTS_SUMMARY.md) | **动态战报**：已坐实的 4 条动力学结论（`F1–F4`）、60-run Exp 1 Confirmation 总表、`Tier B3+` 实机测速与剩余待定论问题 | 全员 / 评审查阅 | `Shift A 已验证` |
+| **已验证结果与核心结论汇总** | [简体中文](docs/RESULTS_SUMMARY.zh-CN.md) \| [EN](docs/RESULTS_SUMMARY.md) | **动态战报**：Shift A（`F1–F4`）、Shift C（390 次锁定验证）及 **Shift D（201 次全新种子 DATA 8014 表征几何与因果修复）** | 全员 / 评审查阅 | `Shift D 已验证` |
 | **分角色执行手册与接力指南** | [简体中文](docs/SHIFT_GUIDES.zh-CN.md) \| [EN](docs/SHIFT_GUIDES.md) | **谁做什么 & 怎么接手**：`Member A/B/C/Finale` 职责总表、**第二棒 5 步无痛接手实操**、Days 4–6 依赖顺序与第三棒接手说明 | 第二棒 / 第三棒 | `执行中` |
 | **第一棒完整交接文档（`HANDOFF_1`）** | [简体中文](docs/HANDOFF_1.zh-CN.md) \| [EN](docs/HANDOFF_1.md) | **Shift A → Shift B 交接详情**：`$DIFF_SHARED_DIR` 精确路径、数据切分 SHA-256 校验和、核心实测指标与 Member B 检查清单 | 第二棒必读 | `已完成` |
 | **实验与工程总规范（`EXPERIMENTAL_SPEC`）** | [简体中文](docs/EXPERIMENTAL_SPEC.zh-CN.md) \| [EN](docs/EXPERIMENTAL_SPEC.md) | **唯一真相源（Rev. 4+）**：可证伪中心问题 `RQ1–RQ3`、显式成立条件 `C1–C5`、数学/探针修复及**零 `TBD` 总实验设置矩阵（§6）** | 全员 | `已锁定 (Rev. 4+)` |
@@ -25,7 +24,8 @@
 | **决策与实机测速日志（`DECISION_LOG`）** | [EN](docs/DECISION_LOG.md) | 已锁定方法学决策（`D-001`–`D-009`）、Day 1 实机测速、Pilot 冻结锁定表（§3）与各棒 AI 工具使用记录 | 全员 | `持续更新` |
 | **顶会文献对齐表（`LITERATURE_MAP`）** | [EN](docs/LITERATURE_MAP.md) | 2021–2026 顶会相关工作映射、已核验出版元数据及 Related Work 差异化定位 | 第三棒写作用 | `已完成` |
 | **交接文档标准模板（`HANDOFF_TEMPLATE`）** | [EN](docs/HANDOFF_TEMPLATE.md) | 供第二棒在 12 月 11 日晚撰写 `docs/HANDOFF_2.md` 使用的标准化交接模板 | 第二棒（Day 6） | `模板就绪` |
-| **ICLR 2027 最终报告工作区（`paper/`）** | [main.tex](paper/main.tex) \| [README](paper/README.md) | 官方 ICLR 2027 模板（**正文严守 ≤ 9.0 页** + 附录不限页），已同步 Rev. 4+ 框架与零旧稿残留 | 第三棒 + 全员 | `初稿已编译` |
+| **终版 9.0 页论文（`paper/main.pdf`）** | [PDF](paper/main.pdf) \| [main.tex](paper/main.tex) | 官方 ICLR 2027 模板（正文精确 **9.0 页** + 13 页文献/附录，零溢出零未定义引用） | 评审 + 全员 | `Shift D 终稿` |
+| **10 分钟极简视觉双格式 PPT** | [矢量 PDF](paper/slides.pdf) \| [可编辑 PPTX](docs/DATA8014_Final_Presentation.pptx) | **15 页（13 主汇报 + 2 备用）**：3D 球面流形、Gram/CKA/JVP 热力图、真实 CIFAR-10 去噪/复制画廊、DATA 8014 课程四支柱对齐、11 项试错链与完整中文备注 | 结课汇报 + 全员 | `Shift D 终稿` |
 
 ---
 
@@ -41,7 +41,8 @@ flowchart TD
     Q["中心问题: C1-C5 显式条件下的 RQ1-RQ3"] --> A["Shift A (Days 1-3, 已完成): 精确理论, M1-M4, Exp 1 (26 Pilot + 60 Confirm), A+1..4, Tier B3+ 测速"]
     A --> B["第二棒  先导规则冻结和 390 条训练轨迹及分叉"]
     B --> C["第三棒  12 月 14 日独立评测、配对比较、图表与论文"]
-    C --> D["Finale (Day 10 -> 12月16日): 全员交叉审计, 汇总 Sec 7-8 贡献与 AI 记录, Q&A 彩排与正式提交"]
+    C --> D["Shift D (已完成, 分支 shift-d): DATA 8014 表征几何 (R1/R2)、全新种子 201-205/201-203 11项先证伪方案、9页终稿论文与 15 页极简视觉双格式 PPT"]
+    D --> E["Finale: 确认钱思伊贡献条目并完成现场 10 分钟课程汇报"]
 ```
 
 ### 三大可操作子问题（`RQ1–RQ3`）与五条成立/失效条件（`C1–C5`）
@@ -67,8 +68,9 @@ flowchart TD
 | :--- | :---: | :--- | :---: | :--- |
 | **Shift A（第一棒）**<br>`Days 1–3`（12.6–12.8） | **Member A**<br>（刘亚东） | Rev. 4+ 规范（`RQ1–RQ3`、`C1–C5`、总设置表）、环境与缓存、论文版 `M5a`/`M5b` 实机测速、4 分布精确 $m^*$ 与零泄露切分、400k 双分辨率 ODE、`M1–M4`、双分辨率训练器与离线 Heun ODE/SDE、在线 FP32 Exp 2 探针（10-JVP + step-0 修复）、**26 Pilot + 60 Confirm Exp 1**、**4 套 3-seed 压测 `A+1..4`** | **`[x] 已完成`** | `7/7 pytest`、GPU `smoke_test`、`HANDOFF_1` 与 `RESULTS_SUMMARY` 已推送 `origin/master` |
 | **Shift B** | 王文哲 | 实验 2–4、图像训练、先导规则冻结和确认训练 | 已完成 | [交接](docs/HANDOFF_2.md) |
-| **Shift C** | 王文哲整理初稿，成员贡献待复核 | 独立测试、配对比较、图表、论文与答辩初稿 | 待小组审阅 | [中文交接](docs/HANDOFF_3.zh-CN.md) |
-| **Finale（全员收口）**<br>`Day 10`（12.15）→ 12.16 | **全员（A + B + C）** | 全员交叉核对公式/符号/表格结论；从各棒日志汇总 **Member Contributions (§7)** 与 **Use of AI Tools (§8)**；45–60 分钟答辩 Q&A 彩排 | **`[ ] 待开展`** | **12 月 16 日 SLAI 最终报告、代码库提交与现场汇报** |
+| **Shift C** | 王文哲 | 独立测试、配对比较、图表、论文与答辩初稿 | **`[x] 已完成`** | [中文交接](docs/HANDOFF_3.zh-CN.md) |
+| **Shift D**<br>（分支 `shift-d`） | **刘亚东** | **紧扣马毅老师 DATA 8014 深度表征学习（Ch. 2–6 / HW1–HW4）**：模块 `R1`/`R2`（3D MCR² 球面流形、低秩 4× 截断、记忆期编码率暴涨与 Voronoi 坍缩）、`S-W`/`S-M`/`S-P`（172 次新种子合成实验）、`M2` CIFAR-10 跳连瓶颈因果手术与 384D 谱坍缩（11 次）、`W-CIFAR` 完整 3-seed 跨架构加权（18 次）、9.0 页终稿论文与 15 页极简视觉双格式 PPT | **`[x] 已完成`** | `29/29 pytest`、4 锁零变动、[`paper/main.pdf`](paper/main.pdf)、[`paper/slides.pdf`](paper/slides.pdf)、[`DATA8014_Final_Presentation.pptx`](docs/DATA8014_Final_Presentation.pptx) |
+| **Finale（收口）** | **全员** | 确认钱思伊在 `paper/main.tex` 中的具体贡献表述并完成 10 分钟现场汇报 | **`[ ] 就绪`** | **最终提交与结课答辩** |
 
 *(请钱思伊与王文哲在 Day 4 开始前于 [`docs/PROJECT_PLAN.md`](docs/PROJECT_PLAN.md) §1.2 和 [`docs/DECISION_LOG.md`](docs/DECISION_LOG.md) §4 确认谁任 Member B / Member C。)*
 
@@ -87,13 +89,44 @@ flowchart TD
 
 - **论文版 CIFAR-10 扩散骨干实机测速（已锁定 `Tier B3+`）**：`M5a` 标准 UNet（`base_ch=96`, **11.61M**, `1,510M MACs/img`, `59.0 steps/s`, FP32 10-JVP `9.81 s`, 峰值 **`2.28 GB`**）vs. 标准 `M5b` `DiT-S/4`（`dim=384, d=12, h=6`, **25.04M**, `1,403M MACs/img`, **`-7.1% ≤ ±15%` 算力对齐**, `47.6 steps/s`, FP32 10-JVP `19.75 s`, 峰值 **`3.69 GB`**）→ 完整 36-run `Tier B3+` 单张 RTX 5090 约 `14.6 h`（双卡约 `7.3 h`）。
 
+### Shift D 核心成果 — DATA 8014 表征几何与 11 项先证伪因果方案（全新种子 `201–205` / `201–203`）
+
+以下全部诊断与干预均严格运行于**全新隔离种子**（零泄露至锁定验证集 `101–105` / `101–103`，4 个 SHA-256 锁定文件零触碰；详见 [`docs/RESULTS_SUMMARY.zh-CN.md`](docs/RESULTS_SUMMARY.zh-CN.md) 第 5 节）：
+
+| DATA 8014 课程支柱 | 表征机制 / 试错演进链 | 全新种子实证结果（核心收益与诚实失效边界） | 代表视觉图 |
+| :--- | :--- | :--- | :---: |
+| **Ch. 4 / HW3 · MCR²** | 中噪自发 MCR² 涌现（`GMM-Cross`, $K=8$） | 训练后 `M3`/`M4` 零显式正则即在中噪 bin 4 自发形成 **8×8 块对角 Gram 矩阵与 3D 孤立子空间簇**（$\Delta R_{0.5}=\mathbf{68.8\text{–}70.4\text{ bits}}$ vs. 冻结 `M2b` `40.4` / 原始输入 `14.1`，超额风险降 **6×**）。 | [`pres_02`](results/figs/pres_v2/pres_02_mcr2_manifold_gram.png) |
+| **Ch. 2 / HW1 · 低维子空间**（`wang2026lowdim`） | 高噪低秩滤波（`r=8`）+ `M3SplitHead`（`+8.6%`） | `M3`/`M4` 在 `r=8` 处形成锐利暗断层，有效秩压缩 **4×**（`78.3→19.8–21.1`，**97%** 贝叶斯信号能量 vs. `M2b` `46%`，风险降 **14×**）；`M3SplitHead` 复现 `M4` `90–100%` 主模提速（`70→30`, `58→22`），边界为硬切头损伤 NonGauss 峰度（`0.113→0.353`）。 | [`pres_03`](results/figs/pres_v2/pres_03_lowrank_cka_heatmaps.png) |
+| **噪声加权饥饿修复**（`S-W` + `W-CIFAR`） | `Min-SNR-5` (✗) → `Floored MSNR` (△) → **`Annealed MSNR` (✓)** | 静态 `Min-SNR-5` 令极端箱饥饿 `2,340×–4,680×`；`Floored MSNR`（$c=0.25$）砍半尾延迟（`148→76`）；**`Annealed MSNR`** 拿下合成 6 臂最低 $R_{\rm test}$ 与 CIFAR-10 $N=5\text{k}$ 完整 3-seed 双架构最低 KID（U-Net `0.0381` vs `0.0531`/`0.0389`；DiT `0.0327` vs `0.0334`/`0.0459`；均值 **`0.0354`**，Cov **`40.0%`**）；诚实边界为标量 $R_{\rm test}$ 略高于纯 EDM（`0/3`）。 | [`pres_05`](results/figs/pres_v2/pres_05_noise_strip_weighting.png) |
+| **§3.3 / HW2 · 记忆边界**（`buchanan2025edge`） | 编码率暴涨 + Voronoi 坍缩 + **在线因果早停（`S-M`）** | 跨过 $\tau_{\rm cand}=1\text{k}$ 后，记忆 `N=256` 编码率暴涨 **3.6×**（`79→287 bits`）、有效秩飙升 **6.4×**（`22→139`）、Train/Val 隐空间撕裂、雅可比坍缩（`0.99→0.52`）；因果早停清零 **31/31** 合成抄袭（`47.9%→0.5%`，省 `73–93%` 算力，`N=5k` 零误触）。 | [`pres_04`](results/figs/pres_v2/pres_04_mem_rank_voronoi.png) |
+| **Ch. 5 / HW4 · CRATE 瓶颈**（`M2`） | `no_skip32` (✗) → `skip32_drop05` (✗/△) → **`no_skip32_16` (✓)** | **先证伪**：单拆 `h1`（`19.7%`）与单加 `Dropout2d(0.5)`（50k `22.5%`，但 `+早停` Pareto 占优 `0.32%`）均未阻断抄袭。**3/3 种子因果证实**：等参归零 **双跳连 `h1+h2`**（11.61M）将 U-Net 384D 中噪秩暴降 **3.67×**（`117.9→32.1 ≈ DiT 28.0`），抄袭降 **61%**、$R_{\rm test}$ 降 **41%**、Cov **+4.0 pp**；早停降 U-Net 抄袭 **26×**（`0.66%`）但**伤害**慢记忆 DiT（`KID 0.055→0.095`）。 | [`pres_07b`](results/figs/pres_v2/pres_07b_cifar_copy_and_384d.png) |
+| **前瞻预测曲率修复**（`S-P`） | `JVP` (✗) → `校准 JVP` (✗) → `幂律/原始影子` (✗) → **`校准 K=50 影子` (✓)** | 原始 JVP（`394–615`）、校准 JVP（`0.69–0.81`）、幂律外推（`13.6–19.8`）与未校准 `K=20/50` 影子全败给 `zero_pred`（`0.59–0.74`）；**唯有 `shadow_K50_cal`** 在 `3/3` 队列达正 $R^2$（`0.547`/`0.692`/`0.586`）并将过拟合佐证翻近 3 倍（`5/25→14/25`）；边界为 Task 2 AUROC 仍输局部趋势（`0.60 vs 0.94`）。 | [`pres_06`](results/figs/pres_v2/pres_06_jvp_heatmap_curvature.png) |
+
 ---
 
-## 4. 如何复核实验
+## 4. 如何复核确认实验与 Shift D 扩展
 
-1. [B 的交接记录](docs/HANDOFF_2.md)和[先导实验选择](docs/PILOT_FREEZE.json)保留了训练和冻结时的状态。
-2. [C 的交接记录](docs/HANDOFF_3.zh-CN.md)列出实际评测范围。测试集已于 12 月 14 日解锁一次。结果在 [test](results/confirmation/test) 和 [val_target](results/confirmation/val_target) 分目录存放，不需要再解锁。
-3. 使用下节环境运行 `python -m pytest -q`，再按[论文构建说明](paper/README.md)重建图表和 PDF。复核汇总表无需 GPU 和原始数据。
+1. [B 的交接记录](docs/HANDOFF_2.md)和[先导冻结锁](docs/PILOT_FREEZE.json)保留了训练与冻结状态；[C 的交接记录](docs/HANDOFF_3.zh-CN.md)记录了 12 月 14 日一次性测试解锁（4 个核心锁定文件受 SHA-256 校验保护）。
+2. **全量单测、图表与双格式 PPT 复现（无需 GPU）**：
+   ```bash
+   # 全套 29 项单元测试（18 项原主线+SHA-256 锁校验 + 7 项 Phase-1 + 4 项 Phase-2）
+   OMP_NUM_THREADS=1 pytest -q tests/
+
+   # 重建 Shift D 表格、论文图、PPT 视觉主图与可编辑双语 .pptx
+   OMP_NUM_THREADS=1 python scripts/extension_tables.py
+   OMP_NUM_THREADS=1 python scripts/extension_figures.py
+   OMP_NUM_THREADS=1 python scripts/slide_schematics.py
+   OMP_NUM_THREADS=1 python scripts/generate_presentation_visuals.py --only 1 2 3 4 5 6 8
+   OMP_NUM_THREADS=1 python scripts/build_pptx.py
+
+   # 使用 Tectonic 离线重编 9 页终稿论文与 15 页 16:9 矢量幻灯片
+   tectonic -X compile paper/main.tex --only-cached
+   tectonic -X compile paper/slides.tex --only-cached
+   ```
+3. **重跑 Shift D 全新种子 GPU 实验**（合成 `201–205`；CIFAR-10 `201–203`）：
+   - 合成表征几何与三大修复：`src/extensions/ext_rep_geometry.py`（`R1`）与 `src/extensions/ext_solutions.py`（`sw` / `sm`+`R2` / `sp`，依托 `src/extensions/batched_mlp.py` 多 seed GPU 并行）；
+   - CIFAR-10 瓶颈消融与跨架构加权：`src/extensions/ext_cifar_solutions.py`（`M2` 与 `W-CIFAR`，内置硬校验拒绝锁定种子 `{0, 101, 102, 103}`）；
+   - 真实 CIFAR-10 去噪/复制画廊素材：`scripts/capture_cifar_visuals.py` → `scripts/generate_presentation_visuals.py --only 7`。
 
 ## 5. 环境配置与单卡优先运行规范
 
@@ -132,22 +165,22 @@ OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 MKL_THREADING_LAYER=GNU python scripts/smoke
 │   ├── DECISION_LOG.md              # 锁定决策（D-001~D-009）、实机测速、确认锁定与 AI 工具日志
 │   ├── LITERATURE_MAP.md            # 2021-2026 顶会文献映射与差异化定位
 │   └── HANDOFF_TEMPLATE.md          # 供 12 月 11 日晚撰写 HANDOFF_2.md 使用的标准模板
-├── paper/                           # ICLR 2027 最终报告工作区（main.tex 严守 <= 9.0 页正文）
+├── paper/                           # 终版 9.0 页 DATA 8014 论文（main.pdf）与 15 页矢量幻灯片（slides.pdf）
 ├── proposal/                        # 11 月 8 日已提交开题报告（历史归档，保持不动）
 ├── configs/                         # 26 份 Rev. 4 Exp 1 Pilot 配置 + smoke_test.yaml
-├── scripts/                         # check_env_5090.py, run_exp.py, eval_offline.py, run_shift_a_suite.py, smoke_test.py
-├── src/                             # 核心实现（data, models, theory, engine, probes, analysis）+ 隔离 extensions/
-├── tests/                           # 7 项核心数学与工程单元测试（pytest 7/7 全绿）
-└── results/                         # 摘要 CSV/Parquet/JSON 与矢量 PDF（< 5 MB；权重/探针已 git-ignore）
+├── scripts/                         # 实验脚本、确认/扩展制表绘图、capture_cifar_visuals.py、generate_presentation_visuals.py、build_pptx.py
+├── src/                             # 核心实现（data, models, theory, engine, probes, analysis）+ extensions/（R1/R2, S-W/S-M/S-P, M2/W-CIFAR）
+├── tests/                           # 29 项自动化单元测试（18 项原主线+锁校验 + 7 项 Phase-1 + 4 项 Phase-2；29/29 全绿）
+└── results/                         # 紧凑 CSV/Parquet/JSON 汇总（confirmation/, ext_solutions/, ext_cifar/）与 figs/pres_v2/
 ```
 
 ---
 
 ## 7. DATA 8014 最终提交合规检查表
 
-- [x] **论文排版（`paper/main.tex`）**：使用官方 ICLR 2027 LaTeX 模板（`paper/iclr2027_conference.sty`），填写 `DATA 8014` 课程元信息，`\maketitle` 后覆盖页眉，清除全部开题报告残留。
-- [x] **页数红线**：正文严格 **≤ 9.0 页**（含置于 `\clearpage\bibliography{references}` 之前的 **Member Contributions (§7)** 与 **Use of AI Tools (§8)**）；所有 `A+/B+/C+` 深度压测严格放至不限页数的附录。
-- [x] 正文引用了文献库中的 24 条记录。编译没有未解析的引用。
-- [x] 12 月 14 日记录一次性测试解锁。附录和结果文件分别报告各个种子与配对差。
-- [ ] **仓库清洁度**：私有仓库干净无硬编码凭据与大体积二进制文件，`ProjectGuidelines.pdf`、`.zip`、模型权重与临时草稿完全排除在 Git 历史之外。
-- [ ] **全员汇报一致（12 月 16 日）**：三位成员于 12 月 15 日完成联排，均能清晰阐述核心思想、数学公式与实验结论。
+- [x] **论文排版（`paper/main.tex`）**：官方 ICLR 2027 模板，填写 `DATA 8014` 课程元信息，`\maketitle` 后覆盖页眉，清除全部开题报告残留。
+- [x] **页数红线**：正文精确 **9.0 页**（含置于 `\clearpage\bibliography{references}` 之前的 **Member Contributions** 与 **Use of AI Tools**），全篇 22 页零溢出、零未定义引用。
+- [x] **文献与零泄露锁**：24 条引用全部核验；4 个 Shift C SHA-256 锁定文件零改动；Shift D 全部实验严守全新独立种子 `201–205` / `201–203`（`29/29 pytest` 全绿）。
+- [x] **仓库清洁度**：`shift-d` 分支干净无硬编码凭据、无模型权重、无 `data` 软链与大体积二进制文件。
+- [x] **双格式极简视觉汇报 PPT**：15 页 `paper/slides.pdf` 与 `docs/DATA8014_Final_Presentation.pptx`（含 3D 球面流形、Gram/CKA/JVP 热力图、真实 CIFAR-10 去噪/复制画廊、DATA 8014 Ch. 2–6 / HW1–HW4 对齐、完整 11 项试错链与 10 分钟中文备注）。
+- [ ] **最终提交前核对**：与钱思伊核对 `paper/main.tex` 中 `Member Contributions` 具体分工条目并完成联排。
