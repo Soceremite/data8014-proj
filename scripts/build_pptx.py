@@ -514,10 +514,10 @@ On the bottom are our FLOPs-matched CIFAR-10 backbones: UNet32 has two spatial s
         (
             0.55,
             1.28,
-            "86 vs. 20 steps",
+            "86/20 → 108/326",
             RED,
-            "1. Neural Sharing Inverts Spectral Order",
-            "Linear M1 learns leading modes first (10 vs. 52 steps), whereas shared M3 reverses to 86 vs. 20. Even expectation-preserving qw slows M3 to 192 steps.",
+            "1. Step-0 Inflation, Sampling Variance & Order",
+            "Step-0 half-times invert linear order (86 vs. 20) via random-output inflation, yet flip back to 108 vs. 326 under fixed skip baselines. Still, matched-loss qw slows M3 to 192 steps and reversed identical noise multisets diverge (0.81 vs. 2.26).",
         ),
         (
             6.95,
@@ -582,7 +582,7 @@ On the bottom are our FLOPs-matched CIFAR-10 backbones: UNet32 has two spatial s
     set_notes(
         s,
         """[1:55-2:35] On the locked confirmation archive, four stark anomalies break any single-factor explanation:
-First, neural parameter sharing inverts linear spectral ordering, and even an expectation-preserving sampling control slows leading-mode learning more than 2x.
+First, apparent step-0 spectral inversion (86 vs. 20) reflects random-output inflation and flips back to 108 vs. 326 under fixed skip baselines, yet expectation-preserving sampling controls still slow M3 to 192 steps and reversing an identical noise multiset splits spectral error (0.81 vs. 2.26).
 Second, static Min-SNR-5 hurts U-Net KID by +0.017 yet improves DiT by -0.012, while worsening scalar test risk on both.
 Third, at CIFAR-10 N=1k, the smaller 11.6M U-Net copies 17.1% of samples—14x more than 25M DiT-S/4.
 Fourth, 1-step JVP explodes to RMSE 288–712 yet wins Spearman directional ordering on 4/5 cohorts.
@@ -1055,16 +1055,16 @@ All 29 automated tests pass and all 4 SHA-256 locked confirmation files remain u
     add_header(
         s,
         "Q&A Backup B1 · Experimental Hygiene & Thresholds",
-        "3-Tier Zero-Leakage Audit & CIFAR-10 Threshold Subtleties",
+        "4-Tier Zero-Leakage Audit & CIFAR-10 Threshold Subtleties",
         "B1 / 3",
     )
 
     add_open_table(
         s,
         0.50,
-        1.14,
+        1.10,
         12.333,
-        2.55,
+        2.85,
         ["Tier", "Seed Pool", "Protocol / Isolation", "Automated Verification"],
         [
             [
@@ -1085,9 +1085,15 @@ All 29 automated tests pass and all 4 SHA-256 locked confirmation files remain u
                 "201 representation & fix runs; runtime guard blocks locked seeds",
                 "29/29 pytest (HW3 MCR² < 1e-10, GPU parity)",
             ],
+            [
+                "Tier 4 · 64D Controls",
+                "301–613 (codex/siyi)",
+                "Siyi Qian 1%-loss-certified studies: skip-ref audit, 99.2% scale match, Fourier flip, order reversal, GMM layers",
+                "Distilled in docs/SIYI_CONTRIBUTIONS_SUMMARY.md",
+            ],
         ],
         col_widths=[2.15, 2.05, 4.35, 3.783],
-        font_sz=9.4,
+        font_sz=8.8,
         accent_cols={0: INK, 3: TEAL},
     )
 
@@ -1105,8 +1111,8 @@ All 29 automated tests pass and all 4 SHA-256 locked confirmation files remain u
                 INDIGO,
             ),
         ],
-        top=4.12,
-        height=2.55,
+        top=4.22,
+        height=2.45,
         title_sz=11.4,
         body_sz=10.0,
     )
@@ -1116,7 +1122,7 @@ All 29 automated tests pass and all 4 SHA-256 locked confirmation files remain u
     )
     set_notes(
         s,
-        """[Q&A Backup B1] If asked about zero-leakage auditing or CIFAR threshold subtleties, point to the 3-tier seed isolation table and the two key boundary findings: U-Net's 17.1% copying concentrates on 277–373 prototype training images (unique_fraction 0.37–0.40), and clean-image Bayes noise floor explains why R_val/R(0) stays near 0.46.""",
+        """[Q&A Backup B1] If asked about zero-leakage auditing or CIFAR threshold subtleties, point to the 4-tier seed isolation table (covering Pilot Freeze, Locked Confirm 101-105/101-103, Shift D Fresh Solutions 201-205/201-203, and Siyi Qian's independent 64D controls 301-613 on codex/siyi) and the two key boundary findings: U-Net's 17.1% copying concentrates on 277–373 prototype training images (unique_fraction 0.37–0.40), and clean-image Bayes noise floor explains why R_val/R(0) stays near 0.46.""",
     )
 
     # =========================================================================
@@ -1203,7 +1209,7 @@ All 29 automated tests pass and all 4 SHA-256 locked confirmation files remain u
                 "Adam / AdamW / EDM2 vs. SGD (64D, 3s)",
                 "✓ Adam",
                 "Adam cuts R* 4.1× vs. SGD (0.0234->0.0058), speeds τ_50^(1-4) 17× (1433->83); EDM2-norm worsens R* (0.0089).",
-                "Adaptive preconditioning accelerates all bands yet preserves neural spectral inversion (83 vs. 20).",
+                "Adaptive preconditioning speeds all bands; step-0 inversion (83 vs. 20) flips to 108 vs. 326 under skip ref.",
             ],
             [
                 "Decoupling",
@@ -1370,7 +1376,7 @@ All 29 automated tests pass and all 4 SHA-256 locked confirmation files remain u
             "LAW I · REPRESENTATION GEOMETRY (CH. 2 & 4)",
             TEAL,
             "Compression Drives Generalization",
-            "Pure EDM denoising executes 4× low-rank subspace filtering (wang2026lowdim) at high σ and spontaneously forms 8×8 block-diagonal MCR² clusters (ΔR_0.5 ≈ 70 bits) at mid σ; neural parameter sharing inverts linear spectral order (86 vs. 20).",
+            "Pure EDM denoising executes 4× low-rank subspace filtering (wang2026lowdim) at high σ and spontaneously forms 8×8 block-diagonal MCR² clusters (ΔR_0.5 ≈ 70 bits) at mid σ; fixed-skip baselines & Fourier power flips confirm directional SNR governs learning order.",
         ),
         (
             6.92,
@@ -1378,7 +1384,7 @@ All 29 automated tests pass and all 4 SHA-256 locked confirmation files remain u
             "LAW II · MULTI-SCALE BALANCE (WEIGHTING × ARCH)",
             TEAL,
             "Expected Loss Alone Does Not Govern",
-            f"Gradient variance (qw) shifts dynamics at identical E[L], and static Min-SNR-5 starves extreme bins 2,340–4,680×, flipping sign across backbones. Cosine-Annealed MSNR (E[w_F]=1) reconciles both U-Net & DiT (mean KID {wc['avg_ann']}, Cov 40.0%).",
+            f"Gradient variance (qw) and identical-multiset order reversal (0.81 vs. 2.26) shift trajectories at fixed E[L], while static Min-SNR-5 starves extreme bins 2,340–4,680×. Cosine-Annealed MSNR (E[w_F]=1) reconciles both U-Net & DiT (KID {wc['avg_ann']}, Cov 40.0%).",
         ),
         (
             0.52,
@@ -1463,7 +1469,7 @@ All 29 automated tests pass and all 4 SHA-256 locked confirmation files remain u
     rp0 = ctf_r.paragraphs[0]
     rp0.alignment = PP_ALIGN.RIGHT
     rr0 = rp0.add_run()
-    rr0.text = "591 Verified Runs (390 Locked + 201 Fresh Seeds)"
+    rr0.text = "591 Runs + codex/siyi Controls (390 Locked + 201 Fresh)"
     rr0.font.name = FONT
     rr0.font.size = Pt(9.6)
     rr0.font.bold = True
