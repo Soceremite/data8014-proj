@@ -1,0 +1,1 @@
+{"arch": "cnn", "case": "reverse", "policy": "weighted", "seed": 613, "init": "0af4e4320f3e9cb31561f70e72ee5c5f903e37306e99d2f200c9fd29c1051426", "data": "2f9aa002e25e2c39a88804f45f8de98a2ed0fe9e351aef0f6178b04401bb37d9", "params": 1297, "adam_entries": 0}

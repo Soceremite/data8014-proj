@@ -1,0 +1,24 @@
+import pandas as pd, numpy as np,json
+from pathlib import Path
+from scripts.siyi_loss import check
+r=Path('../../siyi_loss_timing/data100')
+v={};m=[]
+for a,label in zip(['A0','D512spec','I','Scale2','AN','N1'],['Baseline','512 dimensions','Flat spectrum','Variance 4','Non-Gaussian','1,000 samples']):
+ vals=[]
+ for s in [401,402,403]:
+  t=pd.read_csv(r/f'{a}_{s}.csv').set_index('step')
+  def tab(k):return t['loss_'+k].dropna().rename('loss').reset_index()
+  q=check(tab('train'),tab('val'))
+  x=t.loss_val
+  ref=x[x.index>x.index[-1]*.8].mean()
+  g=(x.rolling(10).mean()/ref-1)*100
+  hits=g[::-1].cummax()[::-1].loc[:x.index[-1]-2000]
+  tt=hits[hits<=1].index.min()
+  m.append([a,s,x.index[-1],q['status'],ref,tt]);vals.append(g)
+ v[label]=pd.concat(vals,axis=1).median(axis=1)
+z=pd.DataFrame(m,columns=['arm','seed','end','status','ref','t1']);print(z.tail(15) if False else z[:6]);print(z.groupby('arm').t1.median())
+d=pd.DataFrame(v);print(d.loc[[2000,3000,5000,10000,12000,16000]].round(2).to_string())
+z.to_csv('times.csv',index=False);d.to_csv('curves.csv')
+assert z.status.eq('converged').all() and z.end.min()>=20000
+d=d.loc[2000:16000]
+json.dump(dict(cats=[f'{i/1000:g}k' for i in d.index],series=[dict(name=k,values=d[k].round(7).tolist()) for k in d],times=z.groupby('arm').t1.median().to_dict()),open('data.json','w'))

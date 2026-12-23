@@ -1,0 +1,1 @@
+{"arch": "mlp", "case": "flat", "policy": "linear", "seed": 612, "init": "8eeef03c143d423225f4728613af6205edcf2bbed877738709eb4922a8a11118", "data": "fd48be8667a146e47e1df86d6e866aeaf20e3bec8e8db4d8da006958cb30ecdb", "params": 381248, "adam_entries": 0}

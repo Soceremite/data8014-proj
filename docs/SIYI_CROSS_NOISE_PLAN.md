@@ -1,10 +1,12 @@
 # Part III · Cross-Noise Interactions
 
-**DATA 8014 · Siyi | 研究计划与文献综述 | 待开展的实验**
+**DATA 8014 · Siyi | 研究计划与文献综述 | [实际结果与边界](SIYI_CROSS_RESULTS.md)**
 
 > What determines whether training at one noise level helps or harms denoising at another?
 
 [第一部分](SIYI_CONVERGENCE_PLAN.md)观察整体收敛，[第二部分](SIYI_FEATURE_LEARNING_PLAN.md)观察特征学习顺序。本节只问在同一训练检查点，增加某个噪声区间的训练，会怎样改变其他区间的验证误差。固定 M3 主干，不搜索参数共享比例，不训练专家网络，不开发新优化算法。
+
+> 原计划保留。实际基线为直接 x₀，课程切换在400与800步。第800步有真实Adam干预，其他阶段和扩展条件有冻结梯度评测，详见实际结果。
 
 ## 1. 三个研究问题与五组因素
 

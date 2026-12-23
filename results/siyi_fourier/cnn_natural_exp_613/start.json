@@ -1,0 +1,1 @@
+{"arch": "cnn", "case": "natural", "policy": "exp", "seed": 613, "init": "0af4e4320f3e9cb31561f70e72ee5c5f903e37306e99d2f200c9fd29c1051426", "data": "f64d0e33b4f3249886a8e154499778f484bc04509ce7b99c394ef3fac598e3ba", "params": 1297, "adam_entries": 0}

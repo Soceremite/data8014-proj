@@ -1,5 +1,11 @@
 # What determines diffusion training dynamics?
 
+> [第六部分 · SNR 主线与跨条件复核](SIYI_SYNTHESIS_RESULTS.md) · 实测以此报告为准。早期计划中的待做项、EDM 先导与五种子设计保留作历史记录。正式综合采用 Direct x₀，主对照按各批次三个配对种子呈现。
+
+> [后续 Direct x₀ 联合实验](SIYI_JOINT_RESULTS.md) · 24 条新轨迹，含三档宽度、同模型表示与记忆、采样校正及同协方差对照。[更新文献与边界](SIYI_JOINT_LIT.md)以 Li v4 附录 C 和 Bonnaire v2 为准。
+
+> [第四、五部分实测与验收](SIYI_45_RESULTS.md) · 全项目默认 direct x₀ 无权 MSE。EDM、ε、v 单列为对照，旧 EDM 实验不并入默认基线。
+
 > **现行规则**　训练收敛只按[原生训练与验证 loss](SIYI_LOSS_PLAN.md)判定。下文联合门槛仅作历史诊断，生成偏差不影响 loss 收敛的判定。
 
 

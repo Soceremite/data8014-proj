@@ -1,6 +1,8 @@
 # Part II · Feature Learning and Spectral Bias
 
-**DATA 8014 · Siyi | 研究计划与文献综述 | 实验尚未执行**
+> **最新补充**　[频率、功率与架构](SIYI_FOURIER_RESULTS.md) · [坐标与初始化](SIYI_AXIS.md) · [非高斯强度、位置与匹配 SNR](SIYI_NL2.md) · [逐条验收](../results/siyi_features/certified.csv)。本轮新增 108 个条件与种子组合，1% 下 108/108，0.5% 下 53/108，3% 下 108/108。含从零复跑和重复核验共 1,630,000 次更新。scripts/siyi_part2_audit.py 可复算。下文早期计划和结果按历史保留。
+
+**DATA 8014 · Siyi | 研究计划与文献综述 | [前期结果](SIYI_FEATURE_RESULTS.md)**
 
 > Which features do diffusion models learn first, and what determines their learning order?
 

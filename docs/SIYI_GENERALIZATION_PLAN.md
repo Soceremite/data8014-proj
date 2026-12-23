@@ -1,6 +1,10 @@
 # Part V · Generalization and Memorization
 
-**DATA 8014 · Siyi | 研究计划与文献综述 | 已核对仓库结果，新增实验待开展**
+> [后续 Direct x₀ 联合实验](SIYI_JOINT_RESULTS.md) · 24 条新轨迹，含三档宽度、同模型表示与记忆、采样校正及同协方差对照。[更新文献与边界](SIYI_JOINT_LIT.md)以 Li v4 附录 C 和 Bonnaire v2 为准。
+
+> [第四、五部分实测与验收](SIYI_45_RESULTS.md) · 全项目默认 direct x₀ 无权 MSE。EDM、ε、v 单列为对照，旧 EDM 实验不并入默认基线。
+
+**DATA 8014 · Siyi | 研究计划与文献综述 | 已完成主实验，未验收对照仅作探索**
 
 > What governs the training dynamics of diffusion models?
 >

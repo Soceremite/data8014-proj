@@ -1,5 +1,7 @@
 # What Governs the Training Dynamics of Diffusion Models?
 
+> [第六部分 · SNR 主线与跨条件复核](SIYI_SYNTHESIS_RESULTS.md) · 实测以此报告为准。早期计划中的待做项、EDM 先导与五种子设计保留作历史记录。正式综合采用 Direct x₀，主对照按各批次三个配对种子呈现。
+
 **DATA 8014 · Siyi | 五部分综合研究计划、已有结果与文献核对**
 
 ## 1. 总结要回答的问题
