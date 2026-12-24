@@ -175,7 +175,7 @@ def make_fig1_arch_evolution() -> None:
     for bi, (blbl, bx) in enumerate([("H₁", 0.015), ("H₂", 0.083), ("H₃", 0.151)]):
         _node(ax, x0 + bx, 0.618, 0.054, 0.056, blbl, fc=TEAL_LIGHT, ec=TEAL, tc=TEAL, fs=7.4)
         _arr(ax, x0 + 0.11, 0.725, x0 + bx + 0.027, 0.678, color=TEAL, lw=1.3)
-    ax.text(x0 + w_c / 2, 0.588, "Recovers 90–100% speedup!", ha="center", va="center", fontsize=6.8, fontweight="bold", color=TEAL)
+    ax.text(x0 + w_c / 2, 0.588, "Recovers most early speedup", ha="center", va="center", fontsize=6.8, fontweight="bold", color=TEAL)
 
     # M4 visual: 3 completely independent parallel towers
     x0 = cols[3]
@@ -212,14 +212,14 @@ def make_fig1_arch_evolution() -> None:
 
     # Skip highway h1 (32x32) with red CUT X
     _arr(ax, 0.076, 0.312, 0.554, 0.312, color=RED, lw=2.0, ls="--", rad=-0.08)
-    ax.text(0.318, 0.368, "h1 (32×32) — Cut/Drop0.5 alone FAILS (19.7–22.5%), +stop Pareto",
-            ha="center", va="center", fontsize=6.6, fontweight="bold", color=RED,
+    ax.text(0.318, 0.368, "h1 (32×32) — s201 cut/drop05 fail at 50k (19.7–22.5%); +rollback beats s201",
+            ha="center", va="center", fontsize=6.2, fontweight="bold", color=RED,
             bbox=dict(boxstyle="round,pad=0.14", fc="white", ec=RED, lw=0.7), zorder=5)
 
     # Skip highway h2 (16x16) with teal/red double-cut note
     _arr(ax, 0.192, 0.232, 0.442, 0.232, color=AMBER, lw=1.8, ls="--", rad=-0.06)
-    ax.text(0.318, 0.278, "h2 skip (16×16) — Cut BOTH: Rank 118→32, Copy -61%",
-            ha="center", va="center", fontsize=6.6, fontweight="bold", color=TEAL,
+    ax.text(0.318, 0.278, "h2 skip (16×16) — Zero BOTH (11.6M): Rank 118→32, Flags −61%",
+            ha="center", va="center", fontsize=6.4, fontweight="bold", color=TEAL,
             bbox=dict(boxstyle="round,pad=0.14", fc=TEAL_LIGHT, ec=TEAL, lw=0.8), zorder=5)
 
     # Right: DiT-S/4 pure token bottleneck (x in [0.64, 0.985])
@@ -585,18 +585,18 @@ def make_fig4_mem_rank_voronoi() -> None:
             sp.set_visible(True)
             sp.set_color(LINE)
 
-    # Right column: Top = Voronoi Jacobian Collapse visual + curves; Bottom = Causal Early Stopping win!
+    # Right column: Top = local Jacobian flattening; Bottom = Offline Rollback win
     r2 = pd.read_csv(REPO_ROOT / "results/ext_solutions/r2_memorization_geometry.csv")
     ax_j = fig.add_subplot(gs[0, 2])
-    for n_v, col, lbl in [(5000, TEAL, "N=5k (flat smooth field)"), (256, RED, "N=256 (Voronoi collapse)")]:
+    for n_v, col, lbl in [(5000, TEAL, "N=5k (smooth denoiser field)"), (256, RED, "N=256 (local flattening)")]:
         sub = r2[(r2.dist == "NonGauss-4thPair") & (r2.n == n_v) & (r2.width == 512) & (r2.regime == "low")]
         g = sub.groupby("step")["jac_rms_train"].agg(["mean", "std"]).reset_index()
         ax_j.plot(g["step"] / 1000.0, g["mean"], color=col, lw=2.0, label=lbl)
         ax_j.fill_between(g["step"] / 1000.0, g["mean"] - g["std"], g["mean"] + g["std"], color=col, alpha=0.15, lw=0)
     ax_j.axvline(1.0, color=INK, ls=":", lw=1.0)
     ax_j.set(xlim=(0, 30), ylim=(0.46, 1.05), ylabel="Input Jacobian RMS", xlabel="Step τ (×10³)")
-    ax_j.set_title("Voronoi Basin Collapse (0.99 → 0.52)", fontsize=8.3, fontweight="bold", color=INK, loc="left", pad=4)
-    ax_j.legend(frameon=False, fontsize=6.9, loc="lower left")
+    ax_j.set_title("Training Jacobian Flattening (0.99 → 0.52)", fontsize=8.1, fontweight="bold", color=INK, loc="left", pad=4)
+    ax_j.legend(frameon=False, fontsize=6.8, loc="lower left")
     ax_j.grid(axis="y", color=LINE, lw=0.6)
 
     sm = pd.read_csv(REPO_ROOT / "results/ext_solutions/sm_per_seed.csv")
@@ -612,10 +612,10 @@ def make_fig4_mem_rank_voronoi() -> None:
     v_30 = [100 * sm[(sm.dist == d) & (sm.n == n) & (sm.width == w) & (sm.policy == "final_30k")]["copy_rate"].mean() for d, n, w, _ in cells]
     v_st = [100 * sm[(sm.dist == d) & (sm.n == n) & (sm.width == w) & (sm.policy == "stop_val_min_causal")]["copy_rate"].mean() for d, n, w, _ in cells]
     ax_b.bar(xs - 0.18, v_30, width=0.35, color=RED, alpha=0.88, label="30k unstopped")
-    ax_b.bar(xs + 0.18, v_st, width=0.35, color=TEAL, label="Causal stop (0/40 pos)")
+    ax_b.bar(xs + 0.18, v_st, width=0.35, color=TEAL, label="Offline rollback (0/40 pos)")
     ax_b.axhline(1.0, color=MUTED, ls="--", lw=0.8)
-    ax_b.set(xticks=xs, xticklabels=[c[3] for c in cells], ylim=(0, 55), ylabel="Copy rate (%)")
-    ax_b.set_title("Causal Stop Eliminates 31/31 Copies", fontsize=8.3, fontweight="bold", color=TEAL, loc="left", pad=4)
+    ax_b.set(xticks=xs, xticklabels=[c[3] for c in cells], ylim=(0, 55), ylabel="Flag rate (%)")
+    ax_b.set_title("Offline Rollback Clears 31/31 Pos.", fontsize=8.3, fontweight="bold", color=TEAL, loc="left", pad=4)
     ax_b.legend(frameon=False, fontsize=6.9, loc="upper right")
     ax_b.grid(axis="y", color=LINE, lw=0.6)
 
@@ -691,16 +691,16 @@ def make_fig5_noise_strip_weighting() -> None:
     bins_x = np.arange(10)
     ax_w.axvspan(2.5, 5.5, color=TEAL_LIGHT, alpha=0.65, zorder=0)
     ax_w.bar(bins_x - 0.17, w_edm_v, width=0.33, color="#94A3B8", label="EDM (uniform w_F = 1)")
-    ax_w.bar(bins_x + 0.17, w_min_v, width=0.33, color=RED, alpha=0.90, label="Static Min-SNR-5 (91.9% in bins 3–5!)")
+    ax_w.bar(bins_x + 0.17, w_min_v, width=0.33, color=RED, alpha=0.90, label="Static Min-SNR-5 (91.9% integral mass in bins 3–5)")
     ymax_w = max(7.4, float(w_min_v.max()) * 1.24)
-    ax_w.annotate("4,680× starved!\n(fine textures lost)", xy=(0.17, 0.08), xytext=(1.15, ymax_w * 0.50),
-                  ha="center", fontsize=7.6, fontweight="bold", color=RED,
+    ax_w.annotate("461× lower mean weight\n(fine textures starved)", xy=(0.17, 0.08), xytext=(1.25, ymax_w * 0.52),
+                  ha="center", fontsize=7.5, fontweight="bold", color=RED,
                   arrowprops=dict(arrowstyle="->", color=RED, lw=1.2))
-    ax_w.annotate("2,340× starved!\n(global layout lost)", xy=(9.17, 0.08), xytext=(7.55, ymax_w * 0.50),
-                  ha="center", fontsize=7.6, fontweight="bold", color=RED,
+    ax_w.annotate("945× lower mean weight\n(global layout starved)", xy=(9.17, 0.08), xytext=(7.45, ymax_w * 0.52),
+                  ha="center", fontsize=7.5, fontweight="bold", color=RED,
                   arrowprops=dict(arrowstyle="->", color=RED, lw=1.2))
     ax_w.set(xlim=(-0.55, 9.55), ylim=(0, ymax_w), xticks=bins_x,
-             xticklabels=[f"bin {b}" for b in range(10)], ylabel="Loss weight w_F(b)")
+             xticklabels=[f"bin {b}" for b in range(10)], ylabel="Bin-center w_F(σ_b)")
     ax_w.legend(frameon=False, fontsize=8.0, loc="upper left", ncol=2)
     ax_w.grid(axis="y", color=LINE, lw=0.6)
 
@@ -808,8 +808,8 @@ def make_fig6_jvp_heatmap_curvature() -> None:
     ax_v.scatter([1.45], [0.55 * 1.45 ** 2], s=60, marker="*", color=TEAL, zorder=6)
     ax_v.text(1.42, 1.42, r"$\theta_{\tau+H}$", fontsize=8.8, fontweight="bold", color=TEAL)
 
-    ax_v.text(0.0, 2.38, "Only Calibrated K=50 Shadow Beats zero_pred (R² > 0)\nExp3: 0.547 vs 0.588  |  Overfit recall: 5/25 → 14/25",
-              ha="center", va="center", fontsize=7.1, fontweight="bold", color=TEAL,
+    ax_v.text(0.0, 2.38, "Calibrated K=50 Beats zero_pred (3/3)\nExp3: 0.547 vs 0.588  |  Raw K=50 recall: 5/25 → 14/25",
+              ha="center", va="center", fontsize=7.0, fontweight="bold", color=TEAL,
               bbox=dict(boxstyle="round,pad=0.22", fc=TEAL_LIGHT, ec=TEAL, lw=0.8), zorder=7)
 
     ax_v.set(xlim=(-2.05, 2.05), ylim=(-1.22, 2.78), xticks=[], yticks=[])
@@ -908,10 +908,10 @@ def make_fig7_cifar_real_gallery() -> None:
     gs_grid = gridspec.GridSpecFromSubplotSpec(5, 5, subplot_spec=gs_cp[0], wspace=0.07, hspace=0.26)
     col_specs = [
         ("Nearest Train\n(N=1k pool)", None, INK),
-        ("U-Net 50k\n(16.9% COPY!)", d_u50, RED),
-        ("U-Net no-skip\n(6.6%, -61%)", d_uns, TEAL),
-        ("U-Net stop τ\n(0.7%, -26×)", d_ust, INDIGO),
-        ("DiT-S/4 50k\n(0.9% copy)", d_dit, TEAL),
+        ("U-Net 50k\n(3s: 16.9% flags)", d_u50, RED),
+        ("U-Net no-skip\n(3s: 6.6%, -61%)", d_uns, TEAL),
+        ("U-Net rollback\n(3s: 0.7%, -26×)", d_ust, INDIGO),
+        ("DiT-S/4 50k\n(3s: 0.9% flags)", d_dit, TEAL),
     ]
     for r_i, idx in enumerate(chosen_ids):
         for c_i, (ctitle, ds, ccol) in enumerate(col_specs):
@@ -1008,10 +1008,10 @@ def make_fig8_course_roadmap() -> None:
     ax.plot([0.01, 0.99], [0.942, 0.942], color=LINE, lw=0.9)
 
     pillars = [
-        ("Ch. 2 / HW1 · Subspaces", "wang2026lowdim (JMLR 26)", "Gauss-LowRank (r=8)\n4× rank cutoff (78→20)\n97% Bayes energy", TEAL, TEAL_LIGHT),
-        ("Ch. 3 / HW2 · MMSE & §3.3", "buchanan2025edge (NeurIPS 25)", "Strict τ_gen < τ_cand < τ_mem\n3.6× coding-rate burst\nVoronoi Jacobian collapse", RED, RED_LIGHT),
-        ("Ch. 4 / HW3 · MCR² & De Bruijn", "Coding Rate R_ε & ΔR_ε", "Spontaneous 8×8 Gram\nMid-σ ΔR = 69–70 bits\nMSE ≠ Sampler (C5)", INDIGO, "#EEF2FF"),
-        ("Ch. 5–6 / HW4 · CRATE Geometry", "Architecture = Bottleneck", "DiT attn (r_eff=28) vs\nU-Net skips (r_eff=118)\nCut h1+h2 → rank 32!", TEAL, TEAL_LIGHT),
+        ("Ch. 2 / HW1 · Subspaces", "wang2026lowdim (JMLR 26)", "Gauss-LowRank (r=8)\n4× rank drop (78→20)\n97% output signal energy", TEAL, TEAL_LIGHT),
+        ("Ch. 3 / HW2 · MMSE & §3.3", "buchanan2025edge (NeurIPS 25)", "30/30 τ_cand < τ_mem (+8.8k)\nR_0.5: 79 (0.5k)→287b (16k)\nJacobian drops 0.99→0.52", RED, RED_LIGHT),
+        ("Ch. 4 / HW3 · MCR² & Risk", "yu2020learning (NeurIPS 20)", "Emergent 8×8 Gram blocks\nMid-σ ΔR = 69–70 bits\nRisk ≠ Sampler (C5)", INDIGO, "#EEF2FF"),
+        ("Ch. 5–6 / HW4 · Bottlenecks", "Architecture & Rank", "DiT attn (r_eff=28) vs\nU-Net skips (r_eff=118)\nZero h1+h2 → rank 32", TEAL, TEAL_LIGHT),
     ]
     pw = 0.232
     for i, (tag, ref, body, col, bg) in enumerate(pillars):
@@ -1024,49 +1024,49 @@ def make_fig8_course_roadmap() -> None:
         ax.text(x + pw / 2, 0.742, body, ha="center", va="center", fontsize=7.1, color=INK, linespacing=1.32, zorder=3)
 
     # --- BOTTOM BAND: Full Falsification-First Trial-and-Error Evolution Across All 4 Tracks ---
-    ax.text(0.01, 0.625, "B. Complete Falsification-First Trial Chain (All 11 Interventions Tested on Fresh Disjoint Seeds 201–205 / 201–203)",
+    ax.text(0.01, 0.625, "B. Selected Falsification-First Intervention Families (Fresh Disjoint Seeds 201–205 / 201–203)",
             fontsize=9.8, fontweight="bold", color=INK)
     ax.plot([0.01, 0.99], [0.598, 0.598], color=LINE, lw=0.9)
 
     # Legend strip at top-right of Band B
-    for lx, ltxt, lcol in [(0.62, "✗ Falsified / Failed", RED), (0.76, "△ Partial / Caveat", AMBER), (0.89, "✓ Verified Fix", TEAL)]:
+    for lx, ltxt, lcol in [(0.62, "✗ Failed / Regressed", RED), (0.76, "△ Partial / Caveat", AMBER), (0.89, "✓ Verified Gain", TEAL)]:
         ax.text(lx, 0.570, ltxt, ha="left", va="center", fontsize=7.2, fontweight="bold", color=lcol)
 
     tracks = [
         (
             "1. Sharing\n& Order",
             [
-                ("M3 Shared\nOrder inverted (86 vs 20)", RED, RED_LIGHT),
-                ("M4 3-Tower (+200%)\n✓ 2.5–2.9× speed, 3× size", AMBER, "#FEF3C7"),
-                ("M3SplitHead (+8.6%)\n△ 90–100% speed, NG kurt↓", AMBER, "#FEF3C7"),
-                ("Takeaway\nConflict sits at readout", TEAL, TEAL_LIGHT),
+                ("M3 Shared\nStep-0 86/20 → skip 108/326", RED, RED_LIGHT),
+                ("M4 3-Tower (+200%)\n△ 2.5–2.9× early, 3× size", AMBER, "#FEF3C7"),
+                ("M3SplitHead (+8.6%)\n△ 70→30, top-4 kurt ↑ (.353)", AMBER, "#FEF3C7"),
+                ("Takeaway\nEarly speedup at readout", TEAL, TEAL_LIGHT),
             ],
         ),
         (
             "2. Noise\nWeighting",
             [
-                ("Static Min-SNR-5\n✗ Starves bin 0/9 4,680×", RED, RED_LIGHT),
-                ("Floored MSNR (c=.25)\n△ Halves tail delay (148→76)", AMBER, "#FEF3C7"),
-                ("Annealed MSNR (Cos)\n✓ Best syn & CIFAR (0.0354)", TEAL, TEAL_LIGHT),
-                ("Boundary\nR_test / U-Net Cov < EDM", SLATE, LIGHT_BG),
+                ("Static Min-SNR-5\n✗ Bins 0/9 cut 461×/945×", RED, RED_LIGHT),
+                ("Floored MSNR (c=.25)\n△ Halves tail lag (148→76)", AMBER, "#FEF3C7"),
+                ("Annealed MSNR (Cos)\n✓ Best 3-sched KID (0.0354)", TEAL, TEAL_LIGHT),
+                ("Boundary\nR_test ↑ (0/3), U-Net Cov ↓", SLATE, LIGHT_BG),
             ],
         ),
         (
-            "3. Copying\n& Bottleneck",
+            "3. Flags &\nBottleneck",
             [
-                ("no_skip32 (h1 only)\n✗ FAILS: 19.7% copy", RED, RED_LIGHT),
-                ("skip32_drop05 (h1)\n✗ 50k 22.5% | ✓ +stop 0.32%", AMBER, "#FEF3C7"),
-                ("no_skip32_16 (h1+h2)\n✓ Rank 118→32, copy -61%", TEAL, TEAL_LIGHT),
-                ("Causal τ_cand Stop\n✓ 31/31 & 26× | ✗ DiT KID↓", TEAL, TEAL_LIGHT),
+                ("no_skip32 (h1, s201)\n✗ FAILS: 18.7→19.7% flags", RED, RED_LIGHT),
+                ("skip32_drop05 (s201)\n✗ 22.5% | △ +stop 0.32%", AMBER, "#FEF3C7"),
+                ("no_skip32+16 (h1+h2)\n✓ Rank 118→32, flags −61%", TEAL, TEAL_LIGHT),
+                ("Causal τ_cand Rollback\n✓ 31/31 & 26× | ✗ DiT KID ↑", TEAL, TEAL_LIGHT),
             ],
         ),
         (
             "4. Dynamics\nForecast",
             [
-                ("1-Step JVP Raw\n✗ RMSE 394–615 (C1+C3)", RED, RED_LIGHT),
-                ("Causal-Cal. JVP\n✗ 0.69–0.81 < zero_pred", RED, RED_LIGHT),
-                ("Pow / Raw K=20,50\n✗ 13.6–19.8 / > zero_pred", RED, RED_LIGHT),
-                ("Cal. K=50 Shadow\n✓ Only R²>0 & 3× recall", TEAL, TEAL_LIGHT),
+                ("1-Step JVP Raw\n✗ RMSE 394–615", RED, RED_LIGHT),
+                ("Causal-Cal. JVP\n✗ RMSE 0.69–0.81 > zero", RED, RED_LIGHT),
+                ("Pow / Raw K=20,50\n△ Raw K20 edges zero Exp4", AMBER, "#FEF3C7"),
+                ("K=50 Replay Shadow\n✓ Cal. RMSE (3/3), raw 2.8×", TEAL, TEAL_LIGHT),
             ],
         ),
     ]

@@ -142,17 +142,17 @@ def make_unified_mechanism() -> None:
     # Top flow: 3 regimes along training time tau
     _box(ax, 0.015, 0.56, 0.275, 0.37,
          r"Regime I · Generalization ($\tau \leq \tau_{\mathrm{gen}}$)",
-         "Low-Dim Representation Compression\n• High-noise rank drops 4× (78 → 20)\n• Mid-σ MCR² peaks (69–70 bits, 8×8 Gram)\n• Smooth denoiser field (Jacobian = 0.99)",
+         "Representation Compression\n• High-noise rank 4× lower (78 → 20)\n• Mid-σ MCR² peaks (69–70 bits, 8×8 blocks)\n• Smooth denoiser field (Jacobian = 0.99)",
          fc=TEAL2_BG, ec=TEAL2, title_c=TEAL2, fs=7.6, sub_fs=6.5, title_y=0.83, sub_y=0.36, pad=0.008)
 
     _box(ax, 0.362, 0.56, 0.275, 0.37,
          r"Regime II · Overfit Onset ($\tau_{\mathrm{cand}}$)",
-         "Necessary Precursor (30/30, lead 8.8k)\n• Fixed train ↓ while val ↑ (3 consecutive)\n• 1-step JVP misses 41/50 (C1 + C3)\n• K=50 live-Adam shadow triples recall",
+         "Copying Precursor (30/30, lead +8.8k)\n• Fixed train ↓ while val ↑ (3 consecutive)\n• 1-step JVP uncorroborated on 41/50\n• Raw K=50 shadow lifts recall 2.8×",
          fc=SLATE2_BG, ec=INK, title_c=INK, fs=7.6, sub_fs=6.5, title_y=0.83, sub_y=0.36, pad=0.008)
 
     _box(ax, 0.710, 0.56, 0.275, 0.37,
          r"Regime III · Memorization ($\tau \geq \tau_{\mathrm{mem}}$)",
-         "Representation De-Compression\n• Low-σ R_0.5 explodes 3.6× (79 → 287 bits)\n• Voronoi Jacobian collapses (0.99 → 0.52)\n• U-Net skips inflate rank 3.7× → 17% copy",
+         "De-Compression & Flattening\n• Low-σ R_0.5: 79 (0.5k) → 287 bits (16k)\n• Training Jacobian drops (0.99 → 0.52)\n• U-Net skips: 3.7× rank → 17.1% flags",
          fc=RED2_BG, ec=RED2, title_c=RED2, fs=7.6, sub_fs=6.5, title_y=0.83, sub_y=0.36, pad=0.008)
 
     _arrow(ax, 0.300, 0.745, 0.352, 0.745, color=INK, lw=1.8,
@@ -160,12 +160,12 @@ def make_unified_mechanism() -> None:
     _arrow(ax, 0.647, 0.745, 0.700, 0.745, color=RED2, lw=1.8,
            label="+8.8k", lx=0.673, ly=0.815, lfs=7.0)
 
-    # Bottom row: 4 Verified Causal Levers — crisp white cards with clean accent top border
+    # Bottom row: 4 Targeted Interventions — crisp white cards with clean accent top border
     levers = [
-        ("Lever 1 · Annealed MSNR", "Cures 4,680× extreme-bin starvation\nBest syn R_test & CIFAR KID (0.0354)\nLimit: trails EDM slightly on R_test", TEAL2, WHITE),
-        ("Lever 2 · Skip Bottleneck", "Cut h1+h2 → rank 118→32 (≈ DiT 28)\nCuts U-Net copy 61% & R_test 41% (3/3)\nLimit: cutting h1 alone fails (19.7%)", TEAL2, WHITE),
-        ("Lever 3 · Causal Stop", "Eliminates 31/31 syn & 26× U-Net copy\nSaves 73–93% syn / 85% CIFAR compute\nLimit: hurts slow-memorizing DiT KID", INK, WHITE),
-        ("Lever 4 · K=50 Shadow", "Only method beating zero_pred (R²>0)\nTriples overfit recall (5 → 14/25)\nLimit: noisy for Exp4 Task 2 AUROC", INK, WHITE),
+        ("Intervention 1 · Annealed MSNR", "Restores late endpoints (vs. 461–945× cut)\nLowest 3-sched mean CIFAR KID (0.0354)\nLimit: trails EDM on R_test (0/3)", TEAL2, WHITE),
+        ("Intervention 2 · Dual-Skip Cut", "Zero h1+h2 (11.6M): rank 118→32 (≈ DiT 28)\nPixel flags −61%, R_test −41% (3/3)\nLimit: h1-only (s201) fails (18.7→19.7%)", TEAL2, WHITE),
+        ("Intervention 3 · Causal Rollback", "Clears 31/31 syn & 26× U-Net flags\nUp to 83% nominal CIFAR update savings\nLimit: hurts DiT KID (0.055→0.095)", INK, WHITE),
+        ("Intervention 4 · K=50 Replay", "Cal. K=50 beats zero RMSE (3/3 cohorts)\nRaw K=50 lifts recall 5→14/25 (2.8×)\nLimit: privileged replay; noisy AUROC", INK, WHITE),
     ]
     for i, (t, s, ec, fc) in enumerate(levers):
         x = 0.015 + i * 0.249

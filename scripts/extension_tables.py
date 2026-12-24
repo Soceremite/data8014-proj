@@ -49,12 +49,12 @@ def build_phase1_tables() -> None:
     lines += [
         r"\begin{table}[h!]",
         r"\centering",
-        r"\caption{\textbf{Cosine-annealed Min-SNR achieves the lowest 64D test risk across all six arms while SplitHead (+8.6\% params) matches M4 (+200\%) on early speed.} Fresh-seed (201--205, 5 seeds, 30k updates) weighting and readout ablations (Module~S-W; * marks our proposed arms). Best per distribution in \textbf{bold}, second-best \underline{underlined}.}",
+        r"\caption{\textbf{Cosine-annealed Min-SNR achieves the lowest 64D test risk across all six arms while SplitHead (+8.6\% params) recovers most of M4's (+200\%) early leading-mode speedup.} Fresh-seed (201--205, 5 seeds, 30k updates) weighting and readout ablations (Module~S-W; * marks our proposed arms; MMD$^2$ scaled by $10^3$). Best per distribution in \textbf{bold}, second-best \underline{underlined}.}",
         r"\label{tab:ext_sw}",
         r"\scriptsize\setlength{\tabcolsep}{2.4pt}",
         r"\begin{tabular}{llrrrrrrr}",
         r"\toprule",
-        r"Dist. & Arm & Params & $\tau_{50}^{(1\text{--}4)}\downarrow$ & $\tau_{50}^{(33\text{--}64)}\downarrow$ & $R_{\rm test}\downarrow$ & $R_{\rm bin0}\downarrow$ & $R_{\rm bin9}\downarrow$ & MMD$^2\downarrow$ \\",
+        r"Dist. & Arm & Params & $\tau_{50}^{(1\text{--}4)}\downarrow$ & $\tau_{50}^{(33\text{--}64)}\downarrow$ & $R_{\rm test}\downarrow$ & $R_{\rm bin0}\downarrow$ & $R_{\rm bin9}\downarrow$ & MMD$^2{\times}10^3\downarrow$ \\",
         r"\midrule",
     ]
     arm_labels = {
@@ -105,14 +105,14 @@ def build_phase1_tables() -> None:
     lines += [
         r"\begin{table}[h!]",
         r"\centering",
-        r"\caption{\textbf{Causal early stopping eliminates 31/31 synthetic copying runs and cuts test risk up to 29$\times$ with zero false triggers on generalizing controls.} Fresh-seed (201--205, 5 seeds) Heun-30 copy rates (\% with positive seed counts $/5$, MMD$^2\times 10^3$, Module~S-M). Best Copy\% and $R_{\rm test}$ per row in \textbf{bold}, second-best \underline{underlined}.}",
+        r"\caption{\textbf{Offline causal rollback clears all 31 detector-positive final synthetic runs (0/40 positive) and cuts test risk up to 34.6$\times$.} Fresh-seed (201--205, 5 seeds) Heun-30 flag rates (\% with detector-positive seed counts $/5$, MMD$^2\times 10^3$, Module~S-M; Step = selected rollback checkpoint from full 30k runs). Only $\tau_{\rm cand}$ leaves $N{=}5\text{k}$ at 30k. Best Copy\% and $R_{\rm test}$ per row in \textbf{bold}, second-best \underline{underlined}.}",
         r"\label{tab:ext_sm}",
         r"\scriptsize\setlength{\tabcolsep}{2.4pt}",
         r"\begin{tabular}{lrrrrrrrrr}",
         r"\toprule",
-        r"& \multicolumn{3}{c}{Final 30k (Base.)} & \multicolumn{3}{c}{Causal stop $\tau_{\rm cand}$*} & \multicolumn{3}{c}{Causal stop $\mathrm{val\text{-}min}$*} \\",
+        r"& \multicolumn{3}{c}{Final 30k (Base.)} & \multicolumn{3}{c}{Rollback $\tau_{\rm cand}$*} & \multicolumn{3}{c}{Rollback $\mathrm{val\text{-}min}$*} \\",
         r"\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}",
-        r"Cell (Dist., $N$, $W$) & Copy\%$\downarrow$ & $R_{\rm test}\downarrow$ & MMD$^2\downarrow$ & Step & Copy\%$\downarrow$ & $R_{\rm test}\downarrow$ & Step & Copy\%$\downarrow$ & $R_{\rm test}\downarrow$ \\",
+        r"Cell (Dist., $N$, $W$) & Flag\%$\downarrow$ & $R_{\rm test}\downarrow$ & MMD$^2\downarrow$ & Step & Flag\%$\downarrow$ & $R_{\rm test}\downarrow$ & Step & Flag\%$\downarrow$ & $R_{\rm test}\downarrow$ \\",
         r"\midrule",
     ]
     cells = [
@@ -152,7 +152,7 @@ def build_phase1_tables() -> None:
     lines += [
         r"\begin{table}[h!]",
         r"\centering",
-        f"\\caption{{\\textbf{{Only causally calibrated $K{{=}}50$ live-Adam shadow rollouts beat the zero predictor across all three cohorts.}} Fresh-seed (201--205, 5 seeds) 2k-step prospective forecasting (Module~S-P); on the {n_c}/30 Exp.~4 $\\tau_{{\\rm cand}}$ runs, $K{{=}}50$ shadow raises $[\\tau_{{\\rm cand}},\\tau_{{\\rm cand}}+1\\text{{k}}]$ overfit corroboration from {jvp_w}/{n_c} (1-step JVP) to {sh_w}/{n_c}. Best per column in \\textbf{{bold}}, second-best \\underline{{underlined}}.}}",
+        f"\\caption{{\\textbf{{Only causally calibrated $K{{=}}50$ replay-assisted live-Adam rollouts beat the zero predictor in mean RMSE across all three cohorts.}} Fresh-seed (201--205, 5 seeds) 2k-step prospective forecasting (Module~S-P). Separately, uncalibrated raw $K{{=}}50$ rollouts lift $[\\tau_{{\\rm cand}},\\tau_{{\\rm cand}}+1\\text{{k}}]$ overfit corroboration on the {n_c}/30 Exp.~4 $\\tau_{{\\rm cand}}$ runs from {jvp_w}/{n_c} (1-step JVP) to {sh_w}/{n_c} (2.8$\\times$). Best per column in \\textbf{{bold}}, second-best \\underline{{underlined}}.}}",
         r"\label{tab:ext_sp}",
         r"\small\setlength{\tabcolsep}{4pt}",
         r"\begin{tabular}{lrrrrrr}",
@@ -163,7 +163,7 @@ def build_phase1_tables() -> None:
         r"\midrule",
     ]
     pred_order = [
-        ("zero_pred", "Zero predictor (Base., $R^2{=}0$)"),
+        ("zero_pred", "Zero predictor (Base.)"),
         ("baseline3", "Local trend 3 / 3b (Base.)"),
         ("jvp_raw", "Raw 1-step JVP (Base.)"),
         ("jvp_causal_cal", "Causal-cal.\\ 1-step JVP"),
@@ -228,25 +228,27 @@ def build_phase2_tables() -> None:
     lines += [
         r"\begin{table}[h!]",
         r"\centering",
-        r"\caption{\textbf{Removing both U-Net spatial skips collapses mid-$\sigma$ 384D rank 3.67$\times$ onto DiT and cuts pixel copying 61\% at matched 11.61M parameters.} Fresh-seed (201--203) CIFAR-10 $N{=}1{,}000$ causal skip-bottleneck ablation and early stopping (Module~M2; * marks our interventions). Single-skip ablations are seed-201 gate diagnostics; primary arms report 3-seed means. Best across U-Net arms in \textbf{bold}, second-best \underline{underlined}; DiT-S/4 shown below as no-skip reference.}",
+        r"\caption{\textbf{Zeroing both U-Net spatial skips collapses mid-$\sigma$ 384D rank 3.67$\times$ onto DiT and cuts pixel flags 61\% at matched nominal 11.61M parameters.} Fresh-seed (201--203) CIFAR-10 $N{=}1{,}000$ skip ablation and offline $\tau_{\rm cand}$ rollback (Module~M2; * marks our interventions). Top block reports 3-seed means (best in \textbf{bold}, second-best \underline{underlined}); middle block reports seed-201 single-skip gate diagnostics (paired seed-201 vanilla U-Net: KID 0.0770, Flag\% 18.74\%); DiT-S/4 shown below as no-skip reference.}",
         r"\label{tab:ext_cifar_m2}",
         r"\scriptsize\setlength{\tabcolsep}{2.5pt}",
         r"\begin{tabular}{llrrrrrrrr}",
         r"\toprule",
-        r"Arm & Policy & Seeds & KID$\downarrow$ & Cov\%$\uparrow$ & Copy\%$\downarrow$ & $R_{\rm test}\downarrow$ & $R_{0.5}^{\rm mid}$ & $r_{\rm eff}^{\rm mid}$ & $\Delta_{\rm tv} R^{\rm low}$ \\",
+        r"Arm & Policy & Runs & KID$\downarrow$ & Cov\%$\uparrow$ & Flag\%$\downarrow$ & $R_{\rm test}\downarrow$ & $R_{0.5}^{\rm mid}$ & $r_{\rm eff}^{\rm mid}$ & $\Delta_{\rm tv} R^{\rm low}$ \\",
         r"\midrule",
     ]
-    m2_unet = [
+    m2_unet_3s = [
         ("m2_unet_edm", "final_50k", "U-Net 11.6M (Base.)", "50k"),
-        ("m2_unet_edm", "stop_tau_cand", "U-Net 11.6M*", r"Stop $\tau_{\rm cand}$"),
-        ("m2_unet_no_skip32", "final_50k", r"U-Net no-skip32", "50k"),
-        ("m2_unet_skip32_drop05", "final_50k", r"U-Net skip32-drop", "50k"),
-        ("m2_unet_skip32_drop05", "stop_tau_cand", r"U-Net skip32-drop", r"Stop $\tau_{\rm cand}$"),
+        ("m2_unet_edm", "stop_tau_cand", "U-Net 11.6M*", r"Rollback $\tau_{\rm cand}$"),
         ("m2_unet_no_skip32_16", "final_50k", r"\textbf{U-Net no-skip32+16*}", "50k"),
+    ]
+    m2_unet_1s = [
+        ("m2_unet_no_skip32", "final_50k", r"U-Net no-skip32 (s201)", "50k"),
+        ("m2_unet_skip32_drop05", "final_50k", r"U-Net skip32-drop (s201)", "50k"),
+        ("m2_unet_skip32_drop05", "stop_tau_cand", r"U-Net skip32-drop (s201)", r"Rollback $\tau_{\rm cand}$"),
     ]
     m2_dit = [
         ("m2_dit_edm", "final_50k", "DiT-S/4 25.0M (Ref.)", "50k"),
-        ("m2_dit_edm", "stop_tau_cand", "DiT-S/4 25.0M", r"Stop $\tau_{\rm cand}$"),
+        ("m2_dit_edm", "stop_tau_cand", "DiT-S/4 25.0M", r"Rollback $\tau_{\rm cand}$"),
     ]
 
     def extract_m2(spec_list):
@@ -267,19 +269,26 @@ def build_phase2_tables() -> None:
             ))
         return out_rows
 
-    u_rows = extract_m2(m2_unet)
+    u3_rows = extract_m2(m2_unet_3s)
+    u1_rows = extract_m2(m2_unet_1s)
     d_rows = extract_m2(m2_dit)
-    rk_uk = unique_sorted([x[3] for x in u_rows], True)
-    rk_uc = unique_sorted([x[4] for x in u_rows], False)
-    rk_up = unique_sorted([x[5] for x in u_rows], True)
-    rk_ur = unique_sorted([x[6] for x in u_rows], True)
-    for lbl, plbl, ns, kid, cov, cp, rt, rm_v, reff, dtv in u_rows:
+    rk_uk = unique_sorted([x[3] for x in u3_rows], True)
+    rk_uc = unique_sorted([x[4] for x in u3_rows], False)
+    rk_up = unique_sorted([x[5] for x in u3_rows], True)
+    rk_ur = unique_sorted([x[6] for x in u3_rows], True)
+    for lbl, plbl, ns, kid, cov, cp, rt, rm_v, reff, dtv in u3_rows:
         lines.append(
             f"{lbl} & {plbl} & {ns} & "
             f"{style_rank(kid, rk_uk, f'{kid:.4f}')} & "
             f"{style_rank(cov, rk_uc, f'{cov:.1f}')} & "
             f"{style_rank(cp, rk_up, f'{cp:.2f}')} & "
             f"{style_rank(rt, rk_ur, f'{rt:.3f}')} & "
+            f"{rm_v:.1f} & {reff:.1f} & {dtv:+.2f} \\\\"
+        )
+    lines.append(r"\midrule")
+    for lbl, plbl, ns, kid, cov, cp, rt, rm_v, reff, dtv in u1_rows:
+        lines.append(
+            f"{lbl} & {plbl} & {ns} & {kid:.4f} & {cov:.1f} & {cp:.2f} & {rt:.3f} & "
             f"{rm_v:.1f} & {reff:.1f} & {dtv:+.2f} \\\\"
         )
     lines.append(r"\midrule")
@@ -302,12 +311,12 @@ def build_phase2_tables() -> None:
     lines += [
         r"\begin{table}[h!]",
         r"\centering",
-        r"\caption{\textbf{Cosine-annealed Min-SNR resolves static Min-SNR's architectural inversion and achieves the best KID on both U-Net and DiT-S/4.} Fresh-seed (201--203, 3 seeds) CIFAR-10 $N{=}5{,}000$ weighting comparison (Module~W-CIFAR, Heun-35 at 50k updates). Best per block in \textbf{bold}, second-best \underline{underlined}.}",
+        r"\caption{\textbf{Cosine-annealed Min-SNR resolves static Min-SNR's architectural inversion and achieves the lowest mean Heun-35 KID among the three tested schedules on both U-Net and DiT-S/4.} Fresh-seed (201--203, 3 paired seeds) CIFAR-10 $N{=}5{,}000$ weighting comparison (Module~W-CIFAR, 50k updates; bottom block pools both backbones over 6 model runs). Best per block in \textbf{bold}, second-best \underline{underlined}.}",
         r"\label{tab:ext_cifar_w}",
         r"\footnotesize\setlength{\tabcolsep}{3.5pt}",
         r"\begin{tabular}{llrrrrrr}",
         r"\toprule",
-        r"Backbone & Schedule & Seeds & KID$\downarrow$ & Cov\%$\uparrow$ & $R_{\rm test}\downarrow$ & Aff. & Copy\%$\downarrow$ \\",
+        r"Backbone & Schedule & Runs & KID$\downarrow$ & Cov\%$\uparrow$ & $R_{\rm test}\downarrow$ & Aff. & Flag\%$\downarrow$ \\",
         r"\midrule",
     ]
     w_blocks = [

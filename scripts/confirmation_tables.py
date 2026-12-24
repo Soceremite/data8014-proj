@@ -197,7 +197,7 @@ def main():
         sub = grouped[grouped.dist == d_key]
         rk_r = unique_sorted(sub["r_test"], lower_is_better=True)
         rk_c = unique_sorted(sub["copy_pct"], lower_is_better=True)
-        use_u = len(sub) >= 3
+        use_u = True
         for r in sub.itertuples():
             c_med = f"{r.cand_med / 1000:g}k" if pd.notna(r.cand_med) else "--"
             m_med = f"{r.mem_med / 1000:g}k" if pd.notna(r.mem_med) else "--"
@@ -308,7 +308,7 @@ def main():
     parsed.sort(key=lambda d: (d["model_ord"], d["treat_ord"], d["n"]))
     more = [
         r"\begin{table}[h!]\centering\footnotesize\setlength{\tabcolsep}{3.2pt}",
-        r"\caption{\textbf{CIFAR-10 scaling sweep exposes a 14$\times$ pixel-copying gap between U-Net (17.10\%) and DiT-S/4 (1.17\%) at $N{=}1{,}000$.} Three-seed means at 50k updates with Heun, sorted numerically by $N$. Best per architecture in \textbf{bold}, second-best \underline{underlined} on $R_{\rm test}$, KID, and Coverage.}",
+        r"\caption{\textbf{CIFAR-10 scaling sweep exposes a 14.6$\times$ pixel-flagging gap between U-Net (17.10\%) and DiT-S/4 (1.17\%) at $N{=}1{,}000$.} Three-seed means at 50k updates with Heun; EDM rows sorted numerically by $N$. Best per architecture in \textbf{bold}, second-best \underline{underlined} on $R_{\rm test}$, KID, and Coverage.}",
         r"\label{tab:cifar_app}",
         r"\begin{tabular}{llrrrrrrrr}\toprule",
         r"Model & Setting & $N$ & $R_{\rm test}$ ($\downarrow$) & KID ($\downarrow$) & Cov. ($\uparrow$) & Aff. & Copy\% ($\downarrow$) & Pix.\ FPR & Feat.\ FPR \\\midrule",

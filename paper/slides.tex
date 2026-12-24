@@ -100,65 +100,65 @@
 \begin{minipage}[t]{0.53\textwidth}\vspace{0.55cm}
   {\fontsize{9.5}{11}\selectfont\bfseries\textcolor{teal}{DATA 8014 (FALL 2026) $\cdot$ DEEP REPRESENTATION LEARNING}}\par\vspace{14pt}
   {\fontsize{28}{32}\selectfont\bfseries\textcolor{ink}{What Governs the\\[2pt]Training Dynamics of\\[2pt]Diffusion Models?}}\par\vspace{14pt}
-  {\fontsize{11.5}{15}\selectfont\textcolor{body}{From High-Dimensional Representation Geometry\\(Low-Rank Compression, MCR$^2$, Voronoi Collapse)\\to Falsifiable Etiology \& Causal Fixes}}\par\vspace{18pt}
+  {\fontsize{11.5}{15}\selectfont\textcolor{body}{From High-Dimensional Representation Geometry\\(Low-Rank Compression, Emergent MCR$^2$, Local Flattening)\\to Falsifiable Diagnostics \& Targeted Fixes}}\par\vspace{18pt}
   \textcolor{teal}{\rule{3.8cm}{1.6pt}}\par\vspace{14pt}
   {\fontsize{11.5}{14}\selectfont\bfseries\textcolor{ink}{Yadong Liu \quad$\cdot$\quad Siyi Qian \quad$\cdot$\quad Wenzhe Wang}}\par\vspace{5pt}
-  {\fontsize{9.0}{11}\selectfont\textcolor{muted}{Instructor: Prof.\ Yi Ma \quad|\quad 390 Locked + 201 Fresh-Seed Runs}}
+  {\fontsize{9.0}{11}\selectfont\textcolor{muted}{Instructor: Prof.\ Yi Ma \quad|\quad 390 Locked + 199 Fresh Fits + 120 Forks}}
 \end{minipage}\hfill
 \begin{minipage}[t]{0.44\textwidth}\vspace{0pt}
   \centering
   \includegraphics[width=\textwidth,height=10.6cm,keepaspectratio]{figs/pres_02_mcr2_manifold_gram.pdf}\par\vspace{6pt}
-  {\fontsize{8.0}{9.5}\selectfont\textcolor{muted}{Emergent 3D unit-sphere clusters \& 8$\times$8 block-diagonal MCR$^2$ Gram matrix learned from pure EDM denoising.}}
+  {\fontsize{8.0}{9.5}\selectfont\textcolor{muted}{Illustrative single-run 3D unit-sphere clusters \& 8$\times$8 block-structured Gram matrix from pure EDM denoising.}}
 \end{minipage}
 \clearpage
 
 % =========================================================================
-% SLIDE 2 (NEW): DATA 8014 COURSE ALIGNMENT & COMPLETE 11-TRIAL ROADMAP
+% SLIDE 2: DATA 8014 COURSE ALIGNMENT & INTERVENTION FAMILIES
 % =========================================================================
-\slideheader{01 $\cdot$ DATA 8014 Course Alignment \& Trial Chain}{Mapping Prof.\ Yi Ma's Curriculum (Ch.\ 2--6, HW1--4) to All 11 Tested Fixes}{2 / 13}
+\slideheader{01 $\cdot$ DATA 8014 Course Alignment \& Trial Chain}{Mapping Prof.\ Yi Ma's Curriculum (Ch.\ 2--6, HW1--4) to Selected Intervention Families}{2 / 17}
 
 \noindent\makebox[\textwidth]{\includegraphics[width=0.98\textwidth,height=7.85cm,keepaspectratio]{figs/pres_08_course_roadmap.pdf}}\par\vspace{5pt}
 
 \noindent
-\takeaway{teal}{0.32\textwidth}{Direct DATA 8014 Fit (Top)}{Grounds every diffusion anomaly in Ch.\ 2--6 / HW1--4: low-rank subspaces (\texttt{wang2026lowdim}), edge of memorization (\texttt{buchanan2025edge}), MCR$^2$ coding rate, and CRATE bottlenecks.}\hfill
-\takeaway{redacc}{0.32\textwidth}{Falsification-First Chain (Bottom)}{Explicitly reports every dead-end (\texttt{no\_skip32}, \texttt{cal.\ JVP}, \texttt{power-law shadow}) alongside partial steps (\texttt{Floored MSNR}, \texttt{skip32\_drop05}) and verified fixes.}\hfill
-\takeaway{ink}{0.32\textwidth}{Zero-Leakage Discipline}{390 locked confirmation runs (101--105 / 101--103) diagnose anomalies; all 201 representation \& solution runs use fresh disjoint seeds (201--205 / 201--203).}
+\takeaway{teal}{0.32\textwidth}{Direct DATA 8014 Fit (Top)}{Connects diffusion anomalies to Ch.\ 2--6 / HW1--4: low-rank subspaces (\texttt{wang2026lowdim}), edge of memorization (\texttt{buchanan2025edge}), emergent MCR$^2$ (\texttt{yu2020learning}), and skip bottlenecks.}\hfill
+\takeaway{redacc}{0.32\textwidth}{Falsification-First Chain (Bottom)}{Explicitly reports failed arms (\texttt{no\_skip32}, \texttt{cal.\ JVP}, \texttt{power-law shadow}) alongside partial steps (\texttt{Floored MSNR}, \texttt{skip32\_drop05}) and verified gains.}\hfill
+\takeaway{ink}{0.32\textwidth}{Disjoint Seed Discipline}{390 locked confirmation runs (101--105 / 101--103) diagnose anomalies; 199 fresh extension fits + 120 forks use distinct seed IDs (201--205 / 201--203).}
 
-\settingfooter{Every tried intervention (both $\times$ falsified dead-ends and $\checkmark$ causal wins) is evaluated against minimal counterfactuals (\texttt{zero\_pred}, vanilla EDM/U-Net) on fresh seeds.}
+\settingfooter{All fresh-seed interventions (failed arms and verified gains) are paired against minimal counterfactuals (\texttt{zero\_pred}, vanilla EDM/U-Net); full 14-item ledger on Slide 16.}
 \clearpage
 
 % =========================================================================
 % SLIDE 3: ARCHITECTURE & VERSION EVOLUTION (Visual Framework Diffs)
 % =========================================================================
-\slideheader{02 $\cdot$ Task \& Version Evolution}{Architecture Ladder: Exact Structural Changes Across Versions}{3 / 13}
+\slideheader{02 $\cdot$ Task \& Version Evolution}{Architecture Ladder: Exact Structural Changes Across Versions}{3 / 17}
 
 \noindent\makebox[\textwidth]{\includegraphics[width=0.98\textwidth,height=7.55cm,keepaspectratio]{figs/pres_01_arch_evolution.pdf}}\par\vspace{6pt}
 
 \noindent
 \takeaway{ink}{0.32\textwidth}{64D Synthetic Controls}{Covariance-matched Gauss vs.\ NonGauss-4thPair (exact $m^*$), plus LowRank ($r{=}8$) \& GMM-Cross ($K{=}8$); 30k Adam $10^{-3}$.}\hfill
 \takeaway{teal}{0.32\textwidth}{FLOPs-Matched CIFAR-10}{UNet32 (11.61M, 1.51 GMACs) vs.\ DiT-S/4 (25.04M, 1.40 GMACs); $N\in\{1\text{k},5\text{k},10\text{k},40\text{k}\}$, 50k BF16.}\hfill
-\takeaway{indigo}{0.32\textwidth}{3-Tier Zero-Leakage Seeds}{Seed 0 freeze $\to$ 101--105 / 101--103 (4 SHA-256 locked files) $\to$ fresh 201--205 / 201--203 for all fixes.}
+\takeaway{indigo}{0.32\textwidth}{4-Tier Seed Separation}{Seed 0 freeze $\to$ 101--105 / 101--103 (4 SHA-256 locks) $\to$ fresh 201--205 / 201--203 + \texttt{codex/siyi} 301--613.}
 
-\settingfooter{Unified EDM preconditioning ($\E_q[w_F]{=}1$); CIFAR-10 $32{\times}32$ no horizontal flips; FP32 Heun-35 sampling \& offline InceptionV3 evaluation.}
+\settingfooter{Unified EDM preconditioning ($\E_q[w_F]{=}1$); CIFAR-10 $32{\times}32$ no horizontal flips (shared test references across seeds); FP32 Heun-35 \& offline InceptionV3.}
 \clearpage
 
 % =========================================================================
-% SLIDE 3: FOUR STARK ANOMALIES — MINIMALIST KEYNOTE STAT BOARD
+% SLIDE 4: FOUR STARK ANOMALIES — MINIMALIST KEYNOTE STAT BOARD
 % =========================================================================
-\slideheader{03 $\cdot$ Status Quo \& Four Anomalies}{Four Locked-Confirmation Anomalies That Break Single-Factor Theories}{4 / 13}
+\slideheader{03 $\cdot$ Status Quo \& Four Anomalies}{Four Confirmation \& Controlled Anomalies That Break Single-Factor Theories}{4 / 17}
 
 \vspace{0.35cm}
 \noindent
 \begin{minipage}[t]{0.47\textwidth}\vspace{0pt}\raggedright
   {\fontsize{26}{28}\selectfont\bfseries\textcolor{redacc}{86/20\,\raisebox{2pt}{\scalebox{2.2}{$\to$}}\,108/326}}\par\vspace{5pt}
   {\fontsize{11.5}{13}\selectfont\bfseries\textcolor{ink}{1. Step-0 Inflation, Sampling Variance \& Order}}\par\vspace{4pt}
-  {\fontsize{9.2}{12.5}\selectfont\textcolor{body}{Step-0 half-times invert linear order (86 vs.\ 20) via random-output inflation, yet flip back to 108 vs.\ 326 under fixed skip baselines. Still, matched-loss $qw$ slows M3 to 192 steps and reversed identical noise multisets diverge (0.81 vs.\ 2.26).}}
+  {\fontsize{9.2}{12.5}\selectfont\textcolor{body}{Step-0 half-times appear inverted (86 vs.\ 20) via random-output inflation, yet flip back to 108 vs.\ 326 under fixed skip baselines. Still, matched-loss $qw$ slows M3 to 192 steps and reversed identical noise multisets diverge (0.81 vs.\ 2.26, 3s; 2.09, 6s).}}
 \end{minipage}\hfill
 \textcolor{hairline}{\rule[-3.2cm]{0.6pt}{3.8cm}}\hfill
 \begin{minipage}[t]{0.47\textwidth}\vspace{0pt}\raggedright
   {\fontsize{28}{30}\selectfont\bfseries\textcolor{teal}{+0.017 vs.\ --0.012}}\par\vspace{5pt}
   {\fontsize{11.5}{13}\selectfont\bfseries\textcolor{ink}{2. Static Min-SNR Flips Sign Across Backbones}}\par\vspace{4pt}
-  {\fontsize{9.5}{13}\selectfont\textcolor{body}{At CIFAR-10 $N{=}5\text{k}$, Min-SNR-5 hurts U-Net KID ($0.037\to 0.055$, 3/3) yet helps DiT ($0.045\to 0.033$, 3/3)---while scalar $R_{\rm test}$ worsens on both.}}
+  {\fontsize{9.5}{13}\selectfont\textcolor{body}{At CIFAR-10 $N{=}5\text{k}$, Min-SNR-5 hurts U-Net KID ($0.037\to 0.055$, 3/3) yet helps DiT ($0.045\to 0.033$, 3/3)---while scalar $\mathcal{R}_{\rm test}$ worsens on both.}}
 \end{minipage}
 
 \vspace{0.55cm}
@@ -168,200 +168,200 @@
 \noindent
 \begin{minipage}[t]{0.47\textwidth}\vspace{0pt}\raggedright
   {\fontsize{28}{30}\selectfont\bfseries\textcolor{redacc}{17.1\% vs.\ 1.2\%}}\par\vspace{5pt}
-  {\fontsize{11.5}{13}\selectfont\bfseries\textcolor{ink}{3. Matched-FLOPs Backbones Split 14$\times$ on Copying}}\par\vspace{4pt}
-  {\fontsize{9.5}{13}\selectfont\textcolor{body}{At CIFAR-10 $N{=}1\text{k}$, smaller UNet32 (11.6M) copies 17.1\% of samples ($p<10^{-112}$), while DiT-S/4 (25.0M) stays near the 1\% calibration floor (1.2\%).}}
+  {\fontsize{11.5}{13}\selectfont\bfseries\textcolor{ink}{3. Matched-FLOPs Backbones Split 14.6$\times$ on Flags}}\par\vspace{4pt}
+  {\fontsize{9.5}{13}\selectfont\textcolor{body}{At CIFAR-10 $N{=}1\text{k}$, smaller UNet32 (11.6M) flags 17.1\% pixel near-neighbors ($p<1.35\times 10^{-112}$), while DiT-S/4 (25.0M) stays near the nominal 1\% false-positive rate (1.2\%).}}
 \end{minipage}\hfill
 \textcolor{hairline}{\rule[-3.2cm]{0.6pt}{3.8cm}}\hfill
 \begin{minipage}[t]{0.47\textwidth}\vspace{0pt}\raggedright
   {\fontsize{28}{30}\selectfont\bfseries\textcolor{indigo}{RMSE 288--712}}\par\vspace{5pt}
   {\fontsize{11.5}{13}\selectfont\bfseries\textcolor{ink}{4. 1-Step JVP Fails Magnitude Yet Ranks Direction}}\par\vspace{4pt}
-  {\fontsize{9.5}{13}\selectfont\textcolor{body}{1-step JVP explodes on RMSE across all 5 cohorts and misses 41/50 overfitters, yet beats local trends on Spearman ordering in 4/5 cohorts (up to $+0.55$).}}
+  {\fontsize{9.5}{13}\selectfont\textcolor{body}{1-step JVP explodes on RMSE across all 5 cohorts and leaves 41/50 overfitters uncorroborated, yet beats local trends on Spearman ordering in 4/5 cohorts (up to $+0.55$).}}
 \end{minipage}
 
-\settingfooter{All four anomalies come from the SHA-256 locked confirmation release (330 synthetic runs, seeds 101--105; 60 CIFAR-10 runs, seeds 101--103).}
+\settingfooter{Anomalies 2--4 \& $qw$ come from the 390-run locked release (101--105 / 101--103); skip-reference reproductions (101--105) \& order reversal (401--406) come from \texttt{codex/siyi}.}
 \clearpage
 
 % =========================================================================
-% SLIDE 4: REAL CIFAR-10 DENOISING FILMSTRIP + CLEAN VISUAL DEFINITIONS
+% SLIDE 5: REAL CIFAR-10 DENOISING FILMSTRIP + CLEAN VISUAL DEFINITIONS
 % =========================================================================
-\slideheader{04 $\cdot$ Denoising Regimes \& Exact Criteria}{Real CIFAR-10 Reverse-Denoising Trajectories \& Visual Metric Definitions}{5 / 13}
+\slideheader{04 $\cdot$ Denoising Regimes \& Exact Criteria}{Real CIFAR-10 Reverse-Denoising Trajectories \& Implemented Event Criteria}{5 / 17}
 
 \noindent\makebox[\textwidth]{\includegraphics[width=0.98\textwidth,height=7.35cm,keepaspectratio]{figs/pres_07a_cifar_denoising_strip.pdf}}\par\vspace{8pt}
 
 \noindent
-\takeaway{teal}{0.32\textwidth}{Three Noise Regimes}{High $\sigma{>}10$: filter orthogonal noise; Mid $\sigma{\approx}0.5$--$3$: semantic speciation (MCR$^2$ peak); Low $\sigma{<}0.2$: detail polish or local copying.}\hfill
-\takeaway{ink}{0.32\textwidth}{Scale-Free DATA 8014 Probes}{Project pre-readout features to unit sphere ($\epsilon{=}0.5$): Coding Rate $R_{0.5}$ (volume), MCR$^2$ $\Delta R_{0.5}$ (separation), effective rank $r_{\rm eff}$.}\hfill
-\takeaway{indigo}{0.32\textwidth}{Exact Event Conditions}{$\tau_{50}$ (3 pts $\le 50\%$ err) $\cdot$ $\tau_{\rm gen}$ ($R_{\rm val}{\le}15\%$) $\cdot$ $\tau_{\rm cand}$ (3 intervals train$\downarrow$, val$\uparrow$) $\cdot$ $\tau_{\rm mem}$ (1\%-FPR $d_1/d_2$, $\ge 3\%$, $p{<}10^{-3}$).}
+\takeaway{teal}{0.32\textwidth}{Three Noise Regimes}{High $\sigma{>}10$: suppress orthogonal noise; Mid $\sigma{\approx}0.5$--$3$: class cluster formation (MCR$^2$ peak); Low $\sigma{<}0.2$: detail polish or local memorization.}\hfill
+\takeaway{ink}{0.32\textwidth}{Scale-Free DATA 8014 Probes}{Unit-normalized pre-readout features ($\epsilon{=}0.5$): Coding Rate $R_{0.5}$ (volume), MCR$^2$ $\Delta R_{0.5}$ (separation), spectral-entropy rank $r_{\rm eff}$.}\hfill
+\takeaway{indigo}{0.32\textwidth}{Implemented Event Criteria}{$\tau_{50}$ (3 pts $\le 50\%$ ref) $\cdot$ $\tau_{\rm gen}$ ($\le 15\%$ syn / $25\%$ CIFAR) $\cdot$ $\tau_{\rm cand}$ (3 intervals train$\downarrow$, val$\uparrow$) $\cdot$ $\tau_{\rm mem}$ ($\ge 3\%$, $p{<}10^{-3}$, uniq $\ge 0.5$).}
 
-\settingfooter{Top: real Heun-35 reverse-denoising predictions $\hat x_0(x_\sigma,\sigma)$ from Annealed DiT-S/4 ($N{=}5\text{k}$, seed 201, KID $0.0309$); CIFAR features extracted at matched 384D bottleneck/tokens.}
+\settingfooter{Top: illustrative Heun-35 one-step predictions $\hat x_0(x_\sigma,\sigma)$ from Annealed DiT-S/4 ($N{=}5\text{k}$, s201, viz.\ schedule $[0.002,80]$; full-eval KID $0.0309$); CIFAR features at 384D.}
 \clearpage
 
 % =========================================================================
-% SLIDE 5: PROF. YI MA HIGHLIGHT I — 3D MANIFOLDS + 8x8 GRAM HEATMAPS
+% SLIDE 6: PROF. YI MA HIGHLIGHT I — 3D MANIFOLDS + 8x8 GRAM HEATMAPS
 % =========================================================================
-\slideheader{05 $\cdot$ DATA 8014 Ch.\ 4 / HW3 $\cdot$ MCR$^2$ Geometry}{Pure EDM Denoising Spontaneously Forms 3D Clusters \& 8$\times$8 Block-Diagonal MCR$^2$}{6 / 13}
+\slideheader{05 $\cdot$ DATA 8014 Ch.\ 4 / HW3 $\cdot$ Emergent MCR$^2$}{Pure EDM Denoising Exhibits 3D Clusters \& 8$\times$8 Block-Structured MCR$^2$}{6 / 17}
 
 \noindent\makebox[\textwidth]{\includegraphics[width=0.98\textwidth,height=7.85cm,keepaspectratio]{figs/pres_02_mcr2_manifold_gram.pdf}}\par\vspace{5pt}
 
 \noindent
-\takeaway{teal}{0.32\textwidth}{3D Unit-Sphere Separation}{Raw input (left) and frozen random M2b (middle) tangle all 8 classes; trained M3 (right) pushes them into 8 isolated orthogonal subspace islands.}\hfill
-\takeaway{ink}{0.32\textwidth}{Emergent 8$\times$8 Gram Matrix}{Class-sorted cosine similarity $|\tilde Z\tilde Z^\top|$ snaps into crisp block-diagonal structure with zero MCR$^2$ supervision ($\Delta R_{0.5}{=}68.8$--$70.4$ bits, 5 seeds).}\hfill
-\takeaway{teal}{0.32\textwidth}{6$\times$ Lower Excess Risk}{End-to-end representation compression cuts excess risk from $0.0576$ (frozen M2b, $\Delta R{=}40.4$) down to $0.0094$.}
+\takeaway{teal}{0.32\textwidth}{3D Unit-Sphere Separation}{Raw input (left) and frozen random M2b (middle) tangle all 8 classes; trained M3 (right) separates them into 8 distinct class clusters.}\hfill
+\takeaway{ink}{0.32\textwidth}{Emergent 8$\times$8 Gram Blocks}{Class-sorted cosine similarity $|\tilde Z\tilde Z^\top|$ forms 8 visible class blocks with zero MCR$^2$ loss (5-seed R1: $\Delta R_{0.5}{=}68.8$--$70.4$ bits).}\hfill
+\takeaway{teal}{0.32\textwidth}{6$\times$ Lower M3 Excess Risk}{End-to-end training lowers M3 excess risk 6$\times$ relative to frozen M2b ($0.0094$ vs.\ $0.0576$, $\Delta R{=}40.4$ bits).}
 
-\settingfooter{GMM-Cross (64D, $K{=}8$ clusters), mid-$\sigma$ bin 4; top: 3D PCA on unit sphere (1,280 pts); bottom: 280$\times$280 sorted $|\tilde Z\tilde Z^\top|$; 5 fresh seeds 201--205.}
+\settingfooter{Single-run illustration on GMM-Cross (64D, $K{=}8$, mid-$\sigma$ bin 4; 1,280 PCA pts \& 280$\times$280 $|\tilde Z\tilde Z^\top|$); quantitative means from 5 fresh seeds 201--205.}
 \clearpage
 
 % =========================================================================
-% SLIDE 6: PROF. YI MA HIGHLIGHT II — LOW-RANK SPECTRUM + 10x10 CKA + SPLITHEAD
+% SLIDE 7: PROF. YI MA HIGHLIGHT II — LOW-RANK SPECTRUM + 10x10 CKA + SPLITHEAD
 % =========================================================================
-\slideheader{06 $\cdot$ DATA 8014 Ch.\ 2 / HW1 (wang2026lowdim)}{4$\times$ High-Noise Subspace Filtering \& 10$\times$10 Cross-Scale CKA Heatmaps}{7 / 13}
+\slideheader{06 $\cdot$ DATA 8014 Ch.\ 2 / HW1 (wang2026lowdim)}{4$\times$ High-Noise Rank Compression \& 10$\times$10 Cross-Scale CKA Heatmaps}{7 / 17}
 
 \noindent\makebox[\textwidth]{\includegraphics[width=0.98\textwidth,height=7.45cm,keepaspectratio]{figs/pres_03_lowrank_cka_heatmaps.pdf}}\par\vspace{6pt}
 
 \noindent
-\takeaway{teal}{0.32\textwidth}{Low-Rank Filtering (wang2026lowdim)}{On rank-8 data, frozen M2b leaks 56D noise ($r_{\rm eff}{=}78$, 46\% signal); trained M3 cuts off sharply at $r{=}8$ ($r_{\rm eff}{=}20$, 97\% Bayes energy, 14$\times$ lower $R_*$).}\hfill
+\takeaway{teal}{0.32\textwidth}{Low-Rank Filtering (wang2026lowdim)}{On rank-8 data, frozen M2b retains high-noise variance ($r_{\rm eff}{=}78$, 46\% output signal energy); trained M3 cuts rank 4$\times$ ($r_{\rm eff}{=}20$, 97\% output energy, 14$\times$ lower M3 risk $0.0053$).}\hfill
 \takeaway{ink}{0.32\textwidth}{10$\times$10 Cross-Scale CKA}{Shared M3 couples bins 0--6 globally ($\mathrm{CKA}\to 0.90$); 3-tower M4 splits into 3 clean specialized diagonal blocks (LowRank CKA $0.36$ vs.\ $0.63$).}\hfill
-\takeaway{redacc}{0.32\textwidth}{+8.6\% SplitHead \& Caveat}{Splitting ONLY the readout head recovers 90--100\% of M4's speedup ($70\to 30$, $58\to 22$), but hard switching hurts NonGauss kurtosis ($0.113\to 0.353$).}
+\takeaway{redacc}{0.32\textwidth}{+8.6\% SplitHead \& Caveat}{Splitting ONLY the readout achieves leading $\tau_{50}$ of 30/22 vs.\ M4's 32/18 (+200\%), but hard switching worsens top-4 kurtosis RMSE ($0.113\to 0.353$).}
 
-\settingfooter{Left: Gauss-LowRank ($r{=}8$, 95\% variance) top-32 singular-mode $\log_{10}$ energy heatmap; right: GMM-Cross 10$\times$10 linear CKA; SplitHead on 5 fresh seeds 201--205.}
+\settingfooter{Single-run illustrations (5-seed R1/S-W means on 201--205): left = Gauss-LowRank ($r{=}8$) top-32 singular modes; right = GMM-Cross 10$\times$10 linear CKA.}
 \clearpage
 
 % =========================================================================
-% SLIDE 7: REAL CIFAR-10 NOISING STRIP + WEIGHTING STARVATION + ANNEALING
+% SLIDE 8: REAL CIFAR-10 NOISING STRIP + WEIGHTING SUPPRESSION + ANNEALING
 % =========================================================================
-\slideheader{07 $\cdot$ Etiology \& Trial Chain II: Noise Weighting}{Real 10-Bin Strip Exposes 4,680$\times$ Starvation; Floored $\to$ Annealed Wins Both Backbones}{8 / 13}
+\slideheader{07 $\cdot$ Diagnostics \& Trial Chain II: Noise Weighting}{Real 10-Bin Strip Exposes 461$\times$/945$\times$ Endpoint Suppression; Annealed Wins Mean KID}{8 / 17}
 
 \noindent\makebox[\textwidth]{\includegraphics[width=0.98\textwidth,height=8.05cm,keepaspectratio]{figs/pres_05_noise_strip_weighting.pdf}}\par\vspace{4pt}
 
 \noindent
-\takeaway{redacc}{0.32\textwidth}{Visual Etiology (Top + Mid)}{Static Min-SNR-5 puts 91.9\% weight on bins 3--5, starving fine-detail bin 0 (4,680$\times$) and global-layout bin 9 (2,340$\times$), damaging U-Net.}\hfill
-\takeaway{teal}{0.32\textwidth}{Trial Chain: Floored $\to$ Annealed}{Floored MSNR ($c_{\min}{=}0.25$) halves tail delay ($148\to 76$); Cosine-Annealed MSNR ($\E[w_F]{=}1$) wins synthetic $R_{\rm test}$ across all 6 arms.}\hfill
-\takeaway{ink}{0.32\textwidth}{3-Seed CIFAR Win \& Limit}{Beats Min-SNR-5 3/3 on U-Net ($0.053\to 0.0381$) \& best on DiT ($0.0327$; mean \textbf{0.0354}); limit: scalar $R_{\rm test}$ slightly trails pure EDM (0/3).}
+\takeaway{redacc}{0.32\textwidth}{Visual Etiology (Top + Mid)}{Static Min-SNR-5 puts 91.9\% integral mass on bins 3--5, cutting mean weights 461$\times$ in bin 0 and 945$\times$ in bin 9 vs.\ EDM, degrading U-Net.}\hfill
+\takeaway{teal}{0.32\textwidth}{Trial Chain: Floored $\to$ Annealed}{Floored MSNR ($c_{\min}{=}0.25$) halves tail lag ($148\to 76$); Cosine-Annealed MSNR ($\E[w_F]{=}1$) wins 64D $\mathcal{R}_{\rm test}$ (6 arms) while retaining early tail lag.}\hfill
+\takeaway{ink}{0.32\textwidth}{3-Schedule CIFAR Win \& Limit}{Lowest 3-schedule mean Heun KID (\textbf{0.0354}, Cov 40.0\%): U-Net 3/3 vs.\ Min-SNR, 2/3 vs.\ EDM; DiT 3/3 vs.\ EDM, 2/3 vs.\ Min-SNR; limit: 0/3 vs.\ EDM on $\mathcal{R}_{\rm test}$.}
 
-\settingfooter{Top: real CIFAR-10 images corrupted across all 10 EDM bins; bottom-right: $N{=}5{,}000$, 3 fresh seeds 201--203 (Heun-35, 50k steps), mean $\pm$ SD; average Cov 40.0\%.}
+\settingfooter{Top: real CIFAR-10 images across 10 EDM bins; middle: bin-center $w_F(\sigma_b)$ (annotations give exact bin-averaged suppression); bottom-right: $N{=}5\text{k}$, 3 seeds 201--203.}
 \clearpage
 
 % =========================================================================
-% SLIDE 8: EDGE OF MEMORIZATION — RANK EXPLOSION + TRAIN/VAL SPLIT
+% SLIDE 9: EDGE OF MEMORIZATION — CODING-RATE REBOUND + LOCAL FLATTENING
 % =========================================================================
-\slideheader{08 $\cdot$ DATA 8014 \S3.3 / HW2 (buchanan2025edge)}{Past $\tau_{\rm cand}$, Representations Explode in Rank \& Tear Train Apart From Val}{9 / 13}
+\slideheader{08 $\cdot$ DATA 8014 \S3.3 / HW2 (buchanan2025edge)}{Memorizing Trajectories Rebound in Coding Rate \& Flatten Locally Around Training Points}{9 / 17}
 
 \noindent\makebox[\textwidth]{\includegraphics[width=0.98\textwidth,height=7.55cm,keepaspectratio]{figs/pres_04_mem_rank_voronoi.pdf}}\par\vspace{6pt}
 
 \noindent
-\takeaway{redacc}{0.32\textwidth}{Left: Rank-Explosion Heatmap}{Both $N{=}5\text{k}$ and $N{=}256$ compress before $\tau_{\rm cand}{=}1\text{k}$; past $1\text{k}$, memorizing $N{=}256$ erupts into high-rank orange fire ($R_{0.5}: 79\to 287$ bits, $r_{\rm eff}$ $6.4\times$).}\hfill
-\takeaway{ink}{0.32\textwidth}{Mid: Train Tears Apart From Val}{At $\tau{=}1\text{k}$ train \& val overlap; by 30k the 256 train points rip into a disjoint island while local Jacobian collapses $0.99\to 0.52$ (Voronoi basins).}\hfill
-\takeaway{teal}{0.32\textwidth}{Right: Causal Stop Clears 31/31}{Strict ordering $\tau_{\rm gen}{<}\tau_{\rm cand}{<}\tau_{\rm mem}$ holds 30/30 (lead 8.8k); causal stopping zeroes 31/31 copies ($47.9\%\to 0.5\%$), saving 73--93\% compute.}
+\takeaway{redacc}{0.32\textwidth}{Left: Rebound Before $\tau_{\rm cand}$}{On $N{=}256$, $R_{0.5}$ drops to 78.6 bits at 0.5k, already rebounds to 126.8 by $\tau_{\rm cand}{=}1\text{k}$, peaks at 287.1 (16k), and finishes at 284.5 (gap $+22.6$; max $+34.7$ at 8k).}\hfill
+\takeaway{ink}{0.32\textwidth}{Mid: PCA Split \& Local Flattening}{Train \& val overlap at 1k then separate in 2D PCA by 30k as 4-probe training Jacobian RMS falls $0.99\to 0.52$ (consistent with local flattening).}\hfill
+\takeaway{teal}{0.32\textwidth}{Right: Offline Rollback Clears 31/31}{30/30 copying runs trigger $\tau_{\rm cand}$ beforehand (+8.8k; 7/60 show all 3 events). Rollback clears 31/31 positives ($47.9\%\to 1.2\%$ $\tau_{\rm cand}$ / $0.5\%$ val-min); only $\tau_{\rm cand}$ leaves $N{=}5\text{k}$ at 30k.}
 
-\settingfooter{NonGauss-4thPair ($w{=}512$, low-$\sigma$ bin 1, matched $M{=}256$); right plots: 5 fresh seeds 201--205 (40 runs, 0 false triggers on $N{=}5\text{k}$ control).}
+\settingfooter{Left/Mid: single-run illustration on NonGauss ($w{=}512$, bin 1, $M{=}256$); Right: 5-seed means on 201--205 (40 runs; risk cut up to 34.6$\times$; nominal 73--93\% update savings).}
 \clearpage
 
 % =========================================================================
-% SLIDE 9: THE SHOWSTOPPER — REAL CIFAR-10 PAIRED COPY GALLERY + 384D RANK
+% SLIDE 10: SELECTED CIFAR-10 DISCORDANT GALLERY + 384D RANK COLLAPSE
 % =========================================================================
-\slideheader{09 $\cdot$ DATA 8014 Ch.\ 5 / HW4 (CRATE Bottleneck)}{Real Paired-Latent Copying Gallery \& 384D Spectrum Collapse Onto DiT}{10 / 13}
+\slideheader{09 $\cdot$ DATA 8014 Ch.\ 5 / HW4 (Skip Bottlenecks)}{Selected Seed-201 Discordant Gallery \& 384D Spectrum Reduction Onto DiT}{10 / 17}
 
 \noindent\makebox[\textwidth]{\includegraphics[width=0.98\textwidth,height=7.85cm,keepaspectratio]{figs/pres_07b_cifar_copy_and_384d.pdf}}\par\vspace{5pt}
 
 \noindent
-\takeaway{redacc}{0.32\textwidth}{Left: Same Noise $\to$ Copy vs.\ Novel}{Starting from identical noise $z_0$, U-Net 50k copies training images pixel-for-pixel (16.9\%); cutting skips, early stopping, and DiT synthesize novel images.}\hfill
-\takeaway{teal}{0.32\textwidth}{Right: 384D Rank Collapses 3.7$\times$}{Zeroing \texttt{h1+h2} (exact 11.61M) drops U-Net's spectrum right onto DiT ($r_{\rm eff}: 118\to 32 \approx 28$), cutting copying 61\%, $R_{\rm test}$ 41\%, Cov $+4.0$ pp (3/3).}\hfill
-\takeaway{ink}{0.32\textwidth}{Full Skip-Ablation Trial Chain}{Single \texttt{h1} cut (19.7\%) \& \texttt{Dropout(0.5)} (22.5\%) both fail at 50k (yet \texttt{drop05+stop} Pareto-wins 0.32\%); $\tau_{\rm cand}$ stop cuts U-Net 26$\times$ yet hurts DiT ($0.095$).}
+\takeaway{redacc}{0.32\textwidth}{Left: Selected Seed-201 Examples}{Five discordant seed-201 latents (viz.\ schedule $[0.002,80]$): vanilla U-Net produces flagged near-neighbors ($d_1/d_2{=}0.52$--$0.56$), while no-skip, rollback, and DiT are unflagged.}\hfill
+\takeaway{teal}{0.32\textwidth}{Right: 384D Rank Drops 3.67$\times$}{At nominal 11.61M params, zeroing \texttt{h1+h2} lowers U-Net rank onto DiT ($r_{\rm eff}: 118\to 32 \approx 28$), cutting pixel flags 61\%, $\mathcal{R}_{\rm test}$ 41\%, Cov $+4.0$ pp (3/3).}\hfill
+\takeaway{ink}{0.32\textwidth}{Paired s201 Gates \& Limits}{On s201 (vanilla $18.74\%$, KID $0.0770$), single \texttt{h1} cut ($19.66\%$) \& \texttt{Dropout(0.5)} ($22.54\%$) fail at 50k (\texttt{drop05}+rollback: $0.32\%$, $0.0721$); $\tau_{\rm cand}$ rollback hurts DiT ($0.095$).}
 
-\settingfooter{CIFAR-10 $N{=}1{,}000$, 3 fresh seeds 201--203; left shows real seed-201 flagged U-Net copies paired at identical initial noise $z_0$; right shows real 384D bottleneck/token spectra \& 10-class Gram maps.}
+\settingfooter{CIFAR-10 $N{=}1\text{k}$, fresh seeds 201--203; gallery uses 256-latent viz.\ schedule $[0.002,80]$ while headers \& metrics come from full 5k-latent $[0.004,160]$ eval (Table 10).}
 \clearpage
 
 % =========================================================================
-% SLIDE 10: 10x10 JVP HEATMAPS + CURVED VALLEY GEOMETRY
+% SLIDE 11: 10x10 JVP HEATMAPS + REPLAY-ASSISTED SHADOW ROLLOUTS
 % =========================================================================
-\slideheader{10 $\cdot$ Etiology \& Trial Chain IV: Forecasting}{Real 10$\times$10 JVP Coupling Heatmaps \& 4-Step Shadow Rollout Elimination}{11 / 13}
+\slideheader{10 $\cdot$ Diagnostics \& Trial Chain IV: Forecasting}{Weighted-Loss 10$\times$10 JVP Heatmaps \& 20/50-Step Replay-Assisted Rollouts}{11 / 17}
 
 \noindent\makebox[\textwidth]{\includegraphics[width=0.98\textwidth,height=7.45cm,keepaspectratio]{figs/pres_06_jvp_heatmap_curvature.pdf}}\par\vspace{6pt}
 
 \noindent
-\takeaway{ink}{0.32\textwidth}{Left + Mid: 10$\times$10 JVP Matrices}{Shared M3 leaks across scales with red negative transfer; 3-tower M4 yields an exact 3$\times$3 block-diagonal matrix with $0.000000$ off-block coupling.}\hfill
-\takeaway{redacc}{0.32\textwidth}{Three Eliminated Attempts vs.\ Zero}{Raw JVP (394--615), causal-cal.\ JVP (0.69--0.81), power-law $K{=}50$ (13.6--19.8), and raw $K{=}20/50$ shadow ALL lose to \texttt{zero\_pred} (0.59--0.74).}\hfill
-\takeaway{teal}{0.32\textwidth}{Only Cal.\ K=50 Shadow Beats Zero}{Calibrated $K{=}50$ live-Adam shadow achieves $R^2{>}0$ on 3/3 cohorts \& triples overfit recall ($5\to 14/25$); limit: Task 2 AUROC lags local trend ($0.60$ vs.\ $0.94$).}
+\takeaway{ink}{0.32\textwidth}{Left + Mid: 10$\times$10 Loss JVP}{Weighted-loss JVP (\texttt{delta\_L\_val\_eval\_jvp}, seed 0): shared M3 leaks across scales (red), while 3-tower M4 yields a $10\times 10$ matrix with 3 diagonal blocks ($0.000000$ off-block).}\hfill
+\takeaway{redacc}{0.32\textwidth}{Comparison Against Zero Baseline}{Raw JVP (394--615), cal.\ JVP (0.69--0.81), and power-law $K{=}50$ (13.6--19.8) all lose to \texttt{zero\_pred} (0.59--0.74); raw $K{=}20$ narrowly beats zero on Exp.\ 4 ($0.602$ vs.\ $0.604$).}\hfill
+\takeaway{teal}{0.32\textwidth}{Cal.\ K=50 RMSE \& Raw 2.8$\times$ Recall}{Calibrated $K{=}50$ replay beats zero RMSE on 3/3 cohorts (zero-relative skill $+0.056..+0.135$); raw $K{=}50$ separately lifts windowed overfit recall 2.8$\times$ ($5\to 14/25$). Limit: privileged RNG; AUROC 0.60 vs.\ 0.94 (10/30 runs).}
 
-\settingfooter{Left/Mid: inline FP32 10$\times$10 JVP coupling (Gauss-Spec step 1k, row-normalized); Right: Module S-P on 5 fresh seeds 201--205 (2.5\% compute overhead, bit-exact Adam+RNG restore).}
+\settingfooter{Left/Mid: seed-0 Gauss-Spec step 1k weighted-loss JVP; Right: Module S-P on 5 fresh seeds 201--205 (reusing Adam state + RNG stream; nominal $50/2000$ update ratio).}
 \clearpage
 
 % =========================================================================
-% SLIDE 11: UNIFIED DATA 8014 REPRESENTATION PICTURE
+% SLIDE 12: UNIFIED DATA 8014 REPRESENTATION PICTURE
 % =========================================================================
-\slideheader{11 $\cdot$ DATA 8014 Theoretical Synthesis}{Compression vs.\ De-Compression Dynamics \& Four Verified Causal Levers}{12 / 13}
+\slideheader{11 $\cdot$ DATA 8014 Synthesis}{Compression vs.\ De-Compression Diagnostics \& Four Targeted Interventions}{12 / 17}
 
 \noindent\makebox[\textwidth]{\includegraphics[width=0.98\textwidth,height=7.55cm,keepaspectratio]{figs/unified_mechanism.pdf}}\par\vspace{6pt}
 
 \noindent
-\takeaway{teal}{0.32\textwidth}{Ch.\ 2 \& HW1--3: Compression}{End-to-end denoising executes 4$\times$ low-dim subspace filtering (\texttt{wang2026lowdim}) and spontaneously maximizes mid-$\sigma$ MCR$^2$ $\Delta R_{0.5}$ (8$\times$8 Gram).}\hfill
-\takeaway{ink}{0.32\textwidth}{Ch.\ 5 \& HW4: Architecture}{DiT global attention acts as a CRATE-like low-rank bottleneck ($r_{\rm eff}{=}28$); U-Net skips bypass it ($r_{\rm eff}{=}118$); cutting skips closes the rank gap.}\hfill
-\takeaway{redacc}{0.32\textwidth}{Book \S3.3: De-Compression}{Crossing $\tau_{\rm cand}$ triggers high-rank de-compression \& Voronoi Jacobian collapse (\texttt{buchanan2025edge}); De Bruijn warns MSE risk $\neq$ sampling quality.}
+\takeaway{teal}{0.32\textwidth}{Ch.\ 2 \& HW1--3: Compression}{Generalizing denoisers reduce high-noise rank 4$\times$ (\texttt{wang2026lowdim}) and exhibit emergent mid-$\sigma$ MCR$^2$ $\Delta R_{0.5}$ (\texttt{yu2020learning}, 8$\times$8 blocks).}\hfill
+\takeaway{ink}{0.32\textwidth}{Ch.\ 5 \& HW4: Skip Bottlenecks}{DiT global attention yields low rank ($r_{\rm eff}{=}28$); U-Net skips yield high rank ($r_{\rm eff}{=}118$); zeroing \texttt{h1+h2} closes most of the rank gap ($32$).}\hfill
+\takeaway{redacc}{0.32\textwidth}{Book \S3.3: De-Compression}{Memorizing runs rebound in low-$\sigma$ coding rate and flatten locally (\texttt{buchanan2025edge}); fixed-weight ODE vs.\ SDE separates MSE risk from sample quality.}
 
-\settingfooter{Directly unifies Prof.\ Yi Ma's DATA 8014 pillars (low-dim subspaces, MCR$^2$ coding rate, bottleneck geometry, edge of memorization) with causal empirical evidence.}
+\settingfooter{Connects Prof.\ Yi Ma's DATA 8014 pillars to empirical diagnostics and targeted interventions; isolating direct causal mediation by coding rate remains open.}
 \clearpage
 
 % =========================================================================
-% SLIDE 12: CLEAN SWISS DECISION PLAYBOOK & HONEST BOUNDARIES
+% SLIDE 13: CLEAN SWISS DECISION PLAYBOOK & HONEST BOUNDARIES
 % =========================================================================
-\slideheader{12 $\cdot$ Conclusion \& Practical Playbook}{Four Verified Interventions, Real Gains \& Honest Failure Boundaries}{13 / 13}
+\slideheader{12 $\cdot$ Conclusion \& Practical Playbook}{Four Targeted Interventions, Fresh-Seed Gains \& Honest Operating Boundaries}{13 / 17}
 
 \vspace{0.15cm}
 {\fontsize{8.5}{10.5}\selectfont
 \setlength{\tabcolsep}{5pt}
 \begin{tabular}{>{\raggedright\arraybackslash\bfseries\color{teal}}p{3.4cm}>{\raggedright\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash\color{teal}}p{7.4cm}>{\raggedright\arraybackslash\color{redacc}}p{6.6cm}}
   \toprule
-  \rowcolor{softbg} \textcolor{ink}{Causal Lever} & \textcolor{ink}{\textbf{When to Use}} & \textcolor{ink}{\textbf{Verified Fresh-Seed Gain}} & \textcolor{ink}{\textbf{Explicit Failure Boundary}} \\
+  \rowcolor{softbg} \textcolor{ink}{Intervention} & \textcolor{ink}{\textbf{When to Use}} & \textcolor{ink}{\textbf{Verified Fresh-Seed Gain}} & \textcolor{ink}{\textbf{Explicit Operating Boundary}} \\
   \midrule
-  Annealed MSNR & Default multi-scale loss across backbones & Lowest syn $R_{\rm test}$ (all 6 arms); best 3-seed CIFAR KID on \textbf{both} U-Net (0.0381) \& DiT (0.0327; mean 0.0354) & Scalar $R_{\rm test}$ slightly trails pure EDM (0/3 CIFAR); U-Net Cov 40.2\% vs.\ EDM 41.6\% \\
+  Annealed MSNR & Multi-scale weighting across backbones & Lowest 64D $\mathcal{R}_{\rm test}$ (6 arms); lowest 3-schedule CIFAR KID on \textbf{both} U-Net (0.0381) \& DiT (0.0327; mean 0.0354) & Trails pure EDM on CIFAR $\mathcal{R}_{\rm test}$ (0/3 on both); retains 64D early tail lag (146--148); U-Net Cov 40.2\% vs.\ 41.6\% \\
   \midrule
-  Skip Bottleneck (\texttt{h1+h2}) & Small/medium-$N$ U-Nets where copying is a risk & Exact 11.61M cut drops rank 3.67$\times$ ($118\to 32$), cuts copying 61\%, $R_{\rm test}$ 41\%, Cov $+4.0$ pp (3/3) & Cutting ONLY \texttt{h1} fails (19.7\% copy); residual gap vs.\ DiT ($6.6\%$ vs.\ $0.9\%$) \\
+  Dual-Skip Cut (\texttt{h1+h2}) & Small/medium-$N$ U-Nets with high flag risk & Nominal 11.61M cut lowers rank 3.67$\times$ ($118\to 32$), cuts pixel flags 61\%, $\mathcal{R}_{\rm test}$ 41\%, Cov $+4.0$ pp (3/3) & \texttt{h1}-only fails on s201 ($18.7\to 19.7\%$); no \texttt{h2}-only control; residual $6.6\%$ vs.\ DiT $0.9\%$ gap \\
   \midrule
-  Causal $\tau_{\rm cand}$ Stop & Fast-memorizing regimes (MLPs, high-skip U-Nets) & Eliminates 31/31 synthetic copying runs (0/40) \& cuts U-Net copy 26$\times$ (0.66\%), saving 73--93\% compute & \textbf{Do not apply blindly to slow-memorizing DiTs:} hurts KID ($0.055\to 0.095$) \\
+  Offline $\tau_{\rm cand}$ Rollback & Fast-memorizing regimes (MLPs, high-skip U-Nets) & Clears 31/31 syn positives ($47.9\to 1.2\%$ $\tau_{\rm cand}$ / $0.5\%$ val-min) \& cuts U-Net flags 26$\times$ (0.66\%; 83\% nominal savings) & \textbf{Do not apply blindly to slow-memorizing DiTs:} hurts KID ($0.055\to 0.095$); val-min triggers early on $N{=}5\text{k}$ \\
   \midrule
-  $K{=}50$ Live-Adam Shadow & Fork magnitude forecasting \& overfit corroboration & Only method beating \texttt{zero\_pred} ($R^2{>}0$ on 3/3 cohorts); triples $\tau_{\rm cand}$ recall ($5\to 14/25$) & Noisy single rollout loses to 1k-step local trend on monotonic Exp.\ 4 Task 2 AUROC ($0.60$ vs.\ $0.94$) \\
+  $K{=}50$ Replay Shadow & Short-horizon replay forecasting \& warning & Cal.\ $K{=}50$ beats \texttt{zero\_pred} RMSE on 3/3 cohorts (skill $+0.056..+0.135$); raw $K{=}50$ lifts recall 2.8$\times$ ($5\to 14/25$) & Privileged RNG replay; loses to 1k-step trend on 10/30 eligible Exp.\ 4 Task 2 AUROC runs ($0.60$ vs.\ $0.94$) \\
   \bottomrule
 \end{tabular}}
 
 \vspace{0.55cm}
 \noindent\textcolor{teal}{\rule[-0.75cm]{2.8pt}{1.45cm}}\hspace{10pt}%
 \begin{minipage}[t]{0.95\textwidth}\vspace{0pt}\raggedright
-  {\fontsize{11.5}{14.5}\selectfont\bfseries\textcolor{ink}{One-Sentence Answer: Diffusion training dynamics are governed by the competition between low-dimensional representation compression (generalization) and local high-rank de-compression (memorization), mediated by architectural bottlenecks, multi-scale weighting balance, and optimizer curvature.}}\par\vspace{6pt}
-  {\fontsize{9.0}{11}\selectfont\textcolor{muted}{29/29 automated pytest passing $\cdot$ 4 SHA-256 locked confirmation files untouched $\cdot$ Full 14-experiment ledger (p.\ 16) \& closing synthesis (p.\ 17).}}
+  {\fontsize{11.2}{14.2}\selectfont\bfseries\textcolor{ink}{Takeaway: Across synthetic distributions and CIFAR-10, representation geometry provides reliable diagnostics of generalization (low-rank compression, emergent MCR$^2$) and memorization (coding-rate rebound, local flattening), guiding practical weighting, skip-bottleneck, rollback, and replay fixes.}}\par\vspace{6pt}
+  {\fontsize{9.0}{11}\selectfont\textcolor{muted}{Author-run 29/29 pytest passing $\cdot$ 4 SHA-256 locked files intact $\cdot$ Complete 14-intervention ledger (p.\ 16) \& closing synthesis (p.\ 17).}}
 \end{minipage}
 \clearpage
 
 % =========================================================================
-% BACKUP B1: ZERO-LEAKAGE AUDIT & THRESHOLD SUBTLETIES
+% BACKUP B1 (SLIDE 14): ZERO-LEAKAGE AUDIT & THRESHOLD SUBTLETIES
 % =========================================================================
-\slideheader{Q\&A Backup B1}{4-Tier Zero-Leakage Audit \& CIFAR-10 Threshold Subtleties}{B1 / 3}
+\slideheader{Q\&A Backup B1}{4-Tier Seed-Isolation Audit \& CIFAR-10 Threshold Subtleties}{14 / 17}
 
 \vspace{0.1cm}
 {\fontsize{8.5}{10.5}\selectfont
 \setlength{\tabcolsep}{5pt}
 \begin{tabular}{>{\raggedright\arraybackslash\leavevmode\bfseries\color{ink}}p{3.6cm}>{\raggedright\arraybackslash\leavevmode}p{3.6cm}>{\raggedright\arraybackslash\leavevmode}p{8.0cm}>{\raggedright\arraybackslash\leavevmode\color{teal}}p{6.8cm}}
   \toprule
-  \rowcolor{softbg} \textcolor{ink}{Tier} & \textcolor{ink}{\textbf{Seed Pool}} & \textcolor{ink}{\textbf{Protocol / Isolation}} & \textcolor{ink}{\textbf{Automated Verification}} \\
+  \rowcolor{softbg} \textcolor{ink}{Tier} & \textcolor{ink}{\textbf{Seed Pool}} & \textcolor{ink}{\textbf{Protocol / Isolation}} & \textcolor{ink}{\textbf{Verification}} \\
   \midrule
   Tier 1 $\cdot$ Pilot Freeze & Seed 0 & Selected JVP coordinates, probe cadence, 12 Exp.\ 4 cells & \texttt{docs/PILOT\_FREEZE.json} SHA-256 locked \\
   Tier 2 $\cdot$ Locked Confirm & 101--105 / 101--103 & 390 runs released once; zero tuning or edits & 4-file SHA-256 check (\texttt{test\_confirmation\_archive.py}) \\
-  Tier 3 $\cdot$ Fresh Solutions & 201--205 / 201--203 & 201 representation \& fix runs; runtime guard blocks locked seeds & 29/29 pytest (HW3 MCR$^2{<}10^{-10}$, GPU parity) \\
-  Tier 4 $\cdot$ 64D Controls & 301--613 (\texttt{codex/siyi}) & Siyi Qian 1\%-loss-certified studies: skip-ref audit, 99.2\% scale match, Fourier flip, order reversal, GMM layers & Distilled in \texttt{docs/SIYI\_CONTRIBUTIONS\_SUMMARY.md} \\
+  Tier 3 $\cdot$ Fresh Solutions & 201--205 / 201--203 & 199 parent fits + 120 forks; CIFAR runtime guard blocks locked seeds & Author-run 29/29 pytest (HW3 MCR$^2{<}10^{-10}$, parity) \\
+  Tier 4 $\cdot$ 64D Controls & 101--105 (EDM) \& 301--613 & Siyi Qian: 20 EDM val reprods + 1\%-certified direct-$x_0$ controls & Distilled in \texttt{docs/SIYI\_CONTRIBUTIONS\_SUMMARY.md} \\
   \bottomrule
 \end{tabular}}
 
 \vspace{0.35cm}
 \noindent
-\takeaway{redacc}{0.47\textwidth}{Why CIFAR U-Net Copied 17.1\% Yet Had 0/3 Strict $\tau_{\rm mem}$}{At $N{=}1\text{k}$, U-Net copied 15.0--18.6\% of samples (mean 17.10\%, Fisher $p{<}10^{-112}$, median $d_1$ halved $43\to 22$), concentrated on 277--373 prototype training images (\texttt{uniq\_frac} $=0.37$--$0.40 < 0.50$ collapse gate). Raw 1\%-FPR copy rate + Fisher $p$ + unique-neighbor counts must be reported together.}\hfill
-\takeaway{indigo}{0.47\textwidth}{Why 0/42 CIFAR Runs Triggered $\tau_{\rm gen}$ or $\tau_{\rm over}$}{(1) Evaluating against clean image $x$ (no exact $m^*$) caps $R_{\rm val}/R(0)$ near $0.46 > 0.25$ irreducible Bayes floor. (2) 26/42 runs (3/3 of both $N{=}1\text{k}$ models) triggered loss-based $\tau_{\rm cand}$, while 0/42 passed the 1-step JVP gate $\tau_{\rm over}$ because C1 curvature + C3 Adam momentum flip the 1-step inner product.}
+\takeaway{redacc}{0.47\textwidth}{Why CIFAR U-Net Flagged 17.1\% Yet Had 0/3 Strict $\tau_{\rm mem}$}{At $N{=}1\text{k}$ (50k steps), U-Net flagged 15.0--18.6\% of samples (mean 17.10\%, Fisher $p{<}1.35\times 10^{-112}$, median $d_1$ halved $43\to 22$), concentrated on 345/881, 277/752, and 373/932 distinct IDs (\texttt{uniq\_frac} $=0.37$--$0.40 < 0.50$). Raw flag rate, Fisher $p$, distinct IDs, and sustained onset must be reported separately.}\hfill
+\takeaway{indigo}{0.47\textwidth}{Why 0/42 CIFAR Runs Triggered $\tau_{\rm gen}$ or $\tau_{\rm over}$}{(1) Evaluating against clean image $x$ (no exact $m^*$) keeps $\mathcal{R}_{\rm val}/\mathcal{R}_{\rm val}(0)$ near $0.46 > 0.25$ CIFAR threshold. (2) 26/42 runs (3/3 of both $N{=}1\text{k}$ models) triggered loss-based $\tau_{\rm cand}$, while 0/42 had positive 1-step JVP corroboration $\tau_{\rm over}$ at available probes.}
 
-\settingfooter{Full audit details in \texttt{paper/appendix.tex} (Appendices C \& F) and \texttt{tests/test\_extensions\_phase\{1,2\}.py}.}
+\settingfooter{Full audit details in \texttt{paper/appendix.tex} (Appendices B, C \& F); CIFAR-10 test images are shared across training seeds with paired within-seed comparisons.}
 \clearpage
 
 % =========================================================================
-% BACKUP B2: FIXED-WEIGHT SAMPLER SEPARATION (DE BRUIJN / C5)
+% BACKUP B2 (SLIDE 15): FIXED-WEIGHT SAMPLER SEPARATION (C5)
 % =========================================================================
-\slideheader{Q\&A Backup B2}{Sampler Separation at Fixed Weights (De Bruijn / C5) \& Synthetic Summary}{B2 / 3}
+\slideheader{Q\&A Backup B2}{Empirical Sampler Separation at Fixed Weights (C5) \& Synthetic Summary}{15 / 17}
 
 \noindent\makebox[\textwidth]{\includegraphics[width=0.96\textwidth,height=5.7cm,keepaspectratio]{figs/solutions_synthetic.pdf}}\par\vspace{8pt}
 
@@ -381,15 +381,15 @@
     \bottomrule
   \end{tabular}}
 \end{minipage}\hfill
-\takeaway{ink}{0.41\textwidth}{De Bruijn / C5 Separation}{Holding the exact same trained weights and 5,000 paired initial latents fixed, switching ODE $\to$ SDE improves U-Net on 3/3 seeds ($0.0372\to 0.0320$) yet slightly worsens DiT ($0.0451\to 0.0478$)---confirming MSE denoising risk decouples from sampling geometry.}
+\takeaway{ink}{0.41\textwidth}{Empirical C5 Separation}{Holding identical trained weights and 5,000 paired initial latents fixed, switching ODE $\to$ SDE improves U-Net on 3/3 seeds ($0.0372\to 0.0320$) yet worsens DiT on 2/3 seeds ($0.0451\to 0.0478$)---empirically separating denoising risk from sampling quality.}
 
-\settingfooter{Top: fresh seeds 201--205 synthetic solutions (S-W / S-M / S-P); bottom: locked seeds 101--103, CIFAR-10 $N{=}5\text{k}$, 50k steps, paired latents at 69 NFE.}
+\settingfooter{Top: fresh seeds 201--205 synthetic interventions (6 of 8 S-M cells shown in Panel B); bottom: locked seeds 101--103, CIFAR-10 $N{=}5\text{k}$, 50k steps, 69 NFE.}
 \clearpage
 
 % =========================================================================
-% FINAL SLIDE (B3 / 3): COMPLETE MASTER SUMMARY OF ALL 14 TRIED EXPERIMENTS
+% SLIDE 16: COMPLETE MASTER SUMMARY OF ALL 14 TRIED INTERVENTIONS
 % =========================================================================
-\slideheader{Master Summary $\cdot$ All Tried Experiments}{Complete Experimental Ledger: All 14 Tried Interventions, Results \& Analysis}{16 / 17}
+\slideheader{Master Summary $\cdot$ All Tried Interventions}{Complete Experimental Ledger: All 14 Tried Interventions, Results \& Analysis}{16 / 17}
 
 \vspace{-2pt}
 {\fontsize{6.9}{8.2}\selectfont
@@ -399,24 +399,24 @@
   \toprule
   \rowcolor{softbg} \textcolor{ink}{Axis} & \textcolor{ink}{Tried Intervention (Scope)} & \textcolor{ink}{Verdict} & \textcolor{ink}{\textbf{Quantitative Result (vs.\ Baseline)}} & \textcolor{ink}{\textbf{Mechanistic Analysis (Why It Worked / Failed)}} \\
   \midrule
-  Optimizer & Adam / AdamW / EDM2 vs.\ SGD (64D, 3s) & \textcolor{teal}{\sm{\checkmark} Adam} & Adam cuts \sm{R_*} 4.1\sm{\times} vs.\ SGD (0.0234\sm{\to}0.0058), speeds \sm{\tau_{50}^{(1\text{-}4)}} 17\sm{\times} (1433\sm{\to}83); EDM2-norm worsens \sm{R_*} (0.0089). & Adaptive preconditioning speeds all bands; step-0 inversion (83 vs.\ 20) flips to 108 vs.\ 326 under skip ref. \\
-  \rowcolor{softbg} Decoupling & 3-Tower M4 (+200\% params, 64D, 5s) & \textcolor{indigo}{\sm{\triangle} Partial} & \sm{\tau_{50}^{(1\text{-}4)}} 2.2--3.2\sm{\times} faster (70\sm{\to}32, 58\sm{\to}18), cross-tower JVP = 0.000; \sm{R_{\rm test}} flat (0.00467 vs.\ 0.00461). & Eliminates cross-noise negative transfer (CKA 0.36 vs.\ 0.63), but 3\sm{\times} params buys early speed only. \\
-  Decoupling & M3SplitHead (+8.6\% params, 64D, 5s) & \textcolor{indigo}{\sm{\triangle} Partial} & Recovers 90--100\% M4 speedup (70\sm{\to}30, 58\sm{\to}22), \sm{R_{\rm test}} 0.00453; NonGauss kurtosis worsens (0.113\sm{\to}0.353). & Isolates early spectral conflict to shared linear readout, but hard bin cuts break 4th-moment continuity. \\
-  \rowcolor{softbg} Weighting & Static Min-SNR-5 (64D 5s \& CIFAR 3s) & \textcolor{redacc}{\sm{\times} Arch-Flip} & 64D tail 7.4\sm{\times} slower (20\sm{\to}148); CIFAR DiT improves (0.0459\sm{\to}0.0334) yet U-Net degrades 3/3 (0.0389\sm{\to}0.0531). & Puts 91.9\% weight on bins 3--5, starving bin 0 (4,680\sm{\times}) \& bin 9 (2,340\sm{\times}); fits DiT, breaks U-Net skips. \\
-  Weighting & Floored MSNR (\sm{c_{\min}=0.25}, 64D, 5s) & \textcolor{indigo}{\sm{\triangle} Partial} & Halves tail lag (148\sm{\to}76), lowers \sm{R_{\rm test}} below EDM (0.00454 / 0.01483), keeps fast \sm{\tau_{50}^{(1\text{-}4)}=10}. & Mitigates extreme-bin starvation, though a static floor leaves mild endpoint trade-offs vs.\ annealing. \\
-  \rowcolor{softbg} Weighting & Cosine-Annealed MSNR (64D \& CIFAR 3s) & \textcolor{teal}{\sm{\checkmark} Verified} & Lowest 64D \sm{R_{\rm test}} (all 6 arms); best CIFAR KID on \textbf{both} U-Net (0.0381) \& DiT (0.0327; mean \textbf{0.0354}, Cov 40.0\%). & Front-loads mid-\sm{\sigma} speed then restores full-scale EDM (\sm{\E[w_F]=1}); limit: CIFAR \sm{R_{\rm test}} slightly trails EDM (0/3). \\
-  Memory & Causal \sm{\tau_{\rm cand}} Early Stop (64D 40r \& CIFAR) & \textcolor{teal}{\sm{\checkmark} Fast-Mem} & Clears 31/31 syn copies (47.9\%\sm{\to}0.5\%, --73--93\% compute); U-Net copy 26\sm{\times\downarrow} (0.66\%); hurts DiT KID (0.055\sm{\to}0.095). & Exploits 30/30 strict \sm{\tau_{\rm gen}<\tau_{\rm cand}<\tau_{\rm mem}} law to stop pre-Voronoi rank burst; unsafe on slow-memorizing DiTs. \\
-  \rowcolor{softbg} Bottleneck & U-Net \texttt{no\_skip32} (cut h1, CIFAR s201) & \textcolor{redacc}{\sm{\times} Falsified} & Copying rises 16.9\%\sm{\to}19.7\%; mid-\sm{\sigma} 384D rank stays high (\sm{r_{\rm eff}=108.5}, \sm{R_{0.5}=263.3}). & Falsifies single-skip hypothesis: remaining 16\sm{\times}16 skip (\texttt{h2}) still provides a redundant high-rank shortcut. \\
-  Bottleneck & U-Net \texttt{skip32\_drop05} (CIFAR s201) & \textcolor{redacc}{\sm{\times}}/\textcolor{indigo}{\sm{\triangle} Stop} & 50k copy rises to 22.5\% (\sm{r_{\rm eff}=106.8}, Cov 34.1\%); paired with \sm{\tau_{\rm cand}} stop hits Pareto 0.32\% copy, KID 0.0721. & Soft dropout alone cannot block late-stage copying via \texttt{h2}, yet regularizes cleanly when early-stopped. \\
-  \rowcolor{softbg} Bottleneck & U-Net \texttt{no\_skip32+16} (h1+h2, CIFAR 3s) & \textcolor{teal}{\sm{\checkmark} Verified} & Exact 11.61M: rank drops 3.67\sm{\times} (117.9\sm{\to}32.1 \sm{\approx} DiT 28.0), copy --61\% (6.6\%), \sm{R_{\rm test}} --41\%, Cov +4.0 pp (3/3). & Forces flow through 8\sm{\times}8 CRATE-like bottleneck; residual 6.6\% vs.\ 0.9\% gap reflects low-\sm{\sigma} conv bias. \\
-  Forecast & Raw \& Cal.\ 1-Step JVP (64D, 5s) & \textcolor{redacc}{\sm{\times} Mag.\ Fail} & Raw RMSE 394--615, cal.\ 0.69--0.81 (lose to \texttt{zero\_pred} 0.59--0.74); misses 41/50 overfitters; \sm{\rho}=+0.32..+0.55. & Positive curvature cancels 54--94\% of 1-step tangent (C1); Adam momentum rotates steps orthogonal (cos=0.072, C3). \\
-  \rowcolor{softbg} Forecast & Power-Law \& Raw K=20/50 Shadow (5s) & \textcolor{redacc}{\sm{\times} Falsified} & Power-law RMSE 13.6--19.8; raw K=20/50 RMSE 0.602--0.759 (all lose to \texttt{zero\_pred}); \sm{\rho}=+0.35..+0.39. & Short rollouts capture direction, but naive power-law overshoots and raw 50-step deltas need causal horizon scaling. \\
-  Forecast & Causal Ridge-Cal.\ K=50 Shadow (64D, 5s) & \textcolor{teal}{\sm{\checkmark} Verified} & \textbf{Only} predictor beating \texttt{zero\_pred} on 3/3 cohorts (0.547/0.692/0.586, \sm{R^2>0}); triples overfit recall (5\sm{\to}14/25). & Live-Adam rollout captures real curvature (C1) + momentum (C3) at 2.5\% cost; limit: noisy Exp.\ 4 AUROC (0.60 vs.\ 0.94). \\
-  \rowcolor{softbg} Sampling & Fixed-Weight ODE \sm{\to} SDE (CIFAR 3s) & \textcolor{indigo}{\sm{\triangle} Arch-Dep.} & Identical weights \& 5k latents (69 NFE): U-Net KID improves 3/3 (0.0372\sm{\to}0.0320), DiT slightly worsens (0.0451\sm{\to}0.0478). & Direct proof of De Bruijn / C5 separation: reverse-sampling geometry decouples sample quality from training MSE risk. \\
+  Optimizer & Adam / AdamW / EDM2 vs.\ SGD (A+2, 3s) & \textcolor{teal}{\sm{\checkmark} Adam} & Configured Adam cuts \sm{\mathcal{R}_*} 4.1\sm{\times} vs.\ SGD (0.0234\sm{\to}0.0058), \sm{\tau_{50}^{(1\text{-}4)}} 17\sm{\times} (1433\sm{\to}83); EDM2 0.0089. & Full recipe (incl.\ LR) speeds all bands; step-0 tail inflation (83/20) flips to 108/326 under skip ref. \\
+  \rowcolor{softbg} Decoupling & 3-Tower M4 (+200\% params, 64D, 5s) & \textcolor{indigo}{\sm{\triangle} Partial} & \sm{\tau_{50}^{(1\text{-}4)}} 2.2--3.2\sm{\times} faster (70\sm{\to}32, 58\sm{\to}18), cross-tower JVP = 0.000; \sm{\mathcal{R}_{\rm test}} flat (0.00467 vs.\ 0.00461). & Eliminates cross-noise transfer (CKA 0.36 vs.\ 0.63), but 3\sm{\times} params buys early speed only. \\
+  Decoupling & M3SplitHead (+8.6\% params, 64D, 5s) & \textcolor{indigo}{\sm{\triangle} Partial} & Leading \sm{\tau_{50}} 70\sm{\to}30 / 58\sm{\to}22 (vs.\ M4 32/18), \sm{\mathcal{R}_{\rm test}} 0.00453; top-4 kurtosis RMSE worsens (0.113\sm{\to}0.353). & Recovers most of M4's early leading speedup, but hard bin cuts degrade top-4 kurtosis. \\
+  \rowcolor{softbg} Weighting & Static Min-SNR-5 (64D 5s, CIFAR 3s) & \textcolor{redacc}{\sm{\times} Arch-Flip} & 64D tail 7.4\sm{\times} slower (20\sm{\to}148); CIFAR DiT improves (0.0459\sm{\to}0.0334) yet U-Net degrades 3/3 (0.0389\sm{\to}0.0531). & Puts 91.9\% integral weight on bins 3--5, cutting bin 0 (461\sm{\times}) \& bin 9 (945\sm{\times}) mean weights vs.\ EDM. \\
+  Weighting & Floored MSNR (\sm{c_{\min}=0.25}, 64D, 5s) & \textcolor{indigo}{\sm{\triangle} Partial} & Halves tail lag (148\sm{\to}76), lowers \sm{\mathcal{R}_{\rm test}} below EDM (0.00454 / 0.01483), keeps fast \sm{\tau_{50}^{(1\text{-}4)}=10}. & Mitigates endpoint suppression, though a static floor leaves mild endpoint trade-offs vs.\ annealing. \\
+  \rowcolor{softbg} Weighting & Cosine-Annealed MSNR (64D 5s, CIFAR 3s) & \textcolor{teal}{\sm{\checkmark} Verified} & Lowest 64D \sm{\mathcal{R}_{\rm test}} (6 arms); lowest 3-sched CIFAR KID on \textbf{both} U-Net (0.0381) \& DiT (0.0327; mean \textbf{0.0354}). & Restores late uniform endpoints (\sm{\E[w_F]=1}); trails EDM on CIFAR \sm{\mathcal{R}_{\rm test}} (0/3) \& 64D early tail (148). \\
+  Memory & Offline \sm{\tau_{\rm cand}} / val-min Rollback & \textcolor{teal}{\sm{\checkmark} Fast-Mem} & Clears 31/31 syn positives (47.9\%\sm{\to}1.2\%/0.5\%); U-Net flags 26\sm{\times\downarrow} (0.66\%, 83\% nom.\ save); hurts DiT (0.095). & Exploits 30/30 \sm{\tau_{\rm cand}<\tau_{\rm mem}} precursor; only \sm{\tau_{\rm cand}} leaves \sm{N=5}k at 30k; unsafe on DiT. \\
+  \rowcolor{softbg} Bottleneck & U-Net \texttt{no\_skip32} (cut h1, s201) & \textcolor{redacc}{\sm{\times} Failed} & Paired s201 flags rise 18.74\%\sm{\to}19.66\%; mid-\sm{\sigma} 384D rank stays high (\sm{r_{\rm eff}=108.5}, \sm{R_{0.5}=263.3}). & Single \texttt{h1} cut fails on s201 while remaining 16\sm{\times}16 skip (\texttt{h2}) stays intact. \\
+  Bottleneck & U-Net \texttt{skip32\_drop05} (s201) & \textcolor{redacc}{\sm{\times}}/\textcolor{indigo}{\sm{\triangle} Roll.} & Paired s201 50k flags rise 18.74\%\sm{\to}22.54\%; with \sm{\tau_{\rm cand}} rollback hits 0.32\%, KID 0.0721 (beats s201 vanilla). & Soft dropout alone fails at 50k, yet improves over paired s201 vanilla when rolled back. \\
+  \rowcolor{softbg} Bottleneck & U-Net \texttt{no\_skip32+16} (h1+h2, 3s) & \textcolor{teal}{\sm{\checkmark} Verified} & Nominal 11.61M: rank drops 3.67\sm{\times} (117.9\sm{\to}32.1 \sm{\approx} DiT 28.0), flags --61\% (6.6\%), \sm{\mathcal{R}_{\rm test}} --41\%, Cov +4.0 pp. & Forces flow through 8\sm{\times}8 bottleneck; residual 6.6\% vs.\ 0.9\% gap \& no \texttt{h2}-only control remain. \\
+  Forecast & Raw \& Cal.\ 1-Step JVP (64D, 5s) & \textcolor{redacc}{\sm{\times} Mag.\ Fail} & Raw RMSE 394--615, cal.\ 0.69--0.81 (lose to \texttt{zero\_pred} 0.59--0.74); 41/50 uncorroborated; \sm{\rho}=+0.32..+0.55. & 99.6\% positive finite-step residuals (C1) \& Adam rotation (cos=0.072, C3) break tangent scaling. \\
+  \rowcolor{softbg} Forecast & Pow-Law \& Raw K=20/50 Shadow (5s) & \textcolor{indigo}{\sm{\triangle} Partial} & Power-law 13.6--19.8; raw K=20 edges zero on Exp.\ 4 (0.602 vs.\ 0.604); \sm{\rho}=+0.281..+0.390. & Uncalibrated raw K=50 lifts windowed overfit recall 2.8\sm{\times} (5\sm{\to}14/25); raw deltas miss Exp.\ 3 RMSE. \\
+  Forecast & Cal.\ K=50 Replay Shadow (64D, 5s) & \textcolor{teal}{\sm{\checkmark} Verified} & \textbf{Only} predictor beating \texttt{zero\_pred} on 3/3 cohorts (0.547/0.692/0.586, skill +0.056..+0.135). & Privileged replay captures curvature + momentum; noisy on 10/30 eligible Exp.\ 4 AUROC runs (0.60). \\
+  \rowcolor{softbg} Sampling & Fixed-Weight ODE \sm{\to} SDE (locked 3s) & \textcolor{indigo}{\sm{\triangle} Arch-Dep.} & Identical weights \& 5k latents (69 NFE): U-Net KID improves 3/3 (0.0372\sm{\to}0.0320), DiT worsens 2/3 (0.0478). & Empirical C5 separation: reverse-sampling geometry decouples sample quality from MSE risk. \\
   \bottomrule
 \end{tabular}}
 
-\settingfooter{Complete ledger across Shift A (\texttt{A+2}), locked Shift C (390 runs, seeds 101--105/101--103), and Shift D fresh-seed solutions (201 runs, disjoint seeds 201--205/201--203). \sm{\checkmark} = Verified win, \sm{\triangle} = Partial / regime-dependent, \sm{\times} = Falsified.}
+\settingfooter{Complete 14-intervention ledger across Shift A (\texttt{A+2}, \{0,101,102\}), locked Shift C (101--103), and Shift D fresh seeds (199 parent fits + 120 forks, 201--205 / 201--203). \sm{\checkmark} Verified, \sm{\triangle} Partial, \sm{\times} Failed.}
 \clearpage
 
 % =========================================================================
@@ -427,21 +427,21 @@
 \vspace{0.08cm}
 \noindent\textcolor{teal}{\rule[-0.78cm]{2.8pt}{1.12cm}}\hspace{10pt}%
 \begin{minipage}[t]{0.96\textwidth}\vspace{0pt}\raggedright
-  {\fontsize{10.5}{13.5}\selectfont\bfseries\textcolor{ink}{Not any single factor (covariance spectrum, expected loss, or parameter count alone)---training dynamics are governed by a geometric tug-of-war between \textcolor{teal}{low-dimensional representation compression} (generalization) and \textcolor{redacc}{local high-rank de-compression} (memorization), coupled across noise scales by architecture, weighting, and curvature.}}
+  {\fontsize{10.5}{13.5}\selectfont\bfseries\textcolor{ink}{Not any single factor (covariance spectrum, expected loss, or parameter count alone)---across controlled synthetic benchmarks and CIFAR-10, diffusion dynamics align with \textcolor{teal}{representation compression} during generalization versus \textcolor{redacc}{local de-compression} during memorization, shaped by architecture, weighting, and optimizer curvature.}}
 \end{minipage}
 
 \vspace{0.42cm}
 \noindent
 \begin{minipage}[t]{0.475\textwidth}\vspace{0pt}\raggedright
-  {\fontsize{8.5}{10}\selectfont\bfseries\textcolor{teal}{LAW I $\cdot$ REPRESENTATION GEOMETRY (CH.\ 2 \& 4)}}\par\vspace{3pt}
-  {\fontsize{11.5}{13.5}\selectfont\bfseries\textcolor{ink}{Compression Drives Generalization}}\par\vspace{4pt}
-  {\fontsize{9.0}{12.2}\selectfont\textcolor{body}{Pure EDM denoising executes \textbf{4$\times$ low-rank subspace filtering} (\texttt{wang2026lowdim}) at high $\sigma$ and spontaneously forms \textbf{8$\times$8 block-diagonal MCR$^2$ clusters} ($\Delta R_{0.5}\approx 70$ bits) at mid $\sigma$; fixed-skip baselines \& Fourier power flips confirm directional SNR governs learning order.}}
+  {\fontsize{8.5}{10}\selectfont\bfseries\textcolor{teal}{FINDING I $\cdot$ REPRESENTATION GEOMETRY (CH.\ 2 \& 4)}}\par\vspace{3pt}
+  {\fontsize{11.5}{13.5}\selectfont\bfseries\textcolor{ink}{Compression Tracks Generalization}}\par\vspace{4pt}
+  {\fontsize{9.0}{12.2}\selectfont\textcolor{body}{Pure EDM denoising reduces high-noise rank \textbf{4$\times$} (\texttt{wang2026lowdim}) and exhibits emergent \textbf{8$\times$8 mid-$\sigma$ MCR$^2$ blocks} ($\Delta R_{0.5}\approx 70$ bits, \texttt{yu2020learning}); fixed-skip baselines \& Fourier power flips confirm directional SNR sets head-before-tail order.}}
 \end{minipage}\hfill
 \textcolor{hairline}{\rule[-2.65cm]{0.6pt}{3.05cm}}\hfill
 \begin{minipage}[t]{0.475\textwidth}\vspace{0pt}\raggedright
-  {\fontsize{8.5}{10}\selectfont\bfseries\textcolor{teal}{LAW II $\cdot$ MULTI-SCALE BALANCE (WEIGHTING $\times$ ARCH)}}\par\vspace{3pt}
+  {\fontsize{8.5}{10}\selectfont\bfseries\textcolor{teal}{FINDING II $\cdot$ MULTI-SCALE BALANCE (WEIGHTING $\times$ ARCH)}}\par\vspace{3pt}
   {\fontsize{11.5}{13.5}\selectfont\bfseries\textcolor{ink}{Expected Loss Alone Does Not Govern}}\par\vspace{4pt}
-  {\fontsize{9.0}{12.2}\selectfont\textcolor{body}{Gradient variance ($qw$) and identical-multiset order reversal (0.81 vs.\ 2.26) shift trajectories at fixed $\E[L]$, while static Min-SNR-5 starves extreme bins 2,340--4,680$\times$. \textbf{Cosine-Annealed MSNR} ($\E[w_F]{=}1$) reconciles both U-Net \& DiT (KID \textbf{0.0354}, Cov \textbf{40.0\%}).}}
+  {\fontsize{9.0}{12.2}\selectfont\textcolor{body}{Gradient variance ($qw$) and reversed identical noise multisets (0.81 vs.\ 2.26, 3s; 2.09, 6s) shift trajectories, while static Min-SNR cuts endpoint weights 461$\times$/945$\times$. \textbf{Annealed MSNR} attains lowest 3-sched KID (\textbf{0.0354}, Cov \textbf{40.0\%}).}}
 \end{minipage}
 
 \vspace{0.35cm}
@@ -450,27 +450,27 @@
 
 \noindent
 \begin{minipage}[t]{0.475\textwidth}\vspace{0pt}\raggedright
-  {\fontsize{8.5}{10}\selectfont\bfseries\textcolor{redacc}{LAW III $\cdot$ ARCHITECTURAL BOTTLENECK (CH.\ 5 \& \S3.3)}}\par\vspace{3pt}
-  {\fontsize{11.5}{13.5}\selectfont\bfseries\textcolor{ink}{Skip Capacity Sets the Edge of Memorization}}\par\vspace{4pt}
-  {\fontsize{9.0}{12.2}\selectfont\textcolor{body}{Past $\tau_{\rm cand}$, compression flips into \textbf{3.6$\times$ coding-rate explosion \& Voronoi collapse} (\texttt{buchanan2025edge}). Parameter-matched removal of both U-Net skips (\texttt{h1+h2}, 11.61M) drops 384D rank 3.67$\times$ onto DiT ($118\to 32 \approx 28$), cutting copying 61\%.}}
+  {\fontsize{8.5}{10}\selectfont\bfseries\textcolor{redacc}{FINDING III $\cdot$ ARCHITECTURAL BOTTLENECK (CH.\ 5 \& \S3.3)}}\par\vspace{3pt}
+  {\fontsize{11.5}{13.5}\selectfont\bfseries\textcolor{ink}{Skip Paths \& Capacity Shape Memorization}}\par\vspace{4pt}
+  {\fontsize{9.0}{12.2}\selectfont\textcolor{body}{Memorizing runs rebound in low-$\sigma$ coding rate ($79\to 287$ bits) and flatten locally (\texttt{buchanan2025edge}). Zeroing both U-Net skips (\texttt{h1+h2}, nominal 11.61M) drops 384D rank 3.67$\times$ onto DiT ($118\to 32 \approx 28$), cutting pixel flags 61\%.}}
 \end{minipage}\hfill
 \textcolor{hairline}{\rule[-2.65cm]{0.6pt}{3.05cm}}\hfill
 \begin{minipage}[t]{0.475\textwidth}\vspace{0pt}\raggedright
-  {\fontsize{8.5}{10}\selectfont\bfseries\textcolor{indigo}{LAW IV $\cdot$ CURVATURE \& SAMPLING (C1, C3, C5)}}\par\vspace{3pt}
+  {\fontsize{8.5}{10}\selectfont\bfseries\textcolor{indigo}{FINDING IV $\cdot$ CURVATURE \& SAMPLING (C1, C3, C5)}}\par\vspace{3pt}
   {\fontsize{11.5}{13.5}\selectfont\bfseries\textcolor{ink}{1-Step Tangents \& MSE Risk Decouple}}\par\vspace{4pt}
-  {\fontsize{9.0}{12.2}\selectfont\textcolor{body}{Positive curvature (54--94\% cancellation) and Adam momentum ($\cos{=}0.072$) break 1-step JVP magnitude---requiring \textbf{calibrated $K{=}50$ live-Adam shadows} ($R^2{>}0$ on 3/3 cohorts)---while fixed-weight ODE vs.\ SDE confirms De Bruijn separation.}}
+  {\fontsize{9.0}{12.2}\selectfont\textcolor{body}{99.6\% positive finite-step residuals and Adam momentum ($\cos{=}0.072$) break 1-step JVP RMSE---addressed by \textbf{calibrated $K{=}50$ replay shadows} (3/3 cohorts; raw $K{=}50$ 2.8$\times$ recall)---while fixed-weight ODE vs.\ SDE separates risk from sampling.}}
 \end{minipage}
 
 \vfill
 \noindent\textcolor{teal}{\rule{\textwidth}{1.0pt}}\par\vspace{6pt}
 \noindent
-\begin{minipage}[b]{0.55\textwidth}
+\begin{minipage}[b]{0.52\textwidth}
   {\fontsize{13.5}{15.5}\selectfont\bfseries\textcolor{teal}{Thank You $\cdot$ Questions \& Discussion}}\par\vspace{2pt}
   {\fontsize{8.8}{10.5}\selectfont\textcolor{ink}{\textbf{Yadong Liu $\cdot$ Siyi Qian $\cdot$ Wenzhe Wang}} \textcolor{muted}{\quad|\quad DATA 8014 (Fall 2026) $\cdot$ Prof.\ Yi Ma}}
 \end{minipage}\hfill
-\begin{minipage}[b]{0.43\textwidth}\raggedleft
-  {\fontsize{8.5}{10.5}\selectfont\textcolor{muted}{\textbf{591 Runs + \texttt{codex/siyi} Controls} (390 Locked + 201 Fresh)}}\par\vspace{2pt}
-  {\fontsize{8.5}{10.5}\selectfont\textcolor{muted}{29/29 pytest $\cdot$ 4 SHA-256 Locks Intact $\cdot$ Branch \texttt{shift-d}}}
+\begin{minipage}[b]{0.46\textwidth}\raggedleft
+  {\fontsize{8.3}{10.5}\selectfont\textcolor{muted}{\textbf{390 Locked + 199 Fresh Fits + 120 Forks} + \texttt{codex/siyi}}}\par\vspace{2pt}
+  {\fontsize{8.3}{10.5}\selectfont\textcolor{muted}{Author-run 29/29 pytest $\cdot$ 4 SHA-256 Locks Intact $\cdot$ Branch \texttt{shift-d}}}
 \end{minipage}
 
 \end{document}

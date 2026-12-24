@@ -3,7 +3,7 @@
 > 🌐 **语言切换 / Language**: [English (`README.md`)](README.md) | **简体中文**  
 > **课程项目**：DATA 8014（2026 秋季，SLAI · 马毅老师《深度表征学习》）— *What Governs the Training Dynamics of Diffusion Models?*（**Shift D 全量完结：高维表征几何、11 项先证伪因果修复、9.0 页终稿论文与双格式极简视觉 PPT**）  
 > **团队成员**：刘亚东（Yadong Liu）· 钱思伊（Siyi Qian）· 王文哲（Wenzhe Wang）  
-> **最新进展（分支 `shift-d`）**　Shift A/B/C（**390 次 SHA-256 锁定验证实验**）与 **Shift D**（全新隔离种子 `201–205` / `201–203` 上 **201 次表征几何与因果修复实验**）全部完成并通过验真（**`29/29 pytest` 全绿**，4 个锁定发布文件零改动）。
+> **最新进展（分支 `shift-d`）**　Shift A/B/C（**390 次 SHA-256 锁定验证实验**）与 **Shift D**（全新隔离种子 `201–205` / `201–203` 上 **199 次主训练 + 120 次预测分叉**，并融合钱思伊 `codex/siyi` 独立 64D 对照）全部完成并通过验真（**`29/29 pytest` 全绿**，4 个锁定发布文件零改动）。
 >
 > 📄 **[终版 9 页论文 PDF](paper/main.pdf)** · 🖥️ **[17 页纯英文矢量幻灯片 PDF](paper/slides.pdf)** · 📊 **[可编辑纯英文 PPTX](docs/DATA8014_Final_Presentation.pptx)** · 📈 **[中文结果总榜](docs/RESULTS_SUMMARY.zh-CN.md#5-全新种子-data-8014-表征几何诊断与因果修复shift-dseeds-201205--201203)** · 🗣️ **[汇报讲稿](docs/PRESENTATION.md)**
 > **硬件要求**：**单张 `≥ 6 GB` 显存 CUDA GPU 即可复现**（峰值显存：64D `0.03 GB`、`M5a` UNet `2.28 GB`、`M5b` `DiT-S/4` `3.69 GB`；零 DDP；支持双卡 RTX 5090 进程级并行）
@@ -16,7 +16,7 @@
 
 | 文档模块 | 双语入口 | 核心内容 | 主要面向 | 当前状态 |
 | :--- | :---: | :--- | :---: | :---: |
-| **已验证结果与核心结论汇总** | [简体中文](docs/RESULTS_SUMMARY.zh-CN.md) \| [EN](docs/RESULTS_SUMMARY.md) | **动态战报**：Shift A（`F1–F4`）、Shift C（390 次锁定验证）及 **Shift D（201 次全新种子 DATA 8014 表征几何与因果修复）** | 全员 / 评审查阅 | `Shift D 已验证` |
+| **已验证结果与核心结论汇总** | [简体中文](docs/RESULTS_SUMMARY.zh-CN.md) \| [EN](docs/RESULTS_SUMMARY.md) | **动态战报**：Shift A（`F1–F4`）、Shift C（390 次锁定验证）及 **Shift D（199 次全新种子父模型拟合 + 120 条预测分叉：DATA 8014 表征几何与定向干预）** | 全员 / 评审查阅 | `Shift D 已验证` |
 | **分角色执行手册与接力指南** | [简体中文](docs/SHIFT_GUIDES.zh-CN.md) \| [EN](docs/SHIFT_GUIDES.md) | **谁做什么 & 怎么接手**：`Member A/B/C/Finale` 职责总表、**第二棒 5 步无痛接手实操**、Days 4–6 依赖顺序与第三棒接手说明 | 第二棒 / 第三棒 | `执行中` |
 | **第一棒完整交接文档（`HANDOFF_1`）** | [简体中文](docs/HANDOFF_1.zh-CN.md) \| [EN](docs/HANDOFF_1.md) | **Shift A → Shift B 交接详情**：`$DIFF_SHARED_DIR` 精确路径、数据切分 SHA-256 校验和、核心实测指标与 Member B 检查清单 | 第二棒 / 评审 | `已完成` |
 | **第二棒交接与先导冻结（`HANDOFF_2`）** | [EN](docs/HANDOFF_2.md) \| [PILOT\_FREEZE](docs/PILOT_FREEZE.json) | **Shift B 交接与冻结锁**（源自 `codex/shift-b`，已完整合入 `shift-d`）：Seed 0 选型冻结（JVP + 12 格 Exp 4）、Exp 2 审计（`cos=0.072`）与 390 条确认轨迹训练 | 第三棒 / 评审 | `已完成` |
@@ -27,7 +27,7 @@
 | **顶会文献对齐表（`LITERATURE_MAP`）** | [EN](docs/LITERATURE_MAP.md) | 2021–2026 顶会相关工作映射、已核验出版元数据及 Related Work 差异化定位 | 第三棒写作用 | `已完成` |
 | **交接文档标准模板（`HANDOFF_TEMPLATE`）** | [EN](docs/HANDOFF_TEMPLATE.md) | 供第二棒在 12 月 11 日晚撰写 `docs/HANDOFF_2.md` 使用的标准化交接模板 | 第二棒（Day 6） | `模板就绪` |
 | **钱思伊独立 64D 机制对照精华（`codex/siyi`）** | [EN](docs/SIYI_CONTRIBUTIONS_SUMMARY.md) | **方案 A 轻量融合汇总**：跳连参照/零初始化审计（`86/20 → 108/326`）、99.2% 同比缩放、傅里叶功率-频率解耦、同集换序与 GMM 层间表征分化 | 全员 / 评审 | `已融合（方案 A）` |
-| **终版 9.0 页论文（`paper/main.pdf`）** | [PDF](paper/main.pdf) \| [main.tex](paper/main.tex) | 官方 ICLR 2027 模板（正文精确 **9.0 页** + 19 页文献/附录，含 Best-Paper 摘要导言、全表加粗/下划线最优次优对比、14 项总表、钱思伊 64D 对照 Table 13 及附录 G 8 图视觉画廊，零溢出） | 评审 + 全员 | `Shift D 终稿` |
+| **终版 9.0 页论文（`paper/main.pdf`）** | [PDF](paper/main.pdf) \| [main.tex](paper/main.tex) | 官方 ICLR 2027 模板（正文精确 **9.0 页** + 20 页文献/附录，全篇 29 页，含 Best-Paper 摘要导言、全表加粗/下划线最优次优对比、14 项总表、钱思伊 64D 对照 Table 13 及附录 G 8 图视觉画廊，零溢出） | 评审 + 全员 | `Shift D 终稿` |
 | **10 分钟纯英文极简视觉双格式 PPT** | [矢量 PDF](paper/slides.pdf) \| [可编辑 PPTX](docs/DATA8014_Final_Presentation.pptx) | **纯英文 17 页（13 主汇报 + 2 备用 + 14 项全实验总表 + 末页回归主题四大法则总结）**：3D 球面流形、Gram/CKA/JVP 热力图、真实 CIFAR-10 去噪/复制画廊与英文计时演讲备注 | 结课汇报 + 全员 | `Shift D 终稿` |
 | **零基础中文全景解读与答辩手册** | [中文 PDF](docs/DATA8014_Project_Guide_zh.pdf) \| [LaTeX](docs/DATA8014_Project_Guide_zh.tex) | **无代号大白话通俗讲义**：零基础扩散入门、双战场设计、全项目 14 项试错脉络、17 页 PPT 逐页上台讲稿与 10 个马毅老师视角模拟答辩 Q&A | 零基础速通 / 答辩演练 | `Shift D 终稿` |
 
@@ -73,7 +73,7 @@ flowchart TD
 | **Shift A（第一棒）**<br>`Days 1–3`（12.6–12.8） | **Member A**<br>（刘亚东） | Rev. 4+ 规范（`RQ1–RQ3`、`C1–C5`、总设置表）、环境与缓存、论文版 `M5a`/`M5b` 实机测速、4 分布精确 $m^*$ 与零泄露切分、400k 双分辨率 ODE、`M1–M4`、双分辨率训练器与离线 Heun ODE/SDE、在线 FP32 Exp 2 探针（10-JVP + step-0 修复）、**26 Pilot + 60 Confirm Exp 1**、**4 套 3-seed 压测 `A+1..4`** | **`[x] 已完成`** | `7/7 pytest`、GPU `smoke_test`、`HANDOFF_1` 与 `RESULTS_SUMMARY` 已推送 `origin/master` |
 | **Shift B** | 王文哲 | 实验 2–4、图像训练、先导规则冻结和确认训练 | 已完成 | [交接](docs/HANDOFF_2.md) |
 | **Shift C** | 王文哲 | 独立测试、配对比较、图表、论文与答辩初稿 | **`[x] 已完成`** | [中文交接](docs/HANDOFF_3.zh-CN.md) |
-| **Shift D**<br>（分支 `shift-d`） | **刘亚东** | **紧扣马毅老师 DATA 8014 深度表征学习（Ch. 2–6 / HW1–HW4）**：模块 `R1`/`R2`（3D MCR² 球面流形、低秩 4× 截断、记忆期编码率暴涨与 Voronoi 坍缩）、`S-W`/`S-M`/`S-P`（172 次新种子合成实验）、`M2` CIFAR-10 跳连瓶颈因果手术与 384D 谱坍缩（11 次）、`W-CIFAR` 完整 3-seed 跨架构加权（18 次）、9.0 页终稿论文与 17 页纯英文极简视觉双格式 PPT | **`[x] 已完成`** | `29/29 pytest`、4 锁零变动、[`paper/main.pdf`](paper/main.pdf)、[`paper/slides.pdf`](paper/slides.pdf)、[`DATA8014_Final_Presentation.pptx`](docs/DATA8014_Final_Presentation.pptx) |
+| **Shift D**<br>（分支 `shift-d`） | **刘亚东** | **紧扣马毅老师 DATA 8014 深度表征学习（Ch. 2–6 / HW1–HW4）**：模块 `R1`/`R2`（3D MCR² 球面流形、低秩 4× 截断、记忆期编码率反弹与局部 Jacobian 趋平）、`S-W`/`S-M`/`S-P`（170 次新种子合成父模型 + 120 条分叉）、`M2` CIFAR-10 跳连瓶颈消融与 384D 谱降维（11 次）、`W-CIFAR` 完整 3-seed 跨架构加权（18 次）、9.0 页终稿论文与 17 页纯英文极简视觉双格式 PPT | **`[x] 已完成`** | `29/29 pytest`、4 锁零变动、[`paper/main.pdf`](paper/main.pdf)、[`paper/slides.pdf`](paper/slides.pdf)、[`DATA8014_Final_Presentation.pptx`](docs/DATA8014_Final_Presentation.pptx) |
 | **独立 64D 对照**<br>（分支 `codex/siyi`） | **钱思伊** | **1% 原生损失验收的 64 维直接 $x_0$ 系统对照**（种子 `301–613`）：EDM 跳连参照/零初始化审计（`86/20 → 108/326`）、数据–噪声同比缩放（`99.2%`）、傅里叶功率-频率与 CNN 局部性解耦、同噪声集合换序反转、GMM 层间表征分化与记忆边界 | **`[x] 已完成`** | 按方案 A 轻量融合至 [`SIYI_CONTRIBUTIONS_SUMMARY.md`](docs/SIYI_CONTRIBUTIONS_SUMMARY.md)、论文附录 Table 13 与统一双格式 PPT |
 | **Finale（收口）** | **全员** | 统一终稿论文、17 页纯英文双格式 PPT 与 10 分钟现场汇报联排 | **`[x] 就绪`** | **最终提交与结课答辩** |
 
@@ -127,20 +127,20 @@ flowchart TD
 | :--- | :--- | :--- | :---: |
 | **Ch. 4 / HW3 · MCR²** | 中噪自发 MCR² 涌现（`GMM-Cross`, $K=8$） | 训练后 `M3`/`M4` 零显式正则即在中噪 bin 4 自发形成 **8×8 块对角 Gram 矩阵与 3D 孤立子空间簇**（$\Delta R_{0.5}=\mathbf{68.8\text{–}70.4\text{ bits}}$ vs. 冻结 `M2b` `40.4` / 原始输入 `14.1`，超额风险降 **6×**）。 | [`pres_02`](results/figs/pres_v2/pres_02_mcr2_manifold_gram.png) |
 | **Ch. 2 / HW1 · 低维子空间**（`wang2026lowdim`） | 高噪低秩滤波（`r=8`）+ `M3SplitHead`（`+8.6%`） | `M3`/`M4` 在 `r=8` 处形成锐利暗断层，有效秩压缩 **4×**（`78.3→19.8–21.1`，**97%** 贝叶斯信号能量 vs. `M2b` `46%`，风险降 **14×**）；`M3SplitHead` 复现 `M4` `90–100%` 主模提速（`70→30`, `58→22`），边界为硬切头损伤 NonGauss 峰度（`0.113→0.353`）。 | [`pres_03`](results/figs/pres_v2/pres_03_lowrank_cka_heatmaps.png) |
-| **噪声加权饥饿修复**（`S-W` + `W-CIFAR`） | `Min-SNR-5` (✗) → `Floored MSNR` (△) → **`Annealed MSNR` (✓)** | 静态 `Min-SNR-5` 令极端箱饥饿 `2,340×–4,680×`；`Floored MSNR`（$c=0.25$）砍半尾延迟（`148→76`）；**`Annealed MSNR`** 拿下合成 6 臂最低 $R_{\rm test}$ 与 CIFAR-10 $N=5\text{k}$ 完整 3-seed 双架构最低 KID（U-Net `0.0381` vs `0.0531`/`0.0389`；DiT `0.0327` vs `0.0334`/`0.0459`；均值 **`0.0354`**，Cov **`40.0%`**）；诚实边界为标量 $R_{\rm test}$ 略高于纯 EDM（`0/3`）。 | [`pres_05`](results/figs/pres_v2/pres_05_noise_strip_weighting.png) |
-| **§3.3 / HW2 · 记忆边界**（`buchanan2025edge`） | 编码率暴涨 + Voronoi 坍缩 + **在线因果早停（`S-M`）** | 跨过 $\tau_{\rm cand}=1\text{k}$ 后，记忆 `N=256` 编码率暴涨 **3.6×**（`79→287 bits`）、有效秩飙升 **6.4×**（`22→139`）、Train/Val 隐空间撕裂、雅可比坍缩（`0.99→0.52`）；因果早停清零 **31/31** 合成抄袭（`47.9%→0.5%`，省 `73–93%` 算力，`N=5k` 零误触）。 | [`pres_04`](results/figs/pres_v2/pres_04_mem_rank_voronoi.png) |
-| **Ch. 5 / HW4 · CRATE 瓶颈**（`M2`） | `no_skip32` (✗) → `skip32_drop05` (✗/△) → **`no_skip32_16` (✓)** | **先证伪**：单拆 `h1`（`19.7%`）与单加 `Dropout2d(0.5)`（50k `22.5%`，但 `+早停` Pareto 占优 `0.32%`）均未阻断抄袭。**3/3 种子因果证实**：等参归零 **双跳连 `h1+h2`**（11.61M）将 U-Net 384D 中噪秩暴降 **3.67×**（`117.9→32.1 ≈ DiT 28.0`），抄袭降 **61%**、$R_{\rm test}$ 降 **41%**、Cov **+4.0 pp**；早停降 U-Net 抄袭 **26×**（`0.66%`）但**伤害**慢记忆 DiT（`KID 0.055→0.095`）。 | [`pres_07b`](results/figs/pres_v2/pres_07b_cifar_copy_and_384d.png) |
-| **前瞻预测曲率修复**（`S-P`） | `JVP` (✗) → `校准 JVP` (✗) → `幂律/原始影子` (✗) → **`校准 K=50 影子` (✓)** | 原始 JVP（`394–615`）、校准 JVP（`0.69–0.81`）、幂律外推（`13.6–19.8`）与未校准 `K=20/50` 影子全败给 `zero_pred`（`0.59–0.74`）；**唯有 `shadow_K50_cal`** 在 `3/3` 队列达正 $R^2$（`0.547`/`0.692`/`0.586`）并将过拟合佐证翻近 3 倍（`5/25→14/25`）；边界为 Task 2 AUROC 仍输局部趋势（`0.60 vs 0.94`）。 | [`pres_06`](results/figs/pres_v2/pres_06_jvp_heatmap_curvature.png) |
+| **噪声加权饥饿修复**（`S-W` + `W-CIFAR`） | `Min-SNR-5` (✗) → `Floored MSNR` (△) → **`Annealed MSNR` (✓)** | 静态 `Min-SNR-5` 将 bin 0 / bin 9 平均残差权重压低 `461×/945×`；`Floored MSNR`（$c=0.25$）砍半尾延迟（`148→76`）；**`Annealed MSNR`** 拿下合成 6 臂最低 $R_{\rm test}$ 与 CIFAR-10 $N=5\text{k}$ 三种调度最低均值 Heun-35 KID（U-Net `0.0381`：3/3 胜 Min-SNR、2/3 胜 EDM；DiT `0.0327`：3/3 胜 EDM、2/3 胜 Min-SNR；均值 **`0.0354`**，Cov **`40.0%`**）；边界为标量 $R_{\rm test}$ 弱于纯 EDM（`0/3`）。 | [`pres_05`](results/figs/pres_v2/pres_05_noise_strip_weighting.png) |
+| **§3.3 / HW2 · 记忆边界**（`buchanan2025edge`） | 编码率反弹 + 局部平坦化 + **离线因果回滚（`S-M`）** | `N=256` 低噪 $R_{0.5}$ 在 0.5k 步压至 `78.6 bits`，到 $\tau_{\rm cand}=1\text{k}$ 已反弹至 `126.8`，16k 达峰 `287.1`（8k 最大差 `+34.7`），30k 终值 `284.5`（差 `+22.6`，雅可比 `0.99→0.52`）；离线回滚清零 **31/31** 合成阳性（`47.9%→1.2%` $\tau_{\rm cand}$ / `0.5%` `val-min`，风险最多降 `34.6×`），仅 $\tau_{\rm cand}$ 保持 `N=5k` 在 30k 步。 | [`pres_04`](results/figs/pres_v2/pres_04_mem_rank_voronoi.png) |
+| **Ch. 5 / HW4 · 跳连瓶颈**（`M2`） | `no_skip32` (✗) → `skip32_drop05` (✗/△) → **`no_skip32_16` (✓)** | **s201 配对门控**（同种子基线 `18.74%`，KID `0.0770`）：单拆 `h1`（`19.66%`）与单加 `Dropout2d(0.5)`（50k `22.54%`，`+回滚` `0.32%`/KID `0.0721`）均未降 50k 标记率。**3 种子验证**：名义等参归零 **双跳连 `h1+h2`**（11.61M）将 U-Net 384D 中噪秩降 **3.67×**（`117.9→32.1 ≈ DiT 28.0`），像素标记降 **61%**、$R_{\rm test}$ 降 **41%**、Cov **+4.0 pp**；离线 $\tau_{\rm cand}$ 回滚（均值 7.5k、8.5k 检出，名义省 83% 步）降 U-Net 标记 **26×**（`0.66%`）但**伤害** DiT（`KID 0.055→0.095`）。 | [`pres_07b`](results/figs/pres_v2/pres_07b_cifar_copy_and_384d.png) |
+| **重放前瞻预测**（`S-P`） | `JVP` (✗) → `校准 JVP` (✗) → `幂律/原始影子` (△) → **`校准 K=50 重放` (✓)** | 原始 JVP（`394–615`）、校准 JVP（`0.69–0.81`）、幂律外推（`13.6–19.8`）全败给 `zero_pred`（`0.59–0.74`）；原始 `K=20` 在 Exp 4 微胜（`0.602 vs 0.604`）。**唯有 `shadow_K50_cal`** 在 `3/3` 队列平均 RMSE 胜 `zero_pred`（`0.547`/`0.692`/`0.586`，零相对技能 `+0.056..+0.135`），未校准原始 `K=50` 将过拟合窗口佐证提升 **2.8×**（`5/25→14/25`）；边界为依赖特权 RNG 重放且 10/30 合格 Exp 4 Task 2 AUROC 仍输局部趋势（`0.60 vs 0.94`）。 | [`pres_06`](results/figs/pres_v2/pres_06_jvp_heatmap_curvature.png) |
 
 ### 3.5 钱思伊独立 64D 机制对照精华（源自 `codex/siyi` · 方案 A 轻量融合）
 
-钱思伊在 `origin/codex/siyi` 分支基于 1% 原生损失平台验收门控完成了系统的 64 维直接预测 $x_0$ 对照研究（独立种子 `301–305`、`401–406`、`501–503`、`611–613`）；为保持仓库轻量，原始 190 MB 二进制留存于 `origin/codex/siyi`，核心已验证机制整理至 [`docs/SIYI_CONTRIBUTIONS_SUMMARY.md`](docs/SIYI_CONTRIBUTIONS_SUMMARY.md) 与论文附录 Table 13：
+钱思伊在 `origin/codex/siyi` 分支（自 `bcf09bb` 不含至 `ad35bee` 含共 21 个提交、`189.74 MiB`）完成了 EDM 验证复现（`101–105`）与 1% 原生损失验收的 64 维直接 $x_0$ 对照研究（种子 `301–305`、`401–409`、`501–503`、`611–613`）；核心已验证机制整理至 [`docs/SIYI_CONTRIBUTIONS_SUMMARY.md`](docs/SIYI_CONTRIBUTIONS_SUMMARY.md) 与论文附录 Table 13：
 
-- **跳连参照与零初始化审计**：查明原第 0 步倒置（`86 vs. 20`）系随机输出层将尾方向初值误差抬高至跳连基线 **2.55×** 所致；改用固定 EDM 跳连参照（`108 vs. 326`）或零初始化输出层（`122 vs. 428`，5/5）即恢复高方差优先。
+- **EDM 跳连参照与零初始化复现**：`101–105` 上 20 次 CPU EDM 复现并由 `301–305` 诊断佐证，查明原第 0 步倒置（`86 vs. 20`）系随机输出层将尾方向初值误差抬高至跳连基线 **2.55×** 所致；改用固定 EDM 跳连参照（`108 vs. 326`）或零初始化输出层（`122 vs. 428`，5/5）恢复头部先于尾部顺序。
 - **数据–噪声同比缩放与有效暴露**：数据与噪声同步缩放使 10k 归一化 MSE 跨尺度极差缩小 **99.2%**（99.3% 为贝叶斯下限对齐）；6 种静态 VE 调度按弱方向 $\mathrm{SNR}\ge 1$ 暴露对过程误差严格满足 **Spearman $\rho=-1.0$**（3/3），但简单暴露比（`1.69×`）远低估真实时间比（`66×`）。
 - **傅里叶功率-频率解耦与 CNN 局部性**：互换低/高频功率（`1.8/0.2 ↔ 0.2/1.8`）使 MLP（`100/2,000 → 2,000/100`）与局部 CNN（`100/200 → 200/75`）达标顺序同步翻转；保持参数不变打乱 CNN 空间位置使弱频带残差暴涨 **17×**（`0.0079 → 0.1357`）。
-- **同噪声集合换序反转**：前 800 步 51,200 个 $\sigma$ 抽样排序后完全一致，仅互换前/后 400 步偏好仍使 800 步生成谱误差分化（`0.814 vs. 2.259`）；虚拟 1 步同号率仅 **57.6%**。
-- **GMM 层间表征分化与记忆边界**：$N=256$ 下宽度 `128→384` 将 50% 强近邻命中提前 **5.33×**（`16k→3k`）；2k→30k 记忆飙升至 99.4% 时第 2 块类别读出仍升 **+1.22 pp**、末层降 **−1.93 pp**；中噪减半仅延迟起步（`4.5k→6.5k`，30k 仍达 ~99%），单差距 $G$ 跨分布预测失败（MAE `5.48 → 34.6 pp`）。
+- **同噪声集合换序反转**：前 800 步 51,200 个 $\sigma$ 抽样排序后完全一致，仅互换前/后 400 步偏好使 800 步生成谱误差分化（`401–403` 三种子 `0.814 vs. 2.259`；`401–406` 六种子 `0.814 vs. 2.089`，6/6 低噪先组反弹）；虚拟 1 步同号率 **57.6%**（`140/243`）。
+- **GMM 层间表征分化与记忆边界**：$N=256$（`501–503`）下宽度 `128→384` 将 50% 强近邻命中提前 **5.33×**（`16k→3k`）；2k→30k 记忆飙升至 99.4% 时第 2 块类别读出仍升 **+1.22 pp**、末层降 **−1.93 pp**；中噪减半仅延迟起步（`4.5k→6.5k`，30k 仍达 ~99%），单差距 $G$ 跨分布预测失败（MAE `5.48 → 34.6 pp`）。
 
 ---
 
@@ -222,7 +222,7 @@ OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 MKL_THREADING_LAYER=GNU python scripts/smoke
 ## 7. DATA 8014 最终提交合规检查表
 
 - [x] **论文排版（`paper/main.tex`）**：官方 ICLR 2027 模板，填写 `DATA 8014` 课程元信息，`\maketitle` 后覆盖页眉，清除全部开题报告残留。
-- [x] **页数红线**：正文精确 **9.0 页**（含置于 `\clearpage\bibliography{references}` 之前的 **Member Contributions** 与 **Use of AI Tools**），含 14 项总表、钱思伊 64D 对照 Table 13 与附录 G 8 图视觉画廊，全篇 28 页零溢出、零未定义引用。
+- [x] **页数红线**：正文精确 **9.0 页**（含置于 `\clearpage\bibliography{references}` 之前的 **Member Contributions** 与 **Use of AI Tools**），含 14 项总表、钱思伊 64D 对照 Table 13 与附录 G 8 图视觉画廊，全篇 29 页零溢出、零未定义引用。
 - [x] **文献与零泄露锁**：24 条引用全部核验；4 个 Shift C SHA-256 锁定文件零改动；Shift D 全部实验严守全新独立种子 `201–205` / `201–203`（`29/29 pytest` 全绿）。
 - [x] **仓库清洁度**：`shift-d` 分支干净无硬编码凭据、无模型权重、无 `data` 软链与大体积二进制文件。
 - [x] **纯英文双格式极简视觉汇报 PPT**：17 页 `paper/slides.pdf` 与 `docs/DATA8014_Final_Presentation.pptx`（页面与 10 分钟演讲备注均纯英文；含 3D 球面流形、Gram/CKA/JVP 热力图、真实 CIFAR-10 去噪/复制画廊、DATA 8014 Ch. 2–6 / HW1–HW4 对齐、14 项全实验汇总总表及末页回归主题四大法则收束）。
